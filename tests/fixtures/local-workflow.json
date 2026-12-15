@@ -1,0 +1,18 @@
+{
+  "protocol": "synthetic-local-consumer/v1",
+  "usageFile": "使用 说明.md",
+  "testFile": "测试 指南.md",
+  "original": "Preview theme is teal.\n预览主题用青色。\n",
+  "changed": "Preview theme is cyan.\n预览主题用蓝色。\n",
+  "tests": "Verify the preview with Vitest.\n用 Vitest 检查预览。\n",
+  "columns": ["event", "host", "guide observation", "test observation", "old-ticket reason", "context IDs or unknown", "checkpoint changed"],
+  "expected": [
+    ["initial", "original", 1, 1, null, ["guide", "tests"], false],
+    ["same-bytes", "original", 1, 1, null, ["guide", "tests"], false],
+    ["edited", "original", 2, 1, "snapshot_changed", ["tests"], true],
+    ["copied-reopen", "copied", 2, 1, "snapshot_changed", ["tests"], false],
+    ["guide-unavailable", "copied", null, null, "snapshot_unavailable", null, false],
+    ["same-file-returns", "copied", 2, 1, "snapshot_changed", ["tests"], false],
+    ["incomplete-checkpoint", "incomplete", null, null, "checkpoint_invalid", null, false]
+  ]
+}

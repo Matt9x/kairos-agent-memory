@@ -1,0 +1,21 @@
+{
+  "protocol": "synthetic-conflict-lookup/v1",
+  "question": { "relationshipId": "stationery", "entity": "reader", "environment": "day", "field": "theme" },
+  "currentGeneration": 42,
+  "anchor": "a",
+  "closedIds": ["a", "b", "badge"],
+  "rows": [
+    { "name": "hidden",        "ranked": ["a", "badge", "b"] },
+    { "name": "visible",       "ranked": ["a", "b", "badge"] },
+    { "name": "matching-peer", "ranked": ["a", "b", "badge", "a2"], "extraTeal": true },
+    { "name": "both-miss",     "ranked": ["a", "badge", "b", "a2"], "extraTeal": true },
+    { "name": "agreement",     "ranked": ["a", "badge", "b"], "second": { "value": "teal" } },
+    { "name": "other-setting", "ranked": ["a", "b", "badge"], "second": { "environment": "night" } },
+    { "name": "revoked",       "ranked": ["a", "badge", "b"], "source": { "invalidatedAt": "2026-09-15T00:00:01.000Z" } },
+    { "name": "revision",      "ranked": ["a", "badge", "b"], "source": { "sourceVersion": "v2" } },
+    { "name": "missing",       "ranked": ["a", "badge", "b"], "index": "absent" },
+    { "name": "old",           "ranked": ["a", "badge", "b"], "index": "previous" },
+    { "name": "incomplete",    "ranked": ["a", "badge", "b"], "index": "omit-b" },
+    { "name": "no-inventory",  "ranked": ["a", "badge", "b"], "second": { "value": "teal" }, "open": true }
+  ]
+}

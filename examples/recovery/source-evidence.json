@@ -1,0 +1,476 @@
+{
+  "schema": "kairos-source-lab-replay/v1",
+  "provenance": {
+    "flat": {
+      "revision": "056556f3d2e9940fff141204853a2bdfc08d37f0",
+      "sha256": "952764a848d196935de8e92b1860bb7f8334b8d916357938591e24e9f8b25cd1",
+      "command": "node examples/source-scope.mjs --json"
+    },
+    "chain": {
+      "revision": "91768ca804c295a8e3edc324fac1199ab996450f",
+      "sha256": "26e34a6232e1c59bd0d4aa9771c50e63fb537eb1c8e6dd559a1802d33c7a8cd6",
+      "command": "node examples/dependency-coverage.mjs --json"
+    }
+  },
+  "candidateIds": [
+    "headline",
+    "layout-note",
+    "caption",
+    "independent"
+  ],
+  "rootEdges": [
+    "card>layout",
+    "card>tone",
+    "layout>contrast",
+    "tone>contrast"
+  ],
+  "flat": {
+    "case": "credits-only",
+    "row": {
+      "case": "credits-only",
+      "wholeDigest": "f123d8cce28edb1fe2baf53da58c30b71f4ad2b754289fdc0aba26b5fc70a76c",
+      "parse": "supported",
+      "anchors": {
+        "palette": {
+          "state": "same",
+          "previous": "1354234006eac8adb5721e2d3b74e9941867470806b5918520a0f24c7a609ddc",
+          "current": "1354234006eac8adb5721e2d3b74e9941867470806b5918520a0f24c7a609ddc",
+          "occurrences": 1
+        },
+        "contrast": {
+          "state": "same",
+          "previous": "7bc1e10e682bf890550e52c9876b2b96a1407018705bc241538873067ec3b03f",
+          "current": "7bc1e10e682bf890550e52c9876b2b96a1407018705bc241538873067ec3b03f",
+          "occurrences": 1
+        },
+        "credits": {
+          "state": "changed",
+          "previous": "319aa5c2e7c63a7a84a99d38059f27a3e889b5b86c993117efedc01576ff164d",
+          "current": "f03c0cf37ba315542eb07c40d3e5aa65e070ee0165ef0c650440c6d882663b10",
+          "occurrences": 1
+        }
+      },
+      "hint": "Only declared anchor bytes; not a whole-document claim.",
+      "strict": [
+        "independent"
+      ],
+      "anchored": [
+        "palette",
+        "contrast",
+        "together",
+        "independent"
+      ],
+      "checks": [
+        {
+          "id": "palette",
+          "outcome": "projected",
+          "required": [
+            "guide#palette"
+          ],
+          "references": [
+            "guide#palette"
+          ],
+          "core": "returned"
+        },
+        {
+          "id": "contrast",
+          "outcome": "projected",
+          "required": [
+            "guide#contrast"
+          ],
+          "references": [
+            "guide#contrast"
+          ],
+          "core": "returned"
+        },
+        {
+          "id": "together",
+          "outcome": "projected",
+          "required": [
+            "guide#palette",
+            "guide#contrast"
+          ],
+          "references": [
+            "guide#palette",
+            "guide#contrast"
+          ],
+          "core": "returned"
+        },
+        {
+          "id": "independent",
+          "outcome": "projected",
+          "required": [
+            "support"
+          ],
+          "references": [
+            "support"
+          ],
+          "core": "returned"
+        }
+      ],
+      "work": {
+        "fileAttempts": 2,
+        "fileReads": 2,
+        "wholeFileHashes": 2,
+        "guideParsePasses": 1,
+        "anchorHashes": 3,
+        "reads": [
+          {
+            "name": "项目 指南.md",
+            "status": "read",
+            "bytes": 278
+          },
+          {
+            "name": "独立 说明.md",
+            "status": "read",
+            "bytes": 80
+          }
+        ]
+      }
+    },
+    "before": {
+      "en": "EN: Example notes prepared Monday.",
+      "zh": "ZH: 周一整理本例笔记。"
+    },
+    "after": {
+      "en": "EN: Example notes prepared Tuesday.",
+      "zh": "ZH: 周二整理本例笔记。"
+    },
+    "beforeSHA256": "b9e7f02e135a0d30110c5037cf402835abaff142371132d508128752064e371e",
+    "afterSHA256": "f123d8cce28edb1fe2baf53da58c30b71f4ad2b754289fdc0aba26b5fc70a76c"
+  },
+  "cases": [
+    {
+      "key": "credits",
+      "case": "credits-only",
+      "section": "credits",
+      "where": "guide",
+      "file": "项目 指南.md",
+      "before": {
+        "en": "EN: Example notes prepared Monday.",
+        "zh": "ZH: 周一整理本例笔记。"
+      },
+      "after": {
+        "en": "EN: Example notes prepared Tuesday.",
+        "zh": "ZH: 周二整理本例笔记。"
+      },
+      "beforeSHA256": "6e40fe32c6127ded32436939c1c7a425c2634de6d7203a02abbf53f0bec9ea3b",
+      "afterSHA256": "74c4a807f6470f65f35a11f384dd55f2b364392d5354750befaf0d1673ddebe5",
+      "guideChanged": true,
+      "row": {
+        "case": "credits-only",
+        "guideDigest": "74c4a807f6470f65f35a11f384dd55f2b364392d5354750befaf0d1673ddebe5",
+        "registryDigest": "fbf0f3905cceda86253afe0a655791624459701701abb5e310ba4cc7827c406a",
+        "anchors": {
+          "card": "551c3ddb19d584438fd71df485c31afb031a4ff87a996e5903bb703a9425e5ab",
+          "layout": "92550f6c2595e87769371272e10aa84a1ea4bf2e90dc9270dc86e9ff6f121189",
+          "tone": "b0b960dd77cfbb2b65ab9f4d63dff0b43fe32777f8efa8dada9dd3e8c1e9aa33",
+          "contrast": "6b66b4532fedae32336c10861cf51d49b176655d334d34b682484a55ea190700",
+          "caption": "7a001addb01fd1c3ed96434bb37ed0a5d76f2f3517fbd8da87918fdfe7c997a3",
+          "credits": "f03c0cf37ba315542eb07c40d3e5aa65e070ee0165ef0c650440c6d882663b10"
+        },
+        "whole": [
+          "independent"
+        ],
+        "direct": [
+          "headline",
+          "layout-note",
+          "caption",
+          "independent"
+        ],
+        "closed": [
+          "headline",
+          "layout-note",
+          "caption",
+          "independent"
+        ],
+        "closureAudit": [
+          {
+            "id": "headline",
+            "status": "submitted",
+            "ids": [
+              "card",
+              "contrast",
+              "layout",
+              "tone"
+            ],
+            "edges": [
+              "card>layout",
+              "card>tone",
+              "layout>contrast",
+              "tone>contrast"
+            ],
+            "shared": [
+              "contrast"
+            ],
+            "core": "returned"
+          },
+          {
+            "id": "layout-note",
+            "status": "submitted",
+            "ids": [
+              "contrast",
+              "layout"
+            ],
+            "edges": [
+              "layout>contrast"
+            ],
+            "shared": [],
+            "core": "returned"
+          },
+          {
+            "id": "caption",
+            "status": "submitted",
+            "ids": [
+              "caption"
+            ],
+            "edges": [],
+            "shared": [],
+            "core": "returned"
+          },
+          {
+            "id": "independent",
+            "status": "submitted",
+            "core": "returned"
+          }
+        ],
+        "work": {
+          "reads": [
+            {
+              "name": "项目 指南.md",
+              "state": "read",
+              "bytes": 631
+            },
+            {
+              "name": "独立 说明.md",
+              "state": "read",
+              "bytes": 80
+            },
+            {
+              "name": "作者 声明.json",
+              "state": "read",
+              "bytes": 475
+            }
+          ],
+          "dataRead": 2,
+          "registryRead": 1,
+          "parses": 1,
+          "anchorHashes": 6
+        }
+      }
+    },
+    {
+      "key": "contrast",
+      "case": "second-hop-contrast",
+      "section": "contrast",
+      "where": "guide",
+      "file": "项目 指南.md",
+      "before": {
+        "en": "EN: Inspect previews in grayscale.",
+        "zh": "ZH: 用灰阶检查预览。"
+      },
+      "after": {
+        "en": "EN: Inspect previews in sepia.",
+        "zh": "ZH: 用棕褐色检查预览。"
+      },
+      "beforeSHA256": "6e40fe32c6127ded32436939c1c7a425c2634de6d7203a02abbf53f0bec9ea3b",
+      "afterSHA256": "189d6dcf53db0071cf74a2c7865472d874260acc2fc63378ccc265fbfea41e94",
+      "guideChanged": true,
+      "row": {
+        "case": "second-hop-contrast",
+        "guideDigest": "189d6dcf53db0071cf74a2c7865472d874260acc2fc63378ccc265fbfea41e94",
+        "registryDigest": "fbf0f3905cceda86253afe0a655791624459701701abb5e310ba4cc7827c406a",
+        "anchors": {
+          "card": "551c3ddb19d584438fd71df485c31afb031a4ff87a996e5903bb703a9425e5ab",
+          "layout": "92550f6c2595e87769371272e10aa84a1ea4bf2e90dc9270dc86e9ff6f121189",
+          "tone": "b0b960dd77cfbb2b65ab9f4d63dff0b43fe32777f8efa8dada9dd3e8c1e9aa33",
+          "contrast": "6b8e23b3fb0f66de7c0fa1754d54533d3bcfb2a42f4195af1ebd150c26165e16",
+          "caption": "7a001addb01fd1c3ed96434bb37ed0a5d76f2f3517fbd8da87918fdfe7c997a3",
+          "credits": "319aa5c2e7c63a7a84a99d38059f27a3e889b5b86c993117efedc01576ff164d"
+        },
+        "whole": [
+          "independent"
+        ],
+        "direct": [
+          "headline",
+          "layout-note",
+          "caption",
+          "independent"
+        ],
+        "closed": [
+          "caption",
+          "independent"
+        ],
+        "closureAudit": [
+          {
+            "id": "headline",
+            "status": "submitted",
+            "ids": [
+              "card",
+              "contrast",
+              "layout",
+              "tone"
+            ],
+            "edges": [
+              "card>layout",
+              "card>tone",
+              "layout>contrast",
+              "tone>contrast"
+            ],
+            "shared": [
+              "contrast"
+            ],
+            "core": "filtered"
+          },
+          {
+            "id": "layout-note",
+            "status": "submitted",
+            "ids": [
+              "contrast",
+              "layout"
+            ],
+            "edges": [
+              "layout>contrast"
+            ],
+            "shared": [],
+            "core": "filtered"
+          },
+          {
+            "id": "caption",
+            "status": "submitted",
+            "ids": [
+              "caption"
+            ],
+            "edges": [],
+            "shared": [],
+            "core": "returned"
+          },
+          {
+            "id": "independent",
+            "status": "submitted",
+            "core": "returned"
+          }
+        ],
+        "work": {
+          "reads": [
+            {
+              "name": "项目 指南.md",
+              "state": "read",
+              "bytes": 629
+            },
+            {
+              "name": "独立 说明.md",
+              "state": "read",
+              "bytes": 80
+            },
+            {
+              "name": "作者 声明.json",
+              "state": "read",
+              "bytes": 475
+            }
+          ],
+          "dataRead": 2,
+          "registryRead": 1,
+          "parses": 1,
+          "anchorHashes": 6
+        }
+      }
+    },
+    {
+      "key": "missing",
+      "case": "reachable-leaf-undeclared",
+      "section": "contrast",
+      "where": "registry",
+      "file": "作者 声明.json",
+      "before": {
+        "en": "{\"id\":\"contrast\",\"uses\":[]}",
+        "zh": "{\"id\":\"contrast\",\"uses\":[]}"
+      },
+      "after": null,
+      "beforeSHA256": "fbf0f3905cceda86253afe0a655791624459701701abb5e310ba4cc7827c406a",
+      "afterSHA256": "049b2b07b649fab9391d6a57bb52333789ec917d0c15d071e4c5028e08644a9d",
+      "guideChanged": false,
+      "row": {
+        "case": "reachable-leaf-undeclared",
+        "guideDigest": "6e40fe32c6127ded32436939c1c7a425c2634de6d7203a02abbf53f0bec9ea3b",
+        "registryDigest": "049b2b07b649fab9391d6a57bb52333789ec917d0c15d071e4c5028e08644a9d",
+        "anchors": {
+          "card": "551c3ddb19d584438fd71df485c31afb031a4ff87a996e5903bb703a9425e5ab",
+          "layout": "92550f6c2595e87769371272e10aa84a1ea4bf2e90dc9270dc86e9ff6f121189",
+          "tone": "b0b960dd77cfbb2b65ab9f4d63dff0b43fe32777f8efa8dada9dd3e8c1e9aa33",
+          "contrast": "6b66b4532fedae32336c10861cf51d49b176655d334d34b682484a55ea190700",
+          "caption": "7a001addb01fd1c3ed96434bb37ed0a5d76f2f3517fbd8da87918fdfe7c997a3",
+          "credits": "319aa5c2e7c63a7a84a99d38059f27a3e889b5b86c993117efedc01576ff164d"
+        },
+        "whole": [
+          "headline",
+          "layout-note",
+          "caption",
+          "independent"
+        ],
+        "direct": [
+          "headline",
+          "layout-note",
+          "caption",
+          "independent"
+        ],
+        "closed": [
+          "caption",
+          "independent"
+        ],
+        "closureAudit": [
+          {
+            "id": "headline",
+            "status": "node_undeclared",
+            "at": "contrast",
+            "core": "not_submitted"
+          },
+          {
+            "id": "layout-note",
+            "status": "node_undeclared",
+            "at": "contrast",
+            "core": "not_submitted"
+          },
+          {
+            "id": "caption",
+            "status": "submitted",
+            "ids": [
+              "caption"
+            ],
+            "edges": [],
+            "shared": [],
+            "core": "returned"
+          },
+          {
+            "id": "independent",
+            "status": "submitted",
+            "core": "returned"
+          }
+        ],
+        "work": {
+          "reads": [
+            {
+              "name": "项目 指南.md",
+              "state": "read",
+              "bytes": 630
+            },
+            {
+              "name": "独立 说明.md",
+              "state": "read",
+              "bytes": 80
+            },
+            {
+              "name": "作者 声明.json",
+              "state": "read",
+              "bytes": 421
+            }
+          ],
+          "dataRead": 2,
+          "registryRead": 1,
+          "parses": 1,
+          "anchorHashes": 6
+        }
+      }
+    }
+  ]
+}

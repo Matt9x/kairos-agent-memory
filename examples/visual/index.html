@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kairos · Agent memory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 4v6h6M4.6 9a8 8 0 1 1 .4 7"/></symbol>
+    <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="file-icon" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></symbol>
+    <symbol id="layers-icon" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="prompt-icon" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+    <symbol id="code-icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M2 2h28L16 16 2 30z"/><path d="m16 16 14 14H9z" opacity=".65"/>
+      </svg>
+      Kairos
+    </div>
+    <span id="subtitle"></span>
+    <button id="language" type="button"></button>
+    <button id="restart" type="button">
+      <svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>
+      <span id="restart-label"></span>
+    </button>
+    <div id="scenarios" role="group">
+      <button id="port" type="button" aria-pressed="true"></button>
+      <button id="approval" type="button" aria-pressed="false"></button>
+      <button id="rank" type="button" aria-pressed="false"></button>
+      <button id="relevance" type="button" aria-pressed="false"></button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1><span id="title"></span><em id="accent"></em></h1>
+        <p id="lead"></p>
+      </div>
+      <svg id="threads" aria-hidden="true" viewBox="0 0 275 116"></svg>
+    </div>
+    <noscript>This interactive walkthrough needs JavaScript. For the same example in Node.js, run node examples/quickstart.mjs.</noscript>
+    <ol role="list" id="steps"></ol>
+    <div id="rank-controls" hidden>
+      <label for="ranking"><span id="ranking-label"></span><select id="ranking"></select></label>
+      <div>
+        <span id="budget-label"></span>
+        <div id="budgets" role="group" aria-labelledby="budget-label"></div>
+      </div>
+    </div>
+    <div class="board">
+      <section id="source-panel" aria-labelledby="source-title">
+        <h2><svg class="icon" aria-hidden="true"><use href="#file-icon"/></svg><span id="source-title"></span></h2>
+        <ul role="list" id="sources"></ul>
+      </section>
+      <section id="memory-panel" aria-labelledby="memory-title">
+        <h2><svg class="icon" aria-hidden="true"><use href="#layers-icon"/></svg><span id="memory-title"></span></h2>
+        <ul role="list" id="memories"></ul>
+      </section>
+      <section id="rank-panel" aria-labelledby="rank-title" hidden>
+        <h2><svg class="icon" aria-hidden="true"><use href="#layers-icon"/></svg><span id="rank-title"></span><span id="supplied"></span></h2>
+        <ol role="list" id="rank-list"></ol>
+        <p id="empty-pool" hidden></p>
+      </section>
+      <section class="output" aria-labelledby="context-title">
+        <h2><svg class="icon" aria-hidden="true"><use href="#prompt-icon"/></svg><span id="context-title"></span><span id="count"></span></h2>
+        <ol role="list" id="context" lang="en"></ol>
+        <p id="empty-result" hidden></p>
+        <aside id="manual" aria-labelledby="manual-title" hidden>
+          <h3 id="manual-title"></h3>
+          <div id="manual-tags"></div>
+        </aside>
+        <p id="verdict"></p>
+      </section>
+    </div>
+    <div class="action">
+      <div>
+        <h2 id="headline"></h2>
+        <p id="explanation"></p>
+      </div>
+      <button id="advance" type="button">
+        <span id="advance-label"></span>
+        <svg class="icon" aria-hidden="true"><use id="advance-icon" href="#arrow-icon"/></svg>
+      </button>
+    </div>
+    <div role="status" aria-live="polite" aria-atomic="true" class="sr-only" id="announcement"></div>
+    <details>
+      <summary>
+        <svg class="icon" aria-hidden="true"><use href="#code-icon"/></svg>
+        <span id="inspect"></span>
+      </summary>
+      <p id="explainer"></p>
+      <ol role="list" id="history"></ol>
+      <pre id="trace" tabindex="0" lang="en"></pre>
+    </details>
+  </main>
+  <footer>
+    <div class="replay">
+      <span id="replay-label"></span>
+      <code id="replay-code" dir="ltr" lang="en"></code>
+      <span id="replay-hint"></span>
+    </div>
+    <span id="scope"></span>
+    <span id="origin" lang="en">Kairos / project-memory.mjs</span>
+  </footer>
+  <script type="module" src="./view.mjs"></script>
+</body>
+</html>

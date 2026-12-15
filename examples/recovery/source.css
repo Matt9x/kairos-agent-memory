@@ -1,0 +1,63 @@
+/* Included only in the opt-in extended Lab, never in either older page. */
+#source-lab .intro { padding: clamp(18px, 3vw, 37px) 0 17px; }
+.source-kicker { color: var(--rust); letter-spacing: .075em; font: .77rem/1.35 var(--mono); margin-bottom: 8px; }
+#source-title, #source-accent { text-wrap: balance; }
+#source-lead { color: var(--muted); margin-top: 11px; text-wrap: pretty; }
+#source-cases { max-width: 644px; }
+#source-cases .choices { margin: 0 0 16px; }
+.source-delta { border-radius: 12px; background: #fffefa; box-shadow: inset 0 0 0 1px var(--line); padding: 14px 16px; }
+.source-delta-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.source-delta h2, .source-outcomes h2 { margin: 0; color: var(--ink); font-size: .94rem; font-weight: 730; }
+.source-file { max-width: 68%; background: #e9eee5; border-radius: 5px; padding: 3px 6px; color: #32574c; font: .75rem/1.25 var(--mono); overflow-wrap: anywhere; }
+.source-vers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; margin: 9px 0; }
+.source-vers > div { border-radius: 6px; background: #f4f5ee; min-width: 0; padding: 8px 9px; }
+.source-vers > div:nth-child(2) { background: #f6ebe0; }
+.source-vers h3 { font-size: .75rem; color: var(--muted); margin-bottom: 3px; }
+.source-vers p { font: .85rem/1.37 var(--mono); overflow-wrap: anywhere; }
+.source-vers [data-absent="true"] { color: var(--rust); }
+#source-delta-note { color: var(--muted); font-size: .79rem; }
+.source-outcomes { margin-top: 14px; }
+#source-methods { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px; margin-top: 7px; }
+#source-methods article { padding: 9px 13px; min-width: 0; border-radius: 8px; background: #fffefa; box-shadow: inset 0 0 0 1px var(--line); }
+#source-methods [data-kind="closed"] { background: #173c35; color: #fffefa; box-shadow: none; }
+.source-method-title { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
+.source-method-title h3 { font-size: .86rem; }
+.source-count { font: .83rem/1 var(--mono); color: var(--rust); white-space: nowrap; }
+#source-methods [data-kind="closed"] .source-count { color: #ffc29f; }
+#source-methods ul { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; margin-top: 7px; }
+#source-methods li { display: block; font-size: .77rem; background: #e9eee5; color: #234339; border-radius: 4px; padding: 2px 5px; }
+#source-methods [data-kind="closed"] li { background: #2e534a; color: #f5f8ed; }
+#source-answer { margin-top: 10px; font-size: .96rem; font-weight: 610; text-wrap: pretty; }
+#source-flat { margin-top: 5px; color: var(--muted); font-size: .84rem; }
+#source-digests > div { margin-top: 7px; }
+#source-digests code { color: #265f50; display: block; overflow-wrap: anywhere; }
+#source-trace { max-height: 24rem; overflow: auto; padding: 12px; border-radius: 6px; background: #edeee6; }
+@media (max-width: 50rem) {
+  #source-lab .intro { padding: 14px 0 10px; }
+  #source-lead { margin-top: 7px; font-size: .9rem; }
+  #source-cases .choices { margin-bottom: 9px; }
+  #source-cases label span { font-size: .82rem; }
+  .source-delta { padding: 9px 11px; }
+  .source-outcomes { margin-top: 10px; }
+  #source-methods { grid-template-columns: 1fr; gap: 4px; }
+  #source-methods article { display: grid; grid-template-columns: 8.45rem minmax(0,1fr); align-items: center; gap: 7px; padding: 6px 7px; }
+  #source-methods ul { margin-top: 0; }
+  #source-methods li { font-size: .715rem; padding: 1px 4px; }
+  .source-method-title h3 { font-size: .77rem; }
+  .source-count { font-size: .74rem; }
+  #source-answer { font-size: .875rem; line-height: 1.42; }
+}
+@media (max-width: 30rem) {
+  header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 8px; }
+  #chapters { grid-column: 1/-1; grid-row: 2; margin: 0; }
+  #chapters label { flex: 1; }
+  #chapters .choices { gap: 3px; }
+  #chapters label span { min-height: 44px; text-wrap: balance; }
+  #language { grid-column: 2; grid-row: 1; }
+  .source-kicker { font-size: .71rem; }
+}
+@media (max-width: 22rem) {
+  #source-cases label span, #source-delta-note { font-size: .76rem; }
+  .source-vers p { font-size: .77rem; }
+  #source-methods article { grid-template-columns: 8rem minmax(0,1fr); }
+}

@@ -1,0 +1,41 @@
+{
+  "source": {
+    "name": "synthetic-conflict-lookup/v1",
+    "sha256": "3fde3bcd1539458e4fbe420ebf785868e05885fbf6487be5b94f57dc61d71823"
+  },
+  "renaming": {
+    "countsReadAs": ["blind only", "directed only", "both", "neither"],
+    "counts": [
+      ["hidden",        0, 2, 0, 0],
+      ["visible",       0, 0, 2, 0],
+      ["matching-peer", 3, 0, 3, 0],
+      ["both-miss",     0, 3, 0, 3],
+      ["agreement",     0, 0, 0, 2],
+      ["other-setting", 0, 0, 0, 2],
+      ["revoked",       0, 0, 0, 2],
+      ["revision",      0, 0, 0, 2],
+      ["missing",       0, 0, 0, 2],
+      ["old",           0, 0, 0, 2],
+      ["incomplete",    0, 0, 0, 2],
+      ["no-inventory",  0, 0, 0, 2]
+    ]
+  },
+  "fixedTail": {
+    "case": "matching-peer",
+    "scores": [["a", 9], ["b", 4], ["badge", 4], ["a2", 1]],
+    "closedInventory": ["a","b","badge","a2"],
+    "counts": [1,0,0,1]
+  },
+  "oracle": {
+    "scores": [["a", 9], ["b", 4], ["c", 4], ["d", 4], ["e", 4], ["f", 4]],
+    "secondColour": ["d", "f"],
+    "additionalChecks": [1,2,3,4],
+    "rows": [
+      [1, 120, 48, 0,   48,  0, 0,   72],
+      [2, 120, 84, 0,   84,  0, 0,   36],
+      [3, 120,108, 120, 0,  12, 108, 0],
+      [4, 120,120, 120, 0,   0, 120, 0]
+    ],
+    "columns": ["extra positions", "permutations", "blind detects", "directed detects", "blind only", "directed only", "both", "neither"]
+  }
+}

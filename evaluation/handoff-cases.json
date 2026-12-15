@@ -1,0 +1,15 @@
+{
+  "retrievedAt": "2026-09-15T00:00:00.000Z",
+  "sourceId": "service-guide",
+  "validUntil": "2026-09-15T00:00:01.000Z",
+  "ranked": ["port", "tests"],
+  "candidateBudget": 2,
+  "limit": 2,
+  "cases": [
+    { "id": "before", "deliveredAt": "2026-09-15T00:00:00.999Z", "expired": [] },
+    { "id": "at", "deliveredAt": "2026-09-15T00:00:01.000Z", "expired": ["port"] },
+    { "id": "after", "deliveredAt": "2026-09-15T00:00:01.001Z", "expired": ["port"] },
+    { "id": "missing", "deliveredAt": null, "expired": null },
+    { "id": "reversed", "deliveredAt": "2026-09-14T23:59:59.999Z", "expired": null }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "columns": ["case", "decision", "coverage", "eligible groups", "known unexamined IDs"],
+  "rows": [
+    ["two-values", "confirm_conflict", "closed_sample", ["a+b", "badge"], []],
+    ["same-value", "none_in_closed_sample", "closed_sample", ["a+b", "badge"], []],
+    ["other-entity", "none_in_closed_sample", "closed_sample", ["a", "b", "badge"], []],
+    ["other-environment", "none_in_closed_sample", "closed_sample", ["a", "b", "badge"], []],
+    ["other-field", "none_in_closed_sample", "closed_sample", ["a", "b", "badge"], []],
+    ["withdrawn", "none_in_closed_sample", "closed_sample", ["a", "badge"], []],
+    ["expired", "none_in_closed_sample", "closed_sample", ["a", "badge"], []],
+    ["known-tail", "none_seen_in_window", "known_gap", ["a", "badge"], ["b"]],
+    ["open-feed", "none_seen_in_window", "unknown_remainder", ["a", "badge"], null],
+    ["conflict-in-prefix", "confirm_conflict", "known_gap", ["a+b"], ["badge"]]
+  ]
+}

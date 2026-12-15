@@ -1,0 +1,46 @@
+{
+  "source": {
+    "order": "df459600acb8072ddecc49140429cca6aa2dbeed857ba1142ba5ec9e1a6a0b3d",
+    "lookup": "3fde3bcd1539458e4fbe420ebf785868e05885fbf6487be5b94f57dc61d71823"
+  },
+  "orderOfArms": ["blind", "directed", "rankFirst"],
+  "idRelabelExpectedHits": {
+    "hidden": [0,2,2], "visible": [2,2,2], "matching-peer": [6,3,6], "both-miss": [0,3,6],
+    "agreement": [0,0,0], "other-setting": [0,0,0], "revoked": [0,0,0], "revision": [0,0,0],
+    "missing": [0,0,0], "old": [0,0,0], "incomplete": [0,0,0], "no-inventory": [0,0,0]
+  },
+  "fixedTailExpectedHits": [1,0,2],
+  "fiveTiedExpectedHits": [[48,0,48], [84,0,84], [108,120,108], [120,120,120]],
+  "controls": [
+    {
+      "name": "first-peer-agrees",
+      "project": {"extraTeal": true},
+      "alias": {"a2":"z"},
+      "semanticRank": ["a","a2","badge","b"],
+      "chosen": ["z","b","z"], "seen": [false,true,false],
+      "coverage": "known_gap", "expectedRankProbes": 1
+    },
+    {
+      "name": "first-peer-revoked",
+      "project": {"source":{"invalidatedAt":"2026-09-15T00:00:01.000Z"}, "extraPlum": true},
+      "alias": {"b":"z"},
+      "semanticRank": ["a","b","c","badge"],
+      "chosen": ["z","c","z"], "seen": [false,true,false], "blocked": ["z",null,"z"],
+      "coverage": "known_gap", "expectedRankProbes": 1
+    },
+    {
+      "name": "only-unrelated-prefix",
+      "project": {},
+      "semanticRank": ["a","badge"],
+      "chosen": ["badge","badge","badge"], "seen": [false,false,false],
+      "coverage": "known_gap", "expectedRankProbes": 1
+    },
+    {
+      "name": "only-unrelated-open",
+      "project": {},
+      "semanticRank": ["a","badge"], "open": true,
+      "chosen": ["badge","badge","badge"], "seen": [false,false,false],
+      "coverage": "unknown_remainder", "expectedRankProbes": 1
+    }
+  ]
+}
