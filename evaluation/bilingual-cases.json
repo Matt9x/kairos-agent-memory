@@ -1,0 +1,27 @@
+{
+  "scope": "study",
+  "indexedAt": "2026-01-01T00:00:00.000Z",
+  "readAt": "2026-01-02T00:00:00.000Z",
+  "poolSize": 6,
+  "limit": 6,
+  "withdrawn": "old",
+  "notes": {
+    "club": "周末安排读书会。",
+    "calendar": "周末整理AI讲义，周三开财务会议、参加读书会。",
+    "minutes": "整理AI会议纪要。",
+    "tests": "用 Vitest 跑单元测试。",
+    "audit": "Archive the QA report.",
+    "old": "旧清单：周末读书会、AI会议、Vitest单元测试、QA report。"
+  },
+  "cases": [
+    { "id": "zh-span", "query": "读书会", "relevant": ["calendar", "club"] },
+    { "id": "zh-gap", "query": "周末读书会", "spaced": "周末 读书会", "relevant": ["club"] },
+    { "id": "mixed-span", "query": "AI会议", "spaced": "AI 会议", "relevant": ["minutes"] },
+    { "id": "mixed-gap", "query": "Vitest单元测试", "spaced": "Vitest 单元测试", "relevant": ["tests"] },
+    { "id": "mixed-case", "query": "ai会议", "relevant": ["minutes"] },
+    { "id": "mixed-width", "query": "ＡＩ会议", "relevant": ["minutes"] },
+    { "id": "en-original", "query": "QA report", "relevant": ["audit"] },
+    { "id": "en-case", "query": "qa REPORT", "relevant": ["audit"] },
+    { "id": "en-width", "query": "ＱＡ　ｒｅｐｏｒｔ", "relevant": ["audit"] }
+  ]
+}

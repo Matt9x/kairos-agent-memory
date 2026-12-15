@@ -1,0 +1,18 @@
+{
+  "columns": ["case", "blind extra", "directed extra", "route", "blind", "directed", "all ranked", "index rows built", "all ranked extra checks"],
+  "decisions": { "review": "confirm_conflict", "window": "none_seen_in_window", "closed": "none_in_closed_sample" },
+  "rows": [
+    ["hidden",        "badge", "b",     "same-slot", "window", "review", "review", 3, 2],
+    ["visible",       "b",     "b",     "same-slot", "review", "review", "review", 3, 2],
+    ["matching-peer", "b",     "a2",    "same-slot", "review", "window", "review", 4, 3],
+    ["both-miss",     "badge", "a2",    "same-slot", "window", "window", "review", 4, 3],
+    ["agreement",     "badge", "b",     "same-slot", "window", "window", "closed", 3, 2],
+    ["other-setting", "b",     "b",     "no-peer",   "window", "window", "closed", 3, 2],
+    ["revoked",       "badge", "b",     "same-slot", "window", "window", "closed", 3, 2],
+    ["revision",      "badge", "b",     "same-slot", "window", "window", "closed", 3, 2],
+    ["missing",       "badge", "badge", "no-index",  "window", "window", "review", 0, 2],
+    ["old",           "badge", "badge", "wrong-gen", "window", "window", "review", 3, 2],
+    ["incomplete",    "badge", "badge", "no-peer",   "window", "window", "review", 2, 2],
+    ["no-inventory",  "badge", "b",     "same-slot", "window", "window", "window", 3, 2]
+  ]
+}

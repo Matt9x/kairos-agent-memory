@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kairos · Recovery</title>
+  <link rel="icon" href="data:,">
+  <!-- styles -->
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M2 2h28L16 16 2 30z"/><path d="m16 16 14 14H9z" opacity=".65"/>
+      </svg>
+      Kairos
+    </div>
+    <span id="subtitle"></span>
+    <span id="mode"></span>
+    <button type="button" id="language"></button>
+  </header>
+  <main>
+    <noscript>Enable JavaScript for the offline replay. 离线回放需要 JavaScript。</noscript>
+    <div class="intro">
+      <h1><span id="title"></span> <em id="accent"></em></h1>
+      <p id="lead"></p>
+    </div>
+    <div class="board">
+      <div class="controls">
+        <fieldset>
+          <legend><span class="number">01</span><span id="when"></span></legend>
+          <div class="choices stops">
+            <label><input type="radio" name="stop" value="partial"><span id="partial"></span></label>
+            <label><input type="radio" name="stop" value="before-rename" checked><span id="before"></span></label>
+            <label><input type="radio" name="stop" value="after-rename"><span id="after"></span></label>
+          </div>
+          <div class="files">
+            <div class="paper" aria-hidden="true">
+              <svg viewBox="0 0 50 50" fill="none">
+                <path d="M10 3h20l10 10v31H10zM30 3v10h10M16 20h17M16 26h17M16 32h11"/>
+                <circle cx="37" cy="37" r="10"/><path d="m32 37 3.5 3.5 6-7"/>
+              </svg>
+            </div>
+            <div>
+              <p class="caption" id="disk"></p>
+              <p class="value" id="active"></p>
+            </div>
+            <div class="bytes">
+              <p class="caption" id="pending"></p>
+              <p class="value" id="size"></p>
+              <progress id="progress" aria-labelledby="pending"></progress>
+            </div>
+          </div>
+          <p class="note" id="write-explanation"></p>
+        </fieldset>
+        <fieldset>
+          <legend><span class="number">02</span><span id="minimum"></span></legend>
+          <div class="choices floors">
+            <label><input type="radio" name="floor" value="41"><span>41</span></label>
+            <label><input type="radio" name="floor" value="42" checked><span>42</span></label>
+            <label><input type="radio" name="floor" value="missing"><span id="absent"></span></label>
+          </div>
+          <p class="note" id="hint"></p>
+        </fieldset>
+      </div>
+      <section class="result" aria-labelledby="decision">
+        <div class="comparison">
+          <div><span id="view-label"></span><strong id="view"></strong></div>
+          <span id="relation" aria-hidden="true"></span>
+          <div><span id="floor-label"></span><strong id="floor"></strong></div>
+        </div>
+        <h2 id="decision"></h2>
+        <p id="reason"></p>
+        <div class="delivery">
+          <p class="caption" id="context-label"></p>
+          <ul id="items" lang="en"></ul>
+          <p id="held"></p>
+        </div>
+      </section>
+    </div>
+    <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" id="announcement"></div>
+    <details>
+      <summary id="inspect"></summary>
+      <div class="evidence">
+        <div>
+          <h3 id="observed"></h3>
+          <p id="joined"></p>
+          <code id="sha"></code>
+          <p id="scope"></p>
+        </div>
+        <div>
+          <h3 id="reproduce"></h3>
+          <p id="warning"></p>
+          <pre>node examples/checkpoint-restart.mjs --json
+node examples/recovery-floor.mjs --json
+node examples/recovery/build.mjs --json</pre>
+        </div>
+      </div>
+      <pre id="trace" tabindex="0" lang="en"></pre>
+    </details>
+  </main>
+  <footer><p id="boundary"></p><code>Kairos / recovery</code></footer>
+  <!-- app -->
+</body>
+</html>

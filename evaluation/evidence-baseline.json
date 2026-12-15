@@ -1,0 +1,36 @@
+{
+  "schema": "kairos-evidence/v1",
+  "reference": "4472f505f9960dd6cff7163ec1f6e411f0d1399a",
+  "checks": [
+    {
+      "id": "source-drift",
+      "protocol": "synthetic-source-drift/v1",
+      "sha256": "3a3701a2d789856c99680c14b1f8685330c8c1c00daae7271cd0ef8132113bc1"
+    },
+    {
+      "id": "reconciliation",
+      "protocol": "synthetic-reconciliation-lag/v2",
+      "sha256": "edcb25ceda6b0ca6286bea5d2c97456fb13e209b628666621e1888ba4a454f12"
+    },
+    {
+      "id": "ranked-window",
+      "protocol": "synthetic-ranked-window/v1",
+      "sha256": "c9dfe03671321fa722d68d7aac9191adef52e319247b581655f69ad9c757efd6"
+    },
+    {
+      "id": "paired-budget",
+      "protocol": "synthetic-paired-budget/v1",
+      "sha256": "d61b4ce7992fb9603a7d49a30e8a58e5c8de6cdae5b9ccd20f2f1bc5c23f76aa"
+    },
+    {
+      "id": "neutral-edit",
+      "protocol": "synthetic-neutral-edit/v1",
+      "sha256": "2afb4ed7470947f7f915385901aa2ced55799e92e3d32e63abf70d35a36a2c0d"
+    },
+    {
+      "id": "stale-index",
+      "protocol": "synthetic-stale-index/v1",
+      "sha256": "57995d0ee51314f35d79e9003d5f52ba7b319988a196da3c5be6978705b0b087"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "kairos-review-files/v1",
+  "checks": [
+    { "id": "local-workflow", "revision": "65100c373abf49ef8a3484fbea1cdba4820e47d7", "sha256": "05dda779b6fbe5018fefc64e8d3be815395b3e0dd60f1e9af1a4e2c78ed9b099" },
+    { "id": "coherent-read", "revision": "82b197dc7f399b95796028da9fdc7af06ba5edd5", "sha256": "127b4f36f31456553e8b0479c03855995f0a780311f9fdd2943274b679cb1015" }
+  ]
+}

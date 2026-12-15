@@ -1,0 +1,167 @@
+{
+  "protocol": "synthetic-coherent-read/v1",
+  "scope": "palette-publication",
+  "files": {
+    "guide": "配色 指南.md",
+    "swatch": "配色 样片.md",
+    "manifest": "发布 清单.json"
+  },
+  "draft": "A local draft with no publication.\n本地草稿，尚未发布。\n",
+  "publications": [
+    {
+      "generation": 41,
+      "texts": {
+        "guide": "Palette: Indigo.\n主色：靛青。\n",
+        "swatch": "Badge: Amber.\n徽章：琥珀。\n"
+      },
+      "sourceSHA256": {
+        "guide": "24cd6ceed32152d97eee6841ba17ef515a18faa23fa929c3c297e7a421946637",
+        "swatch": "d349be8109b659f8ba7e4bf9625299c1bafcdbbcd129662270f32ac12bd408a6"
+      },
+      "manifest": "{\"project\":\"palette-publication\",\"generation\":41,\"files\":{\"guide\":\"24cd6ceed32152d97eee6841ba17ef515a18faa23fa929c3c297e7a421946637\",\"swatch\":\"d349be8109b659f8ba7e4bf9625299c1bafcdbbcd129662270f32ac12bd408a6\"}}\n",
+      "manifestSHA256": "63069525710b7936ff4e9207df297db73acbcd022f800ac35b9d6d8eb8484ca4"
+    },
+    {
+      "generation": 42,
+      "texts": {
+        "guide": "Palette: Forest.\n主色：森林绿。\n",
+        "swatch": "Badge: Pearl.\n徽章：珍珠白。\n"
+      },
+      "sourceSHA256": {
+        "guide": "6c08e5b70d187da110833a14280cde8a7b0f7987cb5f27f1583a69fc7574f336",
+        "swatch": "d5857f005bb7a65248cc9aaa97ea43b44d341dae0b246f83e2a8d0f8869e23b6"
+      },
+      "manifest": "{\"project\":\"palette-publication\",\"generation\":42,\"files\":{\"guide\":\"6c08e5b70d187da110833a14280cde8a7b0f7987cb5f27f1583a69fc7574f336\",\"swatch\":\"d5857f005bb7a65248cc9aaa97ea43b44d341dae0b246f83e2a8d0f8869e23b6\"}}\n",
+      "manifestSHA256": "d5e7f6ed236f409bbb4bf32401d2ecfc13a807565272aa1e80e8daba7c4da424"
+    }
+  ],
+  "cases": [
+    {
+      "name": "stable-41",
+      "start": 41,
+      "action": "none",
+      "plain": [
+        "guide-41",
+        "swatch-41"
+      ],
+      "bound": 41,
+      "reason": "manifest_matches",
+      "mismatch": []
+    },
+    {
+      "name": "stable-42",
+      "start": 42,
+      "action": "none",
+      "plain": [
+        "guide-42",
+        "swatch-42"
+      ],
+      "bound": 42,
+      "reason": "manifest_matches",
+      "mismatch": []
+    },
+    {
+      "name": "mix-standing-manifest",
+      "start": 41,
+      "action": "swatch-42",
+      "plain": [
+        "guide-41",
+        "swatch-42"
+      ],
+      "bound": null,
+      "reason": "source_mismatch",
+      "mismatch": [
+        "swatch"
+      ]
+    },
+    {
+      "name": "switch-during-read",
+      "start": 41,
+      "action": "publish-42",
+      "plain": [
+        "guide-41",
+        "swatch-42"
+      ],
+      "bound": null,
+      "reason": "manifest_changed",
+      "mismatch": null
+    },
+    {
+      "name": "advance-manifest-alone",
+      "start": 41,
+      "action": "manifest-42",
+      "plain": [
+        "guide-41",
+        "swatch-41"
+      ],
+      "bound": null,
+      "reason": "manifest_changed",
+      "mismatch": null
+    },
+    {
+      "name": "missing-manifest",
+      "start": 41,
+      "manifest": "missing",
+      "action": "none",
+      "plain": [
+        "guide-41",
+        "swatch-41"
+      ],
+      "bound": null,
+      "reason": "manifest_unavailable",
+      "mismatch": null
+    },
+    {
+      "name": "missing-pins",
+      "start": 41,
+      "authority": false,
+      "action": "none",
+      "plain": [
+        "guide-41",
+        "swatch-41"
+      ],
+      "bound": null,
+      "reason": "no_authority",
+      "mismatch": null
+    },
+    {
+      "name": "unregistered-manifest",
+      "start": 41,
+      "manifest": "edited",
+      "action": "none",
+      "plain": [
+        "guide-41",
+        "swatch-41"
+      ],
+      "bound": null,
+      "reason": "manifest_unrecognized",
+      "mismatch": null
+    },
+    {
+      "name": "unpublished-edit",
+      "start": 41,
+      "action": "draft-swatch",
+      "plain": [
+        "guide-41"
+      ],
+      "bound": null,
+      "reason": "source_mismatch",
+      "mismatch": [
+        "swatch"
+      ]
+    },
+    {
+      "name": "unavailable-source",
+      "start": 41,
+      "action": "remove-swatch",
+      "plain": [
+        "guide-41"
+      ],
+      "bound": null,
+      "reason": "source_unavailable",
+      "mismatch": null
+    }
+  ],
+  "unrecognizedManifest": "{\"project\":\"palette-publication\",\"generation\":41,\"files\":{\"guide\":\"24cd6ceed32152d97eee6841ba17ef515a18faa23fa929c3c297e7a421946637\",\"swatch\":\"d5857f005bb7a65248cc9aaa97ea43b44d341dae0b246f83e2a8d0f8869e23b6\"}}\n",
+  "unrecognizedSHA256": "a91e8db04e90c0388df8d09ccb545d2d0ed6b3c3d999f314be1586498cc3cc87"
+}

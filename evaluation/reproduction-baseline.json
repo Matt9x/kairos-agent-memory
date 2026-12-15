@@ -1,0 +1,12 @@
+{
+  "schema": "kairos-reproduction/v1",
+  "checks": [
+    { "id": "handoff", "revision": "ce6625f98aa528f58ee43286e6a87e9efa5bbfb3", "sha256": "2d1381339dcc019b25767f4f5dc879c003d01389ae4afc0ab3415a65ba3be876" },
+    { "id": "external-caller", "revision": "5e0734cdf0d1b1693023830dabefa4f8719afdc1", "sha256": "34a0cd97173740abcbdf8883f78a25d69b988ed735fa017c892b12130e472881" },
+    { "id": "context-conflict", "revision": "a830b28579e38b484847bf737e4c601a502751a1", "sha256": "2d98efc28e931570b33917f1a628f13c309677d52cd3debae01e8566af80425d" },
+    { "id": "conflict-lookup", "revision": "fdf741d96ed2b7a4e913c9adf2f7f68e9cc4bdb5", "sha256": "3fde3bcd1539458e4fbe420ebf785868e05885fbf6487be5b94f57dc61d71823" },
+    { "id": "lab", "revision": "6028e36d32259f38e8f62ab81fe4556be7b616c0", "sha256": "d943ea30984244e3ff514d42dd6a3c4b2a3786a33361a9a594b67c97cb94b68b" },
+    { "id": "order-sensitivity", "revision": "3fa05186c9a68342d8e43f1ee3574178cfb6225e", "sha256": "df459600acb8072ddecc49140429cca6aa2dbeed857ba1142ba5ec9e1a6a0b3d" },
+    { "id": "ranking-stability", "revision": "d77460ee527bc351ccb1c89a2a19b0d7b71600c1", "sha256": "e584d846324555047f847dd0b23e1e794b814e84e31bd3a85a0200af7f7271ec" }
+  ]
+}

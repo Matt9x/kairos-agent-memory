@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { assertTiming, recordTiming } from '../evaluation/retrieval-timing.mjs';
 
 const core = await import('../src/features/memory/memoryCore.mjs').catch(() => ({}));
 const bench = await import('../src/features/retrieval/benchmark.mjs').catch(() => ({}));
@@ -152,6 +153,8 @@ test('dense gate enforces every threshold and requires real target-device eviden
 test('offline benchmark covers all required cases and reports lexical/device-dense/union at each scale', () => {
   assert.equal(typeof bench.runDisposableBenchmark, 'function');
   const report = bench.runDisposableBenchmark({ scales: [1000, 10000, 50000], iterations: 3 });
+  console.log('SYNTHETIC_BENCHMARK', JSON.stringify(report));
+  const timing = recordTiming(report, 'node:test');
   for (const tag of ['two-character', 'mixed-scripts', 'typo', 'emoji', 'alias', 'exact-quote', 'synonym', 'negation', 'temporal-update', 'conflict', 'no-answer', 'source-edit', 'source-delete', 'deletion-states', 'cross-relationship', 'crash-rebuild']) assert.ok(report.caseTags.includes(tag), tag);
   assert.equal(report.fakeVectors, true);
   assert.ok(Array.isArray(report.cases), 'benchmark exposes per-case ranking evidence');
@@ -164,8 +167,6 @@ test('offline benchmark covers all required cases and reports lexical/device-den
     const m = row[mode];
     for (const k of ['recallAt10', 'precisionAt5', 'leakCount', 'highHarmCount', 'p95Ms', 'rebuildMs']) assert.ok(Number.isFinite(m[k]), `${mode}.${k}`);
     assert.equal(m.leakCount, 0);
-    assert.ok(m.p95Ms < 300, `desktop synthetic search budget: ${row.size} ${mode}`);
-    assert.ok(m.rebuildMs < 30000, `desktop synthetic rebuild budget: ${row.size} ${mode}`);
   }
-  console.log('SYNTHETIC_BENCHMARK', JSON.stringify(report));
+  assertTiming(timing);
 });

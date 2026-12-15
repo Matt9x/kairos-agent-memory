@@ -1,0 +1,52 @@
+<template id="source-lab-template">
+  <label id="source-tab"><input type="radio" name="chapter" value="sources"><span id="source-tab-name"></span></label>
+  <main id="source-lab" hidden>
+    <div class="intro">
+      <p class="source-kicker" id="source-kicker"></p>
+      <h1><span id="source-title"></span> <em id="source-accent"></em></h1>
+      <p id="source-lead"></p>
+    </div>
+    <fieldset id="source-cases">
+      <legend class="visually-hidden" id="source-case-label"></legend>
+      <div class="choices">
+        <label><input type="radio" name="source-case" value="credits" checked><span id="case-credits"></span></label>
+        <label><input type="radio" name="source-case" value="contrast"><span id="case-contrast"></span></label>
+        <label><input type="radio" name="source-case" value="missing"><span id="case-missing"></span></label>
+      </div>
+    </fieldset>
+    <section class="source-delta" aria-labelledby="source-delta-label">
+      <div class="source-delta-heading">
+        <h2 id="source-delta-label"></h2>
+        <span class="source-file" id="source-file"></span>
+      </div>
+      <div class="source-vers">
+        <div><h3 id="source-before-label"></h3><p id="source-before"></p></div>
+        <div><h3 id="source-after-label"></h3><p id="source-after"></p></div>
+      </div>
+      <p id="source-delta-note"></p>
+    </section>
+    <section class="source-outcomes" aria-labelledby="source-outcomes-label">
+      <h2 id="source-outcomes-label"></h2>
+      <div id="source-methods"></div>
+    </section>
+    <p id="source-answer"></p>
+    <p id="source-flat" hidden></p>
+    <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" id="source-update"></div>
+    <details>
+      <summary id="source-detail-label"></summary>
+      <div class="evidence">
+        <div>
+          <h3 id="source-origin"></h3>
+          <p id="source-origin-note"></p>
+          <div id="source-digests"></div>
+        </div>
+        <div>
+          <h3 id="source-reproduce"></h3>
+          <p id="source-reproduce-note"></p>
+          <pre id="source-commands"></pre>
+        </div>
+      </div>
+      <pre id="source-trace" tabindex="0" lang="en"></pre>
+    </details>
+  </main>
+</template>

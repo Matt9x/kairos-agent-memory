@@ -1,0 +1,110 @@
+/* Optional paired replay. Keep the standalone recovery page unchanged. */
+#chapters { margin-left: 12px; }
+#chapters .choices { gap: 0; margin: 0; }
+#chapters label { flex: none; }
+#chapters label span { padding-inline: 13px; font-size: .88rem; border: none; color: var(--muted); }
+#chapters input:checked + span { background: #e6ecdf; color: var(--ink); }
+#chapters input:hover + span { color: var(--rust); }
+#conflicts .intro { padding-block: clamp(24px, 3vw, 38px) 10px; }
+#look-lead { margin-top: 12px; color: var(--muted); }
+#scenes { max-width: 608px; }
+#scenes .choices { margin-bottom: 19px; }
+#plate { background: #fffefa; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+#ranking { padding: 18px 24px 0; margin: 0; font-size: .85rem; color: var(--muted); font-weight: 550; letter-spacing: .01em; }
+#ranked, #reads { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+#ranked { list-style: none; padding: 15px 24px 21px; margin: 0; gap: 12px; }
+.sample { display: flex; align-items: center; gap: 6px; position: relative; }
+.sample[data-colour="teal"] { --tone: #147b70; }
+.sample[data-colour="plum"] { --tone: #8d407b; }
+.sample[data-colour="gold"] { --tone: #c6871e; }
+.sample::before { content: ''; background: var(--tone); border-radius: 50%; flex: none; }
+#ranked li { display: grid; grid-template-columns: 3.2rem 1fr auto; grid-template-rows: auto auto; gap: 0 12px; }
+#ranked li::before { height: 3.2rem; width: 3.2rem; grid-row: 1/3; grid-column: 1; }
+#ranked small { font: .73rem var(--mono); color: var(--muted); grid-row: 1; grid-column: 2; align-self: end; }
+#ranked code { grid-row: 1; grid-column: 2; align-self: end; margin-left: 26px; color: var(--muted); line-height: 1; }
+#ranked span { grid-row: 2; grid-column: 2; align-self: start; font-weight: 630; }
+#ranked b { grid-column: 3; grid-row: 1/3; font: 400 italic 1.3rem var(--serif); color: var(--tone); padding-right: 12px; }
+#ranked b:lang(zh) { font-style: normal; }
+#ranked [data-colour="gold"] b { color: #93600c; }
+#reads { border-top: 1px solid var(--line); }
+#reads article { padding: 20px 24px 21px; min-width: 0; }
+#reads article + article { border-left: 1px solid var(--line); }
+#reads h3 { display: flex; align-items: center; justify-content: space-between; gap: 6px; line-height: 1.25; }
+#reads h3 code { font-size: 1rem; line-height: 1.25; }
+.seen { display: flex; flex-wrap: wrap; gap: 5px; margin: 17px 0 16px; }
+.seen .sample { background: #eceee6; color: var(--ink); padding: 3px 9px; border-radius: 5px; }
+.seen .sample::before { width: .7rem; height: .7rem; }
+#reads strong { display: block; font-size: 1.07rem; line-height: 1.25; letter-spacing: -.015em; }
+#reads [data-decision="confirm_conflict"] strong { color: var(--rust); }
+#reads p { font-size: .88rem; color: var(--muted); margin-top: 5px; }
+#reads [data-method="allRanked"] { background: #173c35; color: #fffefa; }
+#reads [data-method="allRanked"] strong { color: #ffc29f; }
+#reads [data-method="allRanked"] p { color: #d5e7d9; }
+#explain { margin-block: 18px 5px; font-weight: 600; text-wrap: pretty; }
+#cost { color: var(--muted); font-size: .9rem; }
+#look-trace { max-height: 26rem; overflow: auto; padding: 16px; border-radius: 7px; background: #edeee6; }
+#look-sha { color: #265f50; }
+@media (max-width: 64rem) {
+  #ranked li { grid-template-columns: 2.5rem 1fr; grid-template-rows: auto auto auto; gap: 0 8px; }
+  #ranked li::before { width: 2.5rem; height: 2.5rem; grid-row: 1/4; }
+  #ranked b { grid-column: 2; grid-row: 3; padding: 0; font-size: 1.1rem; }
+  #reads article { padding: 15px; }
+  .seen .sample { padding-inline: 6px; }
+}
+@media (max-width: 50rem) {
+  #chapters { margin-left: 0; }
+  #chapters label span { padding-inline: 9px; }
+  #conflicts .intro { padding: 19px 0 4px; }
+  #look-lead { font-size: .91rem; margin-top: 8px; }
+  #scenes .choices { margin-bottom: 12px; }
+  #reads { display: block; }
+  #reads article { display: grid; grid-template-columns: 47% 1fr; align-items: center; gap: 4px 12px; padding: 12px 17px; }
+  #reads article + article { border-left: 0; border-top: 1px solid var(--line); }
+  #reads h3, #reads strong { font-size: .93rem; }
+  #reads h3 code { font-size: .88rem; }
+  #reads p { font-size: .8rem; margin-top: 0; }
+  #reads .seen { margin: 0; grid-column: 2; grid-row: 1; justify-content: flex-end; }
+  .seen .sample { padding: 1px 5px; gap: 4px; }
+  #reads article:last-child .seen { grid-row: 1/3; }
+  #reads article:last-child p { grid-column: 1; }
+  #reads article:last-child strong { grid-row: 2; }
+  #reads p { text-align: right; }
+  #reads article:last-child p { text-align: left; }
+  #ranked { padding: 11px 13px 14px; gap: 5px; }
+  #ranking { padding: 12px 15px 0; font-size: .78rem; }
+  #ranked li { display: flex; flex-direction: column; justify-content: center; font-size: .9rem; gap: 2px; }
+  #ranked li::before { width: 1.7rem; height: 1.7rem; }
+  #ranked small { position: absolute; top: 0; left: 0; font-size: .68rem; }
+  #ranked code, #ranked span { align-self: center; margin: 0; }
+  #ranked code { font-size: .75rem; margin-top: 3px; }
+  #ranked b { font-size: 1rem; }
+  #explain, #cost { font-size: .875rem; }
+  #explain { margin-top: 12px; }
+}
+@media (max-width: 37rem) {
+  #mode { display: none; }
+  #chapters { margin-right: auto; }
+  #chapters label span { font-size: .8rem; padding: 5px; }
+  .brand { font-size: 1.4rem; gap: 5px; }
+  .brand svg { width: 18px; }
+}
+@media (max-width: 25rem) {
+  #scenes label span { font-size: .8rem; }
+  #reads article { padding: 11px 12px; gap: 4px 9px; }
+  #reads h3, #reads strong { font-size: .83rem; }
+  #reads p { font-size: .76rem; }
+  #ranked li { font-size: .795rem; gap: 1px; }
+  #ranked li::before { width: 1.4rem; height: 1.4rem; }
+  .seen .sample { padding: 1px 4px; }
+  .seen code { font-size: .75rem; }
+}
+@media (max-width: 22rem) {
+  #conflicts .intro { padding-top: 12px; }
+  .brand svg { display: none; }
+  #look-lead, #cost, #explain { font-size: .815rem; line-height: 1.42; }
+  #ranked small { font-size: .61rem; }
+  #scenes .choices { margin-block: 4px 10px; }
+}
+@media (forced-colors: active) {
+  .sample::before { border: 1px solid CanvasText; }
+}

@@ -1,0 +1,48 @@
+<template id="comparison">
+  <fieldset id="chapters">
+    <legend class="visually-hidden" id="chapter-title"></legend>
+    <div class="choices">
+      <label><input type="radio" name="chapter" value="conflicts" checked><span id="chapter-conflicts"></span></label>
+      <label><input type="radio" name="chapter" value="recovery"><span id="chapter-recovery"></span></label>
+    </div>
+  </fieldset>
+  <main id="conflicts">
+    <div class="intro">
+      <h1><span id="look-title"></span> <em id="look-accent"></em></h1>
+      <p id="look-lead"></p>
+    </div>
+    <fieldset id="scenes">
+      <legend class="visually-hidden" id="scene-title"></legend>
+      <div class="choices">
+        <label><input type="radio" name="scene" value="hidden" checked><span id="case-one"></span></label>
+        <label><input type="radio" name="scene" value="matching-peer"><span id="case-two"></span></label>
+        <label><input type="radio" name="scene" value="both-miss"><span id="case-three"></span></label>
+      </div>
+    </fieldset>
+    <div id="plate">
+      <h2 id="ranking"></h2>
+      <ol id="ranked" aria-labelledby="ranking"></ol>
+      <div id="reads"></div>
+    </div>
+    <p id="explain"></p>
+    <p id="cost"></p>
+    <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" id="look-update"></div>
+    <details>
+      <summary id="inspect-lookup"></summary>
+      <div class="evidence">
+        <div>
+          <h3 id="data-title"></h3>
+          <p id="data-info"></p>
+          <code id="look-sha"></code>
+        </div>
+        <div>
+          <h3 id="lab-command"></h3>
+          <p id="lab-check"></p>
+          <pre>node evaluation/conflict-lookup.mjs --json
+node examples/recovery/build.mjs --lab</pre>
+        </div>
+      </div>
+      <pre id="look-trace" tabindex="0" lang="en"></pre>
+    </details>
+  </main>
+</template>
