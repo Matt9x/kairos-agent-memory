@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { isClaimRetrievable } from '../src/data/localDataCore.mjs';
 
 const core = await import('../src/features/memory/memoryCore.mjs').catch(() => ({}));
 const bench = await import('../src/features/retrieval/benchmark.mjs').catch(() => ({}));
@@ -124,8 +125,197 @@ test('raw evidence search returns current scoped provenance even without a confi
 
 test('malformed validity and missing claim provenance cannot become eligible or be confirmed', () => {
   const s = snapshot([claim('bad', { validUntil: 'not-a-date' }), claim('provenance', { sourceVersion: '' })]);
+  assert.equal(isClaimRetrievable(s.claims[0], now), false);
+  assert.equal(isClaimRetrievable(claim('start', { validFrom: now }), now), true);
+  assert.equal(isClaimRetrievable(claim('end', { validUntil: now }), now), false);
+  assert.equal(isClaimRetrievable(claim('marker', { invalidatedAt: '' }), now), false);
   assert.deepEqual(search(s), []);
   assert.throws(() => core.selectEvidence(snapshot([], [source('s1', { validUntil: 'zzz' })]), { relationshipId: 'a', now, selection: [{ sourceId: 's1', sourceVersion: 'v1', sourceDigest: 'digest-1' }] }), /source/);
+});
+
+test('raw snapshots distinguish an explicit null digest from absent, invalid or duplicate refs', () => {
+  const request = { relationshipId: 'a', claimId: 'c1', now };
+  const ref = { sourceId: 's1', sourceVersion: 'v1', sourceDigest: null };
+  const sources = [source('s1', { sourceDigest: null })];
+  const good = snapshot([claim('c1', { sources: [ref] })], sources);
+  assert.equal(search(good).length, 1);
+  const index = core.buildMemoryIndex(good);
+  const missing = { sourceId: 's1', sourceVersion: 'v1' };
+  for (const refs of [[], [missing], [ref, ref], [null], Array(1), [ref, ,], '[]', undefined, [{ ...ref, sourceDigest: ' ' }]]) {
+    const bad = snapshot([claim('c1', { sources: refs })], sources);
+    assert.deepEqual(search(bad, '散步', index), []);
+    assert.deepEqual(search(bad), []);
+    assert.deepEqual(core.filterEligibleClaimIds(bad, { ...request, ids: ['c1'] }), []);
+    assert.equal(core.reconcileMemorySources(bad, request).claims[0].status, 'needs_review');
+    bad.claims[0].status = 'candidate';
+    assert.throws(() => core.applyMemoryCommand(bad, { ...request, kind: 'confirm' }), /source/);
+    if (refs !== undefined) assert.throws(() => core.applyMemoryCommand(good, { ...request, kind: 'edit', statement: '更新', sourceVersion: 'v2', sources: refs }), /source/);
+  }
+  assert.throws(() => core.selectEvidence(good, { ...request, selection: [missing] }), /source/);
+  assert.equal(core.selectEvidence(good, { ...request, selection: [ref, ref] }).length, 1);
+});
+
+test('invalid digests and falsy invalidation markers never authorize memory or evidence', () => {
+  const request = { relationshipId: 'a', now, query: '散步' };
+  for (const patch of [{ sourceDigest: undefined }, { sourceDigest: '' }, { sourceDigest: 7 }, { invalidatedAt: false }, { invalidatedAt: '' }]) {
+    const current = source('s1', patch);
+    const ref = { ...claim().sources[0], sourceDigest: current.sourceDigest };
+    const s = snapshot([claim('c1', { sources: [ref] })], [current]);
+    assert.deepEqual(search(s), []);
+    assert.deepEqual(core.searchEvidence(s, request), []);
+    assert.throws(() => core.selectEvidence(s, { ...request, selection: [ref] }), /source/);
+    assert.deepEqual(search(snapshot([claim('c1', patch)])), []);
+  }
+});
+
+test('ambiguous snapshot IDs fail closed even with a previously valid index', () => {
+  const request = { relationshipId: 'a', claimId: 'c1', now };
+  const index = core.buildMemoryIndex(snapshot());
+  for (const s of [snapshot([claim(), claim()]), snapshot([claim()], [source(), source()])]) {
+    assert.throws(() => core.buildMemoryIndex(s), /duplicate/i);
+    assert.throws(() => search(s, '散步', index), /duplicate/i);
+    assert.throws(() => core.filterEligibleClaimIds(s, { ...request, ids: ['c1'] }), /duplicate/i);
+    assert.throws(() => core.applyMemoryCommand(s, { ...request, kind: 'delete' }), /duplicate/i);
+  }
+});
+
+test('claim-only review and archival do not require a current source projection', () => {
+  const request = { relationshipId: 'a', now };
+  const candidate = claim('c1', { status: 'candidate' });
+  const partial = { relationships: snapshot().relationships, claims: [candidate] };
+  assert.deepEqual(core.pendingClaims(partial, request), [candidate]);
+  assert.equal(core.archiveUnconfirmed(partial, request).claims[0].status, 'archived');
+  const duplicate = { ...partial, claims: [candidate, candidate] };
+  assert.throws(() => core.pendingClaims(duplicate, request), /duplicate/i);
+  assert.throws(() => core.archiveUnconfirmed(duplicate, request), /duplicate/i);
+  assert.throws(() => core.pendingClaims({ ...partial, claims: [{ ...candidate, sources: [] }] }, request), /source/);
+  assert.throws(() => core.previewMemoryReconciliation(partial, request), /source/);
+});
+
+test('a disposable index cannot copy foreign source text into a local entry', () => {
+  const s = snapshot([claim()], [source('s1', { relationshipId: 'b', content: 'foreign canary' })]);
+  const entry = core.buildMemoryIndex(s).get('c1');
+  assert.ok(!entry?.text.includes('foreign canary'));
+  assert.deepEqual(search(s), []);
+});
+
+test('limits apply after eligibility, ordering and live text checks, even for broad matches', () => {
+  const request = { relationshipId: 'a', now, query: 'tea ZOOM', limit: 1 };
+  const s = snapshot([
+    claim('z', { sources: [{ ...claim().sources[0], sourceId: 's2' }] }),
+    claim('a'), claim('0', { status: 'candidate' }),
+  ], [
+    source('s0', { content: 'tea zoom', validUntil: now }),
+    source('s2', { content: 'TEA and Zoom' }),
+    source('s1', { content: 'ＴＥＡ meeting zoom' }),
+  ]);
+  const index = core.buildMemoryIndex(s);
+  const hits = core.searchMemory(index, s, request);
+  assert.deepEqual(hits.map((row) => row.claimId), ['a']);
+  assert.deepEqual(core.searchEvidence(s, request).map((row) => row.sourceId), ['s2']);
+  hits[0].sources[0].sourceVersion = 'changed-by-caller';
+  assert.equal(s.claims[1].sources[0].sourceVersion, 'v1');
+  s.sources[2].content = 'tea only'; // Simulate an external writer that failed to advance the version.
+  assert.deepEqual(core.searchMemory(index, s, request).map((row) => row.claimId), ['z']);
+  s.sources.push(source('s2'));
+  assert.throws(() => core.searchEvidence(s, request), /duplicate/i);
+});
+
+test('eligibility explanations agree with both live gates regardless of index age', () => {
+  const request = { relationshipId: 'a', claimId: 'c1', now };
+  const index = core.buildMemoryIndex(snapshot());
+  const cases = [
+    [{ validFrom: now }, { validFrom: now }, null],
+    [{ status: 'candidate' }, {}, 'claim-not-confirmed'],
+    [{ status: 'superseded' }, {}, 'claim-not-confirmed'],
+    [{ status: 'archived' }, {}, 'claim-not-confirmed'],
+    [{ invalidatedAt: now }, {}, 'claim-invalidated'],
+    [{ validUntil: now }, {}, 'claim-expired'],
+    [{ validFrom: '2099-01-01T00:00:00.000Z' }, {}, 'claim-not-yet-valid'],
+    [{ validUntil: 'bad' }, {}, 'claim-invalid-window'],
+    [{ sourceDigest: 42 }, {}, 'claim-malformed'],
+    [{ sources: [] }, {}, 'source-refs-invalid'],
+    [{}, { validFrom: '2099-01-01T00:00:00.000Z' }, 'source-not-yet-valid'],
+    [{}, { validUntil: now }, 'source-expired'],
+    [{}, { validFrom: now, validUntil: now }, 'source-invalid-window'],
+    [{}, { invalidatedAt: now }, 'source-invalidated'],
+    [{}, { sourceDigest: undefined }, 'source-malformed'],
+    [{}, { sourceVersion: 'v2' }, 'source-version-mismatch'],
+    [{}, { sourceDigest: null }, 'source-digest-mismatch'],
+  ];
+  for (const [claimPatch, sourcePatch, code] of cases) {
+    const s = snapshot([claim('c1', claimPatch)], [source('s1', sourcePatch)]);
+    const result = core.explainMemoryEligibility(s, request);
+    assert.equal(result.eligible, code === null, code);
+    assert.deepEqual(result.blockers.map((issue) => issue.code), code ? [code] : []);
+    assert.equal(search(s, '散步', index).length > 0, result.eligible);
+    assert.equal(core.filterEligibleClaimIds(s, { ...request, ids: ['c1'] }).length > 0, result.eligible);
+  }
+  assert.deepEqual(search(snapshot(), 'not a literal match'), []);
+  assert.deepEqual(core.explainMemoryEligibility(snapshot(), request), { claimId: 'c1', eligible: true, blockers: [] });
+});
+
+test('multi-source diagnostics identify every affected ref in historical order without disclosing payloads', () => {
+  const request = { relationshipId: 'a', claimId: 'c1', now };
+  const refs = ['s1', 's2', 's3', 's4', 's5'].map((sourceId) => ({ ...claim().sources[0], sourceId }));
+  const s = snapshot([claim('c1', { sources: refs })], [
+    source('s4', { relationshipId: 'b', content: 'foreign canary' }),
+    source('s2', { validUntil: now }),
+    source('s1', { sourceVersion: 'v2', sourceDigest: 'd2' }),
+    source('s5', { visibility: 'deleting', sourceVersion: 'hidden' }),
+  ]);
+  const before = structuredClone(s);
+  const blockers = [
+    { code: 'source-version-mismatch', sourceId: 's1' },
+    { code: 'source-digest-mismatch', sourceId: 's1' },
+    { code: 'source-expired', sourceId: 's2' },
+    ...['s3', 's4', 's5'].map((sourceId) => ({ code: 'source-unavailable', sourceId })),
+  ];
+  assert.deepEqual(core.explainMemoryEligibility(s, request), { claimId: 'c1', eligible: false, blockers });
+  assert.deepEqual(core.previewMemoryReconciliation(s, request), [{ claimId: 'c1', from: 'confirmed', to: 'needs_review', blockers }]);
+  assert.deepEqual(s, before);
+});
+
+test('missing, hidden, deleted and foreign claims are indistinguishable to scoped diagnostics', () => {
+  const request = { relationshipId: 'a', claimId: 'c1', now };
+  for (const patch of [null, { visibility: 'deleting' }, { status: 'trashed' }, { status: 'purged' }, { relationshipId: 'b' }]) {
+    const s = snapshot(patch ? [claim('c1', patch)] : [], []);
+    assert.deepEqual(core.explainMemoryEligibility(s, request), { claimId: 'c1', eligible: false, blockers: [{ code: 'claim-unavailable' }] });
+    assert.deepEqual(core.previewMemoryReconciliation(s, request), []);
+  }
+  assert.throws(() => core.explainMemoryEligibility(snapshot(), { ...request, claimId: ' ' }), /claim/i);
+  for (const inspect of [core.explainMemoryEligibility, core.previewMemoryReconciliation]) {
+    assert.throws(() => inspect(snapshot(), { ...request, now: 'yesterday' }), /Timestamp/);
+    assert.throws(() => inspect(snapshot(), { ...request, relationshipId: 'missing' }), /scope/);
+    assert.throws(() => inspect(snapshot([claim(), claim()]), request), /duplicate/i);
+  }
+});
+
+test('reconciliation preview predicts exactly the next changes, preserving old invalidations and refs', () => {
+  const request = { relationshipId: 'a', now };
+  const s = snapshot([
+    claim('one'), claim('two', { status: 'candidate' }), claim('three', { status: 'needs_review' }),
+    claim('four', { status: 'needs_review', invalidatedAt: createdAt }),
+    claim('five', { status: 'archived' }), claim('six', { invalidatedAt: createdAt }),
+    claim('seven', { validUntil: now, sources: [{ ...claim().sources[0], sourceVersion: 'v2' }] }),
+  ], [source('s1', { sourceVersion: 'v2' })]);
+  const before = structuredClone(s);
+  const preview = core.previewMemoryReconciliation(s, request);
+  assert.deepEqual(preview.map((row) => [row.claimId, row.from]), [
+    ['one', 'confirmed'], ['two', 'candidate'], ['three', 'needs_review'], ['six', 'confirmed'],
+  ]);
+  const result = core.reconcileMemorySources(s, request);
+  assert.deepEqual(s, before);
+  assert.deepEqual(result.claims.filter((row, i) => row !== s.claims[i]).map((row) => row.id), preview.map((row) => row.claimId));
+  for (const { claimId, to, blockers } of preview) {
+    const after = result.claims.find((row) => row.id === claimId);
+    assert.equal(after.status, to);
+    assert.equal(after.invalidatedAt, claimId === 'six' ? createdAt : now);
+    assert.deepEqual(after.sources, claim().sources);
+    assert.deepEqual(blockers, [{ code: 'source-version-mismatch', sourceId: 's1' }]);
+  }
+  assert.deepEqual(core.previewMemoryReconciliation(result, request), []);
+  assert.deepEqual(core.reconcileMemorySources(result, request), result);
 });
 
 test('benchmark metrics penalize empty results, duplicates, leakage and high-harm false positives', () => {

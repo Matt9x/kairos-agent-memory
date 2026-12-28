@@ -13,8 +13,30 @@ function transition(transitions, current, next, label) {
   return next;
 }
 export const transitionClaim = (current, next) => transition(claimTransitions, current, next, 'claim');
-export const isClaimRetrievable = (claim, now = new Date().toISOString()) => claim.status === 'confirmed' && !claim.invalidatedAt && (!claim.validFrom || claim.validFrom <= now) && (!claim.validUntil || claim.validUntil > now);
 export function assertIsoUtcTimestamp(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) || Number.isNaN(Date.parse(value)) || new Date(value).toISOString() !== value) throw new Error('Timestamp must be canonical ISO UTC');
   return value;
 }
+
+/** A scoped caller has already checked now. Validity windows are [from, until). */
+export function validityIssue({ invalidatedAt, validFrom, validUntil }, now) {
+  if (invalidatedAt != null) return 'invalidated';
+  try {
+    if (validFrom != null) assertIsoUtcTimestamp(validFrom);
+    if (validUntil != null) assertIsoUtcTimestamp(validUntil);
+  } catch { return 'invalid-window'; }
+  if (validFrom != null && validUntil != null && validFrom >= validUntil) return 'invalid-window';
+  if (validFrom != null && validFrom > now) return 'not-yet-valid';
+  if (validUntil != null && validUntil <= now) return 'expired';
+  return null;
+}
+
+export function claimStateIssues(claim, now) {
+  const issues = [];
+  if (claim.status !== 'confirmed') issues.push('claim-not-confirmed');
+  const issue = validityIssue(claim, now);
+  if (issue) issues.push(`claim-${issue}`);
+  return issues;
+}
+
+export const isClaimRetrievable = (claim, now = new Date().toISOString()) => claimStateIssues(claim, now).length === 0;
