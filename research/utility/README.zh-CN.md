@@ -51,6 +51,7 @@ python -B research/utility/live_score.py --cache CACHE --gates OUT/gates --run E
 python -B research/utility/followup_score.py --cache CACHE --gates OUT/gates --run EVIDENCE/live-followup --output OUT/live-followup
 python -B research/utility/transfer.py --freeze --menu OUT/test-menu.json --out OUT/xfer-menu.json
 python -B research/utility/transfer_score.py --cache CACHE --menu OUT/xfer-menu.json --run EVIDENCE/transfer --output OUT/new-task
+python -B research/utility/mapping_score.py --cache CACHE --menu OUT/xfer-menu.json --run EVIDENCE/mapping --output OUT/mapping
 ```
 
 `rehydrate.py` 只恢复保存的计量记录。下文的 prepare.py 才会真实启动服务器。开发校准的两次完整运行分别存入 `dev0` 和 `dev`，各 294 次。开发集第一次使用较早的驱动，重判时要用 `development` 菜单和 `--v1`。主分析读取完整清单后逐行对照冻结次序，输入不完整就停止。重复输入按题、模型和种子关联，区间以仓库为重采样单位。
@@ -80,6 +81,7 @@ python -B research/utility/live.py --cache CACHE --baseline BASE --host HOST --r
 python -B research/utility/live_diagnostic.py --cache CACHE --host HOST --run OUT/tool-choice
 python -B research/utility/transfer.py --freeze --menu OUT/new-menu.json --out OUT/new-requests.json
 python -B research/utility/transfer.py --host HOST --menu OUT/new-requests.json --run OUT/transfer-run
+python -B research/utility/mapping.py --host HOST --menu OUT/new-requests.json --run OUT/map-run
 ```
 
 工具条件与 [补充计划](supplements.md) 一致。持续运行会写每个独立目录的 `attempts.jsonl`。在该目录创建名为 `pause` 的文件可在回合边界停止，移走该标记后以同样命令恢复。恢复前检查驱动与计划散列。显存、冷启动、缓存和 SDK 进程时序影响延迟。主试验采用预先实测、可重复交付的内容，成本表的 MCP 耗时为归因估算。现场试验实时执行动作，`elapsedMs` 含启动、写入、推理、工具和回收开销。不要把两者当成同一指标。
@@ -90,8 +92,10 @@ python -B research/utility/transfer.py --host HOST --menu OUT/new-requests.json 
 
 ## 解释计量
 
+- 补充的[输出格式控制](mapping-plan.md)要求模型为每个新变量选择当前声明里的一个参数，再用确定性渲染器组成调用。两组拥有同一套参数候选，增加的只有经旧绑定核对的历史示例。该试验不属于主试验，不以其结果替换原来的失败或修改阈值。
+
 - 主试验中 `review` 指实验性旧调用参数投影；`m4` 指已安装的 M4 单符号门控。名字相同的四道 Kairos 维护题中没有 Python 投影，候选条件提供的是复核指引。两类结果分开。
 - 无记忆的 `none` 可主动读当前签名，`current` 直接提供该签名。策略恰好交付相同内容时，按初始请求散列做配对诊断。向模型再次提供已经查询的声明会重发完整请求，故节约通常来自少一次推理。模型 token 直接取本地服务返回值。没有输入历史文本生成模型，旧例由策划者显式给出。选题、审校、存储读写和研究计算本身没有折算进 token。
 - 简单逐回合通过率供探索；主比较先对每个仓库内的配对差取均值，再对仓库等权。成本比采用各组所有尝试的总 token 除以成功次数，再取候选相对参照的节约率；所有重采样都保留同仓库的所有条件。零成功或未观测费用不按零计算。
-- 首轮请求、答案散列和枚举动作可供查验。原回答只保留安全表达式；不合规回答保留散列、动作和失败结果。可选 `recheck_rejections.py` 只适用于原运行的 165 个不同请求/输出组合，按相同模型和种子重放，输出散列不匹配即记未知。任何事后复查都不改原成绩。脚本不复原被清除的文本。
+- 首轮请求、答案散列和枚举动作可供查验。原回答只保留安全表达式；不合规回答保留散列、动作和失败结果。可选 `recheck_rejections.py` 只适用于原运行的 189 个按真实轮次种子区分的请求与输出组合，按相同模型和种子重放，输出散列不匹配即记未知。任何事后复查都不改原成绩。脚本不复原被清除的文本。
 - 本项目的验证依赖本地文件、Python 声明和实际应用绑定三个不同层次。参见[审查范围](scope.zh-CN.md)。`live` 是真实的 SDK 会话与本地模型工具选择，不能当成某款用户 IDE 的部署证据。现场工具诊断 `live-followup` 区分模型主动发起和宿主自动发起的召回。

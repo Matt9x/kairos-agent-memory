@@ -30,7 +30,7 @@ def main(args):
     for r in rows:
         if not r['code']:
             target[(r['model'],r['seed']+(len(r['calls'])-1)*1101,r['calls'][-1]['requestHash'],r['outputHash'])].append(r)
-    assert sum(map(len,target.values()))==256 and len(target)==165
+    assert sum(map(len,target.values()))==256 and len(target)==189
     report=[]
     for name in MODELS:
         engine=LocalModel(args.host,name)
