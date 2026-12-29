@@ -569,14 +569,12 @@ export class WorkspaceMemoryService {
   }
 
   private resolveTrackedSources(sourceIds: readonly string[], now: string): Array<SyncedSource | null> {
-    return sourceIds.map((sourceId) => {
-      try {
-        return this.syncer.trackSource(sourceId, { now });
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        throw new KairosWorkspaceError('SOURCE_INVALID', `Invalid source "${sourceId}": ${message}`, { sourceId });
-      }
-    });
+    try {
+      return this.syncer.trackSources(sourceIds, { now });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      throw new KairosWorkspaceError('SOURCE_INVALID', 'Could not track the requested sources: ' + message);
+    }
   }
 
   /** Record a claim bound to one or more file/section/symbol sources. */

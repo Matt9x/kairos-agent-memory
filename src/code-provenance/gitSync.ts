@@ -192,8 +192,9 @@ export class GitWorkspaceSyncer {
     let head = 'UNBORN';
     let shortHead = 'unborn';
     try {
-      head = runGit(this.repoRoot, ['rev-parse', 'HEAD']).trim() || 'UNBORN';
-      shortHead = runGit(this.repoRoot, ['rev-parse', '--short', 'HEAD']).trim() || 'unborn';
+      const revisions = runGit(this.repoRoot, ['rev-parse', 'HEAD', '--short', 'HEAD']).trim().split(/\r?\n/);
+      head = revisions[0] || 'UNBORN';
+      shortHead = revisions[1] || 'unborn';
     } catch {
       head = 'UNBORN';
       shortHead = 'unborn';
@@ -333,65 +334,69 @@ export class GitWorkspaceSyncer {
     return this.trackSource(sourceId, options);
   }
 
-  /** Read the same version that tracking would pin, without modifying canonical rows or sync state. */
-  observeSources(ids: readonly string[]): Array<SyncedSource | null> {
-    const git = this.gitState();
-    const existing = this.existingSources();
+  /**
+   * Re-resolve every source from disk. Unchanged digests keep their original
+   * version, so a batch only needs Git metadata when a digest is new.
+   */
+  private observeBatch(ids: readonly string[], existing: Map<string, ExistingSource>, trackHead: boolean) {
+    let git: ReturnType<GitWorkspaceSyncer['gitState']> | undefined;
     return ids.map(id => {
       const parsed = parseSourceId(id);
       if (isIgnoredPath(parsed.relpath, this.ignore)) return null;
       const resolved = this.resolveParsed(parsed);
       if (!resolved) return null;
       const prior = existing.get(parsed.raw);
-      const sourceVersion = prior?.sourceDigest === resolved.digest
-        ? prior.sourceVersion
-        : this.versionFor(parsed.relpath, git.dirtyPaths, git.shortHead);
+      let sourceVersion: string;
+      if (prior?.sourceDigest === resolved.digest) {
+        sourceVersion = prior.sourceVersion;
+      } else {
+        git ??= this.gitState();
+        if (trackHead && this.lastHead === null && git.head !== 'UNBORN') this.lastHead = git.head;
+        sourceVersion = this.versionFor(parsed.relpath, git.dirtyPaths, git.shortHead);
+      }
       return { ...resolved, sourceDigest: resolved.digest, sourceVersion };
     });
   }
 
-  /** Resolve and store/update one explicit source URI; returns null when it does not currently exist. */
+  /** Observe the same version as tracking without modifying the stored projection. */
+  observeSources(ids: readonly string[]): Array<SyncedSource | null> {
+    return this.observeBatch(ids, this.existingSources(), false);
+  }
+
+  /** Resolve and store/update one explicit source URI; returns null when missing. */
   trackSource(sourceId: string, options: { now?: string | Date } = {}): SyncedSource | null {
+    return this.trackSources([sourceId], options)[0]!;
+  }
+
+  /** One Git observation and at most one atomic source write per proposal. */
+  trackSources(ids: readonly string[], options: { now?: string | Date } = {}): Array<SyncedSource | null> {
     this.store.ensureScope(this.scopeId);
-    const parsed = parseSourceId(sourceId);
-    if (isIgnoredPath(parsed.relpath, this.ignore)) return null;
-    const resolved = this.resolveParsed(parsed);
-    if (!resolved) return null;
-
-    const nowIso = resolveSyncNow(options.now);
-    const git = this.gitState();
-    if (this.lastHead === null && git.head !== 'UNBORN') this.lastHead = git.head;
-    const existing = this.existingSources().get(parsed.raw);
-    let sourceVersion: string;
-    if (existing && existing.sourceDigest === resolved.digest && existing.invalidatedAt === null) {
-      sourceVersion = existing.sourceVersion;
-    } else if (existing && existing.sourceDigest === resolved.digest && existing.invalidatedAt !== null) {
-      sourceVersion = existing.sourceVersion;
-    } else {
-      sourceVersion = this.versionFor(parsed.relpath, git.dirtyPaths, git.shortHead);
+    const existing = this.existingSources();
+    const observed = this.observeBatch(ids, existing, true);
+    const changed = new Map<string, SyncedSource>();
+    for (const source of observed) {
+      if (!source) continue;
+      const prior = existing.get(source.sourceId);
+      if (prior?.sourceDigest !== source.digest || prior.invalidatedAt !== null) {
+        changed.set(source.sourceId, source);
+      }
     }
-
-    if (!existing || existing.sourceDigest !== resolved.digest || existing.invalidatedAt !== null) {
-      this.store.applySourceSync(
-        this.scopeId,
-        [{
-          id: parsed.raw,
-          content: resolved.content,
-          sourceVersion,
-          sourceDigest: resolved.digest,
-          invalidatedAt: null,
-        }],
-        [],
-        nowIso,
-      );
-      this.emit({
-        type: 'source-tracked',
-        sourceId: parsed.raw,
-        relpath: parsed.relpath,
-        digestChanged: !existing || existing.sourceDigest !== resolved.digest,
-      });
+    if (changed.size) {
+      this.store.applySourceSync(this.scopeId, Array.from(changed.values(), source => ({
+        id: source.sourceId,
+        content: source.content,
+        sourceVersion: source.sourceVersion,
+        sourceDigest: source.digest,
+        invalidatedAt: null,
+      })), [], resolveSyncNow(options.now));
+      for (const source of changed.values()) {
+        this.emit({
+          type: 'source-tracked', sourceId: source.sourceId, relpath: source.relpath,
+          digestChanged: existing.get(source.sourceId)?.sourceDigest !== source.digest,
+        });
+      }
     }
-    return { ...resolved, sourceVersion, sourceDigest: resolved.digest };
+    return observed;
   }
 
   sync(options: SyncOptions = {}): SyncSummary {
