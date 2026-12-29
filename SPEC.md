@@ -1,4 +1,4 @@
-# Kairos Public Specification — V2 (M1 Core Decoupling & Write-Path Closure)
+# Kairos Public Specification — V2 (M1–M4)
 
 ## 1. Purpose
 
@@ -10,7 +10,7 @@ Its central question is not whether an agent can store more information. It is:
 
 Kairos treats stored memory as non-authoritative. A claim may remain present in storage while becoming ineligible because its supporting source changed, disappeared, expired, became hidden, or no longer matches the historical source reference recorded for that claim.
 
-This document specifies the public **V2 M1** artifact: a typed TypeScript core with decoupled write-path commands, fail-closed diagnostics, non-leaking stale drift hints, and a generic storage-port adapter. It describes implemented invariants and boundaries; it is not a specification for the private Kairos product. SQLite persistence engines, Git synchronization and MCP servers are explicit non-goals for M1.
+This document specifies the public **V2** artifact across milestones M1–M4: a typed TypeScript core with decoupled write-path commands, fail-closed diagnostics, non-leaking stale drift hints, and a generic storage-port adapter (M1); a zero-native-compile `node:sqlite` + FTS5 storage engine, candidate-local gate and pluggable retrieval layer (M2); three-level file/section/symbol code provenance and incremental Git workspace synchronization (M3); and a stdio MCP server, developer CLI, JSONL trace export and publish-ready package (M4). It describes implemented invariants and boundaries; it is not a specification for the private Kairos product. Remote Git synchronization, hosting and model-backed semantic judgment remain out of scope.
 
 ## 2. Core Principle
 
@@ -314,7 +314,21 @@ The design preference is explicit failure over silent state reinterpretation.
 `src/core/types.ts` defines:
 
 - `TraceEvent` / `TraceSink`;
-- `ProtocolFlags` with reserved fields `gateMode`, `confirmationPolicy`, `provenanceGranularity` (for future experiments; M1 always executes the live gate, supports both confirmation policies, and persists source refs).
+- `ProtocolFlags` with `gateMode` (`fail-closed`, `fail-closed-with-hints`, `off`), `retrievalMode` (`fts5`, `external`, `hybrid`), `confirmationPolicy`, and reserved `provenanceGranularity`.
+
+Gate modes:
+
+- `fail-closed-with-hints` (default): live gate for `hits`, plus non-leaking `staleHints`.
+- `fail-closed`: live gate for `hits`, `staleHints` suppressed.
+- `off`: benchmark ablation only; bypasses eligibility (never a supported production mode).
+
+Retrieval modes:
+
+- `fts5` (default for `SqliteMemoryStore`): local FTS5 BM25 candidates only.
+- `external`: externally injected retriever candidates only.
+- `hybrid` (default for `HybridRetriever` when external is configured): Reciprocal Rank Fusion of all configured retrievers.
+
+The historical `ProtocolFlags.gateMode` values from M1 (`live`/`cached`/`disabled`) are superseded by the explicit fail-closed vocabulary above.
 
 Optional `onTrace` hooks are supported by:
 
@@ -324,14 +338,13 @@ Optional `onTrace` hooks are supported by:
 
 When no sink is provided, no trace events are constructed. Trace events carry identifiers, statuses, blocker codes and counts only; they never carry claim statements or source contents.
 
-## 13. Non-Goals (M1)
+## 13. Non-Goals
 
-M1 does **not** implement or claim:
+M4 does **not** implement or claim:
 
-- a SQLite persistence engine or migrations (only an optional in-memory SQLite smoke fixture);
-- Git synchronization;
-- an MCP server;
-- a production runtime or durable storage;
+- remote Git synchronization, hosted/cloud memory or multi-writer concurrency;
+- any native-addon SQLite binding (`better-sqlite3` / `sqlite3`); only Node's built-in `node:sqlite` + built-in FTS5 are used;
+- semantic truth/entailment or automatic code-fact verification (refresh requires re-reading the source and an explicit Agent/user action);
 - semantic entailment between source text and a confirmed claim;
 - semantic negation understanding or automatic contradiction resolution;
 - learned relevance ranking;
@@ -404,3 +417,149 @@ Its main implemented proposition is:
 > **Historical provenance and current source state are separate facts, and retrieval eligibility depends on comparing them at query time, while diagnostics explain blocked memory without disclosing its payload.**
 
 The current artifact demonstrates this proposition with deterministic offline tests and synthetic data. It does not establish novelty relative to every existing memory system, nor does it establish real-world retrieval quality.
+
+## 16. M2 Local Storage Engine, Local Gate and Pluggable Retrieval
+
+### 16.1 `SqliteMemoryStore` schema and pragmas
+
+`src/storage/sqliteStore.ts` provides a zero-native-compile storage engine using Node 22+ `node:sqlite` (`DatabaseSync`) and built-in FTS5. It supports disk paths and `:memory:`, and initializes:
+
+```sql
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+PRAGMA busy_timeout = 5000;
+```
+
+Versioned schema migrations are recorded in `schema_migrations (version, name, applied_at)`:
+
+- `version 1`: canonical tables
+  - `scopes (id PK, state)`
+  - `sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at, PK(scope_id, id), FK scope)`
+  - `claims (row_id INTEGER PK AUTOINCREMENT, scope_id, id, statement, status, source_version, source_digest, source_refs_json, valid_from, valid_until, invalidated_at, created_at, updated_at, UNIQUE(scope_id, id), FK scope)`
+  - `commands (scope_id, id, result, PK(scope_id, id))` — idempotent command receipts
+  - `receipts (scope_id, id, status, targets_json, PK(scope_id, id))` — lifecycle deletion receipts
+  - `claims_fts` — FTS5 virtual table `(scope_id UNINDEXED, claim_id UNINDEXED, tokens, tokenize='unicode61')`, rowid mirrors `claims.row_id`
+- `version 2`: `search_index_state (scope_id, canonical_rev, indexed_rev)` plus triggers on `scopes`/`claims`/`sources` that advance `canonical_rev` on any canonical mutation. Queries detect `canonical_rev != indexed_rev` and rebuild the derived FTS rows for that scope before retrieval.
+- `version 3` (M4): `claims.transitions_json` persists lifecycle transition records for `inspect`; `workspace_meta (scope_id, key, value, updated_at)` stores per-scope operational metadata such as the latest sync summary.
+
+All adapter writes (`persistMemoryCommand`, `trash`) run in a single transaction with canonical table updates, FTS sync and `commands` receipt insertion. `rebuildSearchIndex(scopeId?)` discards and rebuilds FTS from canonical tables.
+
+### 16.2 Tokenizer and BM25 ranking
+
+To support English/code identifiers (`verifyToken`, `auth_middleware`, `src/auth.ts`) and short Chinese words (for example two-character `喝茶`/`散步`), the tokenizer normalizes text (NFKC, lower-case, whitespace removed) and projects code points into lowercase alphanumeric tokens:
+
+- contiguous character bigrams, in order;
+- unigrams for single-character queries.
+
+A query chunk of length >= 2 is compiled into an FTS5 phrase over its consecutive bigrams; a single-character chunk uses a unigram token. Multiple chunks combine with `AND`. This exactly matches literal substring semantics (no per-language word segmentation); exact live eligibility is still rechecked by the gate. FTS5 results are ranked by `bm25(claims_fts)` (ascending rank = most relevant first) and converted to positive candidate scores; retrieval is no longer truncated by `claimId` lexicographic order.
+
+`claims_fts` is a disposable derived candidate source. Deleting or poisoning it cannot authorize recall; the gate and candidate-local canonical projection remain authoritative.
+
+### 16.3 Candidate-local loading and gate equivalence
+
+`loadCandidateProjection(scopeId, claimIds)` batch-loads only:
+
+- the candidate `claims` rows;
+- the `sources` rows referenced by those claims (in the same scope);
+- associated `receipts` targeting those claims/sources/scope;
+- scope metadata.
+
+`src/core/memoryCore.ts` exposes `evaluateCandidateClaims(projection, { scopeId, now, query, limit?, candidateIds?, onTrace? })`, reusing the exact `claimBlockers`/`sourceBlockers` and stale-hint logic of `searchMemory`. Local evaluation preserves scope isolation, deletion receipts, malformed-ref fail-closed behaviour, validity windows, drift blockers, non-leaking stale hints and `limit` semantics, and must produce the same hit/hint sets as the full-snapshot kernel (hit ordering may follow BM25/retriever rank rather than the full kernel's claimId sort).
+
+### 16.4 Pluggable retrieval layer
+
+`src/storage/retrieverPort.ts` defines:
+
+```ts
+interface RetrieverPort {
+  retrieve(request: { scopeId: string; query: string; limit: number }):
+    Promise<Array<{ claimId: string; score: number; method: string }>> | Array<{ claimId: string; score: number; method: string }>;
+}
+```
+
+- `SqliteFtsRetriever`: delegates to `SqliteMemoryStore` FTS5 BM25 candidates.
+- `HybridRetriever`: fuses multiple retrievers with Reciprocal Rank Fusion `score = sum(1 / (k + rank))` (default `k = 60`, 1-based ranks), then sends the fused candidate ids through `SqliteMemoryStore.gateCandidates` / `evaluateCandidateClaims`. External/vector candidates never bypass the live gate. `ProtocolFlags.retrievalMode` selects `fts5` / `external` / `hybrid`; `ProtocolFlags.gateMode` selects `fail-closed-with-hints` / `fail-closed` / `off`.
+
+### 16.5 M2 Evidence
+
+- Disk reopen restores historical refs, command receipts, deletion receipts, FTS5 retrieval and reconciled state.
+- Complex local-vs-full equivalence fixture (multi-scope, multi-source, drift, expiry, receipts, malformed refs, stale/polluted FTS rows) matches full-snapshot `searchMemory` for hits and stale hints with zero dirty-read leaks.
+- Hybrid RRF test blocks expired/cross-scope/drifted/candidate/hidden candidates from a deliberately polluted external vector retriever and reports accurate stale hints.
+- 50,000-claim real disk SQLite benchmark asserts FTS5 + local gate p95 latency < 30 ms and logs actual metrics.
+
+## 17. M3 Code/Document Provenance and Git Workspace Sync
+
+### 17.1 Source URI levels
+
+All code/document source ids are repository-relative POSIX paths with strict validation (no absolute paths, drive prefixes, backslashes, `.`/`..` segments, duplicate separators or fragments on file URIs; `..` cannot escape repo root):
+
+- L1 `file:<relpath>` — whole file.
+- L2 `section:<relpath>#<heading-slug>` — Markdown section; nested heading paths disambiguate same titles, e.g. `section:docs/auth.md#auth/token-refresh`. Duplicate siblings receive deterministic `-1`, `-2` suffixes.
+- L3 `symbol:<relpath>#<SymbolPath>` — code symbol, e.g. `symbol:src/auth.ts#AuthService.verifyToken`, `symbol:app/auth.py#verify_token`.
+
+### 17.2 Deterministic digests
+
+- L1: sha256 of raw file content after CRLF/CR → LF newline normalization.
+- L2: sha256 of only the target section body (ATX headings outside fenced code blocks; each section's body ends at the next ATX heading of any level, so sibling/child changes do not invalidate it).
+- L3: sha256 of the extracted symbol slice after stripping comments and normalizing insignificant whitespace. JS/TS uses a deterministic lexical scanner aware of strings, template literals (including nested `${}`), regex literals, line/block comments and balanced braces; Python uses indentation-based blocks with docstring/triple-string and `#` comment handling. Modifying comments, blank lines, or other symbols does not change the digest; modifying target logic or signature does.
+
+`SymbolExtractorPort` abstracts extraction so a future tree-sitter backend can replace the built-in extractor; `listSymbols(relpath, content)` exposes discoverable symbol paths. Empty/whitespace-only files and Markdown headings with empty bodies are not addressable sources: resolvers return `null`, discovery excludes them, and `applySourceSync` rejects empty source content before writing. `resolveRepoPath` verifies both lexical and real paths so symlinks cannot escape the repository root.
+
+### 17.3 Git workspace sync invariants
+
+`GitWorkspaceSyncer` incrementally reconciles current `sources` rows against a Git working tree using `git rev-parse HEAD`, `git status --porcelain -z`, `git diff --name-status -z -M` and the locally tracked sources plus claim historical refs:
+
+- `sourceVersion` is `git:<shortSha>` for clean files or `dirty:<shortSha>:<mtimeMs>` for working-tree changes.
+- Only changed/renamed/untracked files and already tracked/referenced files are scanned; `.git`, `.kairos`, `node_modules`, `dist`, `dist-test`, `build`, `coverage`, etc. are ignored.
+- Unchanged target digest does **not** bump `sourceVersion` (preventing false invalidation on unrelated commits); changed digest updates content/version/digest; vanished files, headings, symbols or renamed-away paths get `invalidated_at` set so claims fail closed with `source-invalidated` (or `source-unavailable`).
+- Sync never rewrites any claim's historical refs.
+- Returns `SyncSummary` (`scannedFiles`, `updatedSources`, `removedSources`, `driftedClaimIds`, `durationMs`, plus diagnostics) and emits trace events.
+- `createWorkspaceMemory` / `syncWorkspaceSources` compose `SqliteMemoryStore` + adapter + `GitWorkspaceSyncer` with `provenanceGranularity: 'file' | 'section' | 'symbol'`.
+
+## 18. M4 MCP Server, CLI, Trace Export and Packaging
+
+### 18.1 MCP stdio transport and purity
+
+`src/mcp/server.ts` exposes a standard MCP server over stdio using the official `@modelcontextprotocol/sdk` low-level `Server` and `StdioServerTransport`:
+
+- `stdout` carries **only** newline-delimited JSON-RPC 2.0 frames. Every diagnostic, warning and accidental `console.*` call is redirected to `stderr`; startup/tool failures are structured tool results or JSON-RPC errors, never plain stdout text.
+- Runtime requirement: Node.js `>= 22.13.0` (uses built-in `node:sqlite` and FTS5; verified on Node 22.23). No native compilation step exists.
+- Defaults: `--repo <cwd>`, database `<repo>/.kairos/memory.db`, scope `workspace`, policy `grounded`, discovery granularity `file`. Flags/env: `--repo`/`KAIROS_REPO`, `--db`/`KAIROS_DB`, `--scope`/`KAIROS_SCOPE`, `--policy`/`KAIROS_POLICY`, `--trace-file`/`KAIROS_TRACE_FILE` (alias `--trace`/`KAIROS_TRACE`), `--granularity`/`KAIROS_GRANULARITY`.
+- `src/core/`, `src/storage/` and `src/code-provenance/` remain free of third-party runtime dependencies; the SDK is imported only by the MCP layer.
+- Tools never treat derived candidates as authoritative; `memory_remember`/`memory_reconcile` write through the same persistence adapter and command receipts as the library.
+
+### 18.2 MCP tool contract
+
+All five tools return both a JSON text block and matching `structuredContent`:
+
+| Tool | Inputs | Result / guidance |
+| --- | --- | --- |
+| `memory_remember` | `statement`, `sources[1+]`, optional `policy: 'grounded' \| 'strict'` (default server policy), `claimId`, `validFrom`, `validUntil` | Resolves current workspace sources, computes version/digest, upserts `sources`, proposes a claim. `grounded` confirms only if the live gate passes (fail-closed otherwise); `strict` stores `candidate`. Returns `claimId`, `status`, `sources`, `eligible`, `blockers`, `nextActions`. |
+| `memory_recall` | `query`, optional `limit` (1–50), `autoSync` (default `true`) | Runs incremental `GitWorkspaceSyncer.sync()` when enabled, then FTS5 + candidate-local live gate. Returns `{ hits, staleHints, syncSummary, nextActions }`. `staleHints` are non-leaking `{ claimId, status, blockers }`; `nextActions` instruct the Agent to re-read listed files/symbols and call `memory_reconcile mode="refresh"`. |
+| `memory_reconcile` | `mode: 'preview' \| 'apply' \| 'refresh' \| 'archive' \| 'delete' \| 'supersede'`, `claimId` (required except preview/apply), optional `sources`, `statement` (refresh), `replacementClaimId` (supersede), `receiptId` (delete) | `preview` lists source-driven transitions and a non-leaking `pending` summary (candidate / needs_review / blocked confirmed) without writes; `apply` persists `reconcile` with idempotent receipt and `invalidatedAt`; `refresh` re-resolves sources, performs `edit` with fresh refs/digest and optional replacement statement, then `confirm` under the live gate; `archive`/`delete` retire an obsolete claim so it stops participating in retrieval, `staleHints` and `doctor`; `supersede` retires it in favor of a live-eligible `replacementClaimId`. |
+| `memory_explain` | `claimId` | Returns non-leaking `status`, `eligible`, `blockers`, `nextActions` for one claim. Never returns statement, source content, version or digest values in diagnostics. |
+| `memory_status` | none | Returns scope counts (`confirmed`, `candidate`, `needs_review`, `drifted`, `superseded`, `archived`), latest sync timestamp and summary, and suggested next actions. |
+
+### 18.3 CLI and trace export
+
+`src/cli/index.ts` (bin `kairos`) shares `WorkspaceMemoryService` with the MCP server:
+
+- `kairos init` — creates `<repo>/.kairos/memory.db`, reminds the user to add `.kairos/` to `.gitignore`, and prints copy-paste MCP config for Claude Code (`.mcp.json`), Cursor (`.cursor/mcp.json`) and Codex (`~/.codex/config.toml`).
+- `kairos remember <statement> --source <uri> [--source <uri>...] [--policy grounded|strict]` — records a memory through the same path as `memory_remember`.
+- `kairos sync [--all]` — incremental Git sync with drift summary.
+- `kairos recall <query> [--limit N] [--no-sync]` — terminal search with separate `Eligible Hits` and `Stale Hints` sections; stale hints never print statements, versions or digest values.
+- `kairos reconcile preview|apply|refresh|archive|delete|supersede <claimId>` — reconcile/retirement flow; `refresh` supports `--source` and `--statement` and performs read-source-then-refresh confirmation only on explicit invocation; `archive`/`delete` retire obsolete claims.
+- `kairos doctor [--strict] [--no-sync]` — lists every currently unavailable active claim (`drifted`, `pending`, `blocked`) with non-leaking blocker codes and sourceIds. Clean exits 0; issues exit 0 unless `--strict`, which exits non-zero for CI/git hooks.
+- `kairos inspect <claimId>` — full local inspection: status, statement, historical source refs, validity, persisted transitions and live eligibility with blockers.
+- `reconcile` mode idempotency: `delete` with a caller `commandId` returns the persisted idempotent result even though the claim is hidden by its deletion receipt; `refresh` clears `invalidatedAt` through an edit even when sources were rolled back to the original ref; incremental FTS updates never advance `indexed_rev` when the derived index was already dirty before the write.
+- `--trace-file` is an alias of `--trace`; `KAIROS_TRACE_FILE` takes precedence over `KAIROS_TRACE` for both CLI and MCP.
+- Global `--trace <file.jsonl>` appends each `TraceEvent` as one JSON object per line with an added `timestamp`; events cover sync, command application, search, stale hints, reconcile, doctor and CLI/MCP tool calls. Trace write failures never break memory operations.
+
+### 18.4 Packaging
+
+`package.json` publishes `kairos-agent-memory@0.2.0` (`private` removed):
+
+- `bin`: `kairos -> ./dist/cli/index.js`, `kairos-mcp -> ./dist/mcp/server.js`; both source entrypoints begin with `#!/usr/bin/env node` and the build marks the emitted files executable.
+- `files`: `dist`, `README.md`, `SPEC.md`, `LICENSE` (tests, fixtures, examples, trace files and workspace databases are never packed); `prepublishOnly` runs the build + test suite; `.github/workflows/ci.yml` runs typecheck/build/tests/pack on Node 22 and 24.
+- `exports`: `.` (library), `./mcp` (server), `./cli` (CLI), `./package.json`; `types` points at `dist/index.d.ts`; `engines.node >= 22.13.0`.
+- Runtime dependency: `@modelcontextprotocol/sdk` only (used by the MCP layer). Dev dependencies remain `typescript` and `@types/node`.

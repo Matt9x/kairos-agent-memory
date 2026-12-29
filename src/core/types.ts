@@ -228,11 +228,13 @@ export type TraceSink = (event: TraceEvent) => void;
  * (reference granularity); these flags are typed but not yet wired to alternate
  * implementations.
  */
-export type GateMode = 'live' | 'cached' | 'disabled';
-export type ProvenanceGranularity = 'source-ref' | 'source-snapshot';
+export type GateMode = 'fail-closed' | 'fail-closed-with-hints' | 'off';
+export type RetrievalMode = 'fts5' | 'external' | 'hybrid';
+export type ProvenanceGranularity = 'source-ref' | 'source-snapshot' | 'file' | 'section' | 'symbol';
 
 export interface ProtocolFlags {
   gateMode?: GateMode;
+  retrievalMode?: RetrievalMode;
   confirmationPolicy?: ConfirmationPolicy;
   provenanceGranularity?: ProvenanceGranularity;
   [flag: string]: unknown;
@@ -245,6 +247,11 @@ export interface BaseQuery {
 
 export interface ExplainMemoryRequest extends BaseQuery {
   claimId: string;
+}
+
+export interface ExplainMemoryEligibilityBatchRequest extends BaseQuery {
+  /** Optional subset of claim ids; omitted means every claim in the snapshot. */
+  claimIds?: readonly string[];
 }
 
 export interface FilterEligibleRequest extends BaseQuery {
@@ -269,6 +276,16 @@ export interface SearchMemoryRequest extends BaseQuery {
   limit?: number;
   onTrace?: TraceSink;
 }
+
+export interface EvaluateCandidateClaimsRequest extends BaseQuery {
+  query: string;
+  limit?: number;
+  /** Optional ranked candidate order. When supplied, only these claims are evaluated and hits keep this order. */
+  candidateIds?: readonly string[];
+  onTrace?: TraceSink;
+}
+
+export type MemorySnapshotLike = Pick<MemorySnapshot, 'scopes' | 'sources' | 'claims'>;
 
 export interface ArchiveUnconfirmedRequest extends BaseQuery {
   onTrace?: TraceSink;
@@ -335,6 +352,23 @@ export interface SelectedEvidence extends HistoricalSourceRef {
   eligibilityReasons: string[];
 }
 
+
+/* ---------------------------------------------------------------------------
+ * Pluggable retrieval layer
+ * ------------------------------------------------------------------------- */
+
+export interface RetrieverQuery {
+  scopeId: string;
+  query: string;
+  limit: number;
+}
+
+export interface RetrievalCandidate {
+  claimId: string;
+  score: number;
+  method: string;
+}
+
 /* ---------------------------------------------------------------------------
  * Persistence port contract
  * ------------------------------------------------------------------------- */
@@ -368,6 +402,7 @@ export interface RawClaimRow {
   invalidated_at?: string | null;
   created_at: string;
   updated_at: string;
+  transitions_json?: string;
 }
 
 export interface ReceiptTarget {

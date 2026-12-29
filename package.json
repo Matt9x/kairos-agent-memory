@@ -1,23 +1,62 @@
 {
   "name": "kairos-agent-memory",
   "version": "0.2.0",
-  "private": true,
-  "description": "A provenance-aware long-term memory core for LLM agents: explicit lifecycle states, historical source refs, live eligibility gating, fail-closed diagnostics, and storage-port persistence contracts.",
+  "description": "Provenance-first, fail-closed long-term memory for coding agents: code/doc symbol provenance, stale-memory blocking, MCP server and CLI.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/ensure-bin-modes.mjs",
     "build:test": "tsc -p tsconfig.test.json",
-    "test": "npm run build:test && node --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js dist-test/tests/memory-persistence-adapter.test.js dist-test/tests/metrics.test.js dist-test/tests/offline-demo.test.js",
+    "test": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js dist-test/tests/memory-persistence-adapter.test.js dist-test/tests/metrics.test.js dist-test/tests/offline-demo.test.js dist-test/tests/sqlite-port.smoke.js dist-test/tests/sqlite-store.test.js dist-test/tests/local-vs-full-equivalence.test.js dist-test/tests/hybrid-retriever.test.js dist-test/tests/sqlite-scale.test.js dist-test/tests/code-provenance-resolvers.test.js dist-test/tests/git-workspace-sync.test.js dist-test/tests/mcp-server.test.js dist-test/tests/cli.test.js dist-test/tests/workspace-service-review.test.js",
     "test:memory": "npm run build:test && node --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js",
     "test:persistence": "npm run build:test && node --test dist-test/tests/memory-persistence-adapter.test.js",
     "test:sqlite": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-port.smoke.js",
-    "demo": "npm run build:test && node dist-test/examples/offline-memory.js"
+    "demo": "npm run build:test && node dist-test/examples/offline-memory.js",
+    "test:store": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-store.test.js",
+    "test:equivalence": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/local-vs-full-equivalence.test.js",
+    "test:hybrid": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/hybrid-retriever.test.js",
+    "test:scale": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-scale.test.js",
+    "test:provenance": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/code-provenance-resolvers.test.js",
+    "test:git-sync": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/git-workspace-sync.test.js",
+    "test:mcp": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/mcp-server.test.js",
+    "test:cli": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/cli.test.js",
+    "prepublishOnly": "npm test"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3"
+  },
   "devDependencies": {
-    "typescript": "^5.9.3",
-    "@types/node": "^22.20.8"
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/server.d.ts",
+      "import": "./dist/mcp/server.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SPEC.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "kairos": "./dist/cli/index.js",
+    "kairos-mcp": "./dist/mcp/server.js"
   }
 }

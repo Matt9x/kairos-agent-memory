@@ -29,6 +29,8 @@ temp/
 credentials*
 secret*
 token*
+# The FTS tokenizer module is source code, not a credential file.
+!src/storage/tokenizer.ts
 cookie*
 session*
 *.apk
