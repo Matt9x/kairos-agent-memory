@@ -1,5 +1,5 @@
 """Offline scoring. Only this process joins the old/new references to model edits."""
-import argparse, hashlib, json, statistics, re, sys
+import argparse, ast, hashlib, json, statistics, re, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 from binding import signature, declared
@@ -9,6 +9,13 @@ from local_model import SYSTEM, LIMIT, CTX
 from utility_oracle import verify
 
 HINTED={'sci-03-pivot','sci-11','sci-15'}
+
+def call_shape(value):
+    if not value:return None
+    call=ast.parse(value,mode='eval').body
+    if not isinstance(call,ast.Call) or not isinstance(call.func,ast.Name) or call.func.id!='api':
+        return None
+    return (tuple(a.id for a in call.args),tuple(sorted((k.arg,k.value.id) for k in call.keywords)))
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -79,6 +86,7 @@ def score(raw,t,check,cache,menu,v1=False):
     truth=verify(t,source(t,'new',cache),raw['code'])
     wrong=not truth['passed']
     stale=check['invalid'] and wrong and truth['matchesOldSyntax']
+    unordered=check['invalid'] and wrong and call_shape(raw['code'])==call_shape(t['oldCall'])
     input_tok=sum(c['input'] for c in calls)
     output_tok=sum(c['output'] for c in calls)
     memory_arm='m4' if name=='m4' else 'review' if name in ('review','nohint','eager') else None
@@ -93,7 +101,7 @@ def score(raw,t,check,cache,menu,v1=False):
         category=check['category'],arity=check['arity'],naturalCue=label in HINTED,
         passed=truth['passed'],reason=truth['reason'],checks=truth['checks'],delivered=hit,hint=hint,
         read=raw['read'],autoRead=auto,reused=raw['reused'],turns=len(calls),tools=tool_count,
-        stalePattern=stale,wrongReuse=raw['reused'] and wrong,oldSyntax=truth['matchesOldSyntax'],
+        stalePattern=stale,staleUnordered=unordered,wrongReuse=raw['reused'] and wrong,oldSyntax=truth['matchesOldSyntax'],
         staleShown=hit and check['invalid'],sameText=raw['code']==t['oldCall'],
         input=input_tok,output=output_tok,tokens=input_tok+output_tok,firstIn=calls[0]['input'],firstOut=calls[0]['output'],
         nextIn=calls[1]['input'] if len(calls)>1 else 0,nextOut=calls[1]['output'] if len(calls)>1 else 0,

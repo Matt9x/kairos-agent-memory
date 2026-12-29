@@ -18,11 +18,13 @@ def parts(rows,*keys):
 
 def summarize(rows):
     count=len(rows)
-    keys=('passed','read','autoRead','reused','delivered','hint','wrongReuse','stalePattern',
+    keys=('passed','read','autoRead','reused','delivered','hint','wrongReuse','stalePattern','staleUnordered',
           'staleShown','oldSyntax','sameText','input','output','tokens','firstIn','firstOut','nextIn','nextOut','tools','turns')
     z={k:sum(r[k] for r in rows) for k in keys}
     q=lambda key,p:float(np.quantile([r[key] for r in rows],p))
-    return dict(n=count,**z,success=z['passed']/count,perSuccess=ratio(z['tokens'],z['passed']),
+    by_repo=parts(rows,'repo')
+    primary=statistics.mean(statistics.mean(row['passed'] for row in group) for group in by_repo.values())
+    return dict(n=count,**z,success=z['passed']/count,repoWeightedSuccess=primary,perSuccess=ratio(z['tokens'],z['passed']),
         sourceChecks=sum(r['read'] and not r['autoRead'] for r in rows),badAfterDelivery=sum(r['stalePattern'] and r['delivered'] for r in rows),
         staleWithoutDelivery=sum(r['stalePattern'] and not r['delivered'] for r in rows),
         migrations=sum(r['category']=='migration' for r in rows),outcomes=dict(Counter(r['reason'] for r in rows)),
@@ -108,6 +110,11 @@ def diagnose(rows):
 
 
 def main_report(rows):
+    split='test' if len(rows)==1848 else 'development'
+    allocation=json.loads((Path(__file__).parent/'data'/('order-'+split+'.json')).read_bytes())
+    assert len(rows)==len(allocation)
+    for row,item in zip(rows,allocation,strict=True):
+        assert all(row[k]==item[k] for k in ('index','id','model','seed','client','arm'))
     assert len({r['index'] for r in rows})==len(rows)
     assert len({(r['id'],r['model'],r['seed'],r['arm']) for r in rows})==len(rows)
     result=dict(arms=totals(rows),byModel={},diagnostics=diagnose(rows),
@@ -128,6 +135,9 @@ def main_report(rows):
 
 
 def sensitivity(rows):
+    plan=json.loads((Path(__file__).parent/'data/order-sensitivity.json').read_bytes())
+    for row,item in zip(rows,plan,strict=True):
+        assert all(row[k]==item[k] for k in ('index','id','model','seed','client','arm','order'))
     pairs=parts(rows,'model','arm','id')
     effects=[]
     for (model,arm,key),rs in pairs.items():

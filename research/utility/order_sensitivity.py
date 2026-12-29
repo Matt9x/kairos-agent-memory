@@ -76,6 +76,8 @@ def main(args):
                     raise
                 out.write(json.dumps(res,separators=(',',':'))+'\n')
                 out.flush()
+                # Space out requests on a shared laptop. Outside each episode timer.
+                time.sleep(.22)
                 if (row['index']+1)%40==0:
                     os.fsync(out.fileno())
                     print('progress',row['index']+1,'of',len(plan),flush=True)
