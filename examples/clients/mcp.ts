@@ -13,6 +13,8 @@ export interface ClientWorkspace {
   dbPath: string;
   scopeId: string;
   requireReview?: boolean;
+  /** Explicit local comparison build used only by the offline pilot. */
+  comparisonServer?: string;
 }
 
 interface ToolResults {
@@ -29,13 +31,13 @@ const server = fileURLToPath(new URL('../../../dist/mcp/server.js', import.meta.
 const timeout = 30_000;
 
 /** Runs the local build over stdio. The caller owns the workspace and must close the client. */
-export async function startMcpClient({ repoRoot, dbPath, scopeId, requireReview }: ClientWorkspace) {
+export async function startMcpClient({ repoRoot, dbPath, scopeId, requireReview, comparisonServer }: ClientWorkspace) {
   if (!repoRoot.trim() || !dbPath.trim() || !scopeId.trim()) throw new Error('A workspace, database and scope are required');
   const client = new Client({ name: 'kairos-replay', version: KAIROS_VERSION });
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [
-      '--disable-warning=ExperimentalWarning', server, '--repo', resolve(repoRoot),
+      '--disable-warning=ExperimentalWarning', comparisonServer ? resolve(comparisonServer) : server, '--repo', resolve(repoRoot),
       '--db', dbPath === ':memory:' ? dbPath : resolve(dbPath), '--scope', scopeId,
       ...(requireReview ? ['--require-review'] : []),
     ],
