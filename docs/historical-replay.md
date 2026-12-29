@@ -100,3 +100,26 @@ node dist-test/examples/historical-replay.js cache/historical holdout
 ```
 
 For a separate local comparison, import `runHistoricalReplay` from the built example and call `runHistoricalReplay(root, { cohort: 'holdout', suggest: candidate })`. The callback receives the old symbol URI and old file text only. Use a local, reviewed implementation and record its exact build and configuration. The injected arm accepts every returned suggestion solely for this offline comparison. No suggestion is promoted to confirmed memory in a workspace.
+
+## Frozen candidate comparison
+
+The optional TypeScript advisor was frozen at local commit `81ea8b9` before looking at the disjoint holdout results. Its source SHA-256 is `9866a4a9399b646de68807c3d8d58599869590ddba71e60fe3307d7364953c69`. Run `npm run build:test`, then use this command with the verified cache.
+
+```sh
+node --input-type=module -e "import {runHistoricalReplay as run} from './dist-test/examples/historical-replay.js'; import {createCompilerAdvisor} from './dist-test/examples/compiler-suggestions.js'; for (const cohort of ['development','holdout']) for (const suggest of [undefined,createCompilerAdvisor()]) console.log(JSON.stringify(run('cache/historical',{cohort,suggest})))"
+```
+
+| Evidence | Development | Disjoint holdout |
+|---|---:|---:|
+| Paired structural claims | 211/212 | 171/171 |
+| Built-in suggestions covering reference edges | 0/73 | 0/74 |
+| Compiler suggestions covering reference edges | 71/73 | 74/74 |
+| Compiler proposals present in the syntactic reference | 71/71 | 74/74 |
+| Changed structural claims still delivered, all arms | 0/29 | 0/7 |
+| Extra reviews on unchanged structure, file | 182/182 | 164/164 |
+| Extra reviews on unchanged structure, single symbol | 47/182 | 38/164 |
+| Extra reviews when all compiler suggestions are accepted | 56/182 | 48/164 |
+
+The compiler helper creates a one-file TypeScript program with no library access, module resolution or emit. It proposes directly called top-level function declarations identified by the binder. It ignores nested callbacks and rejects ambiguous declarations and selected reassignments. The reference uses the same compiler's syntax tree with a simpler name-based rule. Shared parser errors and missing dynamic dependencies remain possible. Neither measure represents runtime call coverage.
+
+**Decision.** Keep compiler advice separate and optional. For a structural assertion about a declaration, extra dependencies can only add unnecessary review in this sample. When a claim describes behavior, inspect its actual premises before accepting any helper. No threshold for semantic improvement has been met on these data. Use `npm run suggest:compiler -- /authorized/repo 'symbol:policy.ts#maxRetries'` for a read-only, one-file suggestion. TypeScript remains a development dependency.

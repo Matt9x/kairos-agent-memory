@@ -1,16 +1,16 @@
-# Kairos Public Specification — V2 (M1–M4)
+# Kairos Public Specification — V2 with local review extensions
 
 ## 1. Purpose
 
 Kairos is a research prototype for **provenance-aware long-term memory eligibility** in long-running agents.
 
-Its central question is not whether an agent can store more information. It is:
+The central question is
 
 > **When should a previously stored claim still be eligible for retrieval?**
 
 Kairos treats stored memory as non-authoritative. A claim may remain present in storage while becoming ineligible because its supporting source changed, disappeared, expired, became hidden, or no longer matches the historical source reference recorded for that claim.
 
-This document specifies the public **V2** artifact across milestones M1–M4: a typed TypeScript core with decoupled write-path commands, fail-closed diagnostics, non-leaking stale drift hints, and a generic storage-port adapter (M1); a zero-native-compile `node:sqlite` + FTS5 storage engine, candidate-local gate and pluggable retrieval layer (M2); three-level file/section/symbol code provenance and incremental Git workspace synchronization (M3); and a stdio MCP server, developer CLI, JSONL trace export and publish-ready package (M4). It describes implemented invariants and boundaries; it is not a specification for the private Kairos product. Remote Git synchronization, hosting and model-backed semantic judgment remain out of scope.
+The M1–M4 baseline defines a typed TypeScript core, a storage-port adapter with receipts, SQLite with FTS5, Git workspace tracking, and CLI and MCP access. Section 19 describes the local candidate extensions. The public project excludes the private application, hosting, remote Git sync and model-backed judgment.
 
 ## 2. Core Principle
 
@@ -422,7 +422,7 @@ The current artifact demonstrates this proposition with deterministic offline te
 
 ### 16.1 `SqliteMemoryStore` schema and pragmas
 
-`src/storage/sqliteStore.ts` provides a zero-native-compile storage engine using Node 22+ `node:sqlite` (`DatabaseSync`) and built-in FTS5. It supports disk paths and `:memory:`, and initializes:
+`src/storage/sqliteStore.ts` provides a zero-native-compile storage engine using a supported FTS5-enabled `node:sqlite` (`DatabaseSync`) and built-in FTS5. It supports disk paths and `:memory:`, and initializes:
 
 ```sql
 PRAGMA journal_mode = WAL;
@@ -441,6 +441,8 @@ Versioned schema migrations are recorded in `schema_migrations (version, name, a
   - `claims_fts` — FTS5 virtual table `(scope_id UNINDEXED, claim_id UNINDEXED, tokens, tokenize='unicode61')`, rowid mirrors `claims.row_id`
 - `version 2`: `search_index_state (scope_id, canonical_rev, indexed_rev)` plus triggers on `scopes`/`claims`/`sources` that advance `canonical_rev` on any canonical mutation. Queries detect `canonical_rev != indexed_rev` and rebuild the derived FTS rows for that scope before retrieval.
 - `version 3` (M4): `claims.transitions_json` persists lifecycle transition records for `inspect`; `workspace_meta (scope_id, key, value, updated_at)` stores per-scope operational metadata such as the latest sync summary.
+
+- `version 4` adds `claims.superseded_by` (nullable) and `claim_reviews`. The latter stores an ordered per-claim history of bound revisions with unique `(scope_id, command_id)` and `(scope_id, review_id)`, a reason, a timestamp and before/after snapshots. No backfill of earlier replacement links or inferred proof of review occurs.
 
 All adapter writes (`persistMemoryCommand`, `trash`) run in a single transaction with canonical table updates, FTS sync and `commands` receipt insertion. `rebuildSearchIndex(scopeId?)` discards and rebuilds FTS from canonical tables.
 
@@ -501,7 +503,7 @@ All code/document source ids are repository-relative POSIX paths with strict val
 
 - L1: sha256 of raw file content after CRLF/CR → LF newline normalization.
 - L2: sha256 of only the target section body (ATX headings outside fenced code blocks; each section's body ends at the next ATX heading of any level, so sibling/child changes do not invalidate it).
-- L3: sha256 of the extracted symbol slice after stripping comments and normalizing insignificant whitespace. JS/TS uses a deterministic lexical scanner aware of strings, template literals (including nested `${}`), regex literals, line/block comments and balanced braces; Python uses indentation-based blocks with docstring/triple-string and `#` comment handling. Modifying comments, blank lines, or other symbols does not change the digest; modifying target logic or signature does.
+- L3: sha256 of the extracted symbol slice after stripping comments and normalizing insignificant whitespace. JS/TS uses a deterministic lexical scanner aware of strings, template literals (including nested `${}`), regex literals, line/block comments and balanced braces; Python uses indentation-based blocks with docstring/triple-string and `#` comment handling. The v2 lexical policy distinguishes selected significant whitespace and multiline literals. Only the normalized slice is compared. Changes outside the slice or beyond the lexical scanner can affect program semantics.
 
 `SymbolExtractorPort` abstracts extraction so a future tree-sitter backend can replace the built-in extractor; `listSymbols(relpath, content)` exposes discoverable symbol paths. Empty/whitespace-only files and Markdown headings with empty bodies are not addressable sources: resolvers return `null`, discovery excludes them, and `applySourceSync` rejects empty source content before writing. `resolveRepoPath` verifies both lexical and real paths so symlinks cannot escape the repository root.
 
@@ -523,7 +525,7 @@ All code/document source ids are repository-relative POSIX paths with strict val
 `src/mcp/server.ts` exposes a standard MCP server over stdio using the official `@modelcontextprotocol/sdk` low-level `Server` and `StdioServerTransport`:
 
 - `stdout` carries **only** newline-delimited JSON-RPC 2.0 frames. Every diagnostic, warning and accidental `console.*` call is redirected to `stderr`; startup/tool failures are structured tool results or JSON-RPC errors, never plain stdout text.
-- Runtime requirement: Node.js `>= 22.13.0` (uses built-in `node:sqlite` and FTS5; verified on Node 22.23). No native compilation step exists.
+- Runtime requires a build with SQLite FTS5, Node.js `^22.16.0 || >=24.0.0`. A probe opens an in-memory SQLite database first. Unavailable FTS5 raises `SQLITE_FTS5_REQUIRED` before opening a workspace file.
 - Defaults: `--repo <cwd>`, database `<repo>/.kairos/memory.db`, scope `workspace`, policy `grounded`, discovery granularity `file`. Flags/env: `--repo`/`KAIROS_REPO`, `--db`/`KAIROS_DB`, `--scope`/`KAIROS_SCOPE`, `--policy`/`KAIROS_POLICY`, `--trace-file`/`KAIROS_TRACE_FILE` (alias `--trace`/`KAIROS_TRACE`), `--granularity`/`KAIROS_GRANULARITY`.
 - `src/core/`, `src/storage/` and `src/code-provenance/` remain free of third-party runtime dependencies; the SDK is imported only by the MCP layer.
 - Tools never treat derived candidates as authoritative; `memory_remember`/`memory_reconcile` write through the same persistence adapter and command receipts as the library.
@@ -535,9 +537,9 @@ All five tools return both a JSON text block and matching `structuredContent`:
 | Tool | Inputs | Result / guidance |
 | --- | --- | --- |
 | `memory_remember` | `statement`, `sources[1+]`, optional `policy: 'grounded' \| 'strict'` (default server policy), `claimId`, `validFrom`, `validUntil` | Resolves current workspace sources, computes version/digest, upserts `sources`, proposes a claim. `grounded` confirms only if the live gate passes (fail-closed otherwise); `strict` stores `candidate`. Returns `claimId`, `status`, `sources`, `eligible`, `blockers`, `nextActions`. |
-| `memory_recall` | `query`, optional `limit` (1–50), `autoSync` (default `true`) | Runs incremental `GitWorkspaceSyncer.sync()` when enabled, then FTS5 + candidate-local live gate. Returns `{ hits, staleHints, syncSummary, nextActions }`. `staleHints` are non-leaking `{ claimId, status, blockers }`; `nextActions` instruct the Agent to re-read listed files/symbols and call `memory_reconcile mode="refresh"`. |
-| `memory_reconcile` | `mode: 'preview' \| 'apply' \| 'refresh' \| 'archive' \| 'delete' \| 'supersede'`, `claimId` (required except preview/apply), optional `sources`, `statement` (refresh), `replacementClaimId` (supersede), `receiptId` (delete) | `preview` lists source-driven transitions and a non-leaking `pending` summary (candidate / needs_review / blocked confirmed) without writes; `apply` persists `reconcile` with idempotent receipt and `invalidatedAt`; `refresh` re-resolves sources, performs `edit` with fresh refs/digest and optional replacement statement, then `confirm` under the live gate; `archive`/`delete` retire an obsolete claim so it stops participating in retrieval, `staleHints` and `doctor`; `supersede` retires it in favor of a live-eligible `replacementClaimId`. |
-| `memory_explain` | `claimId` | Returns non-leaking `status`, `eligible`, `blockers`, `nextActions` for one claim. Never returns statement, source content, version or digest values in diagnostics. |
+| `memory_recall` | `query`, optional `limit` (1–50), `autoSync` (default `true`) | Runs incremental `GitWorkspaceSyncer.sync()` when enabled, then FTS5 + candidate-local live gate. Returns `{ hits, staleHints, syncSummary, observation, nextActions }`. `staleHints` are non-leaking `{ claimId, status, blockers }`; `nextActions` instruct the Agent to re-read listed files/symbols and call `memory_reconcile mode="refresh"`. |
+| `memory_reconcile` | `mode`, optional `claimId`, `sources`, `statement`, `reviewId`, `reason`, `commandId`, `replacementClaimId`, `receiptId` | `preview` reads the stored projection. `apply` syncs and marks drifted claims for review. `suggest` takes one symbol URI. `review` binds an explicit proposal. `refresh` accepts its review ID. `archive`, `delete` and `supersede` retire a claim. |
+| `memory_explain` | `claimId` | Returns stored `status`, `eligible`, `blockers`, `observation`, `nextActions` for one claim. Never returns statement, source content, version or digest values in diagnostics. |
 | `memory_status` | none | Returns scope counts (`confirmed`, `candidate`, `needs_review`, `drifted`, `superseded`, `archived`), latest sync timestamp and summary, and suggested next actions. |
 
 ### 18.3 CLI and trace export
@@ -548,18 +550,48 @@ All five tools return both a JSON text block and matching `structuredContent`:
 - `kairos remember <statement> --source <uri> [--source <uri>...] [--policy grounded|strict]` — records a memory through the same path as `memory_remember`.
 - `kairos sync [--all]` — incremental Git sync with drift summary.
 - `kairos recall <query> [--limit N] [--no-sync]` — terminal search with separate `Eligible Hits` and `Stale Hints` sections; stale hints never print statements, versions or digest values.
-- `kairos reconcile preview|apply|refresh|archive|delete|supersede <claimId>` — reconcile/retirement flow; `refresh` supports `--source` and `--statement` and performs read-source-then-refresh confirmation only on explicit invocation; `archive`/`delete` retire obsolete claims.
+- `kairos reconcile preview|apply|suggest|review|refresh|archive|delete|supersede [claimId]` — reconcile/retirement flow; `refresh` supports `--source` and `--statement` and performs read-source-then-refresh confirmation only on explicit invocation; `archive`/`delete` retire obsolete claims.
 - `kairos doctor [--strict] [--no-sync]` — lists every currently unavailable active claim (`drifted`, `pending`, `blocked`) with non-leaking blocker codes and sourceIds. Clean exits 0; issues exit 0 unless `--strict`, which exits non-zero for CI/git hooks.
-- `kairos inspect <claimId>` — full local inspection: status, statement, historical source refs, validity, persisted transitions and live eligibility with blockers.
+- `kairos inspect <claimId> [--history]` displays stored status, statement, historical source refs, validity, transitions and eligibility. `--history` adds local review records for visible claims.
 - `reconcile` mode idempotency: `delete` with a caller `commandId` returns the persisted idempotent result even though the claim is hidden by its deletion receipt; `refresh` clears `invalidatedAt` through an edit even when sources were rolled back to the original ref; incremental FTS updates never advance `indexed_rev` when the derived index was already dirty before the write.
 - `--trace-file` is an alias of `--trace`; `KAIROS_TRACE_FILE` takes precedence over `KAIROS_TRACE` for both CLI and MCP.
 - Global `--trace <file.jsonl>` appends each `TraceEvent` as one JSON object per line with an added `timestamp`; events cover sync, command application, search, stale hints, reconcile, doctor and CLI/MCP tool calls. Trace write failures never break memory operations.
 
 ### 18.4 Packaging
 
-`package.json` publishes `kairos-agent-memory@0.2.0` (`private` removed):
+The local package candidate identifies itself as `kairos-agent-memory@0.3.0-dev.0`.
 
 - `bin`: `kairos -> ./dist/cli/index.js`, `kairos-mcp -> ./dist/mcp/server.js`; both source entrypoints begin with `#!/usr/bin/env node` and the build marks the emitted files executable.
 - `files`: `dist`, `README.md`, `SPEC.md`, `LICENSE` (tests, fixtures, examples, trace files and workspace databases are never packed); `prepublishOnly` runs the build + test suite; `.github/workflows/ci.yml` runs typecheck/build/tests/pack on Node 22 and 24.
-- `exports`: `.` (library), `./mcp` (server), `./cli` (CLI), `./package.json`; `types` points at `dist/index.d.ts`; `engines.node >= 22.13.0`.
+- `exports`: `.` (library), `./mcp` (server), `./cli` (CLI), `./package.json`; `types` points at `dist/index.d.ts`; `engines.node` is `^22.16.0 || >=24.0.0`.
 - Runtime dependency: `@modelcontextprotocol/sdk` only (used by the MCP layer). Dev dependencies remain `typescript` and `@types/node`.
+
+## 19. Review, evidence, and local operation in 0.3.0-dev.0
+
+### 19.1 Observation boundary
+
+`recall` and `doctor` sync first by default. Their explicit opt-outs, `preview`, `status`, `explain` and `inspect` read the stored projection. The `observation` object identifies the basis (`workspace_sync` or `stored_projection`), check time and last recorded workspace sync. A stored decision may be older than the files on disk. `apply` syncs before reconciliation. `supersede` rechecks the replacement after syncing. Unavailable or stale replacements leave the old claim in place.
+
+The workspace service excludes its configured database, SQLite sidecars and active trace destination from ordinary evidence tracking. Avoid placing runtime files in tracked source directories. Keep traces local. They may contain file names, identifiers and timing metadata. Never treat a trace as authorization, a statement of semantic truth or proof that an agent used a claim.
+
+### 19.2 Protected refresh
+
+1. Call `memory_reconcile` with `mode: "review"`, an active `claimId`, the proposed `statement` and optionally the entire proposed `sources` array. Omission retains existing source IDs. An explicit array must be nonempty with unique URIs. This operation observes disk and the local projection without updating either. It returns `reviewId`, the required, added and removed source IDs, and review guidance. It does not return old claim or source text.
+2. Inspect the current authorized files and any necessary dependencies. If a claim is obsolete, retire or replace it. For a verified proposal use `mode: "refresh"`, repeat the proposal, add the `reviewId`, and supply a nonempty `reason` when the evidence set changes. Supply a stable `commandId` to support exact retry. Review IDs identify observations. They are neither signatures nor proof of human approval.
+3. The observation binds the workspace and database location, scope, current claim snapshot, preceding review, proposed statement and ordered references including versions and digests. Changed observations abort with `REVIEW_CHANGED` or `SOURCE_UNAVAILABLE`. An invalid command cannot silently switch from bound to unbound refresh. Re-read before starting another review.
+4. Current-source tracking can commit independently to keep stale evidence blocked. An immediate SQLite transaction then rechecks the prior claim, preceding revision and source observations. It applies any required edit and confirmation under the existing command and eligibility checks. It verifies results, command receipts and the audit insert before commit. If the write fails, no new claim revision, partial edit, audit, command or associated FTS update from that transaction may survive. A no-op review also records a revision and advances the chain.
+5. A matching retry of the latest bound command verifies the stored result, proposal, reason and sources. It returns `replayed: true` without a second write. A changed history requires a fresh review. `inspect --history` is a local, explicit request for sensitive snapshots. Deleted or hidden claims have no visible revision history. Lifecycle deletion is a visibility boundary. Database rows, backups and old command receipts can retain content. There is no physical erasure guarantee.
+
+`--require-review` rejects an unbound refresh for the CLI invocation or MCP server. The equivalent constructor option is `requireReview: true`. This policy is independent of the initial confirmation policy. `grounded` can still confirm an initially incorrect statement. Use `--policy strict` for initial candidates. The backward-compatible same-source refresh path reports `reviewBound: false` and keeps its separate edit and confirm commands. It does not create a verified revision. Source additions or removals always require bound review in this workspace service.
+
+SQLite atomicity does not lock the filesystem. Each source is observed separately. A writer changing a file after the final read, a swap between observations, incomplete dependency coverage and multiple independent writers remain outside the guarantee. Default synchronized recall is still necessary.
+
+### 19.3 Suggestions, normalization and migration
+
+`memory_reconcile` with `mode: "suggest"` takes a single symbol URI in `sources`. It returns `suggested`, `none` or `abstained` plus IDs and an optional reason. The built-in policy handles only simple same-file named JS/TS calls. A developer-only TypeScript compiler comparison is available in the source checkout. Neither provides a complete dependency graph or modifies eligibility. The lexical policy `kairos-lexical-v2` changes digests for ambiguous old slices. An upgrade can intentionally require review even when the source file did not change.
+
+The workspace service binds each disk scope to the physical directory identity. Prepare and verify a backup of the complete database and associated workspace first. A nonempty unbound legacy scope requires `init --adopt-unbound-scope` in its verified original directory, or the corresponding constructor option. Different bound roots cannot adopt one another. Shut down old clients before migration. Do not downgrade a changed database in place. Restore the verified copy separately for rollback and account for intervening deletions. The marker protects against accidental reuse by participating clients. Lower-level APIs, direct SQL and old clients do not enforce it.
+
+### 19.4 Release evidence
+
+The exported `runStorageConformance` writes fixtures into two empty, active test scopes. Use only a disposable isolated backend. Run the supplied recovery, corruption, CLI, MCP, review and worktree tests in addition to conformance. Storage checks, syntactic call coverage, independent behavioral labels and agent outcomes answer different questions. No single local test or replay implies product readiness.

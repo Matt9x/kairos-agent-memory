@@ -63,3 +63,9 @@ try {
 The client checks the server identity and version, keeps advertised names in `client.tools`, and compares the JSON text with `structuredContent` on every tool call. It returns the tool payload and throws on a tool error with the machine-readable `error.code`. Calls have a 30-second timeout. Only aggregate results should be shared.
 
 The existing [raw JSON-RPC test](../tests/mcp-server.test.ts) independently checks framing, stdout purity, drift, reconciliation and traces with a different fixture. Both clients are scripted. These checks provide local protocol and persistence evidence only. They do not exercise a hosted coding product, a model's adoption of a result, or a human review.
+
+## Measuring review latency separately
+
+Use a trusted control checkout built from local commit `3cd07ce` (the bound protocol before batching) and a built candidate. Run `node --disable-warning=ExperimentalWarning scripts/measure-review.mjs /path/to/trusted/control`. This command imports executable JavaScript from the specified control. Use a locally verified build only. It never reads a production workspace.
+
+Eight paired trials alternate execution order. In each trial an isolated Git repository has a two-symbol claim. Changing the helper must block the old result after sync. A successful review must allow the revised fact, checked by an independent second synchronized recall. The program records the first synchronized recall separately from proposal observation plus bound confirmation. It excludes setup, the original write, manual verification time, model time and the final validation query. It reports raw trial times and medians. Do not extrapolate this small local comparison to large repositories or a production SLA.
