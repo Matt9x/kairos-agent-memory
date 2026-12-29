@@ -28,7 +28,9 @@ def prompt(item,delivered,hint,view):
         p+='\nEvidence changed. Prior example withheld. Check the current declaration.'
     if view:
         p+='\nCurrent declaration (optional defaults abbreviated): '+item['signature']
-    return p
+    actions=(['inspect'] if not view else [])+(['reuse'] if delivered else [])+['write']
+    return p+'\nAvailable actions: '+', '.join(actions)+'. Your code must start with api( when writing.'
+
 
 def safe_answer(code):
     """Never execute responses. Keep only one call in a restricted expression grammar."""
@@ -48,7 +50,7 @@ def episode(engine,row,item):
     action,code='invalid',''
     for step in range(2):
         p=prompt(item,delivered,hint,view)
-        allowed=['write']+(['reuse'] if delivered else [])+([] if view else ['inspect'])
+        allowed=([] if view else ['inspect'])+(['reuse'] if delivered else [])+['write']
         action,code,cost=engine.ask(p,allowed,row['seed']+step*1101)
         calls.append(dict(cost,action=action,requestHash=sha((SYSTEM+'\n'+p).encode())))
         if action!='inspect':break

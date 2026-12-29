@@ -7,7 +7,11 @@ from urllib.request import build_opener, ProxyHandler, Request
 MODELS = ("qwen2.5-coder:7b", "qwen3:4b-instruct-2507-q8_0")
 LIMIT = 112
 CTX = 4096
-SYSTEM = """You are fixing Python integration code. Write one safe Python call using only the listed local variables and the provided callable api. The receiver is already bound. Each variable must be used exactly once. Do not include imports, literals, attributes, expressions, splats or Markdown. Return JSON with action and code. Choose inspect to see the current Python parameter list before writing if needed. Choose reuse to copy the prior call exactly if appropriate and available. Choose write and supply your own call in code otherwise. For inspect or reuse, code must be empty. Optimize for correctness first, then avoid unnecessary reads."""
+SYSTEM = """You maintain a Python adapter. The exact function is already bound to the local variable api. It is NOT a module. Produce one tool action as JSON. Accuracy comes first; avoid needless reads. If information is insufficient, inspect the CURRENT declaration before editing instead of guessing argument names. A prior example can be out of date. If you choose to apply it verbatim, select reuse. When writing, output only api(...) using each given variable exactly once. No constants, imports, dotted names, receiver, additional variables, quotes, unpacking, or surrounding code.
+Tool formats:
+{"action":"inspect","code":""} requests the current declaration if not shown.
+{"action":"reuse","code":""} applies an available previous example exactly.
+{"action":"write","code":"api(x, limit=y)"} writes your own call (example syntax for inputs x and y only)."""
 
 def request_local(port, route, body=None, timeout=120):
     url = f'http://127.0.0.1:{int(port)}/api/{route}'
