@@ -1,0 +1,54 @@
+[
+  {
+    "id": "kr-remember",
+    "base": "26565a454ab252a9ca4dcbcfc02353639ae4e4f3",
+    "allowedFiles": [
+      "src/workspace/memoryService.ts"
+    ],
+    "request": "Calls to WorkspaceMemoryService.remember with a supplied commandId can fail on a later retry, especially if the caller omitted claimId. Support a matching retry across close/reopen with an advanced clock. It must report the same claim and keep a single creation. Conflicting requests or changed evidence must not be reported as a successful retry or overwrite the original. Preserve the candidate policy and independent new writes.",
+    "sourceId": "symbol:src/workspace/memoryService.ts#WorkspaceMemoryService.resolveTrackedSources",
+    "groundedReference": "WorkspaceMemoryService.resolveTrackedSources maps each URI to an individual syncer.trackSource call before the proposal is assembled. Each observation can return null.",
+    "scope": "WorkspaceMemoryService.remember, commands and current references",
+    "trigger": "Create a fact with an idempotency key but no explicit claim ID, reopen the disk database and submit the same request.",
+    "sourceRevision": "d0f44e056bb1820eb2be623e4bd8ef6d55fe1e28"
+  },
+  {
+    "id": "kr-replace",
+    "base": "26565a454ab252a9ca4dcbcfc02353639ae4e4f3",
+    "allowedFiles": [
+      "src/workspace/memoryService.ts"
+    ],
+    "request": "A replacement was eligible when first stored, but a file supporting it changed before supersede was called. WorkspaceMemoryService.reconcile must not retire the original in favor of a stale or missing replacement, even with no intervening recall. Keep valid replacements working, reject self-replacement, and preserve the original when a replacement cannot be used.",
+    "sourceId": "symbol:src/workspace/memoryService.ts#WorkspaceMemoryService.explain",
+    "groundedReference": "WorkspaceMemoryService.explain reads a local snapshot. For an eligible claim its first suggested action is use_claim, described as having passed the live gate.",
+    "scope": "WorkspaceMemoryService.reconcile, supersede mode",
+    "trigger": "Record two facts backed by different files, edit only the replacement file and immediately request supersession.",
+    "sourceRevision": "d0f44e056bb1820eb2be623e4bd8ef6d55fe1e28"
+  },
+  {
+    "id": "kr-apply",
+    "base": "26565a454ab252a9ca4dcbcfc02353639ae4e4f3",
+    "allowedFiles": [
+      "src/workspace/memoryService.ts"
+    ],
+    "request": "Calling WorkspaceMemoryService.reconcile in apply mode directly after a file edit can miss the edit. Apply should observe the workspace before deciding which claims need review and persist that decision. Keep preview side-effect-free, avoid disturbing unrelated valid claims and never silently rebind the old evidence. An unchanged repeat must not introduce more review transitions.",
+    "sourceId": "symbol:src/workspace/memoryService.ts#WorkspaceMemoryService.sync",
+    "groundedReference": "WorkspaceMemoryService.sync delegates to the Git syncer, records the resulting summary with recordSync and returns that summary to the caller.",
+    "scope": "WorkspaceMemoryService.reconcile, preview and apply",
+    "trigger": "Edit a tracked file and call apply without invoking recall or sync first.",
+    "sourceRevision": "d0f44e056bb1820eb2be623e4bd8ef6d55fe1e28"
+  },
+  {
+    "id": "kr-root",
+    "base": "26565a454ab252a9ca4dcbcfc02353639ae4e4f3",
+    "allowedFiles": [
+      "src/workspace/memoryService.ts"
+    ],
+    "request": "Two separate working directories with identical files can accidentally share memories by opening the same disk database and scope. Prevent another root from using that already-owned scope, including reads without synchronization. Preserve reopening by the original root, separate scopes sharing one database, and isolated in-memory use. This is accidental reuse protection for WorkspaceMemoryService. No migration UI or general access-control solution is required.",
+    "sourceId": "symbol:src/storage/sqliteStore.ts#SqliteMemoryStore.getMeta",
+    "groundedReference": "SqliteMemoryStore.getMeta takes a scope ID and a key. It reads the per-scope workspace metadata and returns null if there is no stored string value.",
+    "scope": "WorkspaceMemoryService, persistent database ownership",
+    "trigger": "Create a claim in one working directory, close that client, then open the same scope and database from another directory with identical files.",
+    "sourceRevision": "d0f44e056bb1820eb2be623e4bd8ef6d55fe1e28"
+  }
+]
