@@ -35,7 +35,8 @@ class LocalModel:
         },'required':['action','code'],'additionalProperties':False}
         payload = {'model':self.model, 'stream':False, 'format':schema, 'keep_alive':'3m',
                    'messages':[{'role':'system','content':SYSTEM}, {'role':'user','content':prompt}],
-                   'options':{'temperature':0.2,'seed':seed,'num_ctx':CTX,'num_predict':LIMIT}}
+                   'options':{'temperature':0.2,'seed':seed,'num_ctx':CTX,'num_predict':LIMIT,
+                              'num_gpu':99,'num_thread':4}}
         t0 = time.perf_counter()
         response = request_local(self.port, 'chat', payload)
         wall_ms = (time.perf_counter() - t0) * 1000
@@ -53,8 +54,18 @@ class LocalModel:
             return 'invalid', '', counts
         return action, code.strip() if action=='write' else '', counts
 
+    def resident(self):
+        active=[m for m in request_local(self.port,'ps')['models'] if m['name']==self.model]
+        if len(active)!=1:raise RuntimeError('missing local model')
+        return {'model':self.model,'bytes':active[0].get('size'),'gpuBytes':active[0].get('size_vram')}
+
     def unload(self):
         request_local(self.port,'generate',{'model':self.model,'prompt':'','stream':False,'keep_alive':0})
+        for _ in range(60):
+            if not any(m['name']==self.model for m in request_local(self.port,'ps')['models']):
+                time.sleep(2)
+                break
+            time.sleep(.5)
 
 if __name__ == '__main__':
     import sys

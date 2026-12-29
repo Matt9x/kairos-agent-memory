@@ -89,7 +89,12 @@ def run(args):
                     engine=LocalModel(args.host,row['model'])
                     # Fixed non-task warm-up. Accounting excludes this one-time startup.
                     engine.ask('Write a call api(data) where data is a single positional value.',['write'],7)
-                    print('ready',engine.model,flush=True)
+                    memory=engine.resident()
+                    print('ready',memory,flush=True)
+                    with (args.run/'startup.jsonl').open('a') as status:
+                        print(json.dumps(dict(startIndex=row['index'],**memory)),file=status)
+                    if memory['gpuBytes']<3_900_000_000:
+                        raise RuntimeError('GPU residency too low to start this block')
                 try:
                     result=episode(engine,row,menu[row['id']])
                 except Exception as e:

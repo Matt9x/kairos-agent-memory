@@ -1,4 +1,4 @@
-// Line-framed local bridge. Only two experiment operations are allowed.
+// Line-framed local bridge. Limit calls to recording, synchronized retrieval, and read-only review.
 import { createInterface } from 'node:readline';
 import { startMcpClient } from '../../dist-test/examples/clients/mcp.js';
 const [repoRoot, dbPath, comparisonServer] = process.argv.slice(2);
@@ -8,7 +8,7 @@ send({ready:true});
 try {
   for await (const line of createInterface({input:process.stdin})) {
     const {name,payload} = JSON.parse(line);
-    if (!['memory_remember','memory_recall'].includes(name)) throw new Error('Unexpected operation');
+    if (!(name === 'memory_reconcile' && payload.mode === 'review') && !['memory_remember','memory_recall'].includes(name)) throw new Error('Unexpected operation');
     send(await client.call(name,payload));
   }
 } finally { await client.close(); }
