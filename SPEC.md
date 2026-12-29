@@ -503,7 +503,7 @@ All code/document source ids are repository-relative POSIX paths with strict val
 - L2: sha256 of only the target section body (ATX headings outside fenced code blocks; each section's body ends at the next ATX heading of any level, so sibling/child changes do not invalidate it).
 - L3: sha256 of the extracted symbol slice after stripping comments and normalizing insignificant whitespace. JS/TS uses a deterministic lexical scanner aware of strings, template literals (including nested `${}`), regex literals, line/block comments and balanced braces; Python uses indentation-based blocks with docstring/triple-string and `#` comment handling. Modifying comments, blank lines, or other symbols does not change the digest; modifying target logic or signature does.
 
-`SymbolExtractorPort` abstracts extraction so a future tree-sitter backend can replace the built-in extractor; `listSymbols(relpath, content)` exposes discoverable symbol paths.
+`SymbolExtractorPort` abstracts extraction so a future tree-sitter backend can replace the built-in extractor; `listSymbols(relpath, content)` exposes discoverable symbol paths. Empty/whitespace-only files and Markdown headings with empty bodies are not addressable sources: resolvers return `null`, discovery excludes them, and `applySourceSync` rejects empty source content before writing. `resolveRepoPath` verifies both lexical and real paths so symlinks cannot escape the repository root.
 
 ### 17.3 Git workspace sync invariants
 
@@ -536,7 +536,7 @@ All five tools return both a JSON text block and matching `structuredContent`:
 | --- | --- | --- |
 | `memory_remember` | `statement`, `sources[1+]`, optional `policy: 'grounded' \| 'strict'` (default server policy), `claimId`, `validFrom`, `validUntil` | Resolves current workspace sources, computes version/digest, upserts `sources`, proposes a claim. `grounded` confirms only if the live gate passes (fail-closed otherwise); `strict` stores `candidate`. Returns `claimId`, `status`, `sources`, `eligible`, `blockers`, `nextActions`. |
 | `memory_recall` | `query`, optional `limit` (1–50), `autoSync` (default `true`) | Runs incremental `GitWorkspaceSyncer.sync()` when enabled, then FTS5 + candidate-local live gate. Returns `{ hits, staleHints, syncSummary, nextActions }`. `staleHints` are non-leaking `{ claimId, status, blockers }`; `nextActions` instruct the Agent to re-read listed files/symbols and call `memory_reconcile mode="refresh"`. |
-| `memory_reconcile` | `mode: 'preview' \| 'apply' \| 'refresh'`, `claimId` (required for refresh), optional replacement `sources` | `preview` lists source-driven transitions and a non-leaking `pending` summary (candidate / needs_review / blocked confirmed) without writes; `apply` persists `reconcile` with idempotent receipt and `invalidatedAt`; `refresh` re-resolves the claim's sources, performs `edit` with fresh refs/digest, then `confirm` under the live gate, returning status/eligible/blockers. |
+| `memory_reconcile` | `mode: 'preview' \| 'apply' \| 'refresh' \| 'archive' \| 'delete' \| 'supersede'`, `claimId` (required except preview/apply), optional `sources`, `statement` (refresh), `replacementClaimId` (supersede), `receiptId` (delete) | `preview` lists source-driven transitions and a non-leaking `pending` summary (candidate / needs_review / blocked confirmed) without writes; `apply` persists `reconcile` with idempotent receipt and `invalidatedAt`; `refresh` re-resolves sources, performs `edit` with fresh refs/digest and optional replacement statement, then `confirm` under the live gate; `archive`/`delete` retire an obsolete claim so it stops participating in retrieval, `staleHints` and `doctor`; `supersede` retires it in favor of a live-eligible `replacementClaimId`. |
 | `memory_explain` | `claimId` | Returns non-leaking `status`, `eligible`, `blockers`, `nextActions` for one claim. Never returns statement, source content, version or digest values in diagnostics. |
 | `memory_status` | none | Returns scope counts (`confirmed`, `candidate`, `needs_review`, `drifted`, `superseded`, `archived`), latest sync timestamp and summary, and suggested next actions. |
 
@@ -548,9 +548,10 @@ All five tools return both a JSON text block and matching `structuredContent`:
 - `kairos remember <statement> --source <uri> [--source <uri>...] [--policy grounded|strict]` — records a memory through the same path as `memory_remember`.
 - `kairos sync [--all]` — incremental Git sync with drift summary.
 - `kairos recall <query> [--limit N] [--no-sync]` — terminal search with separate `Eligible Hits` and `Stale Hints` sections; stale hints never print statements, versions or digest values.
-- `kairos reconcile preview|apply|refresh [claimId]` — reconcile flow; `refresh` performs the read-source-then-refresh confirmation only on explicit invocation.
+- `kairos reconcile preview|apply|refresh|archive|delete|supersede <claimId>` — reconcile/retirement flow; `refresh` supports `--source` and `--statement` and performs read-source-then-refresh confirmation only on explicit invocation; `archive`/`delete` retire obsolete claims.
 - `kairos doctor [--strict] [--no-sync]` — lists every currently unavailable active claim (`drifted`, `pending`, `blocked`) with non-leaking blocker codes and sourceIds. Clean exits 0; issues exit 0 unless `--strict`, which exits non-zero for CI/git hooks.
 - `kairos inspect <claimId>` — full local inspection: status, statement, historical source refs, validity, persisted transitions and live eligibility with blockers.
+- `--trace-file` is an alias of `--trace`; `KAIROS_TRACE_FILE` takes precedence over `KAIROS_TRACE` for both CLI and MCP.
 - Global `--trace <file.jsonl>` appends each `TraceEvent` as one JSON object per line with an added `timestamp`; events cover sync, command application, search, stale hints, reconcile, doctor and CLI/MCP tool calls. Trace write failures never break memory operations.
 
 ### 18.4 Packaging
@@ -558,6 +559,6 @@ All five tools return both a JSON text block and matching `structuredContent`:
 `package.json` publishes `kairos-agent-memory@0.2.0` (`private` removed):
 
 - `bin`: `kairos -> ./dist/cli/index.js`, `kairos-mcp -> ./dist/mcp/server.js`; both source entrypoints begin with `#!/usr/bin/env node` and the build marks the emitted files executable.
-- `files`: `dist`, `README.md`, `SPEC.md`, `LICENSE` (tests, fixtures, examples, trace files and workspace databases are never packed).
+- `files`: `dist`, `README.md`, `SPEC.md`, `LICENSE` (tests, fixtures, examples, trace files and workspace databases are never packed); `prepublishOnly` runs the build + test suite; `.github/workflows/ci.yml` runs typecheck/build/tests/pack on Node 22 and 24.
 - `exports`: `.` (library), `./mcp` (server), `./cli` (CLI), `./package.json`; `types` points at `dist/index.d.ts`; `engines.node >= 22.13.0`.
 - Runtime dependency: `@modelcontextprotocol/sdk` only (used by the MCP layer). Dev dependencies remain `typescript` and `@types/node`.

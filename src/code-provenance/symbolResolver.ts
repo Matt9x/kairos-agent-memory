@@ -418,13 +418,16 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
 
       // Scan forward to the member kind marker at this level (skipping generic params).
       let j = m;
-      let sawGeneric = false;
+      let genericDepth = 0;
       while (j < close) {
         const v = tokens[j]!.value;
-        if (v === '<') { sawGeneric = true; j++; continue; }
-        if (sawGeneric && v === '>') { sawGeneric = false; j++; continue; }
-        if (!sawGeneric && (v === '(' || v === '=' || v === ';' || v === '{' || v === '}')) break;
-        if (!sawGeneric && v === '(') break;
+        if (v === '<') { genericDepth += 1; j++; continue; }
+        if (genericDepth > 0) {
+          if (v === '>') genericDepth -= 1;
+          j++;
+          continue;
+        }
+        if (v === '(' || v === '=' || v === ';' || v === '{' || v === '}') break;
         j++;
       }
       if (j >= close) break;
@@ -646,6 +649,7 @@ function analyzePythonLines(content: string): PyLineInfo[] {
   const result: PyLineInfo[] = [];
   let triple: '"""' | "'''" | null = null;
   let parenDepth = 0;
+  let continuedLine = false;
 
   for (let idx = 0; idx < lines.length; idx++) {
     const raw = lines[idx]!;
@@ -657,6 +661,7 @@ function analyzePythonLines(content: string): PyLineInfo[] {
       else break;
     }
     const depthBefore = parenDepth;
+    const continuedBefore = continuedLine;
     let codeText = '';
     let hasCode = false;
     let i = 0;
@@ -709,12 +714,20 @@ function analyzePythonLines(content: string): PyLineInfo[] {
     triple = localTriple;
     const codeTrimmed = codeText.trim();
     const isCode = hasCode && codeTrimmed.length > 0;
+    // An explicit backslash continues the current logical line even when the
+    // bracket depth is zero. Parenthesized continuations are covered by
+    // `depthBefore > 0` on the following lines.
+    const endsWithBackslash = isCode && /\\\s*$/.test(codeTrimmed);
+    continuedLine = endsWithBackslash;
     result.push({
       raw,
       line: idx + 1,
       indent,
       isCode,
-      startsStatement: isCode && depthBefore === 0 && parenDepth === 0,
+      // A statement starts where a line begins at depth zero; it does NOT need
+      // to end at depth zero (multi-line def/class signatures and assignments
+      // continue over following lines).
+      startsStatement: isCode && depthBefore === 0 && !continuedBefore,
       codeText,
     });
   }
@@ -845,7 +858,6 @@ export function normalizePythonCode(raw: string): string {
   let triple: '"""' | "'''" | null = null;
 
   for (const line of lines) {
-    let expanded = '';
     let i = 0;
     let out = '';
     let prevSpace = false;
@@ -904,7 +916,6 @@ export function normalizePythonCode(raw: string): string {
       prevSpace = false;
       i++;
     }
-    void expanded;
     const trimmedEnd = out.replace(/[ \t]+$/, '');
     if (!trimmedEnd.trim()) continue; // blank / comment-only lines are insignificant
     const indentPart = /^ */.exec(trimmedEnd)![0];
@@ -975,6 +986,7 @@ export function resolveSymbolSource(
     if (!descriptor) return null;
     const rawSlice = content.slice(descriptor.startIndex, descriptor.endIndex);
     const normalized = extractor.normalizeSymbol(rawSlice, parsed.relpath);
+    if (!normalized.trim()) return null;
     return {
       sourceId: parsed.raw,
       level: 'symbol',

@@ -12,7 +12,7 @@ import {
   type CallToolResult,
   type Tool,
 } from '@modelcontextprotocol/sdk/types.js';
-import type { ConfirmationPolicy, TraceEvent } from '../core/types.js';
+import type { ConfirmationPolicy } from '../core/types.js';
 import {
   WorkspaceMemoryService,
   KairosWorkspaceError,
@@ -156,29 +156,43 @@ const TOOLS: Tool[] = [
     name: 'memory_reconcile',
     title: 'Preview, apply or refresh stale memory',
     description:
-      'Handle source-driven memory drift and pending candidates. '
-      + 'mode="preview": list claims that source drift would move to needs_review (no writes). '
+      'Handle source-driven memory drift, pending candidates, statement updates and retirement. '
+      + 'mode="preview": list claims that source drift would move to needs_review plus non-leaking pending/stale claims (no writes). '
       + 'mode="apply": persist those moves to needs_review with invalidatedAt. '
-      + 'mode="refresh": for the given claimId, re-resolve its current source(s), refresh the stored historical refs/digest via edit, and confirm it via the live gate. '
+      + 'mode="refresh": for the given claimId, re-resolve its current source(s), refresh the stored historical refs/digest via edit (and optional replacement statement), and confirm via the live gate. '
       + 'Use refresh ONLY after re-reading the current file/symbol and confirming the statement is still true. '
-      + 'If a source disappeared, restore it or remember a new memory instead. Returns structured JSON with blockers and nextActions.',
+      + 'mode="archive" / mode="delete": retire a claim that is obsolete or whose source disappeared, so it stops appearing in staleHints/doctor. '
+      + 'mode="supersede": retire claimId in favor of a live-eligible replacementClaimId. Returns structured JSON with blockers and nextActions.',
     inputSchema: {
       type: 'object',
       additionalProperties: false,
       properties: {
         mode: {
           type: 'string',
-          enum: ['preview', 'apply', 'refresh'],
-          description: 'preview (read-only), apply (mark drifted claims needs_review), or refresh (re-read current sources + edit + confirm one claim).',
+          enum: ['preview', 'apply', 'refresh', 'archive', 'delete', 'supersede'],
+          description: 'preview (read-only), apply (mark drifted claims needs_review), refresh (re-read sources + edit + confirm), archive/delete (retire obsolete claim), or supersede (replace with replacementClaimId).',
         },
         claimId: {
           type: 'string',
-          description: 'Required for mode="refresh"; ignored by preview/apply.',
+          description: 'Required for refresh/archive/delete/supersede; ignored by preview/apply.',
         },
         sources: {
           type: 'array',
           items: { type: 'string', minLength: 1 },
           description: 'Optional replacement source URIs for mode="refresh"; defaults to the claim\'s persisted historical source ids.',
+        },
+        statement: {
+          type: 'string',
+          minLength: 1,
+          description: 'Optional replacement statement for mode="refresh" when the fact text itself changed; edit+confirm still gates on live source eligibility.',
+        },
+        replacementClaimId: {
+          type: 'string',
+          description: 'Required for mode="supersede": the id of a live-eligible replacement claim.',
+        },
+        receiptId: {
+          type: 'string',
+          description: 'Optional deterministic deletion receipt id for mode="delete".',
         },
       },
       required: ['mode'],
@@ -368,15 +382,19 @@ export async function callKairosTool(
         autoSync: args.autoSync as boolean | undefined,
       })) };
     } else if (name === 'memory_reconcile') {
-      rejectUnknownKeys(args, ['mode', 'claimId', 'sources']);
+      rejectUnknownKeys(args, ['mode', 'claimId', 'sources', 'statement', 'replacementClaimId', 'receiptId']);
       const mode = args.mode;
-      if (mode !== 'preview' && mode !== 'apply' && mode !== 'refresh') {
-        throw new KairosWorkspaceError('INVALID_ARGUMENT', 'mode must be "preview", "apply" or "refresh"');
+      if (mode !== 'preview' && mode !== 'apply' && mode !== 'refresh'
+        && mode !== 'archive' && mode !== 'delete' && mode !== 'supersede') {
+        throw new KairosWorkspaceError('INVALID_ARGUMENT', 'mode must be "preview", "apply", "refresh", "archive", "delete" or "supersede"');
       }
       payload = { ...(await service.reconcile({
         mode,
         claimId: optionalString(args, 'claimId'),
         sources: optionalStringArray(args, 'sources'),
+        statement: optionalString(args, 'statement'),
+        replacementClaimId: optionalString(args, 'replacementClaimId'),
+        receiptId: optionalString(args, 'receiptId'),
       })) };
     } else if (name === 'memory_explain') {
       rejectUnknownKeys(args, ['claimId']);

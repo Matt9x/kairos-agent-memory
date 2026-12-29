@@ -61,9 +61,12 @@ export function parseMarkdownSections(content: string): MarkdownSection[] {
     bodyLines: string[];
   } | null = null;
 
-  const finishCurrent = (endExclusive: number): void => {
+  const finishCurrent = (): void => {
     if (!current) return;
     const body = current.bodyLines.join('\n').replace(/^\n+/, '').replace(/\n+$/, '');
+    // Keep empty parent headings in the parsed tree (they still disambiguate
+    // descendants), but listSectionSourceIds/resolveMarkdownSection exclude
+    // them: an empty body cannot become a stored source.
     sections.push({
       headingPath: current.headingPath,
       slug: current.slug,
@@ -73,7 +76,6 @@ export function parseMarkdownSections(content: string): MarkdownSection[] {
       startLine: current.startLine,
       endLine: current.startLine + current.bodyLines.length,
     });
-    void endExclusive;
     current = null;
   };
 
@@ -118,7 +120,7 @@ export function parseMarkdownSections(content: string): MarkdownSection[] {
       const headingPath = [...parentPath, slug];
       stack.push({ level, headingPath });
 
-      finishCurrent(i);
+      finishCurrent();
       current = {
         headingPath,
         slug,
@@ -132,7 +134,7 @@ export function parseMarkdownSections(content: string): MarkdownSection[] {
 
     current?.bodyLines.push(line);
   }
-  finishCurrent(lines.length);
+  finishCurrent();
   return sections;
 }
 
@@ -142,8 +144,9 @@ export function listMarkdownSections(relpath: string, content: string): Markdown
 }
 
 export function listSectionSourceIds(relpath: string, content: string): string[] {
-  return parseMarkdownSections(content).map((section) =>
-    buildSectionSourceId(relpath, section.headingPath));
+  return parseMarkdownSections(content)
+    .filter((section) => section.content.trim().length > 0)
+    .map((section) => buildSectionSourceId(relpath, section.headingPath));
 }
 
 export function resolveMarkdownSection(parsed: ParsedSourceId, context: ResolveContext): ResolvedSource | null {
@@ -154,7 +157,7 @@ export function resolveMarkdownSection(parsed: ParsedSourceId, context: ResolveC
     const content = normalizeLineEndings(readFileSync(fullPath, 'utf8'));
     const target = parsed.fragment;
     const section = parseMarkdownSections(content).find((item) => item.headingPath.join('/') === target);
-    if (!section) return null;
+    if (!section || !section.content.trim()) return null;
     return {
       sourceId: parsed.raw,
       level: 'section',

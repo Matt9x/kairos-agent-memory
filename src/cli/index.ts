@@ -1,14 +1,13 @@
 #!/usr/bin/env node
+import { realpathSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   WorkspaceMemoryService,
   KairosWorkspaceError,
   type AgentNextAction,
   type DoctorReport,
   type InspectResult,
-  type ReconcileResult,
-  type RecallResult,
-  type RememberResult,
-  type StatusResult,
 } from '../workspace/memoryService.js';
 import type { SyncSummary } from '../code-provenance/types.js';
 import type { ConfirmationPolicy } from '../core/types.js';
@@ -27,7 +26,8 @@ interface ParsedArgs {
 
 const MULTI_VALUE_FLAGS = new Set(['source']);
 const VALUE_FLAGS = new Set([
-  'repo', 'db', 'scope', 'policy', 'trace', 'granularity', 'limit', 'claim-id', ...MULTI_VALUE_FLAGS,
+  'repo', 'db', 'scope', 'policy', 'trace', 'trace-file', 'granularity', 'limit', 'claim-id',
+  'statement', 'replacement-claim-id', 'receipt-id', ...MULTI_VALUE_FLAGS,
 ]);
 const BOOLEAN_FLAGS = new Set([
   'json', 'strict', 'all', 'no-sync', 'help', 'version',
@@ -44,7 +44,8 @@ Commands:
   remember <statement> Remember a fact bound to exact --source <uri> (repeatable)
   sync                 Run incremental Git sync and show drift summary
   recall <query>       Search eligible memory; show Eligible Hits and Stale Hints separately
-  reconcile <mode>     preview | apply | refresh <claimId> (re-read current source, edit + confirm)
+  reconcile <mode>     preview | apply | refresh | archive | delete | supersede <claimId> [replacementClaimId]
+                       refresh re-reads current sources, edits + confirms; archive/delete/supersede retire
   inspect <claimId>    Show full state, historical refs, transitions and live eligibility
   doctor               Report unavailable/drifted/pending claims (--strict for CI exit code)
 
@@ -54,7 +55,8 @@ Global options:
   --scope <id>           Memory scope id (default: workspace; env KAIROS_SCOPE)
   --policy <mode>        remembered claims default: grounded | strict (default: grounded)
   --granularity <level>  Git discovery granularity: file | section | symbol (default: file)
-  --trace <file.jsonl>   Append structured TraceEvent JSONL records (env KAIROS_TRACE)
+  --trace <file.jsonl>   Append structured TraceEvent JSONL records (alias: --trace-file;
+                         env KAIROS_TRACE / KAIROS_TRACE_FILE)
   --json                 Emit machine-readable JSON
   -h, --help             Show help
   -v, --version          Print version
@@ -68,8 +70,10 @@ Command options:
   remember --source <uri>     Provenance URI (file:/section:/symbol:), repeat for multiple sources
            --policy <mode>    grounded (default) | strict for this claim
            --claim-id <id>    Optional caller-supplied claim id
-  reconcile preview | apply | refresh <claimId>
+  reconcile preview | apply | refresh | archive | delete | supersede <claimId> [replacementClaimId]
+           --statement <text> Optional replacement statement for refresh
            --source <uri>     Optional replacement source(s) for refresh
+           --receipt-id <id>  Optional deterministic deletion receipt id for delete
 `;
 
 function parseArgv(argv: readonly string[]): ParsedArgs {
@@ -156,7 +160,10 @@ function createService(args: ParsedArgs): WorkspaceMemoryService {
   const dbPath = args.values.get('db') ?? envValue('KAIROS_DB');
   const scopeId = args.values.get('scope') ?? envValue('KAIROS_SCOPE') ?? 'workspace';
   const policy = parsePolicy(args.values.get('policy') ?? envValue('KAIROS_POLICY'));
-  const traceFile = args.values.get('trace') ?? envValue('KAIROS_TRACE');
+  const traceFile = args.values.get('trace-file')
+    ?? args.values.get('trace')
+    ?? envValue('KAIROS_TRACE_FILE')
+    ?? envValue('KAIROS_TRACE');
   const provenanceGranularity = parseGranularity(
     args.values.get('granularity') ?? envValue('KAIROS_GRANULARITY'),
   );
@@ -347,14 +354,29 @@ async function commandRemember(args: ParsedArgs): Promise<number> {
   }
 }
 
+const RECONCILE_MODES = ['preview', 'apply', 'refresh', 'archive', 'delete', 'supersede'] as const;
+type CliReconcileMode = typeof RECONCILE_MODES[number];
+
 async function commandReconcile(args: ParsedArgs): Promise<number> {
-  const mode = args.positionals[0];
-  if (mode !== 'preview' && mode !== 'apply' && mode !== 'refresh') {
-    throw new KairosWorkspaceError('INVALID_ARGUMENT', 'reconcile requires a mode: preview | apply | refresh <claimId>');
+  const mode = args.positionals[0] as CliReconcileMode | undefined;
+  if (!mode || !(RECONCILE_MODES as readonly string[]).includes(mode)) {
+    throw new KairosWorkspaceError(
+      'INVALID_ARGUMENT',
+      'reconcile requires a mode: preview | apply | refresh | archive | delete | supersede',
+    );
   }
   const claimId = args.positionals[1];
-  if (mode === 'refresh' && !claimId) {
-    throw new KairosWorkspaceError('INVALID_ARGUMENT', 'reconcile refresh requires a claimId');
+  if (mode !== 'preview' && mode !== 'apply' && !claimId) {
+    throw new KairosWorkspaceError('INVALID_ARGUMENT', `reconcile ${mode} requires a claimId`);
+  }
+  const replacementClaimId = mode === 'supersede'
+    ? (args.positionals[2] ?? args.values.get('replacement-claim-id'))
+    : undefined;
+  if (mode === 'supersede' && !replacementClaimId) {
+    throw new KairosWorkspaceError(
+      'INVALID_ARGUMENT',
+      'reconcile supersede requires <claimId> <replacementClaimId> (or --replacement-claim-id)',
+    );
   }
   const service = createService(args);
   try {
@@ -363,6 +385,9 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
       mode,
       claimId,
       sources: mode === 'refresh' ? args.lists.get('source') : undefined,
+      statement: mode === 'refresh' ? args.values.get('statement') : undefined,
+      replacementClaimId,
+      receiptId: mode === 'delete' ? args.values.get('receipt-id') : undefined,
     });
     if (args.booleans.has('json')) {
       printJson(result);
@@ -370,7 +395,13 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
     }
     if (mode === 'refresh') {
       out(`Reconciled ${result.claimId}: status=${result.status} eligible=${result.eligible} refreshed=${result.refreshed} confirmed=${result.confirmed}`);
+      if (result.statement) out(`  statement: ${result.statement}`);
       if (result.blockers?.length) out(`  blockers: ${formatBlockers(result.blockers)}`);
+      for (const action of result.nextActions) out(`  next: ${action.message}`);
+      return 0;
+    }
+    if (result.retired) {
+      out(`Retired ${result.claimId}: status=${result.status}${result.replacementClaimId ? ` replacement=${result.replacementClaimId}` : ''}`);
       for (const action of result.nextActions) out(`  next: ${action.message}`);
       return 0;
     }
@@ -393,7 +424,7 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
   }
 }
 
-function printDoctorText(report: DoctorReport, service: WorkspaceMemoryService, strict: boolean): void {
+function printDoctorText(report: DoctorReport, strict: boolean): void {
   out(`Kairos doctor — scope "${report.scopeId}" — checked ${report.checkedAt}`);
   if (report.syncSummary) {
     const sync = report.syncSummary;
@@ -418,7 +449,7 @@ async function commandDoctor(args: ParsedArgs): Promise<number> {
     if (args.booleans.has('json')) {
       printJson(report);
     } else {
-      printDoctorText(report, service, strict);
+      printDoctorText(report, strict);
     }
     return !report.ok && strict ? 1 : 0;
   } finally {
@@ -501,12 +532,34 @@ async function main(argv: readonly string[]): Promise<number> {
   }
 }
 
-main(process.argv.slice(2))
-  .then((code) => {
-    process.exitCode = code;
-  })
-  .catch((error: unknown) => {
+/** Programmatic CLI entrypoint (also used by the `kairos` bin). Never mutates process state except via its return value and explicit I/O. */
+export async function runCli(argv: readonly string[] = process.argv.slice(2)): Promise<number> {
+  try {
+    return await main(argv);
+  } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);
     err(`kairos: ${message}`);
-    process.exitCode = 1;
+    return 1;
+  }
+}
+
+function isMainModule(): boolean {
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    const current = fileURLToPath(import.meta.url);
+    return realpathSync(entry) === realpathSync(current) || resolve(entry) === resolve(current);
+  } catch {
+    try {
+      return resolve(entry) === resolve(fileURLToPath(import.meta.url));
+    } catch {
+      return false;
+    }
+  }
+}
+
+if (isMainModule()) {
+  runCli(process.argv.slice(2)).then((code) => {
+    process.exitCode = code;
   });
+}

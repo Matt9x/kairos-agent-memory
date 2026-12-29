@@ -358,10 +358,12 @@ test('MCP stdio server: full lifecycle, stdio purity, drift gate, stale hints an
     assert.equal(afterApply.payload.status, 'needs_review');
     assert.ok((afterApply.payload.blockers ?? []).some((blocker) => blocker.code === 'claim-not-confirmed'));
 
-    const refreshed = await call('memory_reconcile', { mode: 'refresh', claimId });
+    const updatedStatement = 'verifyToken validates the valid- prefix and requires at least 12 characters.';
+    const refreshed = await call('memory_reconcile', { mode: 'refresh', claimId, statement: updatedStatement });
     assert.equal(refreshed.isError, false, JSON.stringify(refreshed.payload));
     assert.equal(refreshed.payload.status, 'confirmed');
     assert.equal(refreshed.payload.eligible, true);
+    assert.equal(refreshed.payload.statement, updatedStatement, 'refresh can replace the statement when edit+confirm passes');
     assert.ok((refreshed.payload.sources as Array<Record<string, unknown>>).every((ref) =>
       typeof ref.sourceVersion === 'string' && typeof ref.sourceDigest === 'string'));
 
@@ -402,6 +404,34 @@ test('MCP stdio server: full lifecycle, stdio purity, drift gate, stale hints an
     const strictRecall = await call('memory_recall', { query: 'Strict-policy', autoSync: false });
     assert.deepEqual(strictRecall.payload.hits, []);
     assert.deepEqual(strictRecall.payload.staleHints, []);
+
+    // A pending strict candidate can be retired explicitly (delete hides it everywhere).
+    const deletedStrict = await call('memory_reconcile', {
+      mode: 'delete',
+      claimId: strictRemembered.payload.claimId,
+      receiptId: 'receipt-strict-1',
+    });
+    assert.equal(deletedStrict.isError, false, JSON.stringify(deletedStrict.payload));
+    assert.equal(deletedStrict.payload.retired, true);
+    assert.equal(deletedStrict.payload.status, 'trashed');
+    const afterDelete = await call('memory_status');
+    assert.equal(afterDelete.payload.counts?.candidate, 0);
+    assert.equal(afterDelete.payload.counts?.total, 1);
+    const deletedRecall = await call('memory_recall', { query: 'Strict-policy', autoSync: false });
+    assert.deepEqual(deletedRecall.payload.hits, []);
+    assert.deepEqual(deletedRecall.payload.staleHints, []);
+
+    // Retiring an obsolete confirmed claim removes it from recall/staleHints/status without rewriting history.
+    const archived = await call('memory_reconcile', { mode: 'archive', claimId });
+    assert.equal(archived.isError, false, JSON.stringify(archived.payload));
+    assert.equal(archived.payload.retired, true);
+    assert.equal(archived.payload.status, 'archived');
+    const archivedRecall = await call('memory_recall', { query: 'verifyToken', autoSync: false });
+    assert.deepEqual(archivedRecall.payload.hits, []);
+    assert.deepEqual(archivedRecall.payload.staleHints, []);
+    const afterArchive = await call('memory_status');
+    assert.equal(afterArchive.payload.counts?.archived, 1);
+    assert.equal(afterArchive.payload.counts?.confirmed, 0);
 
     // 11. Invalid source/arguments return structured tool errors, not stdout pollution.
     const badSource = await call('memory_remember', {

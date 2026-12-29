@@ -118,7 +118,7 @@ All tools return structured JSON (`structuredContent` + a text JSON block), sepa
 | --- | --- | --- |
 | `memory_remember` | `statement`, `sources` (1+ `file:` / `section:` / `symbol:` URIs), optional `policy: "grounded" \| "strict"` (default server policy), `claimId`, `validFrom`, `validUntil` | Resolves current source content, version and digest; upserts `sources`; proposes a claim. `grounded` confirms only if the live gate passes (otherwise fail-closed); `strict` always stores `candidate`. Returns `claimId`, `status`, `sources`, `eligible`, `blockers`, `nextActions`. |
 | `memory_recall` | `query`, optional `limit` (1–50), `autoSync` (default `true`) | Optionally runs incremental Git sync first, then FTS5 BM25 retrieval through the **live** gate. Returns `{ hits, staleHints, syncSummary, nextActions }`. Only `hits` are usable memory. `staleHints` are strictly `{ claimId, status, blockers }`; `nextActions` tell the Agent which file/symbol to re-read and to call `memory_reconcile`. |
-| `memory_reconcile` | `mode: "preview" \| "apply" \| "refresh"`, `claimId` (required for `refresh`), optional replacement `sources` | `preview`: list source-driven transitions plus a non-leaking `pending`/stale claim summary (read-only). `apply`: persist `reconcile` (`needs_review` + `invalidatedAt`). `refresh`: re-resolve the claim's sources, `edit` with fresh refs/digest, then `confirm` under the live gate. Returns changes or `{ status, eligible, blockers, refreshed, confirmed }`. |
+| `memory_reconcile` | `mode: "preview" \| "apply" \| "refresh" \| "archive" \| "delete" \| "supersede"`, `claimId`, optional `sources`, `statement` (refresh), `replacementClaimId` (supersede), `receiptId` (delete) | `preview`: list source-driven transitions plus a non-leaking `pending`/stale summary (read-only). `apply`: persist `reconcile` (`needs_review` + `invalidatedAt`). `refresh`: re-resolve sources, `edit` with fresh refs/digest and optional replacement `statement`, then `confirm` under the live gate. `archive` / `delete`: retire an obsolete claim so it stops appearing in `staleHints`/`doctor`; `supersede`: retire it in favor of a live-eligible `replacementClaimId`. |
 | `memory_explain` | `claimId` | Non-leaking eligibility diagnosis: `{ claimId, status, eligible, blockers, nextActions }`. No statement, source text, version or digest values. |
 | `memory_status` | none | Scope health overview: `confirmed`, `candidate`, `needs_review`, `drifted`, `superseded`, `archived` counts, latest sync timestamp/head and suggested actions. |
 
@@ -134,10 +134,10 @@ Typical Agent loop: `memory_recall` → use only `hits` → if `staleHints` appe
 | `kairos remember "<statement>" --source <uri> [--source <uri>...] [--policy grounded\|strict] [--claim-id <id>]` | Record a fact bound to exact source URIs. `grounded` (default) confirms via live gate; `strict` stores a candidate. |
 | `kairos sync [--all]` | Incremental Git sync (`--all` scans all tracked files at the configured granularity); prints drift summary. |
 | `kairos recall <query> [--limit N] [--no-sync] [--json]` | Terminal search with separate **Eligible Hits** and **Stale Hints** sections. Auto-syncs by default. |
-| `kairos reconcile preview\|apply\|refresh <claimId> [--source <uri>...] [--json]` | Preview drift, mark drifted claims `needs_review`, or refresh + reconfirm one claim after re-reading its source. |
+| `kairos reconcile preview\|apply\|refresh\|archive\|delete\|supersede <claimId> [args] [--json]` | Preview drift, mark drifted claims `needs_review`, refresh + reconfirm one claim after re-reading its source (`--source`, `--statement`), archive/delete obsolete claims (`--receipt-id`), or supersede with a replacement claim id. |
 | `kairos inspect <claimId> [--json]` | Full local view: status, statement, immutable historical refs, validity, persisted transition history, live eligibility and blockers. |
 | `kairos doctor [--strict] [--no-sync] [--json]` | List every unavailable active claim (`drifted` / `pending` / `blocked`) with blocker codes and sourceIds, never payloads. Clean exits 0; issues exit 0 unless `--strict` (non-zero for CI / git hooks). |
-| `kairos --trace <events.jsonl> <command> ...` | Global option: append every structured `TraceEvent` as one JSON object per line for latency/blocking research. Also `KAIROS_TRACE` for CLI and `--trace-file`/`KAIROS_TRACE_FILE` for MCP. |
+| `kairos --trace <events.jsonl> <command> ...` | Global option (alias `--trace-file`; env `KAIROS_TRACE` / `KAIROS_TRACE_FILE`): append every structured `TraceEvent` as one JSON object per line for latency/blocking research. |
 | `--repo`, `--db`, `--scope`, `--policy`, `--granularity`, `--json` | Global overrides; `--granularity file\|section\|symbol` controls automatic discovery during sync (default `file`). |
 
 ---
@@ -160,7 +160,9 @@ Kairos is built around three specific choices:
 | L2 Markdown section | `section:<relpath>#<heading-path>` (e.g. `section:docs/auth.md#auth/token-refresh`) | Only the target section body (ATX heading tree; `#` inside fenced code blocks is ignored; duplicate sibling headings get deterministic `-1`/`-2` suffixes). | Other sections, heading text changes elsewhere. |
 | L3 Code symbol | `symbol:<relpath>#<SymbolPath>` (e.g. `symbol:src/auth.ts#AuthService.verifyToken`, `symbol:app/auth.py#verify_token`) | Extracted symbol body after stripping line/block comments and normalizing insignificant whitespace, then SHA-256. Supports TS/JS/MJS (functions, exported const/arrow functions, classes/methods, interfaces, type aliases, enums) and Python (`def`/`async def`/`class`, methods, decorators, indentation blocks, docstrings). | Comments, blank lines, unrelated symbols, formatting-only changes. |
 
-String literals, template literals with nested `${}`, regex literals and comments containing braces do not confuse the JS/TS scanner. `SymbolExtractorPort` abstracts the built-in extractor for a future tree-sitter backend; `listSymbols()` exposes discoverable symbol paths.
+String literals, template literals with nested `${}`, regex literals and comments containing braces do not confuse the JS/TS scanner. Multi-line Python `def`/`class` signatures are extracted, while following multi-line top-level statements are not swallowed into the previous symbol. `SymbolExtractorPort` abstracts the built-in extractor for a future tree-sitter backend; `listSymbols()` exposes discoverable symbol paths.
+
+Empty files (for example `__init__.py` / `.gitkeep`) and Markdown headings with empty bodies (a parent heading immediately followed by a child heading) are never written as canonical `sources`: they have no content to ground a memory. `applySourceSync` rejects empty source content before writing, and every resolver / path check also defends against symlink escapes outside the repository root.
 
 ### Positioning relative to other memory projects
 
@@ -197,7 +199,7 @@ See [`SPEC.md`](SPEC.md) for the complete protocol, command semantics, table sch
 - **M1 core:** pure TS kernel, lifecycle/provenance validation, dual-channel `{ hits, staleHints }`, generic `StoragePort` adapter, receipts, `onTrace` hooks, `ProtocolFlags`.
 - **M2 storage & retrieval:** `SqliteMemoryStore` (versioned `schema_migrations`, canonical `scopes`/`sources`/`claims`/`commands`/`receipts` + derived `claims_fts`), bigram/unigram literal tokenizer for code identifiers and short Chinese words, BM25 ranking, candidate-local `evaluateCandidateClaims` (equivalent to the full kernel gate), `RetrieverPort` / `SqliteFtsRetriever` / `HybridRetriever` (RRF).
 - **M3 code provenance:** `src/code-provenance/` resolvers, `GitWorkspaceSyncer` (HEAD/status/diff incremental sync, `git:<sha>` and `dirty:<sha>:<mtime>` versions, file/symbol invalidation, `git mv` handling), `createWorkspaceMemory`.
-- **M4 agent surface:** `src/mcp/server.ts` (`kairos-mcp`), `src/cli/index.ts` (`kairos`), shared `WorkspaceMemoryService`, JSONL trace sink (`createJsonlTraceSink`), publish-ready package (`bin`, `exports`, `files`, `engines`).
+- **M4 agent surface:** `src/mcp/server.ts` (`kairos-mcp`), `src/cli/index.ts` (`kairos`), shared `WorkspaceMemoryService`, JSONL trace sink (`createJsonlTraceSink`), publish-ready package (`bin`, `exports`, `files`, `engines`, `prepublishOnly`) and Node 22/24 CI workflow.
 
 ### SQLite schema (current)
 
@@ -226,18 +228,22 @@ npm pack --dry-run
 npm run demo -- --explain
 ```
 
-`npm test` builds the package, compiles the TS tests and runs **126 tests**:
+GitHub Actions (`.github/workflows/ci.yml`) runs the same typecheck/build/test/pack checks on Node 22 and 24.
+
+`npm test` builds the package, compiles the TS tests and runs **134 tests**:
 
 - `tests/memory-eligibility-matrix.test.ts` — 20,480 labelled eligibility combinations plus `staleHints` non-disclosure and `grounded` fail-closed policy.
 - `tests/memory-retrieval.test.ts`, `tests/memory-persistence-adapter.test.ts`, `tests/metrics.test.ts`, `tests/offline-demo.test.ts` — kernel, receipts, drift metrics, offline checkpoint.
 - `tests/sqlite-store.test.ts` — real disk write → close → reopen, historical refs/receipts/FTS5/reconcile survival, tokenizer and BM25 relevance.
 - `tests/local-vs-full-equivalence.test.ts` — complex multi-scope dataset with drift, expiry, deletion receipts, malformed refs and a poisoned/stale FTS5 table; local store gate matches full-snapshot kernel `searchMemory` with zero dirty reads.
-- `tests/hybrid-retriever.test.ts` — RRF ordering and 100% blocking of expired/cross-scope/drifted/hidden/candidate candidates from a deliberately polluted external retriever, plus `ProtocolFlags` retrieval/gate modes.
+- `tests/hybrid-retriever.test.ts` — RRF ordering and 100% blocking of expired/cross-scope/drifted/hidden/candidate candidates from a deliberately polluted external retriever, plus `ProtocolFlags` retrieval/gate modes and adaptive backfill against candidate starvation.
 - `tests/sqlite-scale.test.ts` — 50,000 claims / 500 sources on real disk; FTS5 + local gate p95 **< 30 ms** (local runs: ~8–15 ms p95 under full-suite load, ~1 ms median).
 - `tests/code-provenance-resolvers.test.ts` — URI traversal defense, Markdown fence/duplicate-heading/section hashing, TS/JS/Python symbol extraction and digest stability.
 - `tests/git-workspace-sync.test.ts` — real multi-commit Git repository across 6 scenarios: symbol anchor hit → unrelated function change still hits → comment-only change still hits → target logic change fails closed with `source-digest-mismatch` in `staleHints` → refreshed edit+confirm hits again → symbol removal invalidates (`source-invalidated`), plus `git mv`, deletion and section discovery.
 - `tests/mcp-server.test.ts` — spawns real `dist/mcp/server.js`, speaks raw JSON-RPC over stdio through the full lifecycle (initialize → tools/list → remember → recall → unrelated/comment change still hits → logic change auto-blocked with non-leaking `staleHints` → preview/apply/refresh → explain/status), asserts **every stdout line is a valid JSON-RPC frame** and validates the `--trace-file` JSONL.
-- `tests/cli.test.ts` — real subprocess coverage for `init`, `remember`, `sync`, `recall`, `reconcile`, `inspect`, `doctor`/`doctor --strict` exit codes and `--trace` JSONL format.
+- `tests/cli.test.ts` — real subprocess coverage for `init`, `remember`, `sync`, `recall`, `reconcile` (refresh/archive/delete), `inspect`, `doctor`/`doctor --strict` exit codes, `--trace` JSONL format and import-safe `runCli`.
+- `tests/sqlite-store.test.ts` also covers FTS5 candidate backfill behind blocked rows, multi-target deletion receipts in candidate-local loading, and incremental source-sync reindexing.
+- `tests/workspace-service-review.test.ts` covers empty-file / empty-Markdown-parent sync safety, supersede/archive/delete retirement, replacement statements from `refresh`, caller `commandId` retries and explicit-null digest preservation.
 
 Additional focused scripts: `npm run test:store`, `test:equivalence`, `test:hybrid`, `test:scale`, `test:provenance`, `test:git-sync`, `test:mcp`, `test:cli`.
 

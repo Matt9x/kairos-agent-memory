@@ -1,4 +1,5 @@
-import { resolve, relative, isAbsolute } from 'node:path';
+import { realpathSync } from 'node:fs';
+import { basename, dirname, isAbsolute, relative, resolve } from 'node:path';
 import type { ParsedSourceId, SourceLevel } from './types.js';
 
 export class SourceUriError extends Error {
@@ -136,7 +137,27 @@ export function sourceIdToString(parsed: ParsedSourceId): string {
   return parsed.raw;
 }
 
-/** Resolve a validated repo-relative POSIX path inside repoRoot; throws on any escape. */
+function realpathWithMissingSuffix(candidate: string): string {
+  let existing = candidate;
+  const suffix: string[] = [];
+  for (;;) {
+    try {
+      const real = realpathSync(existing);
+      return suffix.length ? resolve(real, ...suffix.reverse()) : real;
+    } catch {
+      const parent = dirname(existing);
+      if (parent === existing) throw new SourceUriError('Path cannot be resolved inside repository root');
+      suffix.push(basename(existing));
+      existing = parent;
+    }
+  }
+}
+
+/**
+ * Resolve a validated repo-relative POSIX path inside repoRoot; throws on any
+ * lexical or symlink escape. Missing files are allowed as long as every existing
+ * ancestor still resolves inside the real repository root.
+ */
 export function resolveRepoPath(repoRoot: string, relpath: string): string {
   const normalized = normalizeRepoRelpath(relpath);
   const root = resolve(repoRoot);
@@ -144,6 +165,19 @@ export function resolveRepoPath(repoRoot: string, relpath: string): string {
   const rel = relative(root, candidate);
   if (rel === '' || rel.startsWith('..') || isAbsolute(rel)) {
     throw new SourceUriError(`Path escapes repository root: ${relpath}`);
+  }
+  let realRoot: string;
+  let realCandidate: string;
+  try {
+    realRoot = realpathSync(root);
+    realCandidate = realpathWithMissingSuffix(candidate);
+  } catch (error) {
+    if (error instanceof SourceUriError) throw error;
+    throw new SourceUriError(`Path cannot be resolved inside repository root: ${relpath}`);
+  }
+  const realRel = relative(realRoot, realCandidate);
+  if (realRel === '' || realRel.startsWith('..') || isAbsolute(realRel)) {
+    throw new SourceUriError(`Path escapes repository root through a symlink: ${relpath}`);
   }
   return candidate;
 }

@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { evaluateCandidateClaims } from '../core/memoryCore.js';
 import { MemoryPersistenceError } from '../core/persistenceAdapter.js';
 import { canonicalTables } from '../core/lifecycle.js';
-import { isNonEmptyText as text } from '../core/provenance.js';
+import { isNonEmptyText as text, validDigest } from '../core/provenance.js';
 import { ftsQueryExpression, ftsTokensForText } from './tokenizer.js';
 import type {
   ClaimStatus,
@@ -10,7 +10,6 @@ import type {
   GateMode,
   HistoricalSourceRef,
   MemoryClaim,
-  MemoryCommand,
   MemoryCommandReceipt,
   MemorySearchHit,
   MemorySearchResult,
@@ -34,12 +33,24 @@ export interface SqliteMemoryStoreOptions {
   path?: string;
 }
 
+export interface ReceiptTargetPresence {
+  scopes: string[];
+  claims: string[];
+  sources: string[];
+}
+
 export interface CandidateLoadResult {
   scopeId: string;
   scope: RawScopeRow | null;
   claims: RawClaimRow[];
   sources: RawSourceRow[];
   receipts: RawLifecycleReceipt[];
+  /**
+   * Existence proof for sibling targets referenced by loaded receipts but not
+   * loaded as candidate claims/sources. Used only to validate multi-target
+   * receipts without expanding the candidate projection.
+   */
+  receiptTargets?: ReceiptTargetPresence;
 }
 
 export interface LocalGateRequest {
@@ -325,11 +336,13 @@ export class SqliteMemoryStore {
         applied_at TEXT NOT NULL
       )
     `);
-    const appliedRows = this.db.prepare('SELECT version FROM schema_migrations').all() as Array<{ version: unknown }>;
-    const applied = new Set(appliedRows.map((row) => Number(row.version)));
+    // Re-check each version inside the write transaction: two processes opening
+    // the same new database concurrently must not both apply the same migration.
     for (const migration of MIGRATIONS) {
-      if (applied.has(migration.version)) continue;
       this.withTransaction(() => {
+        const applied = this.db.prepare('SELECT 1 AS present FROM schema_migrations WHERE version = ?')
+          .get(migration.version) as { present?: unknown } | undefined;
+        if (applied) return;
         this.db.exec(migration.up);
         this.db.prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
           .run(migration.version, migration.name, new Date().toISOString());
@@ -549,6 +562,20 @@ export class SqliteMemoryStore {
     invalidateIds: readonly string[],
     now: string,
   ): SourceSyncResult {
+    // Refuse to poison the canonical `sources` table with empty content: the
+    // persistence adapter rejects such rows on read, which would make every
+    // write path for this scope fail with CANONICAL_PROJECTION_INVALID.
+    for (const entry of upserts) {
+      if (
+        !text(entry.id)
+        || !text(entry.content)
+        || !text(entry.sourceVersion)
+        || !Object.hasOwn(entry, 'sourceDigest')
+        || !validDigest(entry.sourceDigest)
+      ) {
+        throw new Error('Invalid source sync entry: id, content, sourceVersion and sourceDigest must be valid and content must be non-empty');
+      }
+    }
     return this.withTransaction(() => {
       this.ensureScope(scopeId);
       const upsert = this.db.prepare(`
@@ -562,6 +589,7 @@ export class SqliteMemoryStore {
           valid_until = excluded.valid_until,
           invalidated_at = excluded.invalidated_at
       `);
+      const changedSourceIds = new Set<string>();
       let upserted = 0;
       for (const entry of upserts) {
         upsert.run(
@@ -575,6 +603,7 @@ export class SqliteMemoryStore {
           entry.invalidatedAt ?? null,
         );
         upserted += 1;
+        changedSourceIds.add(entry.id);
       }
       const invalidate = this.db.prepare(`
         UPDATE sources SET invalidated_at = ?
@@ -584,7 +613,16 @@ export class SqliteMemoryStore {
       for (const id of new Set(invalidateIds)) {
         const result = invalidate.run(now, scopeId, id);
         if (Number(result.changes) > 0) invalidated += 1;
+        changedSourceIds.add(id);
       }
+      // Keep the derived FTS documents in sync incrementally instead of
+      // rebuilding the whole scope at the next query. `persistMemoryCommand`
+      // already uses the same helper.
+      if (changedSourceIds.size) {
+        this.reindexClaimsReferencingSources(scopeId, changedSourceIds, new Set());
+      }
+      this.db.prepare('UPDATE search_index_state SET indexed_rev = canonical_rev WHERE scope_id = ?')
+        .run(scopeId);
       return { upserted, invalidated };
     });
   }
@@ -710,7 +748,7 @@ export class SqliteMemoryStore {
       SELECT claim_id, bm25(claims_fts) AS rank
       FROM claims_fts
       WHERE claims_fts MATCH ? AND scope_id = ?
-      ORDER BY rank ASC
+      ORDER BY rank ASC, claim_id ASC
       LIMIT ?
     `).all(expression, scopeId, effectiveLimit) as Array<{ claim_id?: unknown; rank?: unknown }>;
     const candidates: RetrievalCandidate[] = [];
@@ -772,6 +810,28 @@ export class SqliteMemoryStore {
     return rows;
   }
 
+  private selectExistingClaimIds(scopeId: string, ids: readonly string[]): string[] {
+    const existing: string[] = [];
+    for (const chunk of chunked(ids)) {
+      const rows = this.db.prepare(
+        `SELECT id FROM claims WHERE scope_id = ? AND id IN (${chunk.map(() => '?').join(', ')})`,
+      ).all(scopeId, ...chunk) as Array<{ id?: unknown }>;
+      for (const row of rows) if (typeof row.id === 'string') existing.push(row.id);
+    }
+    return existing;
+  }
+
+  private selectExistingSourceIds(scopeId: string, ids: readonly string[]): string[] {
+    const existing: string[] = [];
+    for (const chunk of chunked(ids)) {
+      const rows = this.db.prepare(
+        `SELECT id FROM sources WHERE scope_id = ? AND id IN (${chunk.map(() => '?').join(', ')})`,
+      ).all(scopeId, ...chunk) as Array<{ id?: unknown }>;
+      for (const row of rows) if (typeof row.id === 'string') existing.push(row.id);
+    }
+    return existing;
+  }
+
   /**
    * Batch-load only the candidate claim rows, the sources they reference, the
    * receipts associated with those ids/scope, and scope metadata.
@@ -809,12 +869,38 @@ export class SqliteMemoryStore {
       });
     }
 
+    // Receipts may legally target several rows (for example one source and two
+    // claims). Sibling targets that were not loaded as candidates still need an
+    // existence check during local projection validation; query only their ids
+    // rather than loading or evaluating them.
+    const siblingClaimIds = new Set<string>();
+    const siblingSourceIds = new Set<string>();
+    const scopeTargets = new Set<string>();
+    for (const receipt of receipts) {
+      for (const target of receipt.targets) {
+        if (target === null || typeof target !== 'object') continue;
+        if (target.table === 'scopes') scopeTargets.add(target.id);
+        else if (target.table === 'claims' && !claimIdSet.has(target.id)) siblingClaimIds.add(target.id);
+        else if (target.table === 'sources' && !sourceIdSet.has(target.id)) siblingSourceIds.add(target.id);
+      }
+    }
+    const receiptTargets: ReceiptTargetPresence = {
+      scopes: scopeTargets.has(scopeId) ? [scopeId] : [],
+      claims: siblingClaimIds.size
+        ? this.selectExistingClaimIds(scopeId, [...siblingClaimIds])
+        : [],
+      sources: siblingSourceIds.size
+        ? this.selectExistingSourceIds(scopeId, [...siblingSourceIds])
+        : [],
+    };
+
     return {
       scopeId,
       scope: scopeRow ?? null,
       claims: claimRows,
       sources: sourceRows,
       receipts,
+      receiptTargets,
     };
   }
 
@@ -824,7 +910,7 @@ export class SqliteMemoryStore {
   }
 
   private localSnapshotFromProjection(loaded: CandidateLoadResult): MemorySnapshotLike {
-    const { scopeId, scope, claims: claimRows, sources: sourceRows, receipts } = loaded;
+    const { scopeId, scope, claims: claimRows, sources: sourceRows, receipts, receiptTargets } = loaded;
     if (!scope || scope.id !== scopeId) invalidProjection();
 
     const ids = new Set<string>();
@@ -837,6 +923,11 @@ export class SqliteMemoryStore {
       scopes: [scope],
       sources: sourceRows,
       claims: claimRows,
+    };
+    const extraPresence: Record<string, ReadonlySet<string>> = {
+      scopes: new Set(receiptTargets?.scopes ?? []),
+      sources: new Set(receiptTargets?.sources ?? []),
+      claims: new Set(receiptTargets?.claims ?? []),
     };
 
     for (const receipt of receipts) {
@@ -868,7 +959,8 @@ export class SqliteMemoryStore {
         localTargets.add(key);
         if (live) activeTargets.add(key);
         const rows = rowsByTable[target.table];
-        const retained = rows ? rows.some((row) => row.id === target.id) : false;
+        const retained = (rows ? rows.some((row) => row.id === target.id) : false)
+          || (extraPresence[target.table]?.has(target.id) ?? false);
         if ((receipt.status === 'purged' && retained) || (live && !retained)) invalidProjection();
         if (live && target.table === 'claims') hiddenClaims.add(target.id);
         if (live && target.table === 'sources') hiddenSources.add(target.id);
@@ -1028,20 +1120,58 @@ export class SqliteMemoryStore {
     if (flags.retrievalMode !== undefined && flags.retrievalMode !== 'fts5') {
       throw new Error('SqliteMemoryStore.searchMemory only supports the fts5 retrieval mode; use HybridRetriever for external/hybrid');
     }
-    const candidates = gateMode === 'off'
-      ? this.searchFtsCandidates(request.scopeId, request.query, limit)
-      : this.searchFtsCandidates(request.scopeId, request.query, limit);
-    return this.gateCandidates(
-      request.scopeId,
-      candidates.map((candidate) => candidate.claimId),
-      {
+
+    const runGate = (candidateIds: string[]): MemorySearchResult =>
+      this.gateCandidates(request.scopeId, candidateIds, {
         now: request.now,
         query: request.query,
         limit,
         gateMode,
-        onTrace: request.onTrace,
-      },
-    );
+        // Emit one logical search trace after backfill completes, not one per window.
+        onTrace: undefined,
+      });
+
+    if (gateMode === 'off') {
+      const candidates = this.searchFtsCandidates(request.scopeId, request.query, limit);
+      const result = runGate(candidates.map((candidate) => candidate.claimId));
+      this.emitSearchTrace(request.onTrace, request.scopeId, result);
+      return result;
+    }
+
+    // FTS5 indexes every claim status (including candidates, superseded/archived
+    // rows and receipt-hidden claims). Never truncate to the final `limit`
+    // before the live gate: expand the candidate window until enough eligible
+    // hits are found or the FTS match set is exhausted.
+    let probe = Math.max(limit * 8, 64);
+    let result: MemorySearchResult = { hits: [], staleHints: [] };
+    for (;;) {
+      const candidates = this.searchFtsCandidates(request.scopeId, request.query, probe);
+      result = runGate(candidates.map((candidate) => candidate.claimId));
+      if (result.hits.length >= limit || candidates.length < probe) break;
+      const nextProbe = Math.min(probe * 4, 1_000_000);
+      if (nextProbe <= probe) break;
+      probe = nextProbe;
+    }
+    this.emitSearchTrace(request.onTrace, request.scopeId, result);
+    return result;
+  }
+
+  private emitSearchTrace(
+    onTrace: TraceSink | undefined,
+    scopeId: string,
+    result: MemorySearchResult,
+  ): void {
+    if (!onTrace) return;
+    onTrace({ type: 'search', scopeId, hitCount: result.hits.length, staleHintCount: result.staleHints.length });
+    for (const hint of result.staleHints) {
+      onTrace({
+        type: 'stale-hint',
+        scopeId,
+        claimId: hint.claimId,
+        status: hint.status,
+        blockerCodes: hint.blockers.map((blocker) => blocker.code),
+      });
+    }
   }
 }
 

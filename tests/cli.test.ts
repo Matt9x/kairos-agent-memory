@@ -303,6 +303,28 @@ test('CLI remember/reconcile: strict candidate -> refresh confirm -> eligible re
     assert.ok(after.stdout.includes(remembered.claimId));
     assert.match(after.stdout, /Stale Hints \(0\)/);
 
+    // retire an obsolete memory: archive removes it from retrieval/diagnostics; delete hides it.
+    const archive = runCli(repo, ['reconcile', 'archive', remembered.claimId, '--scope', 'cli-demo', '--json']);
+    assert.equal(archive.status, 0, archive.stderr);
+    const archived = JSON.parse(archive.stdout) as { retired: boolean; status: string };
+    assert.equal(archived.retired, true);
+    assert.equal(archived.status, 'archived');
+    const afterArchive = runCli(repo, ['recall', 'verifyToken', '--scope', 'cli-demo', '--no-sync']);
+    assert.equal(afterArchive.status, 0, afterArchive.stderr);
+    assert.match(afterArchive.stdout, /Eligible Hits \(0\)/);
+    assert.match(afterArchive.stdout, /Stale Hints \(0\)/);
+    assert.equal(runCli(repo, ['doctor', '--strict', '--scope', 'cli-demo', '--no-sync']).status, 0);
+
+    const remove = runCli(repo, [
+      'reconcile', 'delete', remembered.claimId, '--scope', 'cli-demo',
+      '--receipt-id', 'cli-receipt-1', '--json',
+    ]);
+    assert.equal(remove.status, 0, remove.stderr);
+    const removed = JSON.parse(remove.stdout) as { retired: boolean; status: string };
+    assert.equal(removed.retired, true);
+    assert.equal(removed.status, 'trashed');
+    assert.equal(runCli(repo, ['inspect', remembered.claimId, '--scope', 'cli-demo']).status, 1);
+
     const textRemember = runCli(repo, [
       'remember', 'second fact',
       '--source', 'file:src/auth.ts',
@@ -313,4 +335,14 @@ test('CLI remember/reconcile: strict candidate -> refresh confirm -> eligible re
   } finally {
     removeTree(repo);
   }
+});
+
+
+test('CLI module is import-safe and exports runCli without executing the binary', async () => {
+  const before = process.exitCode;
+  const mod = await import('../src/cli/index.js');
+  assert.equal(typeof mod.runCli, 'function');
+  assert.equal(process.exitCode, before, 'importing the CLI module must not mutate process.exitCode');
+  const help = await mod.runCli(['--version']);
+  assert.equal(help, 0);
 });

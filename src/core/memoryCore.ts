@@ -2,7 +2,6 @@ import {
   assertIsoUtcTimestamp,
   claimStateIssues,
   transitionClaim,
-  validityIssue,
 } from './lifecycle.js';
 import {
   isNonEmptyText as text,
@@ -20,6 +19,7 @@ import type {
   EligibilityBlocker,
   EligibilityDecision,
   EvaluateCandidateClaimsRequest,
+  ExplainMemoryEligibilityBatchRequest,
   EvidenceSearchHit,
   ExplainMemoryRequest,
   FilterEligibleRequest,
@@ -148,6 +148,26 @@ export function explainMemoryEligibility(
   const context = memoryScope(snapshot, { scopeId, now });
   const blockers = claimBlockers(context.claims.get(claimId), context);
   return { claimId, eligible: blockers.length === 0, blockers };
+}
+
+/**
+ * Batch eligibility diagnosis. Builds the scoped claim/source maps once and
+ * reuses the same `claimBlockers` path as `explainMemoryEligibility`, avoiding
+ * O(N^2) map reconstruction when callers check an entire scope.
+ */
+export function explainMemoryEligibilityBatch(
+  snapshot: MemorySnapshotLike,
+  { scopeId, now, claimIds }: ExplainMemoryEligibilityBatchRequest,
+): Map<string, EligibilityDecision> {
+  const context = memoryScope(snapshot, { scopeId, now });
+  const ids = claimIds ?? snapshot.claims.map((claim) => claim.id);
+  const decisions = new Map<string, EligibilityDecision>();
+  for (const claimId of ids) {
+    if (decisions.has(claimId)) continue;
+    const blockers = claimBlockers(context.claims.get(claimId), context);
+    decisions.set(claimId, { claimId, eligible: blockers.length === 0, blockers });
+  }
+  return decisions;
 }
 
 function move(claim: MemoryClaim, next: MemoryClaim['status'], now: string): MemoryClaim {

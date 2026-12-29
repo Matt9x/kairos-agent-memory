@@ -249,6 +249,11 @@ export interface ExplainMemoryRequest extends BaseQuery {
   claimId: string;
 }
 
+export interface ExplainMemoryEligibilityBatchRequest extends BaseQuery {
+  /** Optional subset of claim ids; omitted means every claim in the snapshot. */
+  claimIds?: readonly string[];
+}
+
 export interface FilterEligibleRequest extends BaseQuery {
   ids: string[];
 }

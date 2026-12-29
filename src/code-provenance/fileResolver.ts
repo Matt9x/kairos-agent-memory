@@ -18,6 +18,9 @@ export function resolveFileSource(parsed: ParsedSourceId, context: ResolveContex
     const stats = statSync(fullPath);
     if (!stats.isFile()) return null;
     const content = normalizeLineEndings(readFileSync(fullPath, 'utf8'));
+    // Empty / whitespace-only files (e.g. __init__.py, .gitkeep) cannot satisfy
+    // the canonical source invariant requiring non-empty content.
+    if (!content.trim()) return null;
     return {
       sourceId: parsed.raw,
       level: 'file',

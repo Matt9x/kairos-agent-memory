@@ -10,7 +10,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/ensure-bin-modes.mjs",
     "build:test": "tsc -p tsconfig.test.json",
-    "test": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js dist-test/tests/memory-persistence-adapter.test.js dist-test/tests/metrics.test.js dist-test/tests/offline-demo.test.js dist-test/tests/sqlite-port.smoke.js dist-test/tests/sqlite-store.test.js dist-test/tests/local-vs-full-equivalence.test.js dist-test/tests/hybrid-retriever.test.js dist-test/tests/sqlite-scale.test.js dist-test/tests/code-provenance-resolvers.test.js dist-test/tests/git-workspace-sync.test.js dist-test/tests/mcp-server.test.js dist-test/tests/cli.test.js",
+    "test": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js dist-test/tests/memory-persistence-adapter.test.js dist-test/tests/metrics.test.js dist-test/tests/offline-demo.test.js dist-test/tests/sqlite-port.smoke.js dist-test/tests/sqlite-store.test.js dist-test/tests/local-vs-full-equivalence.test.js dist-test/tests/hybrid-retriever.test.js dist-test/tests/sqlite-scale.test.js dist-test/tests/code-provenance-resolvers.test.js dist-test/tests/git-workspace-sync.test.js dist-test/tests/mcp-server.test.js dist-test/tests/cli.test.js dist-test/tests/workspace-service-review.test.js",
     "test:memory": "npm run build:test && node --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js",
     "test:persistence": "npm run build:test && node --test dist-test/tests/memory-persistence-adapter.test.js",
     "test:sqlite": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-port.smoke.js",
@@ -22,7 +22,8 @@
     "test:provenance": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/code-provenance-resolvers.test.js",
     "test:git-sync": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/git-workspace-sync.test.js",
     "test:mcp": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/mcp-server.test.js",
-    "test:cli": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/cli.test.js"
+    "test:cli": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/cli.test.js",
+    "prepublishOnly": "npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3"

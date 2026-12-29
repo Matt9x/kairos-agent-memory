@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { createMemoryPersistenceAdapter } from '../core/persistenceAdapter.js';
-import { explainMemoryEligibility, previewMemoryReconciliation } from '../core/memoryCore.js';
+import { explainMemoryEligibility, explainMemoryEligibilityBatch, previewMemoryReconciliation } from '../core/memoryCore.js';
 import type {
   ConfirmationPolicy,
   EligibilityBlocker,
@@ -14,6 +14,7 @@ import type {
   MemorySearchHit,
   MemorySearchResult,
   MemorySnapshotLike,
+  SourceDigest,
   StaleClaimHint,
   TraceEvent,
   TraceSink,
@@ -23,7 +24,7 @@ import { sha256Hex } from '../code-provenance/fileResolver.js';
 import { parseSourceId, tryParseSourceId } from '../code-provenance/sourceUri.js';
 import { SqliteMemoryStore } from '../storage/sqliteStore.js';
 import type { ProvenanceGranularity, SyncSummary } from '../code-provenance/types.js';
-import { createJsonlTraceSink, composeTraceSinks } from './trace.js';
+import { createJsonlTraceSink } from './trace.js';
 
 export type ServiceProvenanceGranularity = 'file' | 'section' | 'symbol';
 
@@ -107,7 +108,7 @@ export interface RecallResult {
   nextActions: AgentNextAction[];
 }
 
-export type ReconcileMode = 'preview' | 'apply' | 'refresh';
+export type ReconcileMode = 'preview' | 'apply' | 'refresh' | 'archive' | 'delete' | 'supersede';
 
 export interface ReconcileInput {
   mode: ReconcileMode;
@@ -115,6 +116,12 @@ export interface ReconcileInput {
   commandId?: string;
   /** Optional replacement source URIs for `refresh`; defaults to the claim's historical refs. */
   sources?: string[];
+  /** Optional replacement statement for `refresh` (use when the fact text itself changed). */
+  statement?: string;
+  /** Required for `supersede`: the live-eligible replacement claim id. */
+  replacementClaimId?: string;
+  /** Optional deterministic receipt id for `delete`. */
+  receiptId?: string;
 }
 
 export interface ReconcilePreviewChange {
@@ -141,6 +148,9 @@ export interface ReconcileResult {
   pending?: PendingClaimSummary[];
   refreshed?: boolean;
   confirmed?: boolean;
+  retired?: boolean;
+  replacementClaimId?: string;
+  statement?: string;
   status?: MemoryClaim['status'];
   eligible?: boolean;
   blockers?: EligibilityBlocker[];
@@ -211,10 +221,11 @@ export const DEFAULT_SCOPE_ID = 'workspace';
 /** Deterministic claim-level source version/digest derived from historical refs. */
 export function claimBundleForSources(refs: readonly HistoricalSourceRef[]): {
   sourceVersion: string;
-  sourceDigest: string;
+  sourceDigest: SourceDigest;
 } {
   if (refs.length === 1) {
-    return { sourceVersion: refs[0]!.sourceVersion, sourceDigest: refs[0]!.sourceDigest ?? '' };
+    // Preserve explicit null digests; never coerce null to an empty string.
+    return { sourceVersion: refs[0]!.sourceVersion, sourceDigest: refs[0]!.sourceDigest };
   }
   const versionKey = refs.map((ref) => `${ref.sourceId}\u0000${ref.sourceVersion}`).join('\u0001');
   return {
@@ -324,9 +335,16 @@ export function actionsForBlockers(
         action: 'restore_or_rewrite',
         claimId,
         sourceIds,
-        message: 'If the file or symbol was removed intentionally, do not refresh; record a new memory only after reading the replacement source.',
+        message: 'If the file or symbol was removed intentionally, do not refresh; retire this claim (memory_reconcile mode="archive" or "delete") and record a new memory only after reading the replacement source.',
       });
     }
+    actions.push({
+      action: 'retire_if_obsolete',
+      claimId,
+      tool: 'memory_reconcile',
+      arguments: { mode: 'archive', claimId },
+      message: 'If the memory is no longer true after re-reading the source, retire it with memory_reconcile mode="archive" (or "delete") so it stops appearing in staleHints/doctor.',
+    });
   } else if (codes.has('claim-not-confirmed')) {
     actions.push(refreshAction(claimId, sourceIds));
   } else if (
@@ -347,6 +365,14 @@ function actionsForStaleHints(hints: readonly StaleClaimHint[]): AgentNextAction
     const sourceIds = sourceIdsFromBlockers(hint.blockers);
     if (sourceIds.length) actions.push(readAction(hint.claimId, sourceIds));
     actions.push(refreshAction(hint.claimId, sourceIds));
+    actions.push({
+      action: 'retire_if_obsolete',
+      claimId: hint.claimId,
+      sourceIds,
+      tool: 'memory_reconcile',
+      arguments: { mode: 'archive', claimId: hint.claimId },
+      message: 'If re-reading shows the memory is no longer true, retire it with memory_reconcile mode="archive" (or "delete") instead of refreshing; otherwise it keeps appearing as stale.',
+    });
   }
   return actions;
 }
@@ -581,7 +607,7 @@ export class WorkspaceMemoryService {
       throw wrapCommandError(error, 'memory_remember failed');
     }
 
-    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const snapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
     const claim = snapshot.claims.find((row) => row.id === claimId);
     const decision = claim
       ? explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId })
@@ -661,26 +687,35 @@ export class WorkspaceMemoryService {
 
   private pendingAt(now: string): PendingClaimSummary[] {
     const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const relevant = snapshot.claims.filter((claim) =>
+      claim.status === 'candidate' || claim.status === 'needs_review' || claim.status === 'confirmed');
+    const decisions = explainMemoryEligibilityBatch(snapshot, {
+      scopeId: this.scopeId,
+      now,
+      claimIds: relevant.map((claim) => claim.id),
+    });
     const pending: PendingClaimSummary[] = [];
-    for (const claim of snapshot.claims) {
-      if (claim.status !== 'candidate' && claim.status !== 'needs_review' && claim.status !== 'confirmed') continue;
-      const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId: claim.id });
-      if (decision.eligible) continue;
+    for (const claim of relevant) {
+      const decision = decisions.get(claim.id);
+      if (!decision || decision.eligible) continue;
       pending.push({
         claimId: claim.id,
         status: claim.status,
-        kind: claim.status === 'confirmed' ? 'stale' : claim.status,
+        kind: (claim.status === 'confirmed' ? 'stale' : claim.status) as PendingClaimSummary['kind'],
         blockers: decision.blockers,
       });
     }
     return pending;
   }
 
-  /** Preview/apply source-drift reconciliation, or refresh one claim from current sources. */
+  /** Preview/apply source-drift reconciliation, refresh a claim, or retire/supersede it. */
   async reconcile(input: ReconcileInput): Promise<ReconcileResult> {
     const mode = input.mode;
-    if (mode !== 'preview' && mode !== 'apply' && mode !== 'refresh') {
-      throw new KairosWorkspaceError('INVALID_ARGUMENT', 'mode must be "preview", "apply" or "refresh"');
+    if (!['preview', 'apply', 'refresh', 'archive', 'delete', 'supersede'].includes(mode)) {
+      throw new KairosWorkspaceError(
+        'INVALID_ARGUMENT',
+        'mode must be "preview", "apply", "refresh", "archive", "delete" or "supersede"',
+      );
     }
     const now = this.now();
 
@@ -747,11 +782,77 @@ export class WorkspaceMemoryService {
     }
 
     const claimId = requireText(input.claimId, 'claimId');
-    return this.refreshClaim(claimId, input, now);
+    if (mode === 'refresh') return this.refreshClaim(claimId, input, now);
+
+    const beforeSnapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
+    const claim = beforeSnapshot.claims.find((row) => row.id === claimId);
+    if (!claim) {
+      throw new KairosWorkspaceError(
+        'CLAIM_NOT_FOUND',
+        `Claim "${claimId}" is not available in scope "${this.scopeId}"`,
+        { claimId },
+        [{ action: 'no_action', claimId, message: 'The claim does not exist, was already deleted, or belongs to another scope.' }],
+      );
+    }
+    if (mode === 'archive' && claim.status === 'archived') {
+      return {
+        ok: true, mode, claimId, status: 'archived', retired: true, eligible: false, blockers: [],
+        nextActions: [{ action: 'no_action', message: 'Claim is already archived and no longer participates in retrieval or diagnostics.' }],
+      };
+    }
+
+    const baseCommandId = typeof input.commandId === 'string' && input.commandId.trim()
+      ? input.commandId.trim()
+      : this.newId('cmd');
+    try {
+      if (mode === 'archive') {
+        await this.adapter.execute({
+          kind: 'archive', scopeId: this.scopeId, now, commandId: baseCommandId, claimId,
+        });
+      } else if (mode === 'delete') {
+        const receiptId = typeof input.receiptId === 'string' && input.receiptId.trim()
+          ? input.receiptId.trim()
+          : `receipt-${randomUUID()}`;
+        await this.adapter.execute({
+          kind: 'delete', scopeId: this.scopeId, now, commandId: baseCommandId, receiptId, claimId,
+        });
+      } else {
+        const replacementClaimId = requireText(input.replacementClaimId, 'replacementClaimId');
+        if (replacementClaimId === claimId) {
+          throw new KairosWorkspaceError('INVALID_ARGUMENT', 'replacementClaimId must differ from claimId');
+        }
+        await this.adapter.execute({
+          kind: 'supersede',
+          scopeId: this.scopeId,
+          now,
+          commandId: baseCommandId,
+          claimId,
+          replacementClaimId,
+        });
+      }
+    } catch (error) {
+      throw wrapCommandError(error, `memory_reconcile ${mode} failed`);
+    }
+
+    const status: MemoryClaim['status'] = mode === 'archive' ? 'archived' : mode === 'delete' ? 'trashed' : 'superseded';
+    return {
+      ok: true,
+      mode,
+      claimId,
+      status,
+      retired: true,
+      eligible: false,
+      blockers: [],
+      ...(mode === 'supersede' ? { replacementClaimId: requireText(input.replacementClaimId, 'replacementClaimId') } : {}),
+      nextActions: [{
+        action: 'remember_replacement',
+        message: 'The claim is retired and will no longer appear in hits, staleHints or doctor. If a replacement fact exists, record it with memory_remember and exact sources.',
+      }],
+    };
   }
 
   private async refreshClaim(claimId: string, input: ReconcileInput, now: string): Promise<ReconcileResult> {
-    const beforeSnapshot = this.store.readLocalSnapshot(this.scopeId);
+    const beforeSnapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
     const claim = beforeSnapshot.claims.find((row) => row.id === claimId);
     if (!claim) {
       throw new KairosWorkspaceError(
@@ -770,6 +871,10 @@ export class WorkspaceMemoryService {
       );
     }
 
+    const updatedStatement = input.statement !== undefined
+      ? requireText(input.statement, 'statement')
+      : claim.statement;
+    const statementChanged = updatedStatement !== claim.statement;
     const sourceIds = Array.isArray(input.sources) && input.sources.length
       ? [...new Set(input.sources.map((value) => requireText(value, 'sources[]', 2_000)))]
       : claim.sources.map((ref) => ref.sourceId);
@@ -791,7 +896,7 @@ export class WorkspaceMemoryService {
           claimId,
           sourceIds: [sourceId],
           files: filesFromSourceIds([sourceId]),
-          message: `Source "${sourceId}" no longer resolves. Re-read the current code; if the fact changed, record a new memory instead of refreshing this claim.`,
+          message: `Source "${sourceId}" no longer resolves. Re-read the current code; if the fact changed, record a new memory. If the fact is obsolete, retire this claim with memory_reconcile mode="archive" or "delete".`,
         })),
       );
     }
@@ -802,27 +907,35 @@ export class WorkspaceMemoryService {
       sourceDigest: source!.sourceDigest,
     }));
     const bundle = claimBundleForSources(freshRefs);
+    // Claim.sourceVersion may legitimately carry a deterministic statement/variant
+    // suffix after a statement-only edit; source freshness is determined by the
+    // historical refs array (id/version/digest) and the claim-level digest.
     const refsChanged = JSON.stringify(freshRefs) !== JSON.stringify(claim.sources)
-      || claim.sourceVersion !== bundle.sourceVersion
       || claim.sourceDigest !== bundle.sourceDigest;
+    const needsEdit = refsChanged || statementChanged;
+    const baseCommandId = typeof input.commandId === 'string' && input.commandId.trim()
+      ? input.commandId.trim()
+      : this.newId('cmd');
 
     let refreshed = false;
     let confirmed = false;
     let currentNow = now;
 
-    if (refsChanged) {
+    if (needsEdit) {
       if (claim.status === 'confirmed' || claim.status === 'needs_review' || claim.status === 'candidate') {
         const editVersion = bundle.sourceVersion === claim.sourceVersion
-          ? `${bundle.sourceVersion}+refresh-${sha256Hex(JSON.stringify(freshRefs)).slice(0, 8)}`
+          ? `${bundle.sourceVersion}+refresh-${sha256Hex(JSON.stringify({ refs: freshRefs, statement: updatedStatement })).slice(0, 8)}`
           : bundle.sourceVersion;
         try {
           await this.adapter.execute({
             kind: 'edit',
             scopeId: this.scopeId,
             now: currentNow,
-            commandId: this.newId('cmd'),
+            // Deterministic derived ids make caller-supplied commandId retries safe:
+            // after a successful edit, a retry sees fresh refs/statement and skips to confirm.
+            commandId: `${baseCommandId}:edit`,
             claimId,
-            statement: claim.statement,
+            statement: updatedStatement,
             sourceVersion: editVersion,
             sourceDigest: bundle.sourceDigest,
             sources: freshRefs,
@@ -841,7 +954,7 @@ export class WorkspaceMemoryService {
           kind: 'confirm',
           scopeId: this.scopeId,
           now: currentNow,
-          commandId: this.newId('cmd'),
+          commandId: `${baseCommandId}:confirm`,
           claimId,
         });
       } catch (error) {
@@ -856,7 +969,7 @@ export class WorkspaceMemoryService {
       confirmed = true;
     }
 
-    const afterSnapshot = this.store.readLocalSnapshot(this.scopeId);
+    const afterSnapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
     const updated = afterSnapshot.claims.find((row) => row.id === claimId);
     const decision = explainMemoryEligibility(afterSnapshot, {
       scopeId: this.scopeId,
@@ -873,6 +986,7 @@ export class WorkspaceMemoryService {
       refreshed,
       confirmed,
       status: updated?.status ?? claim.status,
+      statement: updated?.statement ?? updatedStatement,
       eligible: decision.eligible,
       blockers: decision.blockers,
       sources: freshRefs,
@@ -884,7 +998,7 @@ export class WorkspaceMemoryService {
   explain(claimIdInput: string): ExplainResult {
     const claimId = requireText(claimIdInput, 'claimId');
     const now = this.now();
-    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const snapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
     const claim = snapshot.claims.find((row) => row.id === claimId);
     const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId });
     return {
@@ -912,6 +1026,13 @@ export class WorkspaceMemoryService {
       superseded: 0,
       archived: 0,
     };
+    const driftCandidates = snapshot.claims.filter((claim) =>
+      claim.status === 'candidate' || claim.status === 'confirmed' || claim.status === 'needs_review');
+    const driftDecisions = explainMemoryEligibilityBatch(snapshot, {
+      scopeId: this.scopeId,
+      now,
+      claimIds: driftCandidates.map((claim) => claim.id),
+    });
     for (const claim of snapshot.claims) {
       counts.total += 1;
       if (claim.status === 'confirmed') counts.confirmed += 1;
@@ -919,10 +1040,10 @@ export class WorkspaceMemoryService {
       else if (claim.status === 'needs_review') counts.needs_review += 1;
       else if (claim.status === 'superseded') counts.superseded += 1;
       else if (claim.status === 'archived') counts.archived += 1;
-      if (['candidate', 'confirmed', 'needs_review'].includes(claim.status)) {
-        const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId: claim.id });
-        if (!decision.eligible && decision.blockers.some(isDriftBlocker)) counts.drifted += 1;
-      }
+    }
+    for (const claim of driftCandidates) {
+      const decision = driftDecisions.get(claim.id);
+      if (decision && !decision.eligible && decision.blockers.some(isDriftBlocker)) counts.drifted += 1;
     }
     const lastSyncAt = this.store.getMeta(this.scopeId, 'last_sync_at')?.value ?? null;
     let lastSync: (SyncSummary & { at?: string }) | null = null;
@@ -976,10 +1097,16 @@ export class WorkspaceMemoryService {
     const issues: DoctorIssue[] = [];
     let driftedCount = 0;
     let pendingCount = 0;
-    for (const claim of snapshot.claims) {
-      if (!['candidate', 'confirmed', 'needs_review'].includes(claim.status)) continue;
-      const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId: claim.id });
-      if (decision.eligible) continue;
+    const relevant = snapshot.claims.filter((claim) =>
+      claim.status === 'candidate' || claim.status === 'confirmed' || claim.status === 'needs_review');
+    const decisions = explainMemoryEligibilityBatch(snapshot, {
+      scopeId: this.scopeId,
+      now,
+      claimIds: relevant.map((claim) => claim.id),
+    });
+    for (const claim of relevant) {
+      const decision = decisions.get(claim.id);
+      if (!decision || decision.eligible) continue;
       const drifted = decision.blockers.some(isDriftBlocker);
       const pending = claim.status === 'candidate' || (claim.status === 'needs_review' && !drifted);
       if (drifted) driftedCount += 1;
@@ -1014,7 +1141,7 @@ export class WorkspaceMemoryService {
   inspect(claimIdInput: string): InspectResult {
     const claimId = requireText(claimIdInput, 'claimId');
     const now = this.now();
-    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const snapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
     const claim = snapshot.claims.find((row) => row.id === claimId);
     if (!claim) {
       return {

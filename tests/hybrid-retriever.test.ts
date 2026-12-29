@@ -236,3 +236,40 @@ test('ProtocolFlags select fts5, external, hybrid and gate modes', async () => {
     store.close();
   }
 });
+
+test('adaptive backfill prevents eligible memory from being starved by blocked retriever candidates', async () => {
+  const store = new SqliteMemoryStore(':memory:');
+  try {
+    insertScope(store, 'h');
+    insertSource(store, { scope_id: 'h', id: 's1', content: 'alpha shared', source_version: 'v1', source_digest: 'd1' });
+    const refs = [{ sourceId: 's1', sourceVersion: 'v1', sourceDigest: 'd1' }];
+    const blocked: RetrievalCandidate[] = [];
+    for (let i = 0; i < 40; i += 1) {
+      const id = `c-expired-${String(i).padStart(2, '0')}`;
+      insertClaim(store, {
+        scope_id: 'h', id, statement: 'alpha expired candidate', sources: refs, valid_until: before,
+      });
+      blocked.push({ claimId: id, score: 1 - i * 0.001, method: 'vector' });
+    }
+    insertClaim(store, { scope_id: 'h', id: 'c-valid', statement: 'alpha valid memory', sources: refs });
+    store.rebuildSearchIndex('h');
+    const external = new StaticRetriever([...blocked, { claimId: 'c-valid', score: 0.1, method: 'vector' }]);
+    const hybrid = new HybridRetriever({ store, externalRetriever: external });
+
+    const externalOnly = await hybrid.search({
+      scopeId: 'h', now, query: 'alpha', limit: 1, flags: { retrievalMode: 'external' },
+    });
+    assert.deepEqual(externalOnly.hits.map((hit) => hit.claimId), ['c-valid']);
+    assert.equal(external.calls[0]!.limit, 1, 'first retriever call still starts at the requested limit');
+    assert.ok(external.calls.length > 1, 'saturated window with zero hits must trigger backfill');
+
+    const reused = new StaticRetriever([...blocked, { claimId: 'c-valid', score: 0.1, method: 'vector' }]);
+    const hybridFused = new HybridRetriever({ store, externalRetriever: reused });
+    const fused = await hybridFused.search({ scopeId: 'h', now, query: 'alpha', limit: 1 });
+    assert.deepEqual(fused.hits.map((hit) => hit.claimId), ['c-valid']);
+    assert.ok(fused.staleHints.some((hint) => hint.claimId === 'c-expired-00'));
+    assert.ok(!fused.hits.some((hit) => hit.claimId.startsWith('c-expired')));
+  } finally {
+    store.close();
+  }
+});

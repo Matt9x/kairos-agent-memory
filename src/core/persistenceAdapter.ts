@@ -31,7 +31,6 @@ import type {
   SearchEvidenceRequest,
   SearchMemoryRequest,
   SelectEvidenceRequest,
-  TraceEvent,
   UpsertSourceCommand,
 } from './types.js';
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdirSync, mkdtempSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmdirSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import {
@@ -13,6 +13,7 @@ import {
 } from '../src/code-provenance/sourceUri.js';
 import {
   listMarkdownSections,
+  listSectionSourceIds,
   parseMarkdownSections,
   resolveMarkdownSection,
 } from '../src/code-provenance/markdownResolver.js';
@@ -63,6 +64,12 @@ export interface TokenRecord {
 }
 
 export type TokenCache = { [key: string]: { value: string } };
+
+export class GenericStore {
+  get<T extends Map<string, number>>(key: string, value: T): T {
+    return value;
+  }
+}
 `;
 
 const PY_CONTENT = `# file comment
@@ -101,10 +108,33 @@ class AuthService:
         return token
 
 
+def multi_line_verify(
+    token: str,
+    options: dict,
+) -> bool:
+    """Docstring after a multi-line signature."""
+    return bool(token)
+
+
+class MultiLineService(
+    BaseService,
+):
+    def refresh(
+        self,
+        token: str,
+    ):
+        return token
+
+
 def top_level():
     def nested_not_exposed():
         return 1
     return nested_not_exposed()
+
+
+CONFIG = {
+    "key": "value",
+}
 `;
 
 function writeRepo(files: Record<string, string>): string {
@@ -254,6 +284,7 @@ test('TS/JS symbol extraction handles strings/templates/regex/comments and hashe
   for (const expected of [
     'unrelated', 'verifyToken', 'refresh', 'AuthService', 'AuthService.constructor',
     'AuthService.verifyToken', 'AuthService.refreshToken', 'TokenRecord', 'TokenCache',
+    'GenericStore', 'GenericStore.get',
   ]) {
     assert.ok(symbols.includes(expected), `missing symbol ${expected} in ${symbols.join(', ')}`);
   }
@@ -300,6 +331,9 @@ test('TS/JS symbol extraction handles strings/templates/regex/comments and hashe
     writeFileSync(join(root, 'src', 'auth.ts'), TS_CONTENT.replace("token === 'x'", "token === 'y'"), 'utf8');
     assert.notEqual(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#AuthService.verifyToken'), { repoRoot: root })?.digest, methodBase!.digest);
 
+    // Nested generic parameters in a class method signature do not truncate the scan.
+    assert.ok(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#GenericStore.get'), { repoRoot: root }));
+
     // Interface, type alias and MJS extraction work through the same resolver.
     assert.ok(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#TokenRecord'), { repoRoot: root }));
     assert.ok(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#TokenCache'), { repoRoot: root }));
@@ -319,6 +353,9 @@ test('Python symbol extraction uses indentation blocks and docstring/comment awa
     'AuthService.__init__',
     'AuthService.verify_token',
     'AuthService.refresh_token',
+    'multi_line_verify',
+    'MultiLineService',
+    'MultiLineService.refresh',
     'top_level',
   ]);
   assert.ok(!symbols.includes('pretend'));
@@ -353,12 +390,68 @@ test('Python symbol extraction uses indentation blocks and docstring/comment awa
     writeFileSync(join(root, 'app', 'auth.py'), PY_CONTENT.replace('return True', 'return False'), 'utf8');
     assert.notEqual(resolveSymbolSource(parseSourceId('symbol:app/auth.py#verify_token'), { repoRoot: root })?.digest, topBase!.digest);
 
+    // Multi-line def/class signatures are extracted; trailing multi-line top-level
+    // statements (CONFIG = {...}) are NOT swallowed into the previous function.
+    const multi = resolveSymbolSource(parseSourceId('symbol:app/auth.py#multi_line_verify'), { repoRoot: root });
+    assert.ok(multi, 'multi-line def signature must resolve');
+    assert.ok(multi!.content.includes('return bool(token)'));
+    assert.ok(!multi!.content.includes('CONFIG'), 'multi-line top-level assignment must not be part of previous function');
+    const multiClassMethod = resolveSymbolSource(parseSourceId('symbol:app/auth.py#MultiLineService.refresh'), { repoRoot: root });
+    assert.ok(multiClassMethod, 'method in multi-line class signature must resolve');
+    writeFileSync(join(root, 'app', 'auth.py'), PY_CONTENT.replace('"value"', '"changed"'), 'utf8');
+    assert.equal(
+      resolveSymbolSource(parseSourceId('symbol:app/auth.py#multi_line_verify'), { repoRoot: root })?.digest,
+      multi!.digest,
+      'changing a trailing top-level multiline assignment must not invalidate the function digest',
+    );
+    writeFileSync(join(root, 'app', 'auth.py'), PY_CONTENT.replace('return bool(token)', 'return token != ""'), 'utf8');
+    assert.notEqual(
+      resolveSymbolSource(parseSourceId('symbol:app/auth.py#multi_line_verify'), { repoRoot: root })?.digest,
+      multi!.digest,
+    );
+
     // Renamed / removed symbols do not resolve.
     writeFileSync(join(root, 'app', 'auth.py'), PY_CONTENT.replace('def refresh_token', 'def rotate_token'), 'utf8');
     assert.equal(resolveSymbolSource(parseSourceId('symbol:app/auth.py#AuthService.refresh_token'), { repoRoot: root }), null);
     assert.ok(resolveSymbolSource(parseSourceId('symbol:app/auth.py#AuthService.rotate_token'), { repoRoot: root }));
   } finally {
     removeRepo(root);
+  }
+});
+
+
+test('empty files, empty Markdown parent sections and symlink escapes are never stored as sources', () => {
+  const markdown = '# Parent\n## Child\nchild body\n';
+  assert.deepEqual(listSectionSourceIds('docs/empty-parent.md', markdown), ['section:docs/empty-parent.md#parent/child']);
+
+  const root = writeRepo({
+    'src/empty.ts': '',
+    'src/blank.py': '   \n\n',
+    'docs/empty-parent.md': markdown,
+  });
+  const outside = writeRepo({ 'secret.txt': 'outside secret' });
+  try {
+    assert.equal(resolveSource('file:src/empty.ts', { repoRoot: root }), null);
+    assert.equal(resolveSource('file:src/blank.py', { repoRoot: root }), null);
+    assert.equal(resolveSource('section:docs/empty-parent.md#parent', { repoRoot: root }), null);
+    const child = resolveSource('section:docs/empty-parent.md#parent/child', { repoRoot: root });
+    assert.equal(child?.content, 'child body');
+
+    let symlinkSupported = true;
+    try {
+      symlinkSync(join(outside, 'secret.txt'), join(root, 'src', 'leak.ts'), 'file');
+    } catch (error) {
+      symlinkSupported = false;
+      const code = (error as NodeJS.ErrnoException).code;
+      assert.ok(code === 'EPERM' || code === 'EACCES' || code === 'ENOTSUP', `unexpected symlink error: ${String(error)}`);
+    }
+    if (symlinkSupported) {
+      assert.throws(() => resolveRepoPath(root, 'src/leak.ts'), /symlink|escapes repository root/i);
+      assert.equal(resolveSource('file:src/leak.ts', { repoRoot: root }), null);
+    }
+  } finally {
+    removeRepo(root);
+    removeRepo(outside);
   }
 });
 

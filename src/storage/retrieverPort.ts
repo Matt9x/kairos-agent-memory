@@ -141,36 +141,69 @@ export class HybridRetriever {
     const flags: ProtocolFlags = { ...this.flags, ...(request.flags ?? {}) };
     const retrievalMode = flags.retrievalMode ?? 'hybrid';
     const gateMode = (flags.gateMode ?? 'fail-closed-with-hints') as GateMode;
-    const query: RetrieverQuery = {
-      scopeId: request.scopeId,
-      query: request.query,
-      limit,
-    };
-
-    let candidates: RetrievalCandidate[];
-    if (retrievalMode === 'fts5') {
-      candidates = await this.ftsRetriever.retrieve(query);
-    } else if (retrievalMode === 'external') {
-      if (!this.externalRetriever) throw new Error('External retriever is not configured');
-      candidates = await this.externalRetriever.retrieve(query);
-    } else if (retrievalMode === 'hybrid') {
-      const lists = await Promise.all(this.fusionRetrievers.map(async (retriever) => retriever.retrieve(query)));
-      candidates = reciprocalRankFusion(lists, this.rrfK);
-    } else {
+    if (retrievalMode !== 'fts5' && retrievalMode !== 'external' && retrievalMode !== 'hybrid') {
       throw new Error(`Invalid retrieval mode: ${String(retrievalMode)}`);
     }
+    if (retrievalMode === 'external' && !this.externalRetriever) {
+      throw new Error('External retriever is not configured');
+    }
 
-    return this.store.gateCandidates(
-      request.scopeId,
-      candidates.map((candidate) => candidate.claimId),
-      {
-        now: request.now,
-        query: request.query,
-        limit,
-        gateMode,
-        onTrace: request.onTrace,
-      },
-    );
+    const retrieveLists = async (probe: number): Promise<RetrievalCandidate[][]> => {
+      const query: RetrieverQuery = { scopeId: request.scopeId, query: request.query, limit: probe };
+      if (retrievalMode === 'fts5') return [await this.ftsRetriever.retrieve(query)];
+      if (retrievalMode === 'external') return [await this.externalRetriever!.retrieve(query)];
+      return Promise.all(this.fusionRetrievers.map(async (retriever) => retriever.retrieve(query)));
+    };
+
+    // Retrievers return candidates ranked by relevance; the live gate may reject
+    // an arbitrary prefix of them. Start at `limit` (preserving retriever cost
+    // and call contracts in the common case), then expand only when a retriever
+    // saturated its window and fewer than `limit` eligible hits survived.
+    let probe = limit;
+    let result: MemorySearchResult = { hits: [], staleHints: [] };
+    for (;;) {
+      const lists = await retrieveLists(probe);
+      const candidates = retrievalMode === 'hybrid'
+        ? reciprocalRankFusion(lists, this.rrfK)
+        : (lists[0] ?? []);
+      result = this.store.gateCandidates(
+        request.scopeId,
+        candidates.map((candidate) => candidate.claimId),
+        {
+          now: request.now,
+          query: request.query,
+          limit,
+          gateMode,
+          // One logical trace is emitted after backfill completes.
+          onTrace: undefined,
+        },
+      );
+      if (gateMode === 'off' || result.hits.length >= limit) break;
+      const saturated = lists.some((list) => list.length >= probe);
+      if (!saturated) break;
+      const nextProbe = Math.min(probe * 4, 100_000);
+      if (nextProbe <= probe) break;
+      probe = nextProbe;
+    }
+
+    if (request.onTrace) {
+      request.onTrace({
+        type: 'search',
+        scopeId: request.scopeId,
+        hitCount: result.hits.length,
+        staleHintCount: result.staleHints.length,
+      });
+      for (const hint of result.staleHints) {
+        request.onTrace({
+          type: 'stale-hint',
+          scopeId: request.scopeId,
+          claimId: hint.claimId,
+          status: hint.status,
+          blockerCodes: hint.blockers.map((blocker) => blocker.code),
+        });
+      }
+    }
+    return result;
   }
 
   /** Alias for `search` for callers that mirror the store API. */

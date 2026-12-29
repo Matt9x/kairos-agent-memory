@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
-import { explainMemoryEligibility } from '../core/memoryCore.js';
+import { explainMemoryEligibilityBatch } from '../core/memoryCore.js';
 import type { MemorySnapshotLike, TraceSink } from '../core/types.js';
 import type { SqliteMemoryStore, SourceSyncEntry } from '../storage/sqliteStore.js';
 import { isIgnoredPath, parseSourceId, resolveRepoPath } from './sourceUri.js';
@@ -487,15 +487,19 @@ export class GitWorkspaceSyncer {
     if (changedSourceIds.size) {
       try {
         const snapshot: MemorySnapshotLike = this.store.readLocalSnapshot(this.scopeId);
-        for (const claim of snapshot.claims) {
-          if (!claim.sources.some((ref) => changedSourceIds.has(ref.sourceId))) continue;
-          const decision = explainMemoryEligibility(snapshot, {
+        const affected = snapshot.claims.filter((claim) =>
+          claim.sources.some((ref) => changedSourceIds.has(ref.sourceId)));
+        if (affected.length) {
+          const decisions = explainMemoryEligibilityBatch(snapshot, {
             scopeId: this.scopeId,
-            claimId: claim.id,
             now: nowIso,
+            claimIds: affected.map((claim) => claim.id),
           });
-          if (!decision.eligible && decision.blockers.some((blocker) => blocker.code.startsWith('source-'))) {
-            driftedClaimIds.push(claim.id);
+          for (const claim of affected) {
+            const decision = decisions.get(claim.id);
+            if (decision && !decision.eligible && decision.blockers.some((blocker) => blocker.code.startsWith('source-'))) {
+              driftedClaimIds.push(claim.id);
+            }
           }
         }
       } catch {

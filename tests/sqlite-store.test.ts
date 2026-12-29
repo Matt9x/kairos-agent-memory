@@ -223,3 +223,128 @@ test('FTS5 tokenizer supports code identifiers, two-character Chinese and BM25 r
     store.close();
   }
 });
+
+test('FTS5 candidate backfill finds eligible memory behind blocked higher-ranked rows', () => {
+  const store = new SqliteMemoryStore(':memory:');
+  try {
+    store.db.prepare('INSERT INTO scopes (id, state) VALUES (?, ?)').run('s', 'active');
+    store.db.prepare(`
+      INSERT INTO sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
+      VALUES ('s', 'src', 'shared baseline', 'v1', 'ds', NULL, NULL, NULL)
+    `).run();
+    const refs = JSON.stringify([{ sourceId: 'src', sourceVersion: 'v1', sourceDigest: 'ds' }]);
+    const insert = store.db.prepare(`
+      INSERT INTO claims (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
+                          valid_from, valid_until, invalidated_at, created_at, updated_at)
+      VALUES ('s', ?, ?, ?, 'v1', ?, ?, NULL, NULL, NULL, ?, ?)
+    `);
+    // 80 candidate claims (never retrievable) outrank and outnumber the initial window.
+    for (let i = 0; i < 80; i += 1) {
+      insert.run(`candidate-${String(i).padStart(2, '0')}`, 'needle '.repeat(8).trim(), 'candidate', `dc-${i}`, refs, now, now);
+    }
+    // The sole confirmed memory is much longer / lower BM25 relevance for the same token.
+    insert.run(
+      'eligible',
+      'needle alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau',
+      'confirmed', 'de', refs, now, now,
+    );
+    store.rebuildSearchIndex('s');
+
+    const result = store.searchMemory({ scopeId: 's', now, query: 'needle', limit: 1 });
+    assert.deepEqual(result.hits.map((hit) => hit.claimId), ['eligible'], 'eligible hit must not be starved by blocked FTS5 rows');
+    assert.deepEqual(result.staleHints, []);
+  } finally {
+    store.close();
+  }
+});
+
+test('multi-target deletion receipt validates sibling targets in candidate-local projection', () => {
+  const store = new SqliteMemoryStore(':memory:');
+  try {
+    store.db.prepare('INSERT INTO scopes (id, state) VALUES (?, ?)').run('z', 'active');
+    store.db.prepare(`
+      INSERT INTO sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
+      VALUES ('z', 's1', 'alpha shared', 'v1', 'd1', NULL, NULL, NULL)
+    `).run();
+    const refs = JSON.stringify([{ sourceId: 's1', sourceVersion: 'v1', sourceDigest: 'd1' }]);
+    const insertClaim = store.db.prepare(`
+      INSERT INTO claims (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
+                          valid_from, valid_until, invalidated_at, created_at, updated_at)
+      VALUES ('z', ?, ?, 'confirmed', 'v1', ?, ?, NULL, NULL, NULL, ?, ?)
+    `);
+    insertClaim.run('c1', 'alpha one', 'dc1', refs, now, now);
+    insertClaim.run('c2', 'alpha two', 'dc2', refs, now, now);
+    store.db.prepare('INSERT INTO receipts (scope_id, id, status, targets_json) VALUES (?, ?, ?, ?)').run(
+      'z',
+      'delete-multi',
+      'deleting',
+      JSON.stringify([
+        { table: 'sources', id: 's1' },
+        { table: 'claims', id: 'c1' },
+        { table: 'claims', id: 'c2' },
+      ]),
+    );
+    store.rebuildSearchIndex('z');
+
+    const snapshot = store.readLocalSnapshot('z', ['c1']);
+    assert.deepEqual(snapshot.claims, []);
+    assert.deepEqual(snapshot.sources, []);
+
+    const gated = store.gateCandidates('z', ['c1'], { now, query: 'alpha', limit: 10 });
+    assert.deepEqual(gated.hits, []);
+    assert.deepEqual(gated.staleHints, []);
+
+    // A receipt target that is genuinely missing still fails closed.
+    store.db.prepare('DELETE FROM claims WHERE scope_id = ? AND id = ?').run('z', 'c2');
+    assert.throws(() => store.readLocalSnapshot('z', ['c1']), /CANONICAL_PROJECTION_INVALID/);
+  } finally {
+    store.close();
+  }
+});
+
+test('applySourceSync rejects empty source content and updates derived FTS incrementally', () => {
+  const store = new SqliteMemoryStore(':memory:');
+  try {
+    store.db.prepare('INSERT INTO scopes (id, state) VALUES (?, ?)').run('y', 'active');
+    store.db.prepare(`
+      INSERT INTO sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
+      VALUES ('y', 's1', 'oldtoken source', 'v1', 'd1', NULL, NULL, NULL)
+    `).run();
+    const refs = JSON.stringify([{ sourceId: 's1', sourceVersion: 'v1', sourceDigest: 'd1' }]);
+    store.db.prepare(`
+      INSERT INTO claims (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
+                          valid_from, valid_until, invalidated_at, created_at, updated_at)
+      VALUES ('y', 'c1', 'alpha statement', 'confirmed', 'v1', 'dc1', ?, NULL, NULL, NULL, ?, ?)
+    `).run(refs, now, now);
+    store.rebuildSearchIndex('y');
+
+    store.applySourceSync(
+      'y',
+      [{ id: 's1', content: 'newtoken source', sourceVersion: 'v2', sourceDigest: 'd2' }],
+      [],
+      now,
+    );
+    const state = store.db.prepare('SELECT canonical_rev, indexed_rev FROM search_index_state WHERE scope_id = ?').get('y') as
+      { canonical_rev: number; indexed_rev: number };
+    assert.equal(state.canonical_rev, state.indexed_rev, 'source sync must leave the derived FTS index fresh');
+
+    const stale = store.searchMemory({ scopeId: 'y', now, query: 'newtoken', limit: 10 });
+    assert.deepEqual(stale.hits, []);
+    assert.deepEqual(stale.staleHints.map((hint) => hint.claimId), ['c1'], 'updated source tokens must be indexed incrementally');
+
+    const before = store.db.prepare('SELECT content FROM sources WHERE scope_id = ? AND id = ?').get('y', 's1') as { content: string };
+    assert.throws(
+      () => store.applySourceSync(
+        'y',
+        [{ id: 's1', content: '   ', sourceVersion: 'v3', sourceDigest: 'd3' }],
+        [],
+        now,
+      ),
+      /Invalid source sync entry/,
+    );
+    const after = store.db.prepare('SELECT content FROM sources WHERE scope_id = ? AND id = ?').get('y', 's1') as { content: string };
+    assert.equal(after.content, before.content, 'rejected sync must not mutate sources');
+  } finally {
+    store.close();
+  }
+});
