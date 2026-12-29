@@ -55,7 +55,7 @@ export async function startMcpClient({ repoRoot, dbPath, scopeId, requireReview,
   try {
     await client.connect(transport, { timeout });
     const info = client.getServerVersion();
-    if (info?.name !== KAIROS_NAME || info.version !== KAIROS_VERSION || !transport.pid) {
+    if (info?.name !== KAIROS_NAME || info.version !== (comparisonServer ? '0.2.0' : KAIROS_VERSION) || !transport.pid) {
       throw new Error('Unexpected Kairos server build or missing child process');
     }
     const tools = (await client.listTools({}, { timeout })).tools.map(tool => tool.name);

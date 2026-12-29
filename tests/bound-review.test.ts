@@ -260,3 +260,19 @@ test('CLI and real MCP processes share a bound review; retries and changed input
     await client.close();
   }
 });
+
+test('a changed replacement cannot retire a valid original before the next synchronized recall', async t => {
+  const { s, open, write } = await fixture(t, true);
+  await s.remember({ claimId: 'stable', statement: 'limit is ten', sources: ['file:limit.ts'] });
+  await s.remember({ claimId: 'new', statement: 'quota is four', sources: ['file:quota.ts'] });
+  write(7);
+  await assert.rejects(s.reconcile({
+    mode: 'supersede', claimId: 'stable', replacementClaimId: 'new', commandId: 'swap',
+  }), { code: 'REPLACEMENT_INELIGIBLE' });
+  s.close();
+  const next = open();
+  assert.equal(next.store.lookupMemoryCommand({ scopeId: 'base', commandId: 'swap' }), undefined);
+  assert.equal(next.inspect('stable').claim?.status, 'confirmed');
+  assert.equal(next.explain('new').eligible, false);
+  assert.deepEqual((await next.recall({ query: 'limit is ten' })).hits.map(hit => hit.claimId), ['stable']);
+});

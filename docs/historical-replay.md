@@ -77,3 +77,26 @@ Windows, Node 24.18.0, TypeScript 5.9.3, `kairos-lexical-v2`, built-in conservat
 Six more old names were excluded as overload sets or declarations without implementations. Among the remaining 212 names, 211 could be paired. Neither ambiguity nor parser failure excluded any current anchor in the paired set. Every arm blocked all 29 changed headers. File binding flagged all 182 stable headers. Symbol binding flagged 47 of 182, avoiding 135 review requests for this narrow class of claim. These are large release gaps selected on utility modules. A change to a function body can legitimately require review of a behavior claim even when its declaration is stable.
 
 **Negative result.** The conservative helper abstained on all 212 functions. There were 163 unsupported expressions, 45 unsupported symbols and 4 ambiguous bindings. It covered 0 of 73 reference edges. Precision is undefined with no suggestions. Accepting all available suggestions therefore reproduced single-symbol binding exactly. This sample should be treated as development data for any follow-up tuning. It cannot establish that more edges reduce stale behavior or that the resulting review cost is worth paying.
+
+## Independent holdout freeze · 2026-12-29 UTC
+
+These four repository families are disjoint from the development cohort. They were chosen for utility functions in runtime, graphics, CSS and date code before downloading source, with no candidate or parser results inspected. Apply the same protocol and exclusions. Look for the repository's MIT notice only in the root LICENSE, LICENSE.md or LICENSE.txt. Do not select replacement files or alternative tags based on later outcomes. Record missing or unusable files.
+
+| Repository | Old tag | New tag | Fixed paths |
+| --- | --- | --- | --- |
+| [sveltejs/svelte](https://github.com/sveltejs/svelte) | `v3.24.1` | `v3.59.2` | `src/runtime/internal/dom.ts`, `src/runtime/internal/utils.ts`, `src/runtime/internal/style_manager.ts` |
+| [mrdoob/three.js](https://github.com/mrdoob/three.js) | `r140` | `r170` | `src/math/MathUtils.js`, `src/utils.js`, `src/renderers/webgl/WebGLUtils.js` |
+| [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | `v3.3.0` | `v3.4.17` | `src/util/dataTypes.js`, `src/util/pluginUtils.js`, `src/lib/setupContextUtils.js` |
+| [moment/moment](https://github.com/moment/moment) | `2.24.0` | `2.30.1` | `src/lib/units/week-calendar-utils.js`, `src/lib/units/month.js`, `src/lib/create/from-string.js` |
+
+Before running the holdout, pin the candidate algorithm and the comparator. The development cohort must not be pooled with the holdout for an evaluation claim. Use the same report schema and report the two cohorts separately. If the comparison motivates a further change, this holdout has been inspected and cannot serve as fresh validation for it.
+
+[Holdout manifest](../examples/historical-replay.holdout.json) SHA-256 `57b9877344ce8c4d015cd7bcd84b7a1a8ff29c18776a225b330612a6adbc1a62`. The 32 pinned inputs cover all twelve file pairs and eight upstream license files. Svelte's root notice moved from LICENSE to LICENSE.md. Svelte and Moment both use notices without a license heading, so the MIT identifier in each of the four pinned package manifests was also checked. The preparation step verified input identity and license metadata only. It did not parse any holdout module or run the suggestion algorithm.
+
+To prepare a local copy, use the data-preparation snippet above with `examples/historical-replay.holdout.json` in place of the development manifest. After the candidate has been frozen, run the following from the repository root.
+
+```sh
+node dist-test/examples/historical-replay.js cache/historical holdout
+```
+
+For a separate local comparison, import `runHistoricalReplay` from the built example and call `runHistoricalReplay(root, { cohort: 'holdout', suggest: candidate })`. The callback receives the old symbol URI and old file text only. Use a local, reviewed implementation and record its exact build and configuration. The injected arm accepts every returned suggestion solely for this offline comparison. No suggestion is promoted to confirmed memory in a workspace.

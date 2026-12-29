@@ -31,6 +31,22 @@ import type {
   TrashMemoryRequest,
 } from '../core/types.js';
 
+let ftsAvailable = false;
+
+/** Check the actual SQLite build before opening or migrating any file. */
+export function requireSqliteFts5(): void {
+  if (ftsAvailable) return;
+  const probe = new DatabaseSync(':memory:');
+  try {
+    probe.exec('CREATE VIRTUAL TABLE probe_fts USING fts5(content)');
+    ftsAvailable = true;
+  } catch {
+    throw new MemoryPersistenceError('SQLITE_FTS5_REQUIRED');
+  } finally {
+    probe.close();
+  }
+}
+
 export interface SqliteMemoryStoreOptions {
   path?: string;
 }
@@ -359,6 +375,7 @@ export class SqliteMemoryStore {
   readonly path: string;
 
   constructor(source: string | SqliteMemoryStoreOptions = ':memory:') {
+    requireSqliteFts5();
     this.path = typeof source === 'string' ? source : (source.path ?? ':memory:');
     this.db = new DatabaseSync(this.path);
     try {

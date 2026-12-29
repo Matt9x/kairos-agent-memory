@@ -238,7 +238,7 @@ test('MCP stdio server: full lifecycle, stdio purity, drift gate, stale hints an
       clientInfo: { name: 'kairos-e2e-test', version: '1.0.0' },
     }) as Record<string, unknown>;
     assert.ok(typeof initializeResult.protocolVersion === 'string');
-    assert.deepEqual(initializeResult.serverInfo, { name: 'kairos-agent-memory', version: '0.2.0' });
+    assert.deepEqual(initializeResult.serverInfo, { name: 'kairos-agent-memory', version: '0.3.0-dev.0' });
     assert.ok(initializeResult.capabilities && typeof initializeResult.capabilities === 'object');
     client.notify('notifications/initialized');
 

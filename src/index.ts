@@ -2,7 +2,7 @@ export * from './core/types.js';
 export * from './core/lifecycle.js';
 export * from './core/provenance.js';
 export * from './core/memoryCore.js';
-export * from './core/persistenceAdapter.js';
+export { MemoryPersistenceError, createMemoryPersistenceAdapter } from './core/persistenceAdapter.js';
 export * from './core/metrics.js';
 export * from './storage/sqliteStore.js';
 export * from './storage/conformance.js';

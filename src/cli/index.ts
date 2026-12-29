@@ -30,7 +30,7 @@ const VALUE_FLAGS = new Set([
   'statement', 'replacement-claim-id', 'receipt-id', 'command-id', 'review-id', 'reason', ...MULTI_VALUE_FLAGS,
 ]);
 const BOOLEAN_FLAGS = new Set([
-  'json', 'strict', 'all', 'no-sync', 'help', 'version', 'require-review', 'history',
+  'json', 'strict', 'all', 'no-sync', 'help', 'version', 'require-review', 'history', 'adopt-unbound-scope',
 ]);
 
 const HELP = `Kairos — provenance-aware long-term memory for coding agents
@@ -63,6 +63,7 @@ Global options:
   -v, --version          Print version
 
 Command options:
+  init     --adopt-unbound-scope  Bind a verified legacy scope after backing it up
   sync     --all              Scan all git-tracked files, not only changed/tracked sources
   doctor   --strict           Exit non-zero when drift or pending review issues exist
            --no-sync          Do not auto-sync before checking
@@ -178,6 +179,7 @@ function createService(args: ParsedArgs): WorkspaceMemoryService {
     scopeId,
     defaultPolicy: policy,
     requireReview: args.booleans.has('require-review'),
+    adoptUnboundScope: args.command === 'init' && args.booleans.has('adopt-unbound-scope'),
     traceFile,
     provenanceGranularity,
   });
@@ -187,16 +189,19 @@ function printJson(value: unknown): void {
   out(JSON.stringify(value, null, 2));
 }
 
-function mcpConfig(repoRoot: string, scopeId: string, policy: ConfirmationPolicy): {
+function mcpConfig(service: WorkspaceMemoryService): {
   mcpServers: { kairos: { command: string; args: string[] } };
 } {
   return {
     mcpServers: {
       kairos: {
-        command: 'npx',
+        command: process.execPath,
         args: [
-          '-y', '--package', 'kairos-agent-memory', 'kairos-mcp',
-          '--repo', repoRoot, '--scope', scopeId, '--policy', policy,
+          fileURLToPath(new URL('../mcp/server.js', import.meta.url)),
+          '--repo', service.repoRoot, '--db', service.dbPath,
+          '--scope', service.scopeId, '--policy', service.defaultPolicy,
+          '--granularity', service.provenanceGranularity,
+          ...(service.requireReview ? ['--require-review'] : []),
         ],
       },
     },
@@ -208,7 +213,8 @@ function commandInit(args: ParsedArgs): number {
   try {
     service.trace({ type: 'cli-command', command: 'init', phase: 'complete', scopeId: service.scopeId });
     const status = service.status();
-    const config = mcpConfig(service.repoRoot, service.scopeId, service.defaultPolicy);
+    const config = mcpConfig(service);
+    const tomlCommand = JSON.stringify(config.mcpServers.kairos.command);
     const configJson = JSON.stringify(config, null, 2);
     const tomlArgs = JSON.stringify(config.mcpServers.kairos.args);
     if (args.booleans.has('json')) {
@@ -221,7 +227,7 @@ function commandInit(args: ParsedArgs): number {
         schemaVersion: service.store.getSchemaVersion(),
         gitignoreHint: 'Add .kairos/ to .gitignore so the local memory database stays untracked.',
         mcp: config,
-        codexConfigToml: `[mcp_servers.kairos]\ncommand = "npx"\nargs = ${tomlArgs}\n`,
+        codexConfigToml: `[mcp_servers.kairos]\ncommand = ${tomlCommand}\nargs = ${tomlArgs}\n`,
       });
       return 0;
     }
@@ -240,7 +246,7 @@ function commandInit(args: ParsedArgs): number {
     out('');
     out('Codex (~/.codex/config.toml):');
     out('[mcp_servers.kairos]');
-    out('command = "npx"');
+    out('command = ' + tomlCommand);
     out(`args = ${tomlArgs}`);
     return 0;
   } finally {
@@ -552,6 +558,9 @@ async function main(argv: readonly string[]): Promise<number> {
     out(HELP.trimEnd());
     return 0;
   }
+  if (args.booleans.has('adopt-unbound-scope') && args.command !== 'init') {
+    throw new KairosWorkspaceError('INVALID_ARGUMENT', '--adopt-unbound-scope is only valid with init');
+  }
   switch (args.command) {
     case 'init': return commandInit(args);
     case 'remember': return commandRemember(args);
@@ -571,7 +580,9 @@ export async function runCli(argv: readonly string[] = process.argv.slice(2)): P
     return await main(argv);
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : String(error);
-    err(`kairos: ${message}`);
+    const code = error instanceof KairosWorkspaceError ? error.code : undefined;
+    if (argv.includes('--json') && code) err(JSON.stringify({ ok: false, error: { code, message } }));
+    else err(code ? 'kairos: [' + code + '] ' + message : 'kairos: ' + message);
     return 1;
   }
 }

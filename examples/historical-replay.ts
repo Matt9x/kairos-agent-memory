@@ -11,7 +11,7 @@ import { applyMemoryCommand, explainMemoryEligibility } from '../src/core/memory
 import type { MemorySnapshot } from '../src/core/types.js';
 
 type Input = { path: string; blob: string; sha256: string } | { path: string; excluded: 'upstream-404' };
-type Revision = { tag: string; commit: string; inputs: Input[] };
+type Revision = { tag: string; commit: string; license?: string; inputs: Input[] };
 type Sample = { repo: string; license: string; versions: [Revision, Revision] };
 type Functions = Map<string, ts.FunctionDeclaration | null>;
 const base = { scopeId: 'replay', now: '2026-12-29T00:00:00.000Z', claimId: 'fixed' };
@@ -212,19 +212,26 @@ export function runHistoricalReplay(root: string, options: HistoricalReplayOptio
   const totals: ReturnType<typeof counters>[] = [];
   const rows = [];
   for (const { repo, versions, license } of samples) {
-    for (const { commit, inputs } of versions) {
-      const permission = inputs.find(file => file.path === license);
+    for (const { commit, inputs, license: override } of versions) {
+      const permission = inputs.find(file => file.path === (override ?? license));
       assert.ok(permission && 'sha256' in permission, 'Missing pinned license');
       for (const input of inputs) {
         if ('excluded' in input) continue;
         const bytes = verifiedFile(root, commit + '/' + input.path, input.sha256);
-        if (input === permission && !/MIT License/i.test(bytes.toString('utf8'))) throw new Error('Unexpected license');
+        if (input === permission) {
+          const notice = bytes.toString('utf8').replace(/\s+/g, ' ');
+          // Some upstream MIT notices have no heading. The exact pinned bytes
+          // are authoritative, the markers only catch a misplaced manifest path.
+          if (!/permission is hereby granted/i.test(notice) || !/without warranty/i.test(notice)) {
+            throw new Error('Unexpected license');
+          }
+        }
       }
     }
     const [old, next] = versions;
     for (const input of old.inputs) {
       const path = input.path;
-      if (path === license) continue;
+      if (path === (old.license ?? license)) continue;
       const current = next.inputs.find(v => v.path === path);
       assert.ok(current, 'Cohort path missing from manifest');
       const result = 'excluded' in input || 'excluded' in current

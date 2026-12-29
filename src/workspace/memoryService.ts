@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import { createMemoryPersistenceAdapter, MemoryPersistenceError } from '../core/persistenceAdapter.js';
 import { explainMemoryEligibility, explainMemoryEligibilityBatch, previewMemoryReconciliation } from '../core/memoryCore.js';
 import type {
@@ -22,7 +23,7 @@ import type {
 import { GitWorkspaceSyncer, type SyncOptions, type SyncedSource } from '../code-provenance/gitSync.js';
 import { sha256Hex } from '../code-provenance/fileResolver.js';
 import { isIgnoredPath, parseSourceId, tryParseSourceId } from '../code-provenance/sourceUri.js';
-import { SqliteMemoryStore, type ClaimReviewRecord } from '../storage/sqliteStore.js';
+import { requireSqliteFts5, SqliteMemoryStore, type ClaimReviewRecord } from '../storage/sqliteStore.js';
 import { resolveSource } from '../code-provenance/resolver.js';
 import { suggestSourceDependencies, type SourceDependencySuggestions } from '../code-provenance/sourceSuggestions.js';
 import type { ProvenanceGranularity, SyncSummary } from '../code-provenance/types.js';
@@ -36,6 +37,8 @@ export interface WorkspaceMemoryServiceOptions {
   dbPath?: string;
   /** Defaults to `workspace`. */
   scopeId?: string;
+  /** Bind an existing nonempty, unbound scope after verifying its root and backing up the store. */
+  adoptUnboundScope?: boolean;
   /** Defaults to `grounded`. */
   defaultPolicy?: ConfirmationPolicy;
   /** Reject legacy refresh without a review id. Applies to this service/client. */
@@ -242,6 +245,82 @@ export interface InspectResult {
 
 export const DEFAULT_SCOPE_ID = 'workspace';
 
+const ROOT_BINDING = 'workspace_root_v1';
+
+function canonicalWorkspaceRoot(path: string): { root: string; identity: string } {
+  try {
+    const root = realpathSync.native(path);
+    const stat = statSync(root, { bigint: true });
+    // A new directory can occupy the previous pathname. Bind the physical root,
+    // not a Git commit or branch, and never persist the raw path or file IDs.
+    if (stat.isDirectory()) {
+      const identity = sha256Hex(JSON.stringify([ROOT_BINDING, root, String(stat.dev), String(stat.ino)]));
+      return { root, identity };
+    }
+  } catch {
+    // Avoid including a private absolute path in a startup error.
+  }
+  throw new KairosWorkspaceError(
+    'WORKSPACE_ROOT_UNAVAILABLE',
+    'WORKSPACE_ROOT_UNAVAILABLE. The workspace root must be an accessible directory.',
+  );
+}
+
+function bindingMismatch(): never {
+  throw new KairosWorkspaceError(
+    'WORKSPACE_SCOPE_MISMATCH',
+    'WORKSPACE_SCOPE_MISMATCH. This scope is bound to another workspace. Choose a different scope or database.',
+  );
+}
+
+/** Check only the selected scope. Never infer ownership from HEAD or matching source files. */
+function needsRootBinding(db: DatabaseSync, scopeId: string, identity: string, adopt: boolean): boolean {
+  const tables = new Set(db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table'").all().map(row => row.name));
+  if (tables.has('scopes')) {
+    const scope = db.prepare('SELECT state FROM scopes WHERE id = ?').get(scopeId);
+    if (scope && scope.state !== 'active') throw new MemoryPersistenceError('SCOPE_HIDDEN');
+  }
+  if (tables.has('workspace_meta')) {
+    const saved = db.prepare('SELECT value FROM workspace_meta WHERE scope_id = ? AND key = ?').get(scopeId, ROOT_BINDING);
+    if (saved) {
+      if (saved.value !== identity) bindingMismatch();
+      return false;
+    }
+  }
+  if (!adopt) {
+    // Older schemas lack some tables. Check for data without loading any payload.
+    for (const table of ['claims', 'sources', 'commands', 'receipts', 'workspace_meta', 'claim_reviews']) {
+      if (tables.has(table) && db.prepare(`SELECT 1 FROM ${table} WHERE scope_id = ? LIMIT 1`).get(scopeId)) {
+        throw new KairosWorkspaceError(
+          'WORKSPACE_SCOPE_UNBOUND',
+          'WORKSPACE_SCOPE_UNBOUND. Back up the database and verify its original workspace before explicitly adopting this scope.',
+        );
+      }
+    }
+  }
+  return true;
+}
+
+function bindWorkspace(store: SqliteMemoryStore, scopeId: string, identity: string, adopt: boolean): void {
+  // Serialize first use and repeat the read-only preflight under the writer lock.
+  store.db.exec('BEGIN IMMEDIATE');
+  try {
+    const unbound = needsRootBinding(store.db, scopeId, identity, adopt);
+    store.ensureScope(scopeId);
+    if (unbound) {
+      store.db.prepare('INSERT INTO workspace_meta (scope_id, key, value, updated_at) VALUES (?, ?, ?, ?)')
+        .run(scopeId, ROOT_BINDING, identity, new Date().toISOString());
+      if (store.getMeta(scopeId, ROOT_BINDING)?.value !== identity) {
+        throw new KairosWorkspaceError('WORKSPACE_SCOPE_UNVERIFIED', 'Could not verify the workspace binding.');
+      }
+    }
+    store.db.exec('COMMIT');
+  } catch (error) {
+    try { store.db.exec('ROLLBACK'); } catch { /* Preserve the original failure. */ }
+    throw error;
+  }
+}
+
 /** Deterministic claim-level source version/digest derived from historical refs. */
 export function claimBundleForSources(refs: readonly HistoricalSourceRef[]): {
   sourceVersion: string;
@@ -440,17 +519,38 @@ export class WorkspaceMemoryService {
   readonly syncer: GitWorkspaceSyncer;
 
   private readonly nowFn: () => string;
+  private readonly workspaceIdentity?: string;
   private readonly extraTrace?: TraceSink;
   private readonly fileTrace?: TraceSink;
   private closed = false;
 
   constructor(options: WorkspaceMemoryServiceOptions) {
-    this.repoRoot = resolve(options.repoRoot || '.');
+    try {
+      requireSqliteFts5();
+    } catch (error) {
+      if (!(error instanceof MemoryPersistenceError) || error.code !== 'SQLITE_FTS5_REQUIRED') throw error;
+      throw new KairosWorkspaceError(error.code,
+        'SQLITE_FTS5_REQUIRED. Use a Node.js 22.16+ LTS or 24+ build that includes SQLite FTS5.');
+    }
+    const root = resolve(options.repoRoot || '.');
     const configuredDb = typeof options.dbPath === 'string' && options.dbPath.trim() ? options.dbPath.trim() : undefined;
+    const workspace = configuredDb === ':memory:' ? null : canonicalWorkspaceRoot(root);
+    this.repoRoot = workspace?.root ?? root;
+    this.workspaceIdentity = workspace?.identity;
     this.dbPath = configuredDb === ':memory:'
       ? ':memory:'
       : resolve(configuredDb ?? join(this.repoRoot, '.kairos', 'memory.db'));
     this.scopeId = (options.scopeId ?? DEFAULT_SCOPE_ID).trim() || DEFAULT_SCOPE_ID;
+    const adopt = options.adoptUnboundScope === true;
+    if (workspace && existsSync(this.dbPath)) {
+      // A rejected open must not upgrade an old database or switch its journal mode.
+      const existing = new DatabaseSync(this.dbPath, { readOnly: true });
+      try {
+        needsRootBinding(existing, this.scopeId, workspace.identity, adopt);
+      } finally {
+        existing.close();
+      }
+    }
     this.defaultPolicy = options.defaultPolicy ?? 'grounded';
     this.requireReview = options.requireReview ?? false;
     this.provenanceGranularity = options.provenanceGranularity ?? 'file';
@@ -468,15 +568,21 @@ export class WorkspaceMemoryService {
 
     if (this.dbPath !== ':memory:') mkdirSync(dirname(this.dbPath), { recursive: true });
     this.store = new SqliteMemoryStore(this.dbPath);
-    this.store.ensureScope(this.scopeId);
-    this.adapter = createMemoryPersistenceAdapter(this.store, { onTrace: this.emit });
-    this.syncer = new GitWorkspaceSyncer({
-      repoRoot: this.repoRoot,
-      store: this.store,
-      scopeId: this.scopeId,
-      onTrace: this.emit,
-      provenanceGranularity: this.provenanceGranularity as ProvenanceGranularity,
-    });
+    try {
+      this.adapter = createMemoryPersistenceAdapter(this.store, { onTrace: this.emit });
+      this.syncer = new GitWorkspaceSyncer({
+        repoRoot: this.repoRoot,
+        store: this.store,
+        scopeId: this.scopeId,
+        onTrace: this.emit,
+        provenanceGranularity: this.provenanceGranularity as ProvenanceGranularity,
+      });
+      if (workspace) bindWorkspace(this.store, this.scopeId, workspace.identity, adopt);
+      else this.store.ensureScope(this.scopeId);
+    } catch (error) {
+      this.close();
+      throw error;
+    }
   }
 
   private readonly emit = (event: TraceEvent): void => {
@@ -507,6 +613,16 @@ export class WorkspaceMemoryService {
   /** Emit a structured trace event to all configured trace sinks. */
   trace(event: TraceEvent): void {
     this.emit(event);
+  }
+
+  // A long-lived MCP server can outlive its checkout. Recheck the physical
+  // directory and one indexed metadata row before a workspace operation.
+  private assertWorkspace(): void {
+    if (!this.workspaceIdentity) return;
+    if (canonicalWorkspaceRoot(this.repoRoot).identity !== this.workspaceIdentity ||
+        this.store.getMeta(this.scopeId, ROOT_BINDING)?.value !== this.workspaceIdentity) {
+      bindingMismatch();
+    }
   }
 
   private now(): string {
@@ -563,6 +679,7 @@ export class WorkspaceMemoryService {
 
   /** Incremental Git workspace sync + persistent last-sync metadata. */
   sync(options: SyncOptions = {}): SyncSummary {
+    this.assertWorkspace();
     const summary = this.syncer.sync({ ...options, now: options.now ?? this.now() });
     this.recordSync(summary);
     return summary;
@@ -579,6 +696,7 @@ export class WorkspaceMemoryService {
 
   /** Record a claim bound to one or more file/section/symbol sources. */
   async remember(input: RememberInput): Promise<RememberResult> {
+    this.assertWorkspace();
     const statement = requireText(input.statement, 'statement');
     const rawSources = Array.isArray(input.sources) ? input.sources : [];
     const sourceIds: string[] = [];
@@ -698,6 +816,8 @@ export class WorkspaceMemoryService {
     let syncSummary: SyncSummary | null = null;
     if (input.autoSync !== false) {
       syncSummary = this.sync();
+    } else {
+      this.assertWorkspace();
     }
     const now = this.now();
     const result: MemorySearchResult = this.store.searchMemory({
@@ -766,6 +886,7 @@ export class WorkspaceMemoryService {
 
   /** Preview/apply source-drift reconciliation, refresh a claim, or retire/supersede it. */
   async reconcile(input: ReconcileInput): Promise<ReconcileResult> {
+    this.assertWorkspace();
     const mode = input.mode;
     if (!['preview', 'apply', 'suggest', 'review', 'refresh', 'archive', 'delete', 'supersede'].includes(mode)) {
       throw new KairosWorkspaceError(
@@ -941,10 +1062,15 @@ export class WorkspaceMemoryService {
         if (replacementClaimId === claimId) {
           throw new KairosWorkspaceError('INVALID_ARGUMENT', 'replacementClaimId must differ from claimId');
         }
+        this.sync();
+        if (!this.explain(replacementClaimId).eligible) {
+          throw new KairosWorkspaceError('REPLACEMENT_INELIGIBLE',
+            'Replacement is not eligible after workspace synchronization. The original was not retired.');
+        }
         await this.adapter.execute({
           kind: 'supersede',
           scopeId: this.scopeId,
-          now,
+          now: this.now(),
           commandId: baseCommandId,
           claimId,
           replacementClaimId,
@@ -1243,6 +1369,7 @@ export class WorkspaceMemoryService {
 
   /** Explain the stored projection without disclosing payloads or asserting a workspace read. */
   explain(claimIdInput: string): ExplainResult {
+    this.assertWorkspace();
     const claimId = requireText(claimIdInput, 'claimId');
     const now = this.now();
     const snapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
@@ -1263,6 +1390,7 @@ export class WorkspaceMemoryService {
 
   /** Health overview for the active scope. */
   status(): StatusResult {
+    this.assertWorkspace();
     const now = this.now();
     const snapshot = this.store.readLocalSnapshot(this.scopeId);
     const counts: StatusCounts = {
@@ -1348,6 +1476,7 @@ export class WorkspaceMemoryService {
   doctor(options: { sync?: boolean } = {}): DoctorReport {
     let syncSummary: SyncSummary | null = null;
     if (options.sync !== false) syncSummary = this.sync();
+    else this.assertWorkspace();
     const now = this.now();
     const snapshot = this.store.readLocalSnapshot(this.scopeId);
     const issues: DoctorIssue[] = [];
@@ -1396,6 +1525,7 @@ export class WorkspaceMemoryService {
 
   /** Full local inspection (CLI only); revision history is explicitly opt-in. */
   inspect(claimIdInput: string, options: { history?: boolean } = {}): InspectResult {
+    this.assertWorkspace();
     const claimId = requireText(claimIdInput, 'claimId');
     const now = this.now();
     const snapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
