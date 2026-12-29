@@ -5,7 +5,8 @@
 - **Problem:** Confirmed memory can become stale when its source changes or disappears.
 - **Mechanism:** Claims store historical source refs; current sources are compared independently for eligibility.
 - **Artifact:** An offline JavaScript memory core, persistence-port projection, synthetic benchmark and demo.
-- **Evidence:** The release-gate run records 77 passing offline tests and a passing demo.
+- **Try it** with `npm run demo -- --explain` to see why a confirmed memory stops matching.
+- **Evidence** includes 95 offline tests covering 20,480 synthetic combinations and a separate SQLite smoke test.
 
 Experimental memory protocols: confirmation, provenance, invalidation,
 conservative retrieval, and persistence contracts. Runs offline with Node.js;
@@ -53,6 +54,7 @@ invalidation explicit so that these behaviors can be inspected and tested.
 
 - Pure functions for claim confirmation, editing, supersession and archival.
 - Provenance-aware memory eligibility within one explicit context scope.
+- Read-only explanations for individual decisions and previews of source reconciliation.
 - Literal lexical retrieval, explicit manual evidence selection and index rebuild.
 - A storage-port adapter that validates scoped projections, persisted historical
   source refs, command receipts and observed post-write state, including
@@ -107,17 +109,24 @@ when called. There is no background expiry scheduler.
 Memory claims persist source refs as `{sourceId, sourceVersion, sourceDigest}`
 records in the public storage field `source_refs_json`. Reloading returns those
 historical refs exactly; the persistence adapter does not reconstruct them from
-current source rows. The pure core then compares each persisted ref with the current
-source independently. Removed,
-changed, expired or hidden sources can therefore make a previously confirmed
+current source rows. The pure core then compares each persisted ref with the
+current source independently. Removed, changed, expired or hidden sources
+can therefore make a previously confirmed
 claim ineligible, and `reconcileMemorySources` explicitly moves affected claims
 to review. There is no silent rebind from historical refs to current source state.
 
-The adapter fails closed on missing or malformed historical refs, duplicate IDs
-and invalid digest values. A digest is an opaque `non-empty string | null`; a
-missing, empty, numeric, object or array value is invalid. Digests and version
-updates remain caller-owned. This is not a tamper-proof history system, and it
-does not verify semantic truth or entailment of a confirmed claim.
+Every claim, source and historical ref needs an explicit digest. Use a non-empty
+string or `null`. An absent field cannot stand in for `null`. The caller maintains
+versions and digests and remains responsible for the meaning of confirmed claims.
+
+Raw snapshots and storage projections reject duplicate claim or source IDs.
+Historical refs must form a non-empty array with one entry per source ID.
+Malformed refs block retrieval and confirmation. The adapter rejects malformed
+persisted refs with `CANONICAL_PROJECTION_INVALID` and rejects duplicate or
+incomplete refresh refs with `COMMAND_INVALID` before contacting the storage port.
+It keeps a separate copy of the intended write when checking a writer's receipt
+and the resulting state. On retries, verification is limited to the recorded
+command and the current projection. The port owns transactions and rollback.
 
 ## Conservative Retrieval
 
@@ -132,13 +141,12 @@ contradictory confirmed claims can both be returned.
 
 ## Quick Start
 
-Use **Node.js 22 or later** and npm. This snapshot was verified on Node.js
-**24.18.0**, npm **12.0.2**, Windows; other runtime/platform combinations have not
-been tested. From the root of this downloaded or cloned repository:
+Use **Node.js 22 or later** and npm. Run these commands from the repository root.
 
 ```sh
 npm ci --ignore-scripts --offline --no-audit --no-fund
 npm run demo
+npm run demo -- --explain
 npm test
 ```
 
@@ -166,27 +174,107 @@ refreshed and confirmed: tea=0, water=1
 Assertions check these outcomes. The example creates an operating-system
 temporary directory and removes its checkpoint on exit. The JSON round trip is
 real filesystem I/O; it is not encrypted, transactional, concurrency-safe or a
-crash-recovery demonstration. The tests for the storage adapter use in-memory
-ports and must not be interpreted as database or Android validation.
+crash-recovery demonstration. The default storage adapter tests use JavaScript
+fixtures. An optional test exercises a SQLite port entirely in memory.
+
+## Inspect a retrieval decision
+
+Run `npm run demo -- --explain` to see how the decision changes. When the
+synthetic source changes from tea to water, the demo reports both discrepancies.
+
+```text
+stale confirmed claim: 0 retrieval hits
+  claim-1 blocked by source-version-mismatch(source-1), source-digest-mismatch(source-1)
+  preview claim-1 confirmed -> needs_review
+reconciled: needs_review, 0 retrieval hits
+  preview 0 changes
+```
+
+The same diagnostics work on an in-memory snapshot. This example isolates a
+digest change while the version stays the same.
+
+```js
+import {
+  explainMemoryEligibility, previewMemoryReconciliation, reconcileMemorySources,
+} from './src/features/memory/memoryCore.mjs';
+
+const scope = { relationshipId: 'demo', now: '2026-09-15T00:00:00.000Z' };
+const active = { relationshipId: 'demo', visibility: 'active', sourceVersion: 'v1' };
+const snapshot = {
+  relationships: [{ id: 'demo', state: 'active' }],
+  sources: [{ ...active, id: 's1', content: 'Water', sourceDigest: 'd2' }],
+  claims: [{
+    ...active, id: 'c1', status: 'confirmed', statement: 'Tea', sourceDigest: null,
+    createdAt: scope.now, updatedAt: scope.now,
+    sources: [{ sourceId: 's1', sourceVersion: 'v1', sourceDigest: 'd1' }],
+  }],
+};
+
+const decision = explainMemoryEligibility(snapshot, { ...scope, claimId: 'c1' });
+console.log(decision.blockers); // [{ code: 'source-digest-mismatch', sourceId: 's1' }]
+console.log(previewMemoryReconciliation(snapshot, scope).length); // 1
+const reviewed = reconcileMemorySources(snapshot, scope);
+console.log(previewMemoryReconciliation(reviewed, scope).length); // 0
+```
+
+`explainMemoryEligibility` returns `{ claimId, eligible, blockers }`. It checks the
+current snapshot independently of query text and index contents. An eligible
+claim still needs a literal match to appear in a search. Source blockers follow
+historical ref order. They include the historical source ID when available and
+omit statements, evidence text, versions and digest values.
+
+| Blocker | Meaning |
+| --- | --- |
+| `claim-unavailable`, `source-unavailable` | Missing, hidden and out-of-scope records produce the same response. |
+| `claim-not-confirmed` | The visible claim is outside the confirmed state. |
+| `claim-malformed`, `source-malformed`, `source-refs-invalid` | Check required fields and the shape of the historical refs. |
+| `claim-invalidated`, `source-invalidated` | An invalidation marker is present. |
+| `claim-not-yet-valid`, `source-not-yet-valid`, `claim-expired`, `source-expired` | The current time is outside the interval. The start is inclusive and the end is exclusive. |
+| `claim-invalid-window`, `source-invalid-window` | Use canonical UTC timestamps and an end later than the start. |
+| `source-version-mismatch`, `source-digest-mismatch` | Review the changed observation before refreshing and reconfirming the claim. |
+
+`previewMemoryReconciliation` returns one `{ claimId, from, to, blockers }` per
+pending **source-driven change**, in snapshot order. A `needs_review` claim can
+stay in that state while receiving its first invalidation marker. Repeating the
+preview after reconciliation yields no changes until another claim is affected.
+An expired claim with healthy sources stays out of search without triggering
+source reconciliation.
+
+Both inspection functions are read-only. The persistence adapter exposes the
+same names as async methods taking only the request. Each call reads a fresh
+scoped projection and respects deletion receipts. A hidden scope or malformed
+projection still raises an error. To reconcile, call `reconcileMemorySources`
+on the latest complete snapshot. It rechecks sources and returns a new snapshot.
+The caller controls persistence.
 
 ## Tests
 
-Verified in this standalone snapshot on **2026-09-15**:
+Local Windows verification on **2026-12-26** used Node.js **24.18.0** and
+npm **12.0.2**. The full Node test suite also ran on **24.24.0**.
 
 | Command | Passed | Failed | Skipped |
 | --- | ---: | ---: | ---: |
-| `npm run test:memory` | 13 | 0 | 0 |
-| `npm run test:persistence` | 63 | 0 | 0 |
-| `node --test tests/offline-demo.test.mjs` | 1 | 0 | 0 |
-| `npm test` | 77 | 0 | 0 |
+| `npm run test:memory` | 24 | 0 | 0 |
+| `npm run test:persistence` | 69 | 0 | 0 |
+| `node --test tests/offline-demo.test.mjs` | 2 | 0 | 0 |
+| `npm test` | 95 | 0 | 0 |
 
-The original 69 tests remain semantically, with eight new persistence regressions
-for historical refs, source drift, reconciliation, duplicate IDs, digest
-validation and malformed persisted refs; one test checks the repeated offline
-example, bringing the current total to 77. Coverage includes scope isolation,
-state transitions, source changes,
-stale indexes, invalid receipts and writers that report success without applying
-the requested change. No tests are silently skipped to accommodate extraction.
+The V1.1 release gate recorded 77 passing tests on 2026-09-15. The expanded
+suite checks diagnostics, preview accuracy, malformed refreshes and writers
+that mutate their inputs. One test exercises 20,480 combinations of lifecycle
+state, visibility, scope, validity and provenance against labelled expectations.
+Run it independently with `node --test tests/memory-eligibility-matrix.test.mjs`.
+
+### Optional SQLite check
+
+Run `npm run test:sqlite` on a Node.js build with `node:sqlite` available.
+This separate test passed on Node.js 24.18.0 and 24.24.0. It uses an isolated `:memory:`
+database with synthetic rows and runs diagnostics with SQLite writes disabled.
+It checks digest drift, explicit refresh, reconfirmation, deletion receipts and
+idempotent retries across adapter instances. Two scopes reuse the same claim ID.
+The database closes after the test. This fixture provides no evidence about
+on-disk durability, crash recovery, concurrent writers or Android storage.
+It runs separately so the main suite works without the SQLite module.
 
 The synthetic retrieval check uses generated fixtures and handcrafted vectors
 only for offline regression; it is not device, embedding, performance or paper
@@ -197,15 +285,19 @@ JavaScript-only snapshot; syntax is checked with Node.
 
 ```text
 src/data/                      required state rules and receipt table vocabulary
-src/features/memory/           memory core and storage-port adapter
+src/features/memory/           memory core, provenance checks and storage-port adapter
 src/features/retrieval/        synthetic retrieval regression check
-tests/                         two original suites and one demo regression
+tests/                         retrieval, eligibility matrix, persistence, demo and SQLite checks
 examples/offline-memory.mjs     asserted synthetic checkpoint walkthrough
 PROVENANCE.md                  source identity, extraction and data classification
 ```
 
 ## Current Limitations
 
+- Each live memory check validates snapshot IDs and builds lookup maps. This
+  adds work proportional to the snapshot size even for one claim. Use the
+  reconciliation preview for a whole scope instead of looping over individual
+  explanations when assessing source changes.
 - Research prototype; no production-readiness claim or real-user-data validation.
 - No real-provider evaluation, deployed LLM integration or long-duration agent run.
 - The protocol verifies source identity/version consistency, not semantic truth or entailment of a confirmed claim.
@@ -235,7 +327,7 @@ eligibility and retrieval priorities in embodied environments.
 
 ## Provenance
 
-This V1.1 public snapshot is derived from the author's private Kairos project.
+The original V1.1 public snapshot was derived from the author's private Kairos project.
 See [PROVENANCE.md](PROVENANCE.md) for the included and excluded scope,
 synthetic-data classification, ownership authorization and source statement.
 Original private Git history and non-public operational material are not included.

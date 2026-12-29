@@ -144,6 +144,31 @@ test('rejects a delete without a lifecycle receipt before native mutation', asyn
   assert.equal(f.writes(), 0);
 });
 
+test('rejects duplicate or sparse edit refs before any port call, leaving the projection readable', async () => {
+  const ref = { sourceId: 'e1', sourceVersion: 'v1', sourceDigest: 'digest-e1' };
+  for (const sources of [[ref, { ...ref }], [ref, { ...ref, sourceVersion: 'v2' }], Array(1), [ref, , ref]]) {
+    const f = fixture();
+    const initial = clone(f.state);
+    let lookups = 0;
+    f.port.lookupMemoryCommand = async () => { lookups++; };
+    const adapter = createMemoryPersistenceAdapter(f.port);
+    const edit = request({ kind: 'edit', statement: 'Updated', sourceVersion: 'v2', sources });
+    await assert.rejects(adapter.execute(edit), { code: 'COMMAND_INVALID' });
+    assert.equal(lookups, 0);
+    assert.equal(f.writes(), 0);
+    assert.deepEqual(f.state, initial);
+    assert.equal((await adapter.readScopedMemory({ relationshipId: 'r1', now })).claims.length, 2);
+  }
+});
+
+test('rejects duplicate historical refs inside a single persisted claim', async () => {
+  const f = fixture();
+  const row = f.state.memoryClaims[1];
+  const [ref] = JSON.parse(row.source_refs_json);
+  row.source_refs_json = JSON.stringify([ref, ref]);
+  await assert.rejects(createMemoryPersistenceAdapter(f.port).readScopedMemory({ relationshipId: 'r1', now }), { code: 'CANONICAL_PROJECTION_INVALID' });
+});
+
 test('external source writer explicitly rebuilds the disposable lexical index after a source edit', async () => {
   const f = fixture();
   const adapter = createMemoryPersistenceAdapter(f.port);
@@ -235,6 +260,34 @@ test('rejects a writer that changes status but omits the requested edited text/p
   await assert.rejects(createMemoryPersistenceAdapter(f.port).execute(request({ kind: 'edit', statement: '喝茶', sourceVersion: 'v2' })), { code: 'COMMAND_NOT_APPLIED' });
 });
 
+test('a writer cannot replace historical refs in place and validate against its own replacement', async () => {
+  const f = fixture();
+  f.state.evidenceItems.push({ ...clone(f.state.evidenceItems[0]), id: 'other' });
+  const persist = f.port.persistMemoryCommand;
+  f.port.persistMemoryCommand = async (input) => {
+    // The other source is itself eligible. Only comparing to the original intent catches this.
+    input.desiredClaim.sources[0].sourceId = 'other';
+    return persist(input);
+  };
+  await assert.rejects(createMemoryPersistenceAdapter(f.port).execute(request()), { code: 'COMMAND_NOT_APPLIED' });
+  assert.equal(f.writes(), 1);
+});
+
+test('mutating writer arguments cannot redefine the expected command or delete receipt', async () => {
+  for (const stage of ['persistMemoryCommand', 'trash']) {
+    const f = fixture();
+    const command = request(stage === 'trash' ? { kind: 'delete', receiptId: 'delete-1' } : {});
+    const original = clone(command);
+    const write = f.port[stage];
+    f.port[stage] = async (input) => {
+      input.command.commandId = 'rewritten';
+      return write(input);
+    };
+    await assert.rejects(createMemoryPersistenceAdapter(f.port).execute(command), { code: 'COMMAND_RECEIPT_INVALID' });
+    assert.deepEqual(command, original);
+  }
+});
+
 for (const lifecycle of ['absent', 'wrong-id', 'wrong-target', 'deleting', 'restored']) {
   test(`rejects delete success with ${lifecycle} canonical lifecycle receipt`, async () => {
     const f = fixture();
@@ -297,6 +350,51 @@ test('source drift makes the confirmed historical claim ineligible after reload'
   const adapter = createMemoryPersistenceAdapter(f.port);
   Object.assign(f.state.evidenceItems[0], { content: '晚饭后喝茶', source_version: 'v2', source_digest: 'digest-e1-v2' });
   assert.deepEqual(await adapter.searchMemory({ relationshipId: 'r1', now, query: '散步' }), []);
+});
+
+test('read-only diagnostics re-read live sources and respect lifecycle receipts without a writer', async () => {
+  const f = fixture();
+  const adapter = createMemoryPersistenceAdapter({ readMemoryScope: f.port.readMemoryScope });
+  const scoped = { relationshipId: 'r1', now };
+  const input = { ...scoped, claimId: 'confirmed' };
+  await adapter.rebuildLexicalIndex(scoped);
+  assert.deepEqual(await adapter.explainMemoryEligibility(input), { claimId: 'confirmed', eligible: true, blockers: [] });
+  assert.deepEqual(await adapter.previewMemoryReconciliation(scoped), []);
+  const pending = await adapter.pendingClaims(scoped);
+  assert.deepEqual(pending.map((row) => row.id), ['candidate']);
+  const manual = { ...scoped, selection: pending[0].sources };
+  assert.equal((await adapter.selectEvidence(manual))[0].sourceId, 'e1');
+  f.state.evidenceItems[0].source_digest = 'changed';
+  const before = clone(f.state);
+  const blockers = [{ code: 'source-digest-mismatch', sourceId: 'e1' }];
+  await assert.rejects(adapter.selectEvidence(manual), /Invalid selected source/);
+  assert.equal((await adapter.searchEvidence({ ...scoped, query: '散步' }))[0].sourceDigest, 'changed');
+  assert.deepEqual(await adapter.explainMemoryEligibility(input), { claimId: 'confirmed', eligible: false, blockers });
+  assert.deepEqual(await adapter.previewMemoryReconciliation(scoped), [
+    { claimId: 'candidate', from: 'candidate', to: 'needs_review', blockers },
+    { claimId: 'confirmed', from: 'confirmed', to: 'needs_review', blockers },
+  ]);
+  assert.deepEqual(f.state, before);
+  const hide = (table, id) => f.state.receipts.push({ id: 'hide-' + id, relationshipId: 'r1', status: 'trashed', targets: [{ table, id }] });
+  hide('evidence_items', 'e1');
+  assert.deepEqual(await adapter.searchEvidence({ ...scoped, query: '散步' }), []);
+  assert.deepEqual((await adapter.explainMemoryEligibility(input)).blockers, [{ code: 'source-unavailable', sourceId: 'e1' }]);
+  hide('memory_claims', 'confirmed');
+  assert.deepEqual((await adapter.explainMemoryEligibility(input)).blockers, [{ code: 'claim-unavailable' }]);
+  assert.deepEqual((await adapter.previewMemoryReconciliation(scoped)).map((item) => item.claimId), ['candidate']);
+  hide('relationships', 'r1');
+  await assert.rejects(adapter.explainMemoryEligibility(input), { code: 'SCOPE_HIDDEN' });
+  await assert.rejects(adapter.previewMemoryReconciliation(scoped), { code: 'SCOPE_HIDDEN' });
+});
+
+test('diagnostics do not mask broken historical refs as a missing source', async () => {
+  const f = fixture();
+  const adapter = createMemoryPersistenceAdapter(f.port);
+  delete f.state.memoryClaims[1].source_refs_json;
+  const input = { relationshipId: 'r1', now, claimId: 'confirmed' };
+  await assert.rejects(adapter.explainMemoryEligibility(input), { code: 'CANONICAL_PROJECTION_INVALID' });
+  await assert.rejects(adapter.previewMemoryReconciliation(input), { code: 'CANONICAL_PROJECTION_INVALID' });
+  assert.equal(f.writes(), 0);
 });
 
 test('reconcile after source drift moves the stale claim to review and invalidates it', async () => {

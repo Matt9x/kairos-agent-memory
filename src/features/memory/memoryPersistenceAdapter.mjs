@@ -1,13 +1,15 @@
-import { applyMemoryCommand, buildMemoryIndex, filterEligibleClaimIds, pendingClaims, searchEvidence, searchMemory, selectEvidence } from './memoryCore.mjs';
+import {
+  applyMemoryCommand, buildMemoryIndex, explainMemoryEligibility, filterEligibleClaimIds,
+  pendingClaims, previewMemoryReconciliation, searchEvidence, searchMemory, selectEvidence,
+} from './memoryCore.mjs';
 import { assertIsoUtcTimestamp } from '../../data/localDataCore.mjs';
 import { canonicalTables } from '../../data/lifecycleCore.mjs';
+import { refCopy, text, validDigest, validRefs } from './provenance.mjs';
 
 export class MemoryPersistenceError extends Error {
   constructor(code) { super(code); this.name = 'MemoryPersistenceError'; this.code = code; }
 }
 
-const text = (value) => typeof value === 'string' && value.trim().length > 0;
-const validDigest = (value) => value === null || text(value);
 const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const own = (value, key) => Object.prototype.hasOwnProperty.call(value, key);
 const unavailable = () => { throw new MemoryPersistenceError('PERSISTENCE_UNAVAILABLE'); };
@@ -26,13 +28,8 @@ function historicalRefs(row) {
   if (!own(row, 'source_refs_json') || typeof row.source_refs_json !== 'string') invalid();
   let refs;
   try { refs = JSON.parse(row.source_refs_json); } catch { invalid(); }
-  if (!Array.isArray(refs) || !refs.length) invalid();
-  const ids = new Set();
-  return refs.map((ref) => {
-    if (!object(ref) || !text(ref.sourceId) || !text(ref.sourceVersion) || !own(ref, 'sourceDigest') || !validDigest(ref.sourceDigest) || ids.has(ref.sourceId)) invalid();
-    ids.add(ref.sourceId);
-    return { sourceId: ref.sourceId, sourceVersion: ref.sourceVersion, sourceDigest: ref.sourceDigest };
-  });
+  if (!validRefs(refs)) invalid();
+  return refs.map(refCopy);
 }
 
 function validateReceipts(raw, relationshipId) {
@@ -111,11 +108,8 @@ function commandCopy(command) {
     copy.sourceVersion = command.sourceVersion;
     if (own(command, 'sourceDigest')) copy.sourceDigest = command.sourceDigest ?? null;
     if (own(command, 'sources')) {
-      if (!Array.isArray(command.sources) || !command.sources.length) bad();
-      copy.sources = command.sources.map((ref) => {
-        if (!object(ref) || !text(ref.sourceId) || !text(ref.sourceVersion) || !own(ref, 'sourceDigest') || !validDigest(ref.sourceDigest)) bad();
-        return { sourceId: ref.sourceId, sourceVersion: ref.sourceVersion, sourceDigest: ref.sourceDigest };
-      });
+      if (!validRefs(command.sources)) bad();
+      copy.sources = command.sources.map(refCopy);
     }
   }
   if (Object.keys(command).some((key) => !own(copy, key))) bad();
@@ -185,6 +179,8 @@ export function createMemoryPersistenceAdapter(nativePort) {
     async searchEvidence(request) { return searchEvidence(await read(request), request); },
     async selectEvidence(request) { return selectEvidence(await read(request), request); },
     async pendingClaims(request) { return pendingClaims(await read(request), request); },
+    async explainMemoryEligibility(request) { return explainMemoryEligibility(await read(request), request); },
+    async previewMemoryReconciliation(request) { return previewMemoryReconciliation(await read(request), request); },
     async execute(input) {
       let command = input;
       if (!text(command?.commandId)) throw new MemoryPersistenceError('COMMAND_ID_REQUIRED');
@@ -203,9 +199,11 @@ export function createMemoryPersistenceAdapter(nativePort) {
       const desired = applyMemoryCommand(snapshot, command);
       const desiredClaim = desired.claims.find((claim) => claim.id === command.claimId && claim.relationshipId === command.relationshipId);
       indexes.delete(command.relationshipId);
+      // A port may mutate its arguments. Keep both verification inputs private.
+      const write = { commandId: command.commandId, relationshipId: command.relationshipId, command: commandCopy(command) };
       const result = command.kind === 'delete'
-        ? await nativePort.trash({ commandId: command.commandId, receiptId: command.receiptId, relationshipId: command.relationshipId, artifactId: command.claimId, command })
-        : await nativePort.persistMemoryCommand({ commandId: command.commandId, relationshipId: command.relationshipId, command, desiredClaim });
+        ? await nativePort.trash({ ...write, receiptId: command.receiptId, artifactId: command.claimId })
+        : await nativePort.persistMemoryCommand({ ...write, desiredClaim: structuredClone(desiredClaim) });
       const receipt = verifiedReceipt(result, command);
       const post = await load(command);
       verifyApplied(post, command, desiredClaim);
