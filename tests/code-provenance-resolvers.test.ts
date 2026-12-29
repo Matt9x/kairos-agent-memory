@@ -70,6 +70,13 @@ export class GenericStore {
     return value;
   }
 }
+
+export class ArrowGeneric {
+  run<T extends () => void>(callback: T): T {
+    callback();
+    return callback;
+  }
+}
 `;
 
 const PY_CONTENT = `# file comment
@@ -284,7 +291,7 @@ test('TS/JS symbol extraction handles strings/templates/regex/comments and hashe
   for (const expected of [
     'unrelated', 'verifyToken', 'refresh', 'AuthService', 'AuthService.constructor',
     'AuthService.verifyToken', 'AuthService.refreshToken', 'TokenRecord', 'TokenCache',
-    'GenericStore', 'GenericStore.get',
+    'GenericStore', 'GenericStore.get', 'ArrowGeneric', 'ArrowGeneric.run',
   ]) {
     assert.ok(symbols.includes(expected), `missing symbol ${expected} in ${symbols.join(', ')}`);
   }
@@ -331,8 +338,9 @@ test('TS/JS symbol extraction handles strings/templates/regex/comments and hashe
     writeFileSync(join(root, 'src', 'auth.ts'), TS_CONTENT.replace("token === 'x'", "token === 'y'"), 'utf8');
     assert.notEqual(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#AuthService.verifyToken'), { repoRoot: root })?.digest, methodBase!.digest);
 
-    // Nested generic parameters in a class method signature do not truncate the scan.
+    // Nested generic parameters and arrow-function constraints do not truncate the scan.
     assert.ok(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#GenericStore.get'), { repoRoot: root }));
+    assert.ok(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#ArrowGeneric.run'), { repoRoot: root }));
 
     // Interface, type alias and MJS extraction work through the same resolver.
     assert.ok(resolveSymbolSource(parseSourceId('symbol:src/auth.ts#TokenRecord'), { repoRoot: root }));

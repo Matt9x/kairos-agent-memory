@@ -423,7 +423,9 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
         const v = tokens[j]!.value;
         if (v === '<') { genericDepth += 1; j++; continue; }
         if (genericDepth > 0) {
-          if (v === '>') genericDepth -= 1;
+          // `=>` is lexed as separate '=' and '>' tokens; an arrow token must
+          // not close a generic parameter list (e.g. `foo<T extends () => void>`).
+          if (v === '>' && tokens[j - 1]?.value !== '=') genericDepth -= 1;
           j++;
           continue;
         }

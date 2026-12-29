@@ -315,15 +315,23 @@ test('CLI remember/reconcile: strict candidate -> refresh confirm -> eligible re
     assert.match(afterArchive.stdout, /Stale Hints \(0\)/);
     assert.equal(runCli(repo, ['doctor', '--strict', '--scope', 'cli-demo', '--no-sync']).status, 0);
 
-    const remove = runCli(repo, [
+    const deleteArgs = [
       'reconcile', 'delete', remembered.claimId, '--scope', 'cli-demo',
-      '--receipt-id', 'cli-receipt-1', '--json',
-    ]);
+      '--receipt-id', 'cli-receipt-1', '--command-id', 'cli-delete-1', '--json',
+    ];
+    const remove = runCli(repo, deleteArgs);
     assert.equal(remove.status, 0, remove.stderr);
     const removed = JSON.parse(remove.stdout) as { retired: boolean; status: string };
     assert.equal(removed.retired, true);
     assert.equal(removed.status, 'trashed');
     assert.equal(runCli(repo, ['inspect', remembered.claimId, '--scope', 'cli-demo']).status, 1);
+
+    // Same commandId retry succeeds idempotently even though the claim is now receipt-hidden.
+    const removeRetry = runCli(repo, deleteArgs);
+    assert.equal(removeRetry.status, 0, removeRetry.stderr);
+    const removedRetry = JSON.parse(removeRetry.stdout) as { retired: boolean; status: string };
+    assert.equal(removedRetry.retired, true);
+    assert.equal(removedRetry.status, 'trashed');
 
     const textRemember = runCli(repo, [
       'remember', 'second fact',

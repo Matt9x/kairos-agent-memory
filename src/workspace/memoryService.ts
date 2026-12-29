@@ -338,12 +338,15 @@ export function actionsForBlockers(
         message: 'If the file or symbol was removed intentionally, do not refresh; retire this claim (memory_reconcile mode="archive" or "delete") and record a new memory only after reading the replacement source.',
       });
     }
+    const retireMode = status === 'candidate' ? 'delete' : 'archive';
     actions.push({
       action: 'retire_if_obsolete',
       claimId,
       tool: 'memory_reconcile',
-      arguments: { mode: 'archive', claimId },
-      message: 'If the memory is no longer true after re-reading the source, retire it with memory_reconcile mode="archive" (or "delete") so it stops appearing in staleHints/doctor.',
+      arguments: { mode: retireMode, claimId },
+      message: retireMode === 'delete'
+        ? 'A candidate cannot be archived. If it is no longer worth confirming, retire it with memory_reconcile mode="delete".'
+        : 'If the memory is no longer true after re-reading the source, retire it with memory_reconcile mode="archive" (or "delete") so it stops appearing in staleHints/doctor.',
     });
   } else if (codes.has('claim-not-confirmed')) {
     actions.push(refreshAction(claimId, sourceIds));
@@ -784,6 +787,43 @@ export class WorkspaceMemoryService {
     const claimId = requireText(input.claimId, 'claimId');
     if (mode === 'refresh') return this.refreshClaim(claimId, input, now);
 
+    // Deleting a claim hides it behind its deletion receipt, so a retry of the
+    // same delete command cannot find the claim in the local projection. Honor
+    // the persisted command receipt here to keep caller commandId retries
+    // idempotent instead of reporting CLAIM_NOT_FOUND.
+    const suppliedCommandId = typeof input.commandId === 'string' && input.commandId.trim()
+      ? input.commandId.trim()
+      : undefined;
+    if (mode === 'delete' && suppliedCommandId) {
+      const prior = this.store.lookupMemoryCommand({ scopeId: this.scopeId, commandId: suppliedCommandId });
+      if (prior && prior.command.kind === 'delete'
+        && prior.command.scopeId === this.scopeId && prior.command.claimId === claimId) {
+        const requestedReceiptId = typeof input.receiptId === 'string' && input.receiptId.trim()
+          ? input.receiptId.trim()
+          : undefined;
+        if (requestedReceiptId !== undefined && requestedReceiptId !== prior.command.receiptId) {
+          throw new KairosWorkspaceError(
+            'COMMAND_ID_CONFLICT',
+            `commandId "${suppliedCommandId}" was already used for a delete with a different receiptId`,
+            { claimId, commandId: suppliedCommandId },
+          );
+        }
+        return {
+          ok: true,
+          mode: 'delete',
+          claimId,
+          status: 'trashed',
+          retired: true,
+          eligible: false,
+          blockers: [],
+          nextActions: [{
+            action: 'no_action',
+            message: 'Claim was already deleted by this commandId; the operation is idempotent and stays hidden from retrieval and diagnostics.',
+          }],
+        };
+      }
+    }
+
     const beforeSnapshot = this.store.readLocalSnapshot(this.scopeId, [claimId]);
     const claim = beforeSnapshot.claims.find((row) => row.id === claimId);
     if (!claim) {
@@ -912,7 +952,10 @@ export class WorkspaceMemoryService {
     // historical refs array (id/version/digest) and the claim-level digest.
     const refsChanged = JSON.stringify(freshRefs) !== JSON.stringify(claim.sources)
       || claim.sourceDigest !== bundle.sourceDigest;
-    const needsEdit = refsChanged || statementChanged;
+    // A claim marked invalidatedAt by `reconcile apply` whose source was later
+    // rolled back to the original version still needs an edit: it is the edit
+    // command that clears invalidatedAt before confirm can pass the live gate.
+    const needsEdit = refsChanged || statementChanged || claim.invalidatedAt != null;
     const baseCommandId = typeof input.commandId === 'string' && input.commandId.trim()
       ? input.commandId.trim()
       : this.newId('cmd');

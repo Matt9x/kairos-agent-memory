@@ -27,7 +27,7 @@ interface ParsedArgs {
 const MULTI_VALUE_FLAGS = new Set(['source']);
 const VALUE_FLAGS = new Set([
   'repo', 'db', 'scope', 'policy', 'trace', 'trace-file', 'granularity', 'limit', 'claim-id',
-  'statement', 'replacement-claim-id', 'receipt-id', ...MULTI_VALUE_FLAGS,
+  'statement', 'replacement-claim-id', 'receipt-id', 'command-id', ...MULTI_VALUE_FLAGS,
 ]);
 const BOOLEAN_FLAGS = new Set([
   'json', 'strict', 'all', 'no-sync', 'help', 'version',
@@ -70,10 +70,12 @@ Command options:
   remember --source <uri>     Provenance URI (file:/section:/symbol:), repeat for multiple sources
            --policy <mode>    grounded (default) | strict for this claim
            --claim-id <id>    Optional caller-supplied claim id
+           --command-id <id>  Optional idempotency key
   reconcile preview | apply | refresh | archive | delete | supersede <claimId> [replacementClaimId]
            --statement <text> Optional replacement statement for refresh
            --source <uri>     Optional replacement source(s) for refresh
            --receipt-id <id>  Optional deterministic deletion receipt id for delete
+           --command-id <id>  Optional idempotency key (delete retries return the persisted result)
 `;
 
 function parseArgv(argv: readonly string[]): ParsedArgs {
@@ -336,6 +338,7 @@ async function commandRemember(args: ParsedArgs): Promise<number> {
       sources,
       policy: args.values.get('policy') as ConfirmationPolicy | undefined,
       claimId: args.values.get('claim-id'),
+      commandId: args.values.get('command-id'),
     });
     if (args.booleans.has('json')) {
       printJson(result);
@@ -384,6 +387,7 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
     const result = await service.reconcile({
       mode,
       claimId,
+      commandId: args.values.get('command-id'),
       sources: mode === 'refresh' ? args.lists.get('source') : undefined,
       statement: mode === 'refresh' ? args.values.get('statement') : undefined,
       replacementClaimId,

@@ -92,6 +92,10 @@ const TOOLS: Tool[] = [
           type: 'string',
           description: 'Optional caller-supplied claim id for idempotent workflows; a unique id is generated when omitted.',
         },
+        commandId: {
+          type: 'string',
+          description: 'Optional idempotency key for the underlying propose_claim command.',
+        },
         validFrom: {
           type: ['string', 'null'],
           description: 'Optional canonical ISO UTC timestamp; memory is not eligible before this instant.',
@@ -193,6 +197,10 @@ const TOOLS: Tool[] = [
         receiptId: {
           type: 'string',
           description: 'Optional deterministic deletion receipt id for mode="delete".',
+        },
+        commandId: {
+          type: 'string',
+          description: 'Optional caller idempotency key. Retrying delete with the same commandId returns the persisted result; refresh derives deterministic edit/confirm ids from it.',
         },
       },
       required: ['mode'],
@@ -347,7 +355,7 @@ export async function callKairosTool(
     service.trace({ type: 'mcp-tool', tool: name, phase: 'start', scopeId: service.scopeId });
     let payload: Record<string, unknown>;
     if (name === 'memory_remember') {
-      rejectUnknownKeys(args, ['statement', 'sources', 'policy', 'confirmationPolicy', 'claimId', 'validFrom', 'validUntil']);
+      rejectUnknownKeys(args, ['statement', 'sources', 'policy', 'confirmationPolicy', 'claimId', 'commandId', 'validFrom', 'validUntil']);
       const sources = optionalStringArray(args, 'sources');
       if (!sources || !sources.length) {
         throw new KairosWorkspaceError('INVALID_ARGUMENT', 'sources must be a non-empty array of source URIs');
@@ -368,6 +376,7 @@ export async function callKairosTool(
         sources,
         policy: effectivePolicy as ConfirmationPolicy | undefined,
         claimId: optionalString(args, 'claimId'),
+        commandId: optionalString(args, 'commandId'),
         validFrom,
         validUntil,
       })) };
@@ -382,7 +391,7 @@ export async function callKairosTool(
         autoSync: args.autoSync as boolean | undefined,
       })) };
     } else if (name === 'memory_reconcile') {
-      rejectUnknownKeys(args, ['mode', 'claimId', 'sources', 'statement', 'replacementClaimId', 'receiptId']);
+      rejectUnknownKeys(args, ['mode', 'claimId', 'commandId', 'sources', 'statement', 'replacementClaimId', 'receiptId']);
       const mode = args.mode;
       if (mode !== 'preview' && mode !== 'apply' && mode !== 'refresh'
         && mode !== 'archive' && mode !== 'delete' && mode !== 'supersede') {
@@ -391,6 +400,7 @@ export async function callKairosTool(
       payload = { ...(await service.reconcile({
         mode,
         claimId: optionalString(args, 'claimId'),
+        commandId: optionalString(args, 'commandId'),
         sources: optionalStringArray(args, 'sources'),
         statement: optionalString(args, 'statement'),
         replacementClaimId: optionalString(args, 'replacementClaimId'),

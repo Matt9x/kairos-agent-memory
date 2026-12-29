@@ -551,6 +551,7 @@ All five tools return both a JSON text block and matching `structuredContent`:
 - `kairos reconcile preview|apply|refresh|archive|delete|supersede <claimId>` — reconcile/retirement flow; `refresh` supports `--source` and `--statement` and performs read-source-then-refresh confirmation only on explicit invocation; `archive`/`delete` retire obsolete claims.
 - `kairos doctor [--strict] [--no-sync]` — lists every currently unavailable active claim (`drifted`, `pending`, `blocked`) with non-leaking blocker codes and sourceIds. Clean exits 0; issues exit 0 unless `--strict`, which exits non-zero for CI/git hooks.
 - `kairos inspect <claimId>` — full local inspection: status, statement, historical source refs, validity, persisted transitions and live eligibility with blockers.
+- `reconcile` mode idempotency: `delete` with a caller `commandId` returns the persisted idempotent result even though the claim is hidden by its deletion receipt; `refresh` clears `invalidatedAt` through an edit even when sources were rolled back to the original ref; incremental FTS updates never advance `indexed_rev` when the derived index was already dirty before the write.
 - `--trace-file` is an alias of `--trace`; `KAIROS_TRACE_FILE` takes precedence over `KAIROS_TRACE` for both CLI and MCP.
 - Global `--trace <file.jsonl>` appends each `TraceEvent` as one JSON object per line with an added `timestamp`; events cover sync, command application, search, stale hints, reconcile, doctor and CLI/MCP tool calls. Trace write failures never break memory operations.
 

@@ -348,3 +348,64 @@ test('applySourceSync rejects empty source content and updates derived FTS incre
     store.close();
   }
 });
+
+test('incremental reindex does not mask an already-dirty derived FTS index', async () => {
+  const store = new SqliteMemoryStore(':memory:');
+  try {
+    const setupScope = (scopeId: string): void => {
+      store.db.prepare('INSERT INTO scopes (id, state) VALUES (?, ?)').run(scopeId, 'active');
+      const insertSource = store.db.prepare(`
+        INSERT INTO sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
+        VALUES (?, ?, ?, 'v1', ?, NULL, NULL, NULL)
+      `);
+      insertSource.run(scopeId, 's1', 'source one baseline', 'd1');
+      insertSource.run(scopeId, 's2', 'source two baseline', 'd2');
+      const refs = JSON.stringify([{ sourceId: 's1', sourceVersion: 'v1', sourceDigest: 'd1' }]);
+      const insertClaim = store.db.prepare(`
+        INSERT INTO claims (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
+                            valid_from, valid_until, invalidated_at, created_at, updated_at)
+        VALUES (?, ?, ?, 'confirmed', 'v1', ?, ?, NULL, NULL, NULL, ?, ?)
+      `);
+      insertClaim.run(scopeId, 'c1', 'base statement one', 'dc1', refs, now, now);
+      insertClaim.run(scopeId, 'c2', 'base statement two', 'dc2', refs, now, now);
+      store.rebuildSearchIndex(scopeId);
+    };
+    const indexState = (scopeId: string): { canonical_rev: number; indexed_rev: number } =>
+      store.db.prepare('SELECT canonical_rev, indexed_rev FROM search_index_state WHERE scope_id = ?').get(scopeId) as
+        { canonical_rev: number; indexed_rev: number };
+
+    // 1) applySourceSync on a scope with a pre-existing externally-dirty claim.
+    setupScope('d1');
+    store.db.prepare("UPDATE claims SET statement = 'dirtyneedle one externally edited' WHERE scope_id = 'd1' AND id = 'c2'").run();
+    assert.ok(indexState('d1').canonical_rev > indexState('d1').indexed_rev, 'external claim edit must make the FTS index stale');
+    store.applySourceSync(
+      'd1',
+      [{ id: 's2', content: 'source two changed', sourceVersion: 'v2', sourceDigest: 'd2b' }],
+      [],
+      now,
+    );
+    assert.ok(indexState('d1').canonical_rev > indexState('d1').indexed_rev, 'incremental source sync must not mark unrelated dirty FTS rows fresh');
+    const afterSourceSync = store.searchMemory({ scopeId: 'd1', now, query: 'dirtyneedle', limit: 10 });
+    assert.ok(afterSourceSync.hits.some((hit) => hit.claimId === 'c2'), 'next search must rebuild FTS and see the external edit');
+    assert.equal(indexState('d1').canonical_rev, indexState('d1').indexed_rev);
+
+    // 2) persistMemoryCommand on a scope with a pre-existing externally-dirty claim.
+    setupScope('d2');
+    store.db.prepare("UPDATE claims SET statement = 'dirtyneedle two externally edited' WHERE scope_id = 'd2' AND id = 'c2'").run();
+    assert.ok(indexState('d2').canonical_rev > indexState('d2').indexed_rev);
+    const adapter = createMemoryPersistenceAdapter(store);
+    await adapter.execute({
+      kind: 'upsert_source',
+      scopeId: 'd2',
+      now,
+      commandId: 'up-s2-d2',
+      source: { id: 's2', content: 'source two changed again', sourceVersion: 'v2', sourceDigest: 'd2c' },
+    });
+    assert.ok(indexState('d2').canonical_rev > indexState('d2').indexed_rev, 'persistMemoryCommand must not mark unrelated dirty FTS rows fresh');
+    const afterCommand = store.searchMemory({ scopeId: 'd2', now, query: 'dirtyneedle', limit: 10 });
+    assert.ok(afterCommand.hits.some((hit) => hit.claimId === 'c2'), 'next search must rebuild FTS and see the external edit');
+    assert.equal(indexState('d2').canonical_rev, indexState('d2').indexed_rev);
+  } finally {
+    store.close();
+  }
+});

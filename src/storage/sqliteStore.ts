@@ -408,6 +408,16 @@ export class SqliteMemoryStore {
       const existing = this.lookupMemoryCommand({ scopeId, commandId });
       if (existing !== undefined) return existing;
 
+      // If the derived index was already dirty before this write (for example
+      // from an external SQLite mutation), incremental updates for this command
+      // must not mark the whole scope fresh. Leave indexed_rev behind so the
+      // next read triggers a full scope rebuild.
+      const indexState = this.db.prepare(
+        'SELECT canonical_rev, indexed_rev FROM search_index_state WHERE scope_id = ?',
+      ).get(scopeId) as { canonical_rev?: unknown; indexed_rev?: unknown } | undefined;
+      const wasFresh = indexState !== undefined
+        && Number(indexState.canonical_rev) === Number(indexState.indexed_rev);
+
       const upsertSource = this.db.prepare(`
         INSERT INTO sources
           (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
@@ -488,8 +498,10 @@ export class SqliteMemoryStore {
       const result: MemoryCommandReceipt = { command, status: 'persisted' };
       this.db.prepare('INSERT INTO commands (scope_id, id, result) VALUES (?, ?, ?)')
         .run(scopeId, commandId, JSON.stringify(result));
-      this.db.prepare('UPDATE search_index_state SET indexed_rev = canonical_rev WHERE scope_id = ?')
-        .run(scopeId);
+      if (wasFresh) {
+        this.db.prepare('UPDATE search_index_state SET indexed_rev = canonical_rev WHERE scope_id = ?')
+          .run(scopeId);
+      }
       return result;
     });
   }
@@ -578,6 +590,11 @@ export class SqliteMemoryStore {
     }
     return this.withTransaction(() => {
       this.ensureScope(scopeId);
+      const indexState = this.db.prepare(
+        'SELECT canonical_rev, indexed_rev FROM search_index_state WHERE scope_id = ?',
+      ).get(scopeId) as { canonical_rev?: unknown; indexed_rev?: unknown } | undefined;
+      const wasFresh = indexState !== undefined
+        && Number(indexState.canonical_rev) === Number(indexState.indexed_rev);
       const upsert = this.db.prepare(`
         INSERT INTO sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -621,8 +638,10 @@ export class SqliteMemoryStore {
       if (changedSourceIds.size) {
         this.reindexClaimsReferencingSources(scopeId, changedSourceIds, new Set());
       }
-      this.db.prepare('UPDATE search_index_state SET indexed_rev = canonical_rev WHERE scope_id = ?')
-        .run(scopeId);
+      if (wasFresh) {
+        this.db.prepare('UPDATE search_index_state SET indexed_rev = canonical_rev WHERE scope_id = ?')
+          .run(scopeId);
+      }
       return { upserted, invalidated };
     });
   }

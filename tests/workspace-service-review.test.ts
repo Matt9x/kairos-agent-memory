@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { WorkspaceMemoryService, claimBundleForSources } from '../src/workspace/memoryService.js';
+import { WorkspaceMemoryService, actionsForBlockers, claimBundleForSources } from '../src/workspace/memoryService.js';
 
 function git(cwd: string, args: string[]): string {
   return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
@@ -186,10 +186,89 @@ test('service retire modes, refresh statement and commandId retries; null single
     assert.equal(updatedRetry.eligible, true);
     assert.equal(updatedRetry.refreshed, false);
 
-    // Retiring a candidate is possible via delete; archiving an already-archived claim is idempotent.
-    const retired = await service.reconcile({ mode: 'delete', claimId: strictCandidate.claimId });
+    // Candidate drift guidance must suggest delete (candidate -> archived is an illegal transition).
+    const candidateActions = actionsForBlockers('cand', 'candidate', [
+      { code: 'source-digest-mismatch', sourceId: 'symbol:src/auth.ts#unrelated' },
+    ]);
+    const candidateRetire = candidateActions.find((action) => action.action === 'retire_if_obsolete');
+    assert.equal(candidateRetire?.arguments?.mode, 'delete');
+
+    // Retiring a candidate is possible via delete; same-commandId retries stay idempotent.
+    const retired = await service.reconcile({
+      mode: 'delete',
+      claimId: strictCandidate.claimId,
+      commandId: 'del-idem-1',
+      receiptId: 'receipt-idem-1',
+    });
     assert.equal(retired.status, 'trashed');
     assert.equal(service.inspect(strictCandidate.claimId).found, false);
+    const retiredRetry = await service.reconcile({
+      mode: 'delete',
+      claimId: strictCandidate.claimId,
+      commandId: 'del-idem-1',
+      receiptId: 'receipt-idem-1',
+    });
+    assert.equal(retiredRetry.retired, true);
+    assert.equal(retiredRetry.status, 'trashed');
+    await assert.rejects(
+      service.reconcile({
+        mode: 'delete',
+        claimId: strictCandidate.claimId,
+        commandId: 'del-idem-1',
+        receiptId: 'receipt-different',
+      }),
+      /different receiptId/,
+    );
+  } finally {
+    service.close();
+    removeTree(repo);
+  }
+});
+
+
+test('refresh after reconcile apply can re-confirm when the source is rolled back to its original ref', async () => {
+  const repo = mkdtempSync(join(tmpdir(), 'kairos-review-rollback-'));
+  const baseCommit = (() => {
+    git(repo, ['init', '-q']);
+    git(repo, ['config', 'user.email', 'kairos-test@example.invalid']);
+    git(repo, ['config', 'user.name', 'Kairos Test']);
+    git(repo, ['config', 'core.autocrlf', 'false']);
+    writeFile(repo, '.gitignore', '.kairos/\n');
+    writeFile(repo, 'src/auth.ts', AUTH_TS);
+    git(repo, ['add', '-A']);
+    git(repo, ['commit', '-qm', 'initial']);
+    return git(repo, ['rev-parse', 'HEAD']);
+  })();
+  const service = new WorkspaceMemoryService({ repoRoot: repo, scopeId: 'rollback', provenanceGranularity: 'symbol' });
+  try {
+    const remembered = await service.remember({
+      statement: 'validateToken accepts the valid- prefix',
+      sources: ['symbol:src/auth.ts#validateToken'],
+    });
+    assert.equal(remembered.status, 'confirmed');
+
+    // Commit a logic change, sync it, and mark the claim needs_review/invalidated.
+    writeFile(repo, 'src/auth.ts', AUTH_TS.replace("token.startsWith('valid-')", "token.startsWith('valid-') && token.length > 12"));
+    git(repo, ['add', '-A']);
+    git(repo, ['commit', '-qm', 'logic change']);
+    const drift = await service.recall({ query: 'validateToken', autoSync: true });
+    assert.deepEqual(drift.hits, []);
+    assert.equal(drift.staleHints[0]?.claimId, remembered.claimId);
+    const applied = await service.reconcile({ mode: 'apply' });
+    assert.equal(applied.changes?.length, 1);
+    assert.equal(service.inspect(remembered.claimId).claim?.invalidatedAt != null, true);
+
+    // Roll the working tree/HEAD back to the exact original commit: fresh refs now
+    // equal the claim's persisted refs, but invalidatedAt still needs clearing via edit.
+    git(repo, ['checkout', '-q', baseCommit]);
+    const refreshed = await service.reconcile({ mode: 'refresh', claimId: remembered.claimId });
+    assert.equal(refreshed.refreshed, true, 'refresh must edit to clear invalidatedAt even when refs match');
+    assert.equal(refreshed.confirmed, true);
+    assert.equal(refreshed.status, 'confirmed');
+    assert.equal(refreshed.eligible, true);
+    const recalled = await service.recall({ query: 'validateToken', autoSync: false });
+    assert.deepEqual(recalled.hits.map((hit) => hit.claimId), [remembered.claimId]);
+    assert.deepEqual(recalled.staleHints, []);
   } finally {
     service.close();
     removeTree(repo);

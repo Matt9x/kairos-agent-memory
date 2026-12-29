@@ -230,7 +230,7 @@ npm run demo -- --explain
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the same typecheck/build/test/pack checks on Node 22 and 24.
 
-`npm test` builds the package, compiles the TS tests and runs **134 tests**:
+`npm test` builds the package, compiles the TS tests and runs **136 tests**:
 
 - `tests/memory-eligibility-matrix.test.ts` — 20,480 labelled eligibility combinations plus `staleHints` non-disclosure and `grounded` fail-closed policy.
 - `tests/memory-retrieval.test.ts`, `tests/memory-persistence-adapter.test.ts`, `tests/metrics.test.ts`, `tests/offline-demo.test.ts` — kernel, receipts, drift metrics, offline checkpoint.
@@ -242,8 +242,8 @@ GitHub Actions (`.github/workflows/ci.yml`) runs the same typecheck/build/test/p
 - `tests/git-workspace-sync.test.ts` — real multi-commit Git repository across 6 scenarios: symbol anchor hit → unrelated function change still hits → comment-only change still hits → target logic change fails closed with `source-digest-mismatch` in `staleHints` → refreshed edit+confirm hits again → symbol removal invalidates (`source-invalidated`), plus `git mv`, deletion and section discovery.
 - `tests/mcp-server.test.ts` — spawns real `dist/mcp/server.js`, speaks raw JSON-RPC over stdio through the full lifecycle (initialize → tools/list → remember → recall → unrelated/comment change still hits → logic change auto-blocked with non-leaking `staleHints` → preview/apply/refresh → explain/status), asserts **every stdout line is a valid JSON-RPC frame** and validates the `--trace-file` JSONL.
 - `tests/cli.test.ts` — real subprocess coverage for `init`, `remember`, `sync`, `recall`, `reconcile` (refresh/archive/delete), `inspect`, `doctor`/`doctor --strict` exit codes, `--trace` JSONL format and import-safe `runCli`.
-- `tests/sqlite-store.test.ts` also covers FTS5 candidate backfill behind blocked rows, multi-target deletion receipts in candidate-local loading, and incremental source-sync reindexing.
-- `tests/workspace-service-review.test.ts` covers empty-file / empty-Markdown-parent sync safety, supersede/archive/delete retirement, replacement statements from `refresh`, caller `commandId` retries and explicit-null digest preservation.
+- `tests/sqlite-store.test.ts` also covers FTS5 candidate backfill behind blocked rows, multi-target deletion receipts in candidate-local loading, incremental source-sync reindexing, and preserving an already-dirty derived-index state across incremental writes.
+- `tests/workspace-service-review.test.ts` covers empty-file / empty-Markdown-parent sync safety, supersede/archive/delete retirement, replacement statements from `refresh`, caller `commandId` retries (including post-delete idempotency), rollback re-confirmation after `reconcile apply`, and explicit-null digest preservation.
 
 Additional focused scripts: `npm run test:store`, `test:equivalence`, `test:hybrid`, `test:scale`, `test:provenance`, `test:git-sync`, `test:mcp`, `test:cli`.
 
