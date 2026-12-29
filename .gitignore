@@ -38,3 +38,5 @@ session*
 Thumbs.db
 .idea/
 .vscode/
+
+dist-test/

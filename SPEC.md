@@ -1,4 +1,4 @@
-# Kairos Public Specification
+# Kairos Public Specification — V2 (M1 Core Decoupling & Write-Path Closure)
 
 ## 1. Purpose
 
@@ -10,7 +10,7 @@ Its central question is not whether an agent can store more information. It is:
 
 Kairos treats stored memory as non-authoritative. A claim may remain present in storage while becoming ineligible because its supporting source changed, disappeared, expired, became hidden, or no longer matches the historical source reference recorded for that claim.
 
-This document specifies the public V1.1 artifact. It describes implemented invariants and boundaries; it is not a specification for the private Kairos product.
+This document specifies the public **V2 M1** artifact: a typed TypeScript core with decoupled write-path commands, fail-closed diagnostics, non-leaking stale drift hints, and a generic storage-port adapter. It describes implemented invariants and boundaries; it is not a specification for the private Kairos product. SQLite persistence engines, Git synchronization and MCP servers are explicit non-goals for M1.
 
 ## 2. Core Principle
 
@@ -18,33 +18,42 @@ A stored claim MUST NOT become retrievable merely because it exists in memory or
 
 Retrieval eligibility MUST be recomputed from:
 
-1. the claim's explicit state;
+1. the claim's explicit lifecycle state;
 2. its persisted historical source references;
 3. the current state of those sources;
 4. scope and validity constraints.
 
 A derived search index is therefore **non-authoritative**. It may accelerate candidate discovery, but it MUST NOT override live eligibility checks.
 
-## 3. Terms
+## 3. Terms and V2 Naming
 
-### 3.1 Source
+### 3.1 Scope
 
-A source is a current observation record within one explicit context scope.
+All operations occur within one explicit active context scope identified by `scopeId`. Scopes are persisted in the canonical `scopes` table/collection; sources and claims in `sources` and `claims`.
+
+Rows from another scope MUST NOT be silently projected into the active scope.
+
+### 3.2 Source
+
+A source is a current observation record within one explicit scope.
 
 The public representation includes at least:
 
-- `sourceId`
+- `id`
+- `scopeId`
+- `content`
 - `sourceVersion`
 - `sourceDigest`
-- scope identity
-- content
-- validity / visibility state
+- `visibility` (for example `active`, `deleting`, `trashed`)
+- optional validity markers `validFrom`, `validUntil`, `invalidatedAt`
 
-`sourceDigest` is an opaque digest token supplied by the caller. The public protocol accepts a non-empty string or `null`; it does not require a particular hashing algorithm.
+`sourceDigest` is an opaque digest token supplied by the caller. The protocol accepts a non-empty string or explicit `null`; it does not require a particular hashing algorithm. An absent field (`undefined`), empty/whitespace string, or non-string/non-null value MUST fail closed.
 
-### 3.2 Historical source reference
+`sourceDigest: null` is valid only when the field is explicitly present as `null`.
 
-A historical source reference records the source identity that a claim depended on at the time that reference was persisted:
+### 3.3 Historical source reference
+
+A historical source reference records the source identity that a claim depended on at the time it was persisted:
 
 ```text
 {
@@ -54,26 +63,26 @@ A historical source reference records the source identity that a claim depended 
 }
 ```
 
-Historical refs are facts about the past. They MUST NOT be reconstructed from the current source row.
+Historical refs are immutable facts about the past. They MUST NOT be reconstructed from the current source row, and operations such as source upsert or reconciliation MUST NOT rewrite them.
 
-### 3.3 Claim
+### 3.4 Claim
 
 A claim is a memory statement with an explicit lifecycle state and one or more persisted historical source references.
 
-The public lifecycle uses:
+Lifecycle states:
 
 - `candidate`
 - `confirmed`
 - `needs_review`
 - `superseded`
 - `archived`
-- deletion states such as `trashed` / `purged`
+- deletion states `trashed` / `purged`
 
-### 3.4 Current source state
+A claim also carries `scopeId`, `statement`, `sourceVersion`, `sourceDigest`, validity markers, `createdAt`, `updatedAt`, and optional transition history.
 
-Current source state is the source record available at query or reconciliation time.
+### 3.5 Current source state
 
-It is compared against historical refs. It is not allowed to rewrite them implicitly.
+Current source state is the source record available at query, write, or reconciliation time. It is compared against historical refs. It is never allowed to rewrite them implicitly.
 
 ## 4. Persistence Invariant
 
@@ -85,13 +94,13 @@ A conforming persisted ref MUST contain:
 
 - non-empty `sourceId`;
 - non-empty `sourceVersion`;
-- present `sourceDigest` whose value is a non-empty string or `null`.
+- present `sourceDigest` whose value is a non-empty string or explicit `null`.
 
-The ref collection MUST be non-empty.
+The ref collection MUST be non-empty, MUST NOT be sparse, and MUST NOT contain duplicate `sourceId` values.
 
-Duplicate `sourceId` values within one claim MUST be rejected.
+Missing, malformed or duplicate historical refs MUST fail closed. A loader MUST NOT repair missing provenance by looking up the current source and guessing what the old version or digest must have been.
 
-Missing or malformed historical refs MUST fail closed. A loader MUST NOT repair missing provenance by looking up the current source and guessing what the old version or digest must have been.
+Canonical projections reject duplicate source IDs, duplicate claim IDs and cross-scope rows before projection.
 
 ## 5. Source-Drift Invariant
 
@@ -132,45 +141,79 @@ A claim is source-valid only if every required historical ref is valid against t
 
 ## 6. Claim Eligibility
 
-A claim is retrieval-eligible only when all applicable conditions hold.
-
-At minimum, the public implementation requires:
+A claim is retrieval-eligible only when all applicable conditions hold:
 
 ```text
 eligible(claim) :=
   correct active scope
-  AND claim is active
-  AND claim lifecycle state is retrievable
-  AND claim validity interval permits retrieval
-  AND claim has non-empty historical source refs
+  AND claim is visible / active
+  AND claim lifecycle state is confirmed
+  AND claim validity interval permits retrieval   // [validFrom, validUntil)
+  AND claim has non-empty, well-formed historical source refs
   AND every historical ref matches a current valid source
 ```
 
+Validity windows are half-open `[validFrom, validUntil)`. Timestamps MUST be canonical ISO UTC strings ending in `Z` with millisecond precision. An `invalidatedAt` marker of any non-null value blocks eligibility.
+
 `confirmed` is potentially retrievable; it is not sufficient by itself.
 
-`candidate`, `needs_review`, `superseded`, `archived`, `trashed` and `purged` are not normal retrieval states in the public protocol.
+`candidate`, `needs_review`, `superseded`, `archived`, `trashed` and `purged` are not normal retrieval states.
 
-## 7. Lifecycle Semantics
+## 7. Lifecycle and Command Semantics
 
-### 7.1 Confirmation
+All write-path transitions are expressed as pure commands applied to an immutable snapshot, and through the persistence adapter as idempotent command receipts.
 
-A claim may transition to `confirmed` only when its referenced sources are currently valid under the protocol.
+### 7.1 Command set
 
-Confirmation is explicit. Kairos does **not** infer semantic truth from source text.
+| Command | Payload | Semantics |
+| --- | --- | --- |
+| `confirm` | `claimId` | `candidate`/`needs_review` → `confirmed`, only if the live eligibility gate passes. |
+| `edit` | `claimId`, `statement`, `sourceVersion`, optional explicit `sourceDigest`, optional refreshed `sources` | Moves an editable claim to `needs_review`; refreshed refs are validated against current sources. |
+| `supersede` | `claimId`, `replacementClaimId` | Marks the claim `superseded`; replacement must itself be live-eligible. |
+| `archive` | `claimId` | Marks the claim `archived`. |
+| `delete` | `claimId`, `receiptId` | Routes through a deletion receipt and marks the claim `trashed` / hidden. |
+| `upsert_source` | `source: { id, content, sourceVersion, sourceDigest, validFrom?, validUntil?, invalidatedAt? }` | Adds or updates a source in the current active scope. Never rewrites any claim's historical refs. |
+| `propose_claim` | `claimId`, `statement`, `sourceVersion`, `sourceDigest`, `sources`, optional validity window, optional `confirmationPolicy` | Creates a new claim. `confirmationPolicy` defaults to `strict`. |
+| `reconcile` | none (scope + time only) | Persists the effect of `reconcileMemorySources` as one idempotent command. |
 
-### 7.2 Edit
+All commands include `commandId`, `scopeId` and canonical `now`. Delete commands require `receiptId`.
 
-Editing a claim does not preserve confirmed status automatically. A confirmed claim that is edited moves into review-oriented state and must be explicitly refreshed / reconfirmed before becoming eligible again.
+### 7.2 Confirmation policies
 
-### 7.3 Reconciliation
+`propose_claim` supports an explicit `confirmationPolicy: 'strict' | 'grounded'` (default `'strict'`):
 
-When a source no longer satisfies a persisted historical ref, `reconcileMemorySources` may move an affected active claim into `needs_review` and record invalidation.
+- `strict`: the new claim is **always** persisted as `candidate`. It cannot enter retrieval until separately confirmed.
+- `grounded`: the new claim may be persisted directly as `confirmed` **only if** all referenced sources and the claim itself pass the live eligibility gate (`claimBlockers`). If any blocker exists, the command MUST fail closed and throw; nothing is persisted.
+
+`grounded` is not a bypass of the live gate, source refs, validity windows or scope isolation.
+
+### 7.3 Confirmation, edit, supersession and archival
+
+Confirmation is explicit. Kairos does not infer semantic truth from source text.
+
+Editing a confirmed claim does not preserve confirmed status automatically. A confirmed claim that is edited moves into `needs_review` and must be explicitly refreshed / reconfirmed before becoming eligible again.
+
+Superseded and archived claims remain part of state history but are excluded from normal retrieval.
+
+### 7.4 Reconciliation
+
+`reconcileMemorySources` / the persisted `reconcile` command rechecks current sources for visible claims in the active scope.
+
+Affected `candidate`, `confirmed` and `needs_review` claims (the latter only when it has no `invalidatedAt` yet) move to `needs_review` and receive `invalidatedAt` (preserving an earlier invalidation timestamp if already present).
 
 Reconciliation does not rewrite history to make old provenance agree with new source state.
 
-### 7.4 Supersession and archival
+### 7.5 Persistence receipts and idempotency
 
-Superseded and archived claims remain part of state history but are excluded from normal retrieval.
+Every adapter command is recorded against a `commandId` and returns `{ command, status: 'persisted' | 'trashed' }`.
+
+On retry with the same `commandId`:
+
+- the stored receipt MUST match the normalized command exactly;
+- the adapter MUST re-read the scoped projection and verify the command's effect is still present;
+- no second native write may occur.
+
+A writer that reports success without applying the requested canonical change MUST fail closed with a persistence error.
 
 ## 8. Retrieval Semantics
 
@@ -178,87 +221,126 @@ Superseded and archived claims remain part of state history but are excluded fro
 
 The public snapshot uses literal lexical matching for normal retrieval. It does not claim semantic retrieval quality.
 
-### 8.2 Eligibility after matching
+### 8.2 Dual-channel result
 
-A lexical or other derived candidate set is insufficient to authorize retrieval.
+`searchMemory` returns:
 
-Every returned memory claim MUST pass live eligibility checks against the current snapshot.
+```text
+{ hits: MemorySearchHit[], staleHints: StaleClaimHint[] }
+```
 
-### 8.3 Non-authoritative indexes
+- `hits` contains **only** `confirmed` claims that pass the live eligibility gate, literal candidate matching and live text re-check. Semantics match V1.1.
+- `staleHints` collects visible claims in the active scope that match the query candidates and are blocked by source drift or validity, and that are either:
+  - currently `confirmed`, or
+  - already marked `needs_review` with an `invalidatedAt` marker (source-drift reconciliation state).
+
+### 8.3 Non-disclosure invariant for diagnostics and stale hints
+
+Eligibility diagnostics and stale hints MUST NOT output claim statements, source contents, source versions or digest values.
+
+Each stale hint has strictly the shape:
+
+```text
+{
+  claimId,
+  status,      // 'confirmed' | 'needs_review'
+  blockers: Array<{ code, sourceId? }>
+}
+```
+
+`blockers` may only contain `code` and, when already known from the claim's historical ref, `sourceId`.
+
+Foreign-scope claims, hidden/deleting claims, `trashed`/`purged` claims and unconfirmed `candidate` claims MUST NOT enter `staleHints`. Missing, hidden, deleted and foreign records must be indistinguishable in diagnostics.
+
+### 8.4 Non-authoritative indexes
 
 An index is disposable derived state.
 
 A stale index MUST NOT make stale memory retrievable if the current source state has changed.
 
-The implementation therefore rechecks current source content and eligibility before returning matches.
+The implementation rechecks current source content and eligibility before returning matches. Rebuilding from canonical state MUST NOT resurrect deleted or hidden claims.
 
-## 9. Scope Isolation
+## 9. Scope Isolation and Hidden Records
 
-All public memory operations occur within one explicit context scope (`relationshipId` in the extracted testbed vocabulary).
+All public memory operations occur within one explicit active scope (`scopeId`).
 
-Rows from another scope MUST NOT be silently projected into the active scope.
-
-Duplicate source IDs or claim IDs in a canonical projection MUST fail closed rather than being silently overwritten by map construction.
+- Rows from another scope MUST NOT be silently projected into the active scope.
+- Duplicate source IDs or claim IDs in a canonical projection MUST fail closed rather than being silently overwritten by map construction.
+- Records hidden by a valid deletion receipt (`deleting` / `trashed` targets) are filtered from reads, diagnostics, retrieval and stale hints consistently.
+- A hidden scope returns `SCOPE_HIDDEN`.
+- Malformed receipts (unknown table, duplicate targets, conflicting active receipts, retained purged targets) fail closed with `CANONICAL_PROJECTION_INVALID`.
 
 ## 10. Persistence Adapter Contract
 
-The public persistence adapter assumes a caller-owned storage port.
+The public persistence adapter assumes a caller-owned storage port (`MemoryStoragePort`):
+
+- `readMemoryScope({ scopeId })` returns the raw scoped projection:
+  `{ scope, sources, claims, receipts }` with snake_case row columns.
+- `lookupMemoryCommand({ scopeId, commandId })` returns a stored command receipt if any.
+- `persistMemoryCommand({ commandId, scopeId, command, desiredClaims, desiredSources })` atomically persists the complete desired rows for created/changed claims or sources and stores the receipt.
+- `trash({ commandId, scopeId, command, receiptId, claimId })` creates a lifecycle deletion receipt and stores the command receipt.
 
 The adapter:
 
-- validates the scoped projection;
-- reconstructs claims from persisted historical refs;
-- validates command receipts;
-- verifies observed post-write state;
-- maintains disposable in-memory indexes;
-- rejects malformed canonical state.
+- validates command shape before contacting the port (`COMMAND_INVALID`, `COMMAND_ID_REQUIRED`, `RECEIPT_ID_REQUIRED`);
+- validates the scoped projection and historical refs (`CANONICAL_PROJECTION_INVALID`);
+- applies the pure core command to the projection;
+- writes only the changed canonical rows;
+- validates the writer's receipt (`COMMAND_RECEIPT_INVALID`);
+- re-reads and verifies the observed post-write state against the intended result (`COMMAND_NOT_APPLIED`), including every affected claim/source and preservation of unchanged rows;
+- maintains disposable in-memory indexes.
 
-The adapter does not provide a production database.
-
-The caller remains responsible for:
-
-- durable storage;
-- transactions;
-- correct source version / digest maintenance;
-- receipt persistence;
-- concurrency control;
-- backup / crash recovery;
-- physical deletion semantics.
+The adapter does not provide a production database. The caller remains responsible for durable storage, transactions, correct source version/digest maintenance, receipt persistence, concurrency control, backup/crash recovery, and physical deletion semantics.
 
 ## 11. Fail-Closed Conditions
 
-The public protocol rejects, rather than repairs or guesses through, conditions including:
+The public protocol rejects, rather than repairs or guesses through:
 
 - missing historical refs;
-- malformed historical refs;
+- malformed or sparse historical refs;
 - duplicate historical refs for one source ID;
-- duplicate source IDs;
-- duplicate claim IDs;
-- malformed digest values;
-- cross-scope projection leaks;
-- invalid lifecycle receipts;
-- a writer reporting success without applying the requested state transition.
+- duplicate source IDs, duplicate claim IDs or duplicate scope IDs;
+- malformed or absent digest values, including absent `sourceDigest` where an explicit digest is required;
+- cross-scope projection leaks or cross-scope source updates;
+- invalid lifecycle receipts or malformed command payloads;
+- `grounded` proposals that fail the live eligibility gate;
+- a writer reporting success without applying the requested state transition;
+- retries whose stored receipt or current state does not match the command.
 
 The design preference is explicit failure over silent state reinterpretation.
 
-## 12. Non-Goals
+## 12. Trace Hooks and Reserved Ablation Types
 
-The V1.1 public artifact does **not** claim to implement:
+`src/core/types.ts` defines:
 
+- `TraceEvent` / `TraceSink`;
+- `ProtocolFlags` with reserved fields `gateMode`, `confirmationPolicy`, `provenanceGranularity` (for future experiments; M1 always executes the live gate, supports both confirmation policies, and persists source refs).
+
+Optional `onTrace` hooks are supported by:
+
+- `searchMemory(index, snapshot, { ..., onTrace? })`;
+- `reconcileMemorySources(snapshot, { ..., onTrace? })`;
+- `createMemoryPersistenceAdapter(port, { onTrace? })`.
+
+When no sink is provided, no trace events are constructed. Trace events carry identifiers, statuses, blocker codes and counts only; they never carry claim statements or source contents.
+
+## 13. Non-Goals (M1)
+
+M1 does **not** implement or claim:
+
+- a SQLite persistence engine or migrations (only an optional in-memory SQLite smoke fixture);
+- Git synchronization;
+- an MCP server;
+- a production runtime or durable storage;
 - semantic entailment between source text and a confirmed claim;
-- semantic negation understanding;
-- automatic contradiction resolution;
+- semantic negation understanding or automatic contradiction resolution;
 - learned relevance ranking;
-- production persistence;
 - trusted / signed attestations;
-- real-provider integration;
-- long-duration autonomous-agent evaluation;
-- multimodal or embodied memory;
-- robot, VLM or VLA validation.
+- real-provider integration, multimodal or embodied memory.
 
-A confirmed claim means the caller explicitly confirmed it under the protocol; it does not mean Kairos proved that the claim is semantically true.
+A confirmed claim means the caller explicitly confirmed it under the protocol; it does not mean Kairos proved the claim is semantically true.
 
-## 13. Reference Conformance Scenarios
+## 14. Reference Conformance Scenarios
 
 ### Scenario A — confirmed and unchanged
 
@@ -268,7 +350,7 @@ current source: e1@v1/d1
 claim state: confirmed
 ```
 
-Expected: source-valid and potentially retrievable.
+Expected: source-valid and retrievable; no stale hint.
 
 ### Scenario B — source drift
 
@@ -278,12 +360,12 @@ current source: e1@v2/d2
 claim state: confirmed
 ```
 
-Expected: not retrieval-eligible. Reconciliation moves the claim toward review / invalidation rather than rebinding provenance.
+Expected: not retrieval-eligible; `staleHints` reports `{ claimId, status: 'confirmed', blockers: [version/digest mismatch] }`; reconciliation moves the claim to `needs_review` with `invalidatedAt` and does not rebind provenance.
 
 ### Scenario C — malformed persistence
 
 ```text
-source_refs_json missing or malformed
+source_refs_json missing, sparse, duplicated or missing sourceDigest
 ```
 
 Expected: canonical projection fails closed.
@@ -305,24 +387,20 @@ confirmed claim -> edited statement / source reference
 
 Expected: explicit review / reconfirmation is required before retrieval eligibility returns.
 
-## 14. Research Interpretation
+### Scenario F — grounded proposal
+
+```text
+propose_claim(confirmationPolicy='grounded') against drifted/expired/hidden source
+```
+
+Expected: fails closed; nothing persisted. `strict` (default) persists only as `candidate`.
+
+## 15. Research Interpretation
 
 Kairos should be interpreted as a **protocol prototype**, not as a complete memory framework.
 
 Its main implemented proposition is:
 
-> **Historical provenance and current source state are separate facts, and retrieval eligibility depends on comparing them at query time.**
+> **Historical provenance and current source state are separate facts, and retrieval eligibility depends on comparing them at query time, while diagnostics explain blocked memory without disclosing its payload.**
 
 The current artifact demonstrates this proposition with deterministic offline tests and synthetic data. It does not establish novelty relative to every existing memory system, nor does it establish real-world retrieval quality.
-
-## 15. Current Evidence
-
-The V1.1 release gate records:
-
-- 77 passing offline tests;
-- source-drift regressions;
-- historical-provenance reload regressions;
-- duplicate-ID and malformed-ref fail-closed tests;
-- an offline demo showing stale-memory rejection and explicit refresh / reconfirmation.
-
-These results support conformance of this public prototype to the invariants above; they are not a benchmark of general agent-memory performance.
