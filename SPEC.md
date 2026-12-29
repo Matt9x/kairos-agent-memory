@@ -314,7 +314,21 @@ The design preference is explicit failure over silent state reinterpretation.
 `src/core/types.ts` defines:
 
 - `TraceEvent` / `TraceSink`;
-- `ProtocolFlags` with reserved fields `gateMode`, `confirmationPolicy`, `provenanceGranularity` (for future experiments; M1 always executes the live gate, supports both confirmation policies, and persists source refs).
+- `ProtocolFlags` with `gateMode` (`fail-closed`, `fail-closed-with-hints`, `off`), `retrievalMode` (`fts5`, `external`, `hybrid`), `confirmationPolicy`, and reserved `provenanceGranularity`.
+
+Gate modes:
+
+- `fail-closed-with-hints` (default): live gate for `hits`, plus non-leaking `staleHints`.
+- `fail-closed`: live gate for `hits`, `staleHints` suppressed.
+- `off`: benchmark ablation only; bypasses eligibility (never a supported production mode).
+
+Retrieval modes:
+
+- `fts5` (default for `SqliteMemoryStore`): local FTS5 BM25 candidates only.
+- `external`: externally injected retriever candidates only.
+- `hybrid` (default for `HybridRetriever` when external is configured): Reciprocal Rank Fusion of all configured retrievers.
+
+The historical `ProtocolFlags.gateMode` values from M1 (`live`/`cached`/`disabled`) are superseded by the explicit fail-closed vocabulary above.
 
 Optional `onTrace` hooks are supported by:
 
@@ -324,13 +338,13 @@ Optional `onTrace` hooks are supported by:
 
 When no sink is provided, no trace events are constructed. Trace events carry identifiers, statuses, blocker codes and counts only; they never carry claim statements or source contents.
 
-## 13. Non-Goals (M1)
+## 13. Non-Goals
 
-M1 does **not** implement or claim:
+M2 does **not** implement or claim:
 
-- a SQLite persistence engine or migrations (only an optional in-memory SQLite smoke fixture);
 - Git synchronization;
 - an MCP server;
+- any native-addon SQLite binding (`better-sqlite3` / `sqlite3`); only Node's built-in `node:sqlite` + built-in FTS5 are used;
 - a production runtime or durable storage;
 - semantic entailment between source text and a confirmed claim;
 - semantic negation understanding or automatic contradiction resolution;
@@ -404,3 +418,72 @@ Its main implemented proposition is:
 > **Historical provenance and current source state are separate facts, and retrieval eligibility depends on comparing them at query time, while diagnostics explain blocked memory without disclosing its payload.**
 
 The current artifact demonstrates this proposition with deterministic offline tests and synthetic data. It does not establish novelty relative to every existing memory system, nor does it establish real-world retrieval quality.
+
+## 16. M2 Local Storage Engine, Local Gate and Pluggable Retrieval
+
+### 16.1 `SqliteMemoryStore` schema and pragmas
+
+`src/storage/sqliteStore.ts` provides a zero-native-compile storage engine using Node 22+ `node:sqlite` (`DatabaseSync`) and built-in FTS5. It supports disk paths and `:memory:`, and initializes:
+
+```sql
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+PRAGMA busy_timeout = 5000;
+```
+
+Versioned schema migrations are recorded in `schema_migrations (version, name, applied_at)`:
+
+- `version 1`: canonical tables
+  - `scopes (id PK, state)`
+  - `sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at, PK(scope_id, id), FK scope)`
+  - `claims (row_id INTEGER PK AUTOINCREMENT, scope_id, id, statement, status, source_version, source_digest, source_refs_json, valid_from, valid_until, invalidated_at, created_at, updated_at, UNIQUE(scope_id, id), FK scope)`
+  - `commands (scope_id, id, result, PK(scope_id, id))` — idempotent command receipts
+  - `receipts (scope_id, id, status, targets_json, PK(scope_id, id))` — lifecycle deletion receipts
+  - `claims_fts` — FTS5 virtual table `(scope_id UNINDEXED, claim_id UNINDEXED, tokens, tokenize='unicode61')`, rowid mirrors `claims.row_id`
+- `version 2`: `search_index_state (scope_id, canonical_rev, indexed_rev)` plus triggers on `scopes`/`claims`/`sources` that advance `canonical_rev` on any canonical mutation. Queries detect `canonical_rev != indexed_rev` and rebuild the derived FTS rows for that scope before retrieval.
+
+All adapter writes (`persistMemoryCommand`, `trash`) run in a single transaction with canonical table updates, FTS sync and `commands` receipt insertion. `rebuildSearchIndex(scopeId?)` discards and rebuilds FTS from canonical tables.
+
+### 16.2 Tokenizer and BM25 ranking
+
+To support English/code identifiers (`verifyToken`, `auth_middleware`, `src/auth.ts`) and short Chinese words (for example two-character `喝茶`/`散步`), the tokenizer normalizes text (NFKC, lower-case, whitespace removed) and projects code points into lowercase alphanumeric tokens:
+
+- contiguous character bigrams, in order;
+- unigrams for single-character queries.
+
+A query chunk of length >= 2 is compiled into an FTS5 phrase over its consecutive bigrams; a single-character chunk uses a unigram token. Multiple chunks combine with `AND`. This exactly matches literal substring semantics (no per-language word segmentation); exact live eligibility is still rechecked by the gate. FTS5 results are ranked by `bm25(claims_fts)` (ascending rank = most relevant first) and converted to positive candidate scores; retrieval is no longer truncated by `claimId` lexicographic order.
+
+`claims_fts` is a disposable derived candidate source. Deleting or poisoning it cannot authorize recall; the gate and candidate-local canonical projection remain authoritative.
+
+### 16.3 Candidate-local loading and gate equivalence
+
+`loadCandidateProjection(scopeId, claimIds)` batch-loads only:
+
+- the candidate `claims` rows;
+- the `sources` rows referenced by those claims (in the same scope);
+- associated `receipts` targeting those claims/sources/scope;
+- scope metadata.
+
+`src/core/memoryCore.ts` exposes `evaluateCandidateClaims(projection, { scopeId, now, query, limit?, candidateIds?, onTrace? })`, reusing the exact `claimBlockers`/`sourceBlockers` and stale-hint logic of `searchMemory`. Local evaluation preserves scope isolation, deletion receipts, malformed-ref fail-closed behaviour, validity windows, drift blockers, non-leaking stale hints and `limit` semantics, and must produce the same hit/hint sets as the full-snapshot kernel (hit ordering may follow BM25/retriever rank rather than the full kernel's claimId sort).
+
+### 16.4 Pluggable retrieval layer
+
+`src/storage/retrieverPort.ts` defines:
+
+```ts
+interface RetrieverPort {
+  retrieve(request: { scopeId: string; query: string; limit: number }):
+    Promise<Array<{ claimId: string; score: number; method: string }>> | Array<{ claimId: string; score: number; method: string }>;
+}
+```
+
+- `SqliteFtsRetriever`: delegates to `SqliteMemoryStore` FTS5 BM25 candidates.
+- `HybridRetriever`: fuses multiple retrievers with Reciprocal Rank Fusion `score = sum(1 / (k + rank))` (default `k = 60`, 1-based ranks), then sends the fused candidate ids through `SqliteMemoryStore.gateCandidates` / `evaluateCandidateClaims`. External/vector candidates never bypass the live gate. `ProtocolFlags.retrievalMode` selects `fts5` / `external` / `hybrid`; `ProtocolFlags.gateMode` selects `fail-closed-with-hints` / `fail-closed` / `off`.
+
+### 16.5 M2 Evidence
+
+- Disk reopen restores historical refs, command receipts, deletion receipts, FTS5 retrieval and reconciled state.
+- Complex local-vs-full equivalence fixture (multi-scope, multi-source, drift, expiry, receipts, malformed refs, stale/polluted FTS rows) matches full-snapshot `searchMemory` for hits and stale hints with zero dirty-read leaks.
+- Hybrid RRF test blocks expired/cross-scope/drifted/candidate/hidden candidates from a deliberately polluted external vector retriever and reports accurate stale hints.
+- 50,000-claim real disk SQLite benchmark asserts FTS5 + local gate p95 latency < 30 ms and logs actual metrics.
+

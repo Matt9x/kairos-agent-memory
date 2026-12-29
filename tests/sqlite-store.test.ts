@@ -1,0 +1,225 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { mkdtempSync, readdirSync, rmdirSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { SqliteMemoryStore } from '../src/storage/sqliteStore.js';
+import { HybridRetriever } from '../src/storage/retrieverPort.js';
+import { createMemoryPersistenceAdapter } from '../src/core/persistenceAdapter.js';
+import type { MemoryCommand, MemoryCommandReceipt } from '../src/core/types.js';
+
+const now = '2026-09-15T00:00:00.000Z';
+
+function cleanupDir(dir: string): void {
+  try {
+    for (const file of readdirSync(dir)) {
+      try { unlinkSync(join(dir, file)); } catch { /* best effort */ }
+    }
+    rmdirSync(dir);
+  } catch {
+    // best effort test cleanup
+  }
+}
+
+test('disk-backed store persists historical refs, receipts, FTS5 and reconciliation across reopen', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'kairos-m2-store-'));
+  const dbPath = join(dir, 'kairos.sqlite');
+
+  let store: SqliteMemoryStore | undefined;
+  let reopened: SqliteMemoryStore | undefined;
+  t.after(() => {
+    try { reopened?.close(); } catch { /* already closed */ }
+    try { store?.close(); } catch { /* already closed */ }
+    cleanupDir(dir);
+  });
+  store = new SqliteMemoryStore(dbPath);
+  const pragmaValue = (database: SqliteMemoryStore, pragma: string): unknown =>
+    Object.values(database.db.prepare(`PRAGMA ${pragma}`).get() ?? {})[0];
+  assert.equal(pragmaValue(store, 'journal_mode'), 'wal');
+  assert.equal(Number(pragmaValue(store, 'foreign_keys')), 1);
+  assert.equal(Number(pragmaValue(store, 'busy_timeout')), 5000);
+  assert.equal(store.getSchemaVersion(), 2);
+  const migrations = store.db.prepare('SELECT version, name FROM schema_migrations ORDER BY version').all() as Array<{ version: number; name: string }>;
+  assert.deepEqual(migrations.map((row) => row.version), [1, 2]);
+
+  store.db.prepare('INSERT INTO scopes (id, state) VALUES (?, ?)').run('a', 'active');
+  const adapter = createMemoryPersistenceAdapter(store);
+  const execute = (command: MemoryCommand): Promise<MemoryCommandReceipt> => adapter.execute(command);
+
+  const refs = [
+    { sourceId: 's1', sourceVersion: 'v1', sourceDigest: 'd1' },
+    { sourceId: 's2', sourceVersion: 'v1', sourceDigest: 'd2' },
+  ];
+  await execute({
+    kind: 'upsert_source', scopeId: 'a', now, commandId: 'up-s1',
+    source: { id: 's1', content: 'Tea source for morning', sourceVersion: 'v1', sourceDigest: 'd1' },
+  });
+  await execute({
+    kind: 'upsert_source', scopeId: 'a', now, commandId: 'up-s2',
+    source: { id: 's2', content: 'Water source for afternoon', sourceVersion: 'v1', sourceDigest: 'd2' },
+  });
+
+  const confirmC1 = await execute({
+    kind: 'propose_claim', scopeId: 'a', now, commandId: 'propose-c1', claimId: 'c1',
+    statement: 'Tea is preferred', sourceVersion: 'v1', sourceDigest: 'c1-d', sources: refs,
+  });
+  const confirmC1Command: MemoryCommand = { kind: 'confirm', scopeId: 'a', now, commandId: 'confirm-c1', claimId: 'c1' };
+  const confirmC1Receipt = await execute(confirmC1Command);
+  assert.equal(confirmC1.status, 'persisted');
+
+  await execute({
+    kind: 'propose_claim', scopeId: 'a', now, commandId: 'propose-c3', claimId: 'c3',
+    statement: 'Tea fresh and healthy', sourceVersion: 'v1', sourceDigest: 'c3-d',
+    sources: [refs[0]!],
+  });
+  await execute({ kind: 'confirm', scopeId: 'a', now, commandId: 'confirm-c3', claimId: 'c3' });
+
+  await execute({
+    kind: 'propose_claim', scopeId: 'a', now, commandId: 'propose-c2', claimId: 'c2',
+    statement: 'Tea extra to delete', sourceVersion: 'v1', sourceDigest: 'c2-d',
+    sources: [refs[0]!],
+  });
+  await execute({ kind: 'confirm', scopeId: 'a', now, commandId: 'confirm-c2', claimId: 'c2' });
+  const deleteC2: MemoryCommand = {
+    kind: 'delete', scopeId: 'a', now, commandId: 'delete-c2', claimId: 'c2', receiptId: 'receipt-delete-c2',
+  };
+  const deleteC2Receipt = await execute(deleteC2);
+  assert.equal(deleteC2Receipt.status, 'trashed');
+
+  // Source drift: s2 moves to v2/d2b, leaving c1's persisted historical refs untouched.
+  await execute({
+    kind: 'upsert_source', scopeId: 'a', now, commandId: 'up-s2-v2',
+    source: { id: 's2', content: 'Coffee source for afternoon', sourceVersion: 'v2', sourceDigest: 'd2b' },
+  });
+
+  const retrieverBefore = new HybridRetriever({ store, flags: { retrievalMode: 'fts5', gateMode: 'fail-closed-with-hints' } });
+  const beforeReconcile = await retrieverBefore.search({ scopeId: 'a', now, query: 'Tea' });
+  assert.deepEqual(beforeReconcile.hits.map((hit) => hit.claimId), ['c3']);
+  assert.deepEqual(beforeReconcile.staleHints, [{
+    claimId: 'c1',
+    status: 'confirmed',
+    blockers: [
+      { code: 'source-version-mismatch', sourceId: 's2' },
+      { code: 'source-digest-mismatch', sourceId: 's2' },
+    ],
+  }]);
+
+  // Source content changes are reflected in the derived FTS index in the same write transaction.
+  const coffee = await retrieverBefore.search({ scopeId: 'a', now, query: 'Coffee' });
+  assert.deepEqual(coffee.hits, []);
+  assert.deepEqual(coffee.staleHints, [{
+    claimId: 'c1',
+    status: 'confirmed',
+    blockers: [
+      { code: 'source-version-mismatch', sourceId: 's2' },
+      { code: 'source-digest-mismatch', sourceId: 's2' },
+    ],
+  }]);
+
+  const reconcileCommand: MemoryCommand = { kind: 'reconcile', scopeId: 'a', now, commandId: 'reconcile-1' };
+  const reconcileReceipt = await execute(reconcileCommand);
+  const afterReconcile = await retrieverBefore.search({ scopeId: 'a', now, query: 'Tea' });
+  assert.deepEqual(afterReconcile.hits.map((hit) => hit.claimId), ['c3']);
+  assert.equal(afterReconcile.staleHints[0]!.claimId, 'c1');
+  assert.equal(afterReconcile.staleHints[0]!.status, 'needs_review');
+
+  store.close();
+
+  // Reopen the same on-disk database in a fresh store/adapter.
+  reopened = new SqliteMemoryStore(dbPath);
+  assert.equal(pragmaValue(reopened, 'journal_mode'), 'wal');
+  assert.equal(Number(pragmaValue(reopened, 'foreign_keys')), 1);
+  assert.equal(Number(pragmaValue(reopened, 'busy_timeout')), 5000);
+  assert.equal(reopened.getSchemaVersion(), 2);
+  const adapter2 = createMemoryPersistenceAdapter(reopened);
+
+  const snapshot = await adapter2.readScopedMemory({ scopeId: 'a', now });
+  assert.deepEqual(snapshot.claims.map((claim) => claim.id), ['c1', 'c3']);
+  const c1 = snapshot.claims.find((claim) => claim.id === 'c1')!;
+  assert.equal(c1.status, 'needs_review');
+  assert.equal(c1.invalidatedAt, now);
+  assert.deepEqual(c1.sources, refs);
+  assert.equal(snapshot.sources.find((source) => source.id === 's2')!.sourceVersion, 'v2');
+  assert.equal(snapshot.sources.find((source) => source.id === 's2')!.sourceDigest, 'd2b');
+
+  // Deletion receipt preserved: c2 stays hidden and diagnostics treat it as unavailable.
+  assert.equal(snapshot.claims.some((claim) => claim.id === 'c2'), false);
+  assert.deepEqual(
+    await adapter2.explainMemoryEligibility({ scopeId: 'a', now, claimId: 'c2' }),
+    { claimId: 'c2', eligible: false, blockers: [{ code: 'claim-unavailable' }] },
+  );
+
+  // Command receipts persisted: lookups and idempotent retries do not write again.
+  assert.deepEqual(
+    reopened.lookupMemoryCommand({ scopeId: 'a', commandId: 'confirm-c1' }),
+    confirmC1Receipt,
+  );
+  assert.deepEqual(await adapter2.execute(reconcileCommand), reconcileReceipt);
+  assert.deepEqual(await adapter2.execute(deleteC2), deleteC2Receipt);
+  const commandsAfterRetry = reopened.db.prepare('SELECT count(*) AS n FROM commands').get() as { n: number };
+  assert.equal(commandsAfterRetry.n, 11);
+  const c1AfterRetry = await adapter2.readScopedMemory({ scopeId: 'a', now });
+  assert.equal(c1AfterRetry.claims.find((claim) => claim.id === 'c1')!.status, 'needs_review');
+
+  // FTS5 index itself persists across restart: no rebuild was needed for these results.
+  const retrieverAfter = new HybridRetriever({ store: reopened, flags: { retrievalMode: 'fts5', gateMode: 'fail-closed-with-hints' } });
+  const afterReopen = await retrieverAfter.search({ scopeId: 'a', now, query: 'Tea' });
+  assert.deepEqual(afterReopen.hits.map((hit) => hit.claimId), ['c3']);
+  assert.deepEqual(afterReopen.staleHints, [{
+    claimId: 'c1',
+    status: 'needs_review',
+    blockers: [
+      { code: 'claim-not-confirmed' },
+      { code: 'claim-invalidated' },
+      { code: 'source-version-mismatch', sourceId: 's2' },
+      { code: 'source-digest-mismatch', sourceId: 's2' },
+    ],
+  }]);
+
+  // Explicit rebuild recovers a tampered/empty derived index from canonical rows.
+  reopened.db.exec('DELETE FROM claims_fts');
+  assert.deepEqual((await retrieverAfter.search({ scopeId: 'a', now, query: 'Tea' })).hits, []);
+  reopened.rebuildSearchIndex('a');
+  const rebuilt = await retrieverAfter.search({ scopeId: 'a', now, query: 'Tea' });
+  assert.deepEqual(rebuilt.hits.map((hit) => hit.claimId), ['c3']);
+  assert.equal(rebuilt.staleHints[0]!.claimId, 'c1');
+});
+
+test('FTS5 tokenizer supports code identifiers, two-character Chinese and BM25 relevance order', () => {
+  const store = new SqliteMemoryStore(':memory:');
+  try {
+    store.db.prepare('INSERT INTO scopes (id, state) VALUES (?, ?)').run('z', 'active');
+    store.db.prepare(`
+      INSERT INTO sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
+      VALUES ('z', 'sz', 'shared baseline', 'v1', 'dz', NULL, NULL, NULL)
+    `).run();
+    const refs = JSON.stringify([{ sourceId: 'sz', sourceVersion: 'v1', sourceDigest: 'dz' }]);
+    const insertClaim = store.db.prepare(`
+      INSERT INTO claims (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
+                          valid_from, valid_until, invalidated_at, created_at, updated_at)
+      VALUES ('z', ?, ?, 'confirmed', 'v1', ?, ?, NULL, NULL, NULL, ?, ?)
+    `);
+    const rows: Array<[string, string]> = [
+      ['a-long', 'alpha filler filler filler filler filler'],
+      ['m-short', 'alpha'],
+      ['z-mid', 'alpha filler filler'],
+      ['code-one', 'verifyToken auth_middleware src/auth.ts'],
+      ['cn', '周末一起散步喝茶'],
+    ];
+    for (const [id, statement] of rows) insertClaim.run(id, statement, `d-${id}`, refs, now, now);
+    store.rebuildSearchIndex('z');
+
+    const search = (query: string) => store.searchMemory({ scopeId: 'z', now, query, limit: 10 }).hits.map((hit) => hit.claimId);
+    assert.deepEqual(search('alpha'), ['m-short', 'z-mid', 'a-long']); // BM25, not claimId order
+    for (const query of ['verifyToken', 'auth_middleware', 'src/auth.ts', 'src/auth']) {
+      assert.deepEqual(search(query), ['code-one'], query);
+    }
+    for (const query of ['喝茶', '散步', '茶', '周末']) {
+      assert.deepEqual(search(query), ['cn'], query);
+    }
+    assert.deepEqual(search('alpha filler').sort(), ['a-long', 'z-mid']);
+    assert.deepEqual(search('no-such-token'), []);
+  } finally {
+    store.close();
+  }
+});

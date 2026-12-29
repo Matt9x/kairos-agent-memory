@@ -19,6 +19,7 @@ import type {
   EditCommand,
   EligibilityBlocker,
   EligibilityDecision,
+  EvaluateCandidateClaimsRequest,
   EvidenceSearchHit,
   ExplainMemoryRequest,
   FilterEligibleRequest,
@@ -30,6 +31,7 @@ import type {
   MemorySearchHit,
   MemorySearchResult,
   MemorySnapshot,
+  MemorySnapshotLike,
   MemorySource,
   ProposeClaimCommand,
   ReconcileRequest,
@@ -41,6 +43,7 @@ import type {
   SelectedEvidence,
   StaleClaimHint,
   SupersedeCommand,
+  TraceSink,
   UpsertSourceCommand,
 } from './types.js';
 
@@ -84,18 +87,18 @@ function indexById<T extends { id: string }, R = T>(
 // Claim-only maintenance does not need the source projection. A missing source
 // projection must never look like a complete but empty set of current sources.
 function memoryScope(
-  snapshot: MemorySnapshot,
+  snapshot: MemorySnapshotLike,
   request: ScopeBase,
   projection: 'claims',
 ): ScopeBase & { claims: Map<string, MemoryClaim> };
 function memoryScope(
-  snapshot: MemorySnapshot,
+  snapshot: MemorySnapshotLike,
   request: ScopeBase,
   projection: 'sources',
 ): ScopeBase & { sources: Map<string, MemorySource> };
-function memoryScope(snapshot: MemorySnapshot, request: ScopeBase): FullScopeContext;
+function memoryScope(snapshot: MemorySnapshotLike, request: ScopeBase): FullScopeContext;
 function memoryScope(
-  snapshot: MemorySnapshot,
+  snapshot: MemorySnapshotLike,
   { scopeId, now }: ScopeBase,
   projection: 'all' | 'claims' | 'sources' = 'all',
 ): ScopeBase & { sources?: Map<string, MemorySource>; claims?: Map<string, MemoryClaim> } {
@@ -475,7 +478,7 @@ function searchableText(claim: MemoryClaim, sources: Map<string, MemorySource>):
 }
 
 /** Disposable derived index. Never persist as canonical memory or authorize from cached eligibility. */
-export function buildMemoryIndex(snapshot: MemorySnapshot): MemoryIndex {
+export function buildMemoryIndex(snapshot: MemorySnapshotLike): MemoryIndex {
   const sources = indexById(snapshot.sources, 'source');
   return indexById(snapshot.claims, 'claim', (claim) => ({
     statement: claim.statement,
@@ -500,6 +503,97 @@ const STALE_BLOCKER_CODES: ReadonlySet<string> = new Set([
   'source-digest-mismatch',
 ]);
 
+function evaluateClaimAgainstGate(
+  claim: MemoryClaim,
+  context: FullScopeContext,
+  chunks: string[],
+  cached: MemoryIndexEntry | undefined,
+): { hit: boolean; staleHint: StaleClaimHint | null } {
+  const cachedMatch = cached !== undefined
+    && cached.statement === claim.statement
+    && cached.sourceVersion === claim.sourceVersion
+    && cached.sourceDigest === claim.sourceDigest
+    && chunks.every((chunk) => cached.text.includes(chunk));
+  const currentText = searchableText(claim, context.sources);
+  const liveMatch = chunks.every((chunk) => currentText.includes(chunk));
+  const blockers = claimBlockers(claim, context);
+
+  // Hits keep the strict V1.1 candidate + live-gate semantics.
+  if (cachedMatch && blockers.length === 0 && liveMatch) {
+    return { hit: true, staleHint: null };
+  }
+
+  // Stale hints are scoped, visible, previously-confirmed-or-reconciled only.
+  const staleStatus = claim.status === 'confirmed'
+    || (claim.status === 'needs_review' && claim.invalidatedAt != null);
+  if (
+    claim.scopeId === context.scopeId
+    && claim.visibility === 'active'
+    && staleStatus
+    && blockers.length > 0
+    && (cachedMatch || liveMatch)
+    && blockers.some((blocker) => STALE_BLOCKER_CODES.has(blocker.code))
+  ) {
+    return {
+      hit: false,
+      staleHint: {
+        claimId: claim.id,
+        status: claim.status as StaleClaimHint['status'],
+        blockers,
+      },
+    };
+  }
+  return { hit: false, staleHint: null };
+}
+
+function currentIndexEntry(claim: MemoryClaim, sources: Map<string, MemorySource>): MemoryIndexEntry {
+  return {
+    statement: claim.statement,
+    sourceVersion: claim.sourceVersion,
+    sourceDigest: claim.sourceDigest,
+    text: text(claim.statement) && validRefs(claim.sources) ? searchableText(claim, sources) : '',
+  };
+}
+
+function toSearchHit(claim: MemoryClaim, scopeId: string): MemorySearchHit {
+  return {
+    claimId: claim.id,
+    statement: claim.statement,
+    scopeId,
+    sourceVersion: claim.sourceVersion,
+    sourceDigest: claim.sourceDigest,
+    sources: claim.sources.map(refCopy),
+    method: 'lexical',
+    eligibilityReasons: ['active-scope', 'confirmed', 'active-validity', 'source-version-matches', 'literal-match'],
+  };
+}
+
+function emitSearchTrace(
+  onTrace: TraceSink | undefined,
+  scopeId: string,
+  hits: MemorySearchHit[],
+  staleHints: StaleClaimHint[],
+): void {
+  if (!onTrace) return;
+  onTrace({ type: 'search', scopeId, hitCount: hits.length, staleHintCount: staleHints.length });
+  for (const hint of staleHints) {
+    onTrace({
+      type: 'stale-hint',
+      scopeId,
+      claimId: hint.claimId,
+      status: hint.status,
+      blockerCodes: hint.blockers.map((blocker) => blocker.code),
+    });
+  }
+}
+
+function parseSearchChunks(query: unknown, limit: unknown): string[] {
+  if (typeof query !== 'string' || !Number.isInteger(limit) || (limit as number) < 1 || (limit as number) > 100) {
+    throw new Error('Invalid search request');
+  }
+  return normalize(query).split(/\s+/u).filter(Boolean);
+}
+
 /**
  * Literal retrieval with a live eligibility gate.
  *
@@ -509,14 +603,11 @@ const STALE_BLOCKER_CODES: ReadonlySet<string> = new Set([
  */
 export function searchMemory(
   index: MemoryIndex,
-  snapshot: MemorySnapshot,
+  snapshot: MemorySnapshotLike,
   { scopeId, now, query, limit = 10, onTrace }: SearchMemoryRequest,
 ): MemorySearchResult {
   const context = memoryScope(snapshot, { scopeId, now });
-  if (typeof query !== 'string' || !Number.isInteger(limit) || limit < 1 || limit > 100) {
-    throw new Error('Invalid search request');
-  }
-  const chunks = normalize(query).split(/\s+/u).filter(Boolean);
+  const chunks = parseSearchChunks(query, limit);
   if (!chunks.length) {
     if (onTrace) onTrace({ type: 'search', scopeId, hitCount: 0, staleHintCount: 0 });
     return { hits: [], staleHints: [] };
@@ -524,66 +615,68 @@ export function searchMemory(
   const matches: MemoryClaim[] = [];
   const staleHints: StaleClaimHint[] = [];
   for (const claim of snapshot.claims) {
-    const cached = index.get(claim.id);
-    const cachedMatch = cached !== undefined
-      && cached.statement === claim.statement
-      && cached.sourceVersion === claim.sourceVersion
-      && cached.sourceDigest === claim.sourceDigest
-      && chunks.every((chunk) => cached.text.includes(chunk));
-    const currentText = searchableText(claim, context.sources);
-    const liveMatch = chunks.every((chunk) => currentText.includes(chunk));
-    const blockers = claimBlockers(claim, context);
-
-    // Hits keep the strict V1.1 candidate + live-gate semantics.
-    if (cachedMatch && blockers.length === 0 && liveMatch) {
-      matches.push(claim);
-      continue;
-    }
-
-    // Stale hints are scoped, visible, previously-confirmed-or-reconciled only.
-    const staleStatus = claim.status === 'confirmed'
-      || (claim.status === 'needs_review' && claim.invalidatedAt != null);
-    if (
-      claim.scopeId === scopeId
-      && claim.visibility === 'active'
-      && staleStatus
-      && blockers.length > 0
-      && (cachedMatch || liveMatch)
-      && blockers.some((blocker) => STALE_BLOCKER_CODES.has(blocker.code))
-    ) {
-      staleHints.push({
-        claimId: claim.id,
-        status: claim.status as StaleClaimHint['status'],
-        blockers,
-      });
-    }
+    const evaluation = evaluateClaimAgainstGate(claim, context, chunks, index.get(claim.id));
+    if (evaluation.hit) matches.push(claim);
+    else if (evaluation.staleHint) staleHints.push(evaluation.staleHint);
   }
-  const hits: MemorySearchHit[] = matches
+  const hits = matches
     .sort((a, b) => a.id.localeCompare(b.id, 'en'))
     .slice(0, limit)
-    .map((claim) => ({
-      claimId: claim.id,
-      statement: claim.statement,
-      scopeId,
-      sourceVersion: claim.sourceVersion,
-      sourceDigest: claim.sourceDigest,
-      sources: claim.sources.map(refCopy),
-      method: 'lexical' as const,
-      eligibilityReasons: ['active-scope', 'confirmed', 'active-validity', 'source-version-matches', 'literal-match'],
-    }));
+    .map((claim) => toSearchHit(claim, scopeId));
   staleHints.sort((a, b) => a.claimId.localeCompare(b.claimId, 'en'));
-  if (onTrace) {
-    onTrace({ type: 'search', scopeId, hitCount: hits.length, staleHintCount: staleHints.length });
-    for (const hint of staleHints) {
-      onTrace({
-        type: 'stale-hint',
-        scopeId,
-        claimId: hint.claimId,
-        status: hint.status,
-        blockerCodes: hint.blockers.map((blocker) => blocker.code),
-      });
-    }
+  emitSearchTrace(onTrace, scopeId, hits, staleHints);
+  return { hits, staleHints };
+}
+
+/**
+ * Local batch gate for a partial projection (candidate claims + their referenced sources).
+ * Reuses the exact `claimBlockers` / `sourceBlockers` path and matches `searchMemory`
+ * evaluated against a freshly built index over the same canonical snapshot.
+ *
+ * When `candidateIds` is supplied, only those claims are evaluated and hits preserve
+ * that ranked candidate order (for BM25 / RRF retrieval); otherwise hits sort by claimId.
+ */
+export function evaluateCandidateClaims(
+  snapshot: MemorySnapshotLike,
+  { scopeId, now, query, limit = 10, candidateIds, onTrace }: EvaluateCandidateClaimsRequest,
+): MemorySearchResult {
+  const context = memoryScope(snapshot, { scopeId, now });
+  const chunks = parseSearchChunks(query, limit);
+  if (!chunks.length) {
+    if (onTrace) onTrace({ type: 'search', scopeId, hitCount: 0, staleHintCount: 0 });
+    return { hits: [], staleHints: [] };
   }
+  let candidates: MemoryClaim[];
+  if (candidateIds) {
+    const seen = new Set<string>();
+    candidates = [];
+    for (const claimId of candidateIds) {
+      if (seen.has(claimId)) continue;
+      seen.add(claimId);
+      const claim = context.claims.get(claimId);
+      if (claim && claim.scopeId === scopeId) candidates.push(claim);
+    }
+  } else {
+    candidates = snapshot.claims;
+  }
+  const matches: MemoryClaim[] = [];
+  const staleHints: StaleClaimHint[] = [];
+  for (const claim of candidates) {
+    const evaluation = evaluateClaimAgainstGate(
+      claim,
+      context,
+      chunks,
+      currentIndexEntry(claim, context.sources),
+    );
+    if (evaluation.hit) matches.push(claim);
+    else if (evaluation.staleHint) staleHints.push(evaluation.staleHint);
+  }
+  const ordered = candidateIds
+    ? matches
+    : [...matches].sort((a, b) => a.id.localeCompare(b.id, 'en'));
+  const hits = ordered.slice(0, limit).map((claim) => toSearchHit(claim, scopeId));
+  staleHints.sort((a, b) => a.claimId.localeCompare(b.claimId, 'en'));
+  emitSearchTrace(onTrace, scopeId, hits, staleHints);
   return { hits, staleHints };
 }
 

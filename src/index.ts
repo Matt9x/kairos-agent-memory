@@ -4,3 +4,6 @@ export * from './core/provenance.js';
 export * from './core/memoryCore.js';
 export * from './core/persistenceAdapter.js';
 export * from './core/metrics.js';
+export * from './storage/sqliteStore.js';
+export * from './storage/retrieverPort.js';
+export * from './storage/tokenizer.js';

@@ -4,11 +4,11 @@
 
 - **Problem:** Confirmed memory can become stale when its source changes or disappears.
 - **Mechanism:** Claims persist historical source refs; current sources are compared independently for live eligibility.
-- **Artifact:** A typed TypeScript memory core (`src/core/`), a generic storage-port persistence adapter, a domain-neutral synthetic drift regression module, and an offline demo.
+- **Artifact:** A typed TypeScript memory core (`src/core/`), a zero-native-compile local SQLite storage engine using Node's built-in `node:sqlite` + FTS5 (`src/storage/`), a generic storage-port persistence adapter, a pluggable retrieval layer (FTS5 BM25 + RRF hybrid with external retrievers), and an offline demo.
 - **Try it** with `npm run demo -- --explain` to see why a confirmed memory stops matching and how non-leaking `staleHints` explain it.
-- **Evidence** includes 107 offline tests (including 20,480 labelled eligibility combinations) plus a separate 2-test in-memory SQLite smoke fixture.
+- **Evidence** includes 116 offline tests (including 20,480 labelled eligibility combinations, disk reopen, local-vs-full gate equivalence, hybrid RRF blocking, and a 50,000-claim disk SQLite latency test with p95 < 30 ms; latest full-suite run p95 ~9 ms).
 
-This is the **V2 M1** milestone: core decoupling and write-path closure. The pure core has zero runtime dependencies and builds with TypeScript only. SQLite persistence engines, Git synchronization and MCP servers are intentionally out of scope for M1.
+This is the **V2 M2** milestone: M1 core decoupling/write-path closure plus a local storage engine, candidate-local incremental gate, and pluggable retrieval layer. The pure core has zero runtime dependencies and builds with TypeScript only; M2 adds no third-party runtime packages or native compilation. Git synchronization and MCP servers remain out of scope.
 
 ## Overview
 
@@ -37,6 +37,9 @@ These questions motivate the implementation; the tests do not establish a new st
 - Literal lexical retrieval, explicit manual source/evidence selection and index rebuild.
 - A generic storage-port adapter that validates scoped projections, persisted historical source refs, command receipts and observed post-write state, including idempotent retry checks for every command.
 - Reserved trace hooks (`onTrace?`) and `ProtocolFlags` types for future ablation experiments.
+- `SqliteMemoryStore`: disk or `:memory:` SQLite store with WAL/FK/busy-timeout pragmas, versioned `schema_migrations`, canonical `scopes`/`sources`/`claims`/`commands`/`receipts` tables, a derived FTS5 `claims_fts` table, transactional writes and explicit `rebuildSearchIndex(scopeId)`.
+- Candidate-local batch loading and pure `evaluateCandidateClaims`, mathematically equivalent to the full-snapshot kernel gate but loading only candidate claims, referenced sources, associated receipts and scope metadata.
+- `RetrieverPort`, `SqliteFtsRetriever` (FTS5 BM25), and `HybridRetriever` (Reciprocal Rank Fusion over FTS5 + external/vector retrievers); all candidates pass the live gate. `ProtocolFlags` selects `retrievalMode` (`fts5`/`external`/`hybrid`) and `gateMode` (`fail-closed-with-hints` default, `fail-closed`, `off` for ablation only).
 - An offline JSON checkpoint example, a domain-neutral synthetic drift regression module, and synthetic tests.
 
 The `scopeId` identifier defines a scope boundary. This milestone has no UI, provider integration, database service or application runtime.
@@ -53,7 +56,14 @@ Source upsert + caller-supplied version/digest
   -> provenance-bearing records for downstream context
 
 Caller-owned storage port (StoragePort) <-> memory persistence adapter
+  SqliteMemoryStore (node:sqlite + FTS5)  or another StoragePort implementation
 Persisted claim refs                     <-> current source rows for drift comparison
+
+Pluggable retrieval candidates (FTS5 BM25 / external / hybrid RRF)
+  -> candidate-local batch load (claims + referenced sources + receipts + scope)
+  -> evaluateCandidateClaims (same claimBlockers/sourceBlockers as full kernel)
+  -> { hits (BM25/RRF order), staleHints (non-leaking) }
+
 JSON checkpoint demo                     <-> pure memory snapshot
 ```
 
@@ -119,7 +129,9 @@ npm run test:sqlite
 npm run demo -- --explain
 ```
 
-Only `typescript` and `@types/node` are dev dependencies; `dependencies` is empty. Built library output goes to `dist/` with declarations and source maps; test/example compilation goes to `dist-test/`.
+Additional focused scripts: `npm run test:store`, `npm run test:equivalence`, `npm run test:hybrid`, `npm run test:scale`.
+
+Only `typescript` and `@types/node` are dev dependencies; `dependencies` is empty. Built library output goes to `dist/` with declarations and source maps; test/example compilation goes to `dist-test/`. There is no native compilation (`better-sqlite3`/`sqlite3` are not used); the store uses Node 22+'s built-in `node:sqlite` and built-in FTS5.
 
 ## Offline Example
 
@@ -183,9 +195,13 @@ console.log(previewMemoryReconciliation(reviewed, scope).length); // 0
 
 ## Tests
 
-Run `npm test` for the main 107-test offline suite (including the 20,480-combination eligibility matrix) and `npm run test:sqlite` for the 2-test optional in-memory SQLite fixture.
+Run `npm test` for the full offline suite (116 tests) and `npm run test:sqlite` for the standalone legacy SQLite port smoke fixture (also included in `npm test`).
 
-The eligibility matrix varies lifecycle state, visibility, scope, claim validity, source state, ref shape and source content against independently labelled expectations. It also verifies `staleHints` non-disclosure/exclusion rules and that `grounded` proposals never bypass the live gate. The SQLite fixture uses an isolated `:memory:` database with V2 tables `scopes`, `sources`, `claims`, runs read-only diagnostics with `PRAGMA query_only = ON`, and covers `upsert_source`, `propose_claim`, `reconcile`, deletion receipts and idempotent retries across adapter instances. It is a smoke fixture, not evidence about on-disk durability, crash recovery or concurrent writers.
+- `tests/memory-eligibility-matrix.test.ts`: 20,480 labelled combinations plus `staleHints` non-disclosure and `grounded` policy checks.
+- `tests/sqlite-store.test.ts`: real temporary-directory disk write → close → reopen, verifying historical refs, command receipts, deletion receipts, FTS5 retrieval and reconciliation survival.
+- `tests/local-vs-full-equivalence.test.ts`: multi-scope/multi-source dataset with drift, expiry, deletion receipts, malformed refs and stale/polluted FTS5 rows; asserts `SqliteMemoryStore` local gate results match full-snapshot kernel `searchMemory` with zero dirty reads.
+- `tests/hybrid-retriever.test.ts`: deterministic RRF scoring/order, external vector retriever deliberately recalling expired/cross-scope/drifted/hidden/candidate claims (all blocked; accurate `staleHints`), and `fts5`/`external`/`hybrid` plus gate-mode switches.
+- `tests/sqlite-scale.test.ts`: 50,000-claim real disk SQLite database; measures single FTS5 + local live gate latency p95 (asserts < 30 ms and logs actual metrics; latest full-suite run p95 ~9 ms, ~0.8 ms median).
 
 The synthetic drift regression in `src/core/metrics.ts` is domain-neutral: it keeps `measureRanking` (`recallAt10`, `precisionAt5`, `leakCount`, `highHarmCount`, `p95Ms`, `rebuildMs`) and exercises generic source drift, reconciliation and refresh without device-specific thresholds or personal-domain corpora.
 
@@ -198,17 +214,21 @@ src/core/provenance.ts          ref/source validation and non-leaking sourceBloc
 src/core/memoryCore.ts          pure memory kernel, dual-channel search, trace hooks
 src/core/persistenceAdapter.ts  generic StoragePort adapter, receipts and post-write verification
 src/core/metrics.ts             measureRanking + domain-neutral synthetic drift regression
+src/storage/sqliteStore.ts      SqliteMemoryStore: node:sqlite + FTS5 storage engine and local gate
+src/storage/retrieverPort.ts    RetrieverPort, SqliteFtsRetriever, HybridRetriever (RRF)
+src/storage/tokenizer.ts        FTS5 bigram-phrase/unigram projection for literal substrings
 src/index.ts                    unified exports
 examples/offline-memory.ts      asserted synthetic checkpoint walkthrough
 tests/                          TS tests compiled with tsconfig.test.json
-SPEC.md                         V2 protocol specification
+SPEC.md                         V2 protocol specification (M1 + M2)
 PROVENANCE.md                   source identity, extraction and data classification
 ```
 
 ## Current Limitations
 
 - Research prototype; no production-readiness claim or real-user-data validation.
-- M1 does not include a production persistence engine, SQLite persistence engine, Git sync or MCP server.
+- M2 provides a local SQLite storage engine and pluggable retrieval layer, but still does not include Git sync or an MCP server; durability is verified by an offline reopen smoke test, not crash-recovery or multi-writer concurrency testing.
+- FTS5 is a derived candidate source; local gate correctness and benchmark numbers are offline synthetic measurements, not production workload evidence.
 - No real-provider evaluation, deployed LLM integration or long-duration agent run.
 - The protocol verifies source identity/version/digest consistency, not semantic truth or entailment of a confirmed claim.
 - No full lifecycle verification: physical erasure, backup recovery, concurrent updates, process-death recovery and scheduled expiry are not established.
@@ -219,7 +239,7 @@ PROVENANCE.md                   source identity, extraction and data classificat
 
 ## Provenance
 
-The original V1.1 public snapshot was derived from the author's private Kairos project. V2 M1 continues from that public research slice. See [PROVENANCE.md](PROVENANCE.md) for included and excluded scope, synthetic-data classification, ownership authorization and source statement. Original private Git history and non-public operational material are not included.
+The original V1.1 public snapshot was derived from the author's private Kairos project. V2 M1 and M2 continue from that public research slice. See [PROVENANCE.md](PROVENANCE.md) for included and excluded scope, synthetic-data classification, ownership authorization and source statement. Original private Git history and non-public operational material are not included.
 
 ## License
 
