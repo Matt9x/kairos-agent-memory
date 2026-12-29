@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -275,4 +275,98 @@ test('a changed replacement cannot retire a valid original before the next synch
   assert.equal(next.inspect('stable').claim?.status, 'confirmed');
   assert.equal(next.explain('new').eligible, false);
   assert.deepEqual((await next.recall({ query: 'limit is ten' })).hits.map(hit => hit.claimId), ['stable']);
+});
+
+test('custom SQLite and trace paths cannot become their own sources, even through explicit tracking', async t => {
+  const { s } = await fixture(t);
+  const svc = new WorkspaceMemoryService({ repoRoot: s.repoRoot,
+    dbPath: join(s.repoRoot, 'working.sqlite'), traceFile: join(s.repoRoot, 'events.jsonl') });
+  try {
+    svc.trace({ type: 'synthetic-trace-marker' });
+    const runtime = ['working.sqlite', 'working.sqlite-shm', 'working.sqlite-wal', 'working.sqlite-journal', 'events.jsonl'];
+    const ids = runtime.map(file => 'file:' + file);
+    svc.sync();
+    const candidates = svc.store.readMemoryScope({ scopeId: svc.scopeId }).sources.map(row => row.id);
+    assert.deepEqual(candidates.filter(id => ids.includes(id)), []);
+    assert.deepEqual(svc.syncer.observeSources(ids), ids.map(() => null));
+    await assert.rejects(svc.remember({ statement: 'internal data', sources: [ids[0]!] }), { code: 'SOURCE_UNAVAILABLE' });
+    await svc.recall({ query: 'quota' });
+    assert.ok(svc.store.readMemoryScope({ scopeId: svc.scopeId }).sources.every(row => !ids.includes(row.id)));
+    assert.ok(svc.syncer.trackSource('file:quota.ts'));
+  } finally {
+    svc.close();
+  }
+});
+
+test('remember retries reuse the original receipt, never new proposal IDs or stale facts', async t => {
+  const { s, open, write } = await fixture(t);
+  const request = { statement: 'quota is four', sources: ['file:quota.ts'], commandId: 'once' };
+  const first = await s.remember(request);
+  const client = open();
+  const again = await client.remember(request);
+  assert.equal(again.claimId, first.claimId);
+  assert.equal(again.eligible, true);
+  assert.equal(client.status().counts.total, 2);
+  await assert.rejects(client.remember({ ...request, statement: 'changed request' }), { code: 'COMMAND_ID_CONFLICT' });
+  await assert.rejects(client.remember({ ...request, policy: 'strict' }), { code: 'COMMAND_ID_CONFLICT' });
+  write(8);
+  await assert.rejects(client.remember(request), { code: 'COMMAND_ID_CONFLICT' });
+  assert.equal(client.status().counts.total, 2);
+});
+
+test('preview labels its stored observation and apply rechecks disk before reconciling', async t => {
+  const { s } = await fixture(t);
+  const preview = await s.reconcile({ mode: 'preview' });
+  assert.equal(preview.changes?.length, 0);
+  assert.equal(preview.observation?.basis, 'stored_projection');
+  const apply = await s.reconcile({ mode: 'apply', commandId: 'scan' });
+  assert.equal(apply.observation?.basis, 'workspace_sync');
+  assert.deepEqual(apply.changes?.map(c => c.claimId), ['q']);
+  assert.equal(s.inspect('q').claim?.status, 'needs_review');
+  assert.equal((await s.reconcile({ mode: 'apply', commandId: 'scan' })).ok, true);
+});
+
+for (const boundary of ['before-commit', 'after-commit']) {
+  test('bound review survives writer interruption ' + boundary, async t => {
+    const { s, open } = await fixture(t, true);
+    const { reviewId } = await s.reconcile({ mode: 'review', ...proposed });
+    const command = { mode: 'refresh', ...proposed, reviewId, commandId: 'crash' } as const;
+    const repoRoot = s.repoRoot;
+    s.close();
+    const child = spawnSync(process.execPath, [
+      '--disable-warning=ExperimentalWarning', fileURLToPath(new URL('./fixtures/review-writer.js', import.meta.url)),
+      '--synthetic-bound-review', repoRoot, boundary,
+    ], { encoding: 'utf8', input: JSON.stringify(command), timeout: 30_000, windowsHide: true });
+    assert.ifError(child.error);
+    assert.notEqual(child.status, 0);
+    assert.equal(child.stdout, boundary, child.stderr);
+    const recovered = open();
+    const applied = boundary === 'after-commit';
+    assert.equal(recovered.store.db.prepare('PRAGMA integrity_check').get()!.integrity_check, 'ok');
+    assert.equal(recovered.store.readClaimReviews('base', 'q').length, applied ? 1 : 0);
+    assert.equal(recovered.inspect('q').claim?.statement, applied ? proposed.statement : original.statement);
+    assert.equal(recovered.explain('q').eligible, applied);
+    for (const suffix of ['edit', 'confirm']) {
+      assert.equal(!!recovered.store.lookupMemoryCommand({ scopeId: 'base', commandId: 'crash:' + suffix }), applied);
+    }
+    if (applied) recovered.store.db.exec('PRAGMA query_only=ON');
+    assert.equal((await recovered.reconcile(command)).replayed, applied);
+    assert.equal(recovered.store.readClaimReviews('base', 'q').length, 1);
+    assert.equal((await recovered.recall({ query: 'four', autoSync: false })).hits[0]?.claimId, 'q');
+  });
+}
+
+test('a no-op review consumes its predecessor even without a claim row change', async t => {
+  const { s } = await fixture(t, true);
+  const first = await s.reconcile({ ...proposed, mode: 'review' });
+  await s.reconcile({ ...proposed, reviewId: first.reviewId, mode: 'refresh' });
+  const before = s.inspect('q').claim;
+  const older = await s.reconcile({ ...proposed, statement: 'other wording', mode: 'review' });
+  const current = await s.reconcile({ ...proposed, mode: 'review' });
+  const result = await s.reconcile({ ...proposed, mode: 'refresh', reviewId: current.reviewId });
+  assert.equal(result.refreshed, false);
+  assert.deepEqual(s.inspect('q').claim, before);
+  await assert.rejects(s.reconcile({ ...proposed, statement: 'other wording', mode: 'refresh', reviewId: older.reviewId }),
+    { code: 'REVIEW_CHANGED' });
+  assert.equal(s.store.readClaimReviews('base', 'q').length, 2);
 });

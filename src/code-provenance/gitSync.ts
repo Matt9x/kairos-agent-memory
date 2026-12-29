@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { explainMemoryEligibilityBatch } from '../core/memoryCore.js';
 import type { MemorySnapshotLike, TraceSink } from '../core/types.js';
@@ -35,6 +36,8 @@ export interface GitWorkspaceSyncOptions {
   store: SqliteMemoryStore;
   scopeId: string;
   ignore?: readonly string[];
+  /** Local runtime files, such as trace output, that cannot be used as evidence. */
+  runtimeFiles?: readonly string[];
   onTrace?: TraceSink;
   /** Automatic discovery granularity for changed files. Defaults to 'file'. */
   provenanceGranularity?: ProvenanceGranularity | 'l1' | 'l2' | 'l3';
@@ -142,6 +145,7 @@ export class GitWorkspaceSyncer {
   readonly store: SqliteMemoryStore;
   readonly scopeId: string;
   readonly ignore: readonly string[];
+  private readonly runtimePaths = new Set<string>();
   readonly onTrace?: TraceSink;
   readonly provenanceGranularity: ProvenanceGranularity;
   readonly extractor: SymbolExtractorPort;
@@ -166,6 +170,13 @@ export class GitWorkspaceSyncer {
     this.store = options.store;
     this.scopeId = options.scopeId;
     this.ignore = options.ignore ?? [];
+    const db = this.store.path;
+    const paths = [...(options.runtimeFiles ?? [])];
+    if (db !== ':memory:') paths.push(db, db + '-wal', db + '-shm', db + '-journal');
+    for (const path of paths) {
+      this.runtimePaths.add(this.pathKey(resolve(path)));
+      try { this.runtimePaths.add(this.pathKey(realpathSync.native(path))); } catch { /* Not created yet. */ }
+    }
     this.onTrace = options.onTrace;
     this.provenanceGranularity = normalizeGranularity(options.provenanceGranularity);
     this.extractor = options.extractor ?? builtinSymbolExtractor;
@@ -179,6 +190,25 @@ export class GitWorkspaceSyncer {
   private emit(event: Record<string, unknown>): void {
     if (!this.onTrace) return;
     this.onTrace({ type: String(event.type ?? 'sync'), scopeId: this.scopeId, ...event });
+  }
+
+  private pathKey(path: string): string {
+    return process.platform === 'win32' ? path.toLowerCase() : path;
+  }
+
+  private runtimeFile(relpath: string): boolean {
+    if (!this.runtimePaths.size) return false;
+    const path = resolve(this.repoRoot, relpath);
+    if (this.runtimePaths.has(this.pathKey(path))) return true;
+    try {
+      return this.runtimePaths.has(this.pathKey(realpathSync.native(path)));
+    } catch {
+      return false;
+    }
+  }
+
+  excludes(relpath: string): boolean {
+    return isIgnoredPath(relpath, this.ignore) || this.runtimeFile(relpath);
   }
 
   private gitState(): {
@@ -302,7 +332,7 @@ export class GitWorkspaceSyncer {
   }
 
   private discoverForFile(relpath: string): string[] {
-    if (isIgnoredPath(relpath, this.ignore)) return [];
+    if (this.excludes(relpath)) return [];
     let fullPath: string;
     try {
       fullPath = resolveRepoPath(this.repoRoot, relpath);
@@ -342,7 +372,7 @@ export class GitWorkspaceSyncer {
     let git: ReturnType<GitWorkspaceSyncer['gitState']> | undefined;
     return ids.map(id => {
       const parsed = parseSourceId(id);
-      if (isIgnoredPath(parsed.relpath, this.ignore)) return null;
+      if (this.excludes(parsed.relpath)) return null;
       const resolved = this.resolveParsed(parsed);
       if (!resolved) return null;
       const prior = existing.get(parsed.raw);
@@ -430,7 +460,6 @@ export class GitWorkspaceSyncer {
       }
     }
     for (const relpath of discoveryPaths) {
-      if (isIgnoredPath(relpath, this.ignore)) continue;
       for (const sourceId of this.discoverForFile(relpath)) {
         tracked.add(sourceId);
       }
@@ -453,7 +482,13 @@ export class GitWorkspaceSyncer {
         trace({ type: 'source-skipped', sourceId, reason: 'invalid-uri' });
         continue;
       }
-      if (isIgnoredPath(parsed.relpath, this.ignore)) {
+      if (this.excludes(parsed.relpath)) {
+        const old = existingMap.get(parsed.raw);
+        if (old && old.invalidatedAt === null && this.runtimeFile(parsed.relpath)) {
+          invalidations.push(parsed.raw);
+          removedSources++;
+          changedSourceIds.add(parsed.raw);
+        }
         skippedSources += 1;
         trace({ type: 'source-skipped', sourceId: parsed.raw, relpath: parsed.relpath, reason: 'ignored-path' });
         continue;

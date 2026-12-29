@@ -437,6 +437,7 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
       for (const action of result.nextActions) out(`  next: ${action.message}`);
       return 0;
     }
+    if (result.observation?.basis === 'stored_projection') out('Stored projection only. Sync before use.');
     const changes = result.changes ?? [];
     out(`Reconcile ${mode}: ${changes.length} change(s)`);
     for (const change of changes) {
