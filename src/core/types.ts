@@ -230,7 +230,7 @@ export type TraceSink = (event: TraceEvent) => void;
  */
 export type GateMode = 'fail-closed' | 'fail-closed-with-hints' | 'off';
 export type RetrievalMode = 'fts5' | 'external' | 'hybrid';
-export type ProvenanceGranularity = 'source-ref' | 'source-snapshot';
+export type ProvenanceGranularity = 'source-ref' | 'source-snapshot' | 'file' | 'section' | 'symbol';
 
 export interface ProtocolFlags {
   gateMode?: GateMode;

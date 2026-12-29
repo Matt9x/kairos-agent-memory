@@ -487,3 +487,32 @@ interface RetrieverPort {
 - Hybrid RRF test blocks expired/cross-scope/drifted/candidate/hidden candidates from a deliberately polluted external vector retriever and reports accurate stale hints.
 - 50,000-claim real disk SQLite benchmark asserts FTS5 + local gate p95 latency < 30 ms and logs actual metrics.
 
+## 17. M3 Code/Document Provenance and Git Workspace Sync
+
+### 17.1 Source URI levels
+
+All code/document source ids are repository-relative POSIX paths with strict validation (no absolute paths, drive prefixes, backslashes, `.`/`..` segments, duplicate separators or fragments on file URIs; `..` cannot escape repo root):
+
+- L1 `file:<relpath>` — whole file.
+- L2 `section:<relpath>#<heading-slug>` — Markdown section; nested heading paths disambiguate same titles, e.g. `section:docs/auth.md#auth/token-refresh`. Duplicate siblings receive deterministic `-1`, `-2` suffixes.
+- L3 `symbol:<relpath>#<SymbolPath>` — code symbol, e.g. `symbol:src/auth.ts#AuthService.verifyToken`, `symbol:app/auth.py#verify_token`.
+
+### 17.2 Deterministic digests
+
+- L1: sha256 of raw file content after CRLF/CR → LF newline normalization.
+- L2: sha256 of only the target section body (ATX headings outside fenced code blocks; each section's body ends at the next ATX heading of any level, so sibling/child changes do not invalidate it).
+- L3: sha256 of the extracted symbol slice after stripping comments and normalizing insignificant whitespace. JS/TS uses a deterministic lexical scanner aware of strings, template literals (including nested `${}`), regex literals, line/block comments and balanced braces; Python uses indentation-based blocks with docstring/triple-string and `#` comment handling. Modifying comments, blank lines, or other symbols does not change the digest; modifying target logic or signature does.
+
+`SymbolExtractorPort` abstracts extraction so a future tree-sitter backend can replace the built-in extractor; `listSymbols(relpath, content)` exposes discoverable symbol paths.
+
+### 17.3 Git workspace sync invariants
+
+`GitWorkspaceSyncer` incrementally reconciles current `sources` rows against a Git working tree using `git rev-parse HEAD`, `git status --porcelain -z`, `git diff --name-status -z -M` and the locally tracked sources plus claim historical refs:
+
+- `sourceVersion` is `git:<shortSha>` for clean files or `dirty:<shortSha>:<mtimeMs>` for working-tree changes.
+- Only changed/renamed/untracked files and already tracked/referenced files are scanned; `.git`, `node_modules`, `dist`, `dist-test`, `build`, `coverage`, etc. are ignored.
+- Unchanged target digest does **not** bump `sourceVersion` (preventing false invalidation on unrelated commits); changed digest updates content/version/digest; vanished files, headings, symbols or renamed-away paths get `invalidated_at` set so claims fail closed with `source-invalidated` (or `source-unavailable`).
+- Sync never rewrites any claim's historical refs.
+- Returns `SyncSummary` (`scannedFiles`, `updatedSources`, `removedSources`, `driftedClaimIds`, `durationMs`, plus diagnostics) and emits trace events.
+- `createWorkspaceMemory` / `syncWorkspaceSources` compose `SqliteMemoryStore` + adapter + `GitWorkspaceSyncer` with `provenanceGranularity: 'file' | 'section' | 'symbol'`.
+

@@ -1,6 +1,6 @@
 {
   "name": "kairos-agent-memory",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "A provenance-aware long-term memory core for LLM agents: explicit lifecycle states, historical source refs, live eligibility gating, fail-closed diagnostics, and storage-port persistence contracts.",
   "type": "module",
@@ -11,7 +11,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "build:test": "tsc -p tsconfig.test.json",
-    "test": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js dist-test/tests/memory-persistence-adapter.test.js dist-test/tests/metrics.test.js dist-test/tests/offline-demo.test.js dist-test/tests/sqlite-port.smoke.js dist-test/tests/sqlite-store.test.js dist-test/tests/local-vs-full-equivalence.test.js dist-test/tests/hybrid-retriever.test.js dist-test/tests/sqlite-scale.test.js",
+    "test": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js dist-test/tests/memory-persistence-adapter.test.js dist-test/tests/metrics.test.js dist-test/tests/offline-demo.test.js dist-test/tests/sqlite-port.smoke.js dist-test/tests/sqlite-store.test.js dist-test/tests/local-vs-full-equivalence.test.js dist-test/tests/hybrid-retriever.test.js dist-test/tests/sqlite-scale.test.js dist-test/tests/code-provenance-resolvers.test.js dist-test/tests/git-workspace-sync.test.js",
     "test:memory": "npm run build:test && node --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js",
     "test:persistence": "npm run build:test && node --test dist-test/tests/memory-persistence-adapter.test.js",
     "test:sqlite": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-port.smoke.js",
@@ -19,7 +19,9 @@
     "test:store": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-store.test.js",
     "test:equivalence": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/local-vs-full-equivalence.test.js",
     "test:hybrid": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/hybrid-retriever.test.js",
-    "test:scale": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-scale.test.js"
+    "test:scale": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-scale.test.js",
+    "test:provenance": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/code-provenance-resolvers.test.js",
+    "test:git-sync": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/git-workspace-sync.test.js"
   },
   "dependencies": {},
   "devDependencies": {

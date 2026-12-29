@@ -54,6 +54,21 @@ export interface SqliteSearchRequest extends LocalGateRequest {
   flags?: ProtocolFlags;
 }
 
+export interface SourceSyncEntry {
+  id: string;
+  content: string;
+  sourceVersion: string;
+  sourceDigest: SourceDigest;
+  validFrom?: string | null;
+  validUntil?: string | null;
+  invalidatedAt?: string | null;
+}
+
+export interface SourceSyncResult {
+  upserted: number;
+  invalidated: number;
+}
+
 interface ReceiptRow {
   id: string;
   status: string;
@@ -435,6 +450,66 @@ export class SqliteMemoryStore {
     });
   }
 
+
+  /* -------------------------------------------------------------------------
+   * Current-source sync support (code provenance / Git workspace syncer)
+   * ----------------------------------------------------------------------- */
+
+  ensureScope(scopeId: string, state = 'active'): void {
+    this.db.prepare('INSERT OR IGNORE INTO scopes (id, state) VALUES (?, ?)').run(scopeId, state);
+  }
+
+  /**
+   * Apply current-source state updates atomically. Only `sources` rows change;
+   * claims' historical source refs are never touched. Canonical revision
+   * triggers mark the derived FTS index stale so the next query refreshes it.
+   */
+  applySourceSync(
+    scopeId: string,
+    upserts: readonly SourceSyncEntry[],
+    invalidateIds: readonly string[],
+    now: string,
+  ): SourceSyncResult {
+    return this.withTransaction(() => {
+      this.ensureScope(scopeId);
+      const upsert = this.db.prepare(`
+        INSERT INTO sources (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(scope_id, id) DO UPDATE SET
+          content = excluded.content,
+          source_version = excluded.source_version,
+          source_digest = excluded.source_digest,
+          valid_from = excluded.valid_from,
+          valid_until = excluded.valid_until,
+          invalidated_at = excluded.invalidated_at
+      `);
+      let upserted = 0;
+      for (const entry of upserts) {
+        upsert.run(
+          scopeId,
+          entry.id,
+          entry.content,
+          entry.sourceVersion,
+          entry.sourceDigest ?? null,
+          entry.validFrom ?? null,
+          entry.validUntil ?? null,
+          entry.invalidatedAt ?? null,
+        );
+        upserted += 1;
+      }
+      const invalidate = this.db.prepare(`
+        UPDATE sources SET invalidated_at = ?
+        WHERE scope_id = ? AND id = ? AND invalidated_at IS NULL
+      `);
+      let invalidated = 0;
+      for (const id of new Set(invalidateIds)) {
+        const result = invalidate.run(now, scopeId, id);
+        if (Number(result.changes) > 0) invalidated += 1;
+      }
+      return { upserted, invalidated };
+    });
+  }
+
   /* -------------------------------------------------------------------------
    * Derived FTS5 index maintenance (non-authoritative)
    * ----------------------------------------------------------------------- */
@@ -763,6 +838,14 @@ export class SqliteMemoryStore {
     }
 
     return { scopes: [{ id: scopeId, state: 'active' }], sources, claims };
+  }
+
+  /** Synchronously build a validated local snapshot for the requested (or all) claims in a scope. */
+  readLocalSnapshot(scopeId: string, claimIds?: readonly string[]): MemorySnapshotLike {
+    const ids = claimIds ?? (this.db.prepare('SELECT id FROM claims WHERE scope_id = ?').all(scopeId) as Array<{ id?: unknown }>)
+      .map((row) => String(row.id ?? ''));
+    const loaded = this.loadCandidateProjection(scopeId, ids);
+    return this.localSnapshotFromProjection(loaded);
   }
 
   private ablationUngated(
