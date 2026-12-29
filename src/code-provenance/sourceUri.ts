@@ -9,7 +9,7 @@ export class SourceUriError extends Error {
 }
 
 const DEFAULT_IGNORED_SEGMENTS = new Set([
-  '.git', 'node_modules', 'dist', 'dist-test', 'build', 'coverage', '.next', '.cache', 'tmp', 'temp',
+  '.git', '.kairos', 'node_modules', 'dist', 'dist-test', 'build', 'coverage', '.next', '.cache', 'tmp', 'temp',
 ]);
 
 const SLUG_SEGMENT = /^[\p{L}\p{N}_-]+$/u;

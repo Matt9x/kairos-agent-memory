@@ -1,0 +1,1048 @@
+import { randomUUID } from 'node:crypto';
+import { mkdirSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { createMemoryPersistenceAdapter } from '../core/persistenceAdapter.js';
+import { explainMemoryEligibility, previewMemoryReconciliation } from '../core/memoryCore.js';
+import type {
+  ConfirmationPolicy,
+  EligibilityBlocker,
+  EligibilityDecision,
+  HistoricalSourceRef,
+  MemoryClaim,
+  MemoryCommand,
+  MemoryPersistenceAdapter,
+  MemorySearchHit,
+  MemorySearchResult,
+  MemorySnapshotLike,
+  StaleClaimHint,
+  TraceEvent,
+  TraceSink,
+} from '../core/types.js';
+import { GitWorkspaceSyncer, type SyncOptions, type SyncedSource } from '../code-provenance/gitSync.js';
+import { sha256Hex } from '../code-provenance/fileResolver.js';
+import { parseSourceId, tryParseSourceId } from '../code-provenance/sourceUri.js';
+import { SqliteMemoryStore } from '../storage/sqliteStore.js';
+import type { ProvenanceGranularity, SyncSummary } from '../code-provenance/types.js';
+import { createJsonlTraceSink, composeTraceSinks } from './trace.js';
+
+export type ServiceProvenanceGranularity = 'file' | 'section' | 'symbol';
+
+export interface WorkspaceMemoryServiceOptions {
+  repoRoot: string;
+  /** Defaults to `<repoRoot>/.kairos/memory.db`. `:memory:` is supported for tests. */
+  dbPath?: string;
+  /** Defaults to `workspace`. */
+  scopeId?: string;
+  /** Defaults to `grounded`. */
+  defaultPolicy?: ConfirmationPolicy;
+  /** Optional JSONL trace output (one TraceEvent per line). */
+  traceFile?: string;
+  onTrace?: TraceSink;
+  /** Automatic discovery granularity for Git sync (defaults to `file`). */
+  provenanceGranularity?: ServiceProvenanceGranularity;
+  /** Test seam; production defaults to the system clock. */
+  now?: () => string;
+}
+
+export class KairosWorkspaceError extends Error {
+  readonly code: string;
+  readonly details: Record<string, unknown>;
+  readonly nextActions: AgentNextAction[];
+
+  constructor(code: string, message: string, details: Record<string, unknown> = {}, nextActions: AgentNextAction[] = []) {
+    super(message);
+    this.name = 'KairosWorkspaceError';
+    this.code = code;
+    this.details = details;
+    this.nextActions = nextActions;
+  }
+}
+
+export interface AgentNextAction {
+  action: string;
+  claimId?: string;
+  sourceIds?: string[];
+  files?: string[];
+  tool?: string;
+  arguments?: Record<string, unknown>;
+  message: string;
+}
+
+export interface RememberInput {
+  statement: string;
+  sources: string[];
+  policy?: ConfirmationPolicy;
+  claimId?: string;
+  commandId?: string;
+  validFrom?: string | null;
+  validUntil?: string | null;
+}
+
+export interface RememberResult {
+  ok: true;
+  claimId: string;
+  status: MemoryClaim['status'];
+  policy: ConfirmationPolicy;
+  statement: string;
+  sources: HistoricalSourceRef[];
+  eligible: boolean;
+  blockers: EligibilityBlocker[];
+  nextActions: AgentNextAction[];
+}
+
+export interface RecallInput {
+  query: string;
+  limit?: number;
+  autoSync?: boolean;
+}
+
+export interface RecallResult {
+  ok: true;
+  scopeId: string;
+  query: string;
+  limit: number;
+  hits: MemorySearchHit[];
+  staleHints: StaleClaimHint[];
+  syncSummary: SyncSummary | null;
+  nextActions: AgentNextAction[];
+}
+
+export type ReconcileMode = 'preview' | 'apply' | 'refresh';
+
+export interface ReconcileInput {
+  mode: ReconcileMode;
+  claimId?: string;
+  commandId?: string;
+  /** Optional replacement source URIs for `refresh`; defaults to the claim's historical refs. */
+  sources?: string[];
+}
+
+export interface ReconcilePreviewChange {
+  claimId: string;
+  from: MemoryClaim['status'];
+  to: 'needs_review';
+  blockers: EligibilityBlocker[];
+}
+
+export interface PendingClaimSummary {
+  claimId: string;
+  status: MemoryClaim['status'];
+  kind: 'candidate' | 'needs_review' | 'stale';
+  blockers: EligibilityBlocker[];
+}
+
+export interface ReconcileResult {
+  ok: true;
+  mode: ReconcileMode;
+  claimId?: string;
+  changes?: ReconcilePreviewChange[];
+  remaining?: ReconcilePreviewChange[];
+  /** Non-leaking list of pending/stale claims (candidate, needs_review, blocked confirmed). */
+  pending?: PendingClaimSummary[];
+  refreshed?: boolean;
+  confirmed?: boolean;
+  status?: MemoryClaim['status'];
+  eligible?: boolean;
+  blockers?: EligibilityBlocker[];
+  sources?: HistoricalSourceRef[];
+  nextActions: AgentNextAction[];
+}
+
+export interface ExplainResult {
+  ok: true;
+  claimId: string;
+  status: MemoryClaim['status'] | null;
+  eligible: boolean;
+  blockers: EligibilityBlocker[];
+  nextActions: AgentNextAction[];
+}
+
+export interface StatusCounts {
+  total: number;
+  confirmed: number;
+  candidate: number;
+  needs_review: number;
+  drifted: number;
+  superseded: number;
+  archived: number;
+}
+
+export interface StatusResult {
+  ok: true;
+  scopeId: string;
+  repoRoot: string;
+  dbPath: string;
+  policy: ConfirmationPolicy;
+  counts: StatusCounts;
+  lastSyncAt: string | null;
+  lastSync: (SyncSummary & { at?: string }) | null;
+  nextActions: AgentNextAction[];
+}
+
+export interface DoctorIssue {
+  claimId: string;
+  status: MemoryClaim['status'];
+  kind: 'drifted' | 'pending' | 'blocked';
+  blockers: EligibilityBlocker[];
+  nextActions: AgentNextAction[];
+}
+
+export interface DoctorReport {
+  ok: boolean;
+  scopeId: string;
+  checkedAt: string;
+  syncSummary: SyncSummary | null;
+  issues: DoctorIssue[];
+  driftedCount: number;
+  pendingCount: number;
+}
+
+export interface InspectResult {
+  found: boolean;
+  scopeId: string;
+  claimId: string;
+  claim?: MemoryClaim;
+  eligibility?: EligibilityDecision;
+  nextActions: AgentNextAction[];
+}
+
+export const DEFAULT_SCOPE_ID = 'workspace';
+
+/** Deterministic claim-level source version/digest derived from historical refs. */
+export function claimBundleForSources(refs: readonly HistoricalSourceRef[]): {
+  sourceVersion: string;
+  sourceDigest: string;
+} {
+  if (refs.length === 1) {
+    return { sourceVersion: refs[0]!.sourceVersion, sourceDigest: refs[0]!.sourceDigest ?? '' };
+  }
+  const versionKey = refs.map((ref) => `${ref.sourceId}\u0000${ref.sourceVersion}`).join('\u0001');
+  return {
+    sourceVersion: `multi:${sha256Hex(versionKey).slice(0, 16)}`,
+    sourceDigest: sha256Hex(JSON.stringify(refs)),
+  };
+}
+
+function requireText(value: unknown, label: string, maxLength = 100_000): string {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new KairosWorkspaceError('INVALID_ARGUMENT', `${label} must be a non-empty string`);
+  }
+  if (value.length > maxLength) {
+    throw new KairosWorkspaceError('INVALID_ARGUMENT', `${label} is too long`);
+  }
+  return value.trim();
+}
+
+function validateLimit(value: unknown, fallback = 10, max = 50): number {
+  if (value === undefined) return fallback;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1 || value > max) {
+    throw new KairosWorkspaceError('INVALID_ARGUMENT', `limit must be an integer between 1 and ${max}`);
+  }
+  return value;
+}
+
+function sourceIdsFromBlockers(blockers: readonly EligibilityBlocker[]): string[] {
+  const ids: string[] = [];
+  for (const blocker of blockers) {
+    if (blocker.sourceId && !ids.includes(blocker.sourceId)) ids.push(blocker.sourceId);
+  }
+  return ids;
+}
+
+function filesFromSourceIds(sourceIds: readonly string[]): string[] {
+  const files: string[] = [];
+  for (const sourceId of sourceIds) {
+    const parsed = tryParseSourceId(sourceId);
+    const relpath = parsed?.relpath ?? sourceId;
+    if (!files.includes(relpath)) files.push(relpath);
+  }
+  return files;
+}
+
+function isDriftBlocker(blocker: EligibilityBlocker): boolean {
+  return blocker.code.startsWith('source-') || blocker.code === 'claim-invalidated';
+}
+
+function refreshAction(claimId: string, sourceIds: string[]): AgentNextAction {
+  return {
+    action: 'refresh_claim',
+    claimId,
+    sourceIds,
+    tool: 'memory_reconcile',
+    arguments: { mode: 'refresh', claimId },
+    message: 'After re-reading the current source, call memory_reconcile with mode="refresh" for this claim.',
+  };
+}
+
+function readAction(claimId: string, sourceIds: string[]): AgentNextAction {
+  const files = filesFromSourceIds(sourceIds);
+  return {
+    action: 'read_source',
+    claimId,
+    sourceIds,
+    files,
+    message: `Re-read the latest source (${files.join(', ') || 'referenced source'}) before refreshing claim ${claimId}. Do not rely on stale memory.`,
+  };
+}
+
+/** Actionable guidance derived only from non-leaking blockers. */
+export function actionsForBlockers(
+  claimId: string,
+  status: MemoryClaim['status'] | null,
+  blockers: readonly EligibilityBlocker[],
+): AgentNextAction[] {
+  if (!blockers.length) return [];
+  const codes = new Set(blockers.map((blocker) => blocker.code));
+  const sourceIds = sourceIdsFromBlockers(blockers);
+  const actions: AgentNextAction[] = [];
+
+  if (codes.has('claim-unavailable')) {
+    actions.push({
+      action: 'no_action',
+      claimId,
+      message: 'Claim is unavailable in this scope (deleted, hidden or never existed). Do not infer its contents.',
+    });
+    return actions;
+  }
+
+  if (status === 'superseded' || status === 'archived') {
+    actions.push({
+      action: 'no_action',
+      claimId,
+      message: `Claim is ${status} and is not retrievable.`,
+    });
+    return actions;
+  }
+
+  const sourceRelated = blockers.some((blocker) =>
+    blocker.code.startsWith('source-') || blocker.code === 'claim-invalidated');
+  if (sourceRelated) {
+    if (sourceIds.length) actions.push(readAction(claimId, sourceIds));
+    actions.push(refreshAction(claimId, sourceIds));
+    if (codes.has('source-unavailable') || codes.has('source-invalidated')) {
+      actions.push({
+        action: 'restore_or_rewrite',
+        claimId,
+        sourceIds,
+        message: 'If the file or symbol was removed intentionally, do not refresh; record a new memory only after reading the replacement source.',
+      });
+    }
+  } else if (codes.has('claim-not-confirmed')) {
+    actions.push(refreshAction(claimId, sourceIds));
+  } else if (
+    codes.has('claim-expired') || codes.has('claim-not-yet-valid') || codes.has('claim-invalid-window')
+  ) {
+    actions.push({
+      action: 'no_refresh',
+      claimId,
+      message: 'Claim validity window blocks retrieval; refreshing source evidence cannot make it eligible.',
+    });
+  }
+  return actions;
+}
+
+function actionsForStaleHints(hints: readonly StaleClaimHint[]): AgentNextAction[] {
+  const actions: AgentNextAction[] = [];
+  for (const hint of hints) {
+    const sourceIds = sourceIdsFromBlockers(hint.blockers);
+    if (sourceIds.length) actions.push(readAction(hint.claimId, sourceIds));
+    actions.push(refreshAction(hint.claimId, sourceIds));
+  }
+  return actions;
+}
+
+function wrapCommandError(error: unknown, context: string): KairosWorkspaceError {
+  if (error instanceof KairosWorkspaceError) return error;
+  const message = error instanceof Error ? error.message : String(error);
+  let code = 'MEMORY_COMMAND_REJECTED';
+  if (/Grounded proposal rejected/i.test(message)) code = 'GROUNDED_REJECTED';
+  else if (/Duplicate claim ID/i.test(message)) code = 'CLAIM_ALREADY_EXISTS';
+  else if (/Invalid source|Invalid refreshed source/i.test(message)) code = 'SOURCE_INVALID';
+  return new KairosWorkspaceError(code, `${context}: ${message}`, { cause: message });
+}
+
+/**
+ * High-level workspace memory facade shared by the MCP server and the CLI.
+ * It composes SqliteMemoryStore, the persistence adapter and GitWorkspaceSyncer
+ * without changing any core provenance invariant.
+ */
+export class WorkspaceMemoryService {
+  readonly repoRoot: string;
+  readonly dbPath: string;
+  readonly scopeId: string;
+  readonly defaultPolicy: ConfirmationPolicy;
+  readonly provenanceGranularity: ServiceProvenanceGranularity;
+  readonly traceFile?: string;
+  readonly store: SqliteMemoryStore;
+  readonly adapter: MemoryPersistenceAdapter;
+  readonly syncer: GitWorkspaceSyncer;
+
+  private readonly nowFn: () => string;
+  private readonly extraTrace?: TraceSink;
+  private readonly fileTrace?: TraceSink;
+  private closed = false;
+
+  constructor(options: WorkspaceMemoryServiceOptions) {
+    this.repoRoot = resolve(options.repoRoot || '.');
+    const configuredDb = typeof options.dbPath === 'string' && options.dbPath.trim() ? options.dbPath.trim() : undefined;
+    this.dbPath = configuredDb === ':memory:'
+      ? ':memory:'
+      : resolve(configuredDb ?? join(this.repoRoot, '.kairos', 'memory.db'));
+    this.scopeId = (options.scopeId ?? DEFAULT_SCOPE_ID).trim() || DEFAULT_SCOPE_ID;
+    this.defaultPolicy = options.defaultPolicy ?? 'grounded';
+    this.provenanceGranularity = options.provenanceGranularity ?? 'file';
+    const configuredTrace = typeof options.traceFile === 'string' && options.traceFile.trim() ? options.traceFile.trim() : undefined;
+    this.traceFile = configuredTrace ? resolve(configuredTrace) : undefined;
+    this.nowFn = options.now ?? (() => new Date().toISOString());
+    this.extraTrace = options.onTrace;
+    this.fileTrace = this.traceFile
+      ? createJsonlTraceSink(this.traceFile, {
+        onError: (error) => {
+          process.stderr.write(`kairos: trace write failed: ${error instanceof Error ? error.message : String(error)}\n`);
+        },
+      })
+      : undefined;
+
+    if (this.dbPath !== ':memory:') mkdirSync(dirname(this.dbPath), { recursive: true });
+    this.store = new SqliteMemoryStore(this.dbPath);
+    this.store.ensureScope(this.scopeId);
+    this.adapter = createMemoryPersistenceAdapter(this.store, { onTrace: this.emit });
+    this.syncer = new GitWorkspaceSyncer({
+      repoRoot: this.repoRoot,
+      store: this.store,
+      scopeId: this.scopeId,
+      onTrace: this.emit,
+      provenanceGranularity: this.provenanceGranularity as ProvenanceGranularity,
+    });
+  }
+
+  private readonly emit = (event: TraceEvent): void => {
+    const enriched: TraceEvent = {
+      ...event,
+      timestamp: typeof event.timestamp === 'string' ? event.timestamp : new Date().toISOString(),
+    };
+    for (const sink of [this.extraTrace, this.fileTrace]) {
+      if (!sink) continue;
+      try {
+        sink(enriched);
+      } catch {
+        // Observers never affect memory correctness.
+      }
+    }
+  };
+
+  close(): void {
+    if (this.closed) return;
+    this.closed = true;
+    try {
+      this.store.close();
+    } catch {
+      // Already closed by a signal handler.
+    }
+  }
+
+  /** Emit a structured trace event to all configured trace sinks. */
+  trace(event: TraceEvent): void {
+    this.emit(event);
+  }
+
+  private now(): string {
+    const value = this.nowFn();
+    if (typeof value !== 'string' || Number.isNaN(Date.parse(value))) {
+      throw new KairosWorkspaceError('CLOCK_INVALID', 'Clock returned an invalid timestamp');
+    }
+    return value;
+  }
+
+  private laterThan(previous: string): string {
+    const next = this.now();
+    if (next > previous) return next;
+    return new Date(Date.parse(previous) + 1).toISOString();
+  }
+
+  private newId(prefix: string): string {
+    return `${prefix}-${randomUUID()}`;
+  }
+
+  private recordSync(summary: SyncSummary): void {
+    const at = this.now();
+    this.store.setMeta(this.scopeId, 'last_sync_at', at, at);
+    this.store.setMeta(this.scopeId, 'last_sync_summary', JSON.stringify({ ...summary, at }), at);
+    this.emit({
+      type: 'workspace-sync-recorded',
+      scopeId: this.scopeId,
+      at,
+      head: summary.head,
+      driftedClaimIds: summary.driftedClaimIds,
+      updatedSources: summary.updatedSources,
+      removedSources: summary.removedSources,
+    });
+  }
+
+  /** Incremental Git workspace sync + persistent last-sync metadata. */
+  sync(options: SyncOptions = {}): SyncSummary {
+    const summary = this.syncer.sync({ ...options, now: options.now ?? this.now() });
+    this.recordSync(summary);
+    return summary;
+  }
+
+  private resolveTrackedSources(sourceIds: readonly string[], now: string): Array<SyncedSource | null> {
+    return sourceIds.map((sourceId) => {
+      try {
+        return this.syncer.trackSource(sourceId, { now });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        throw new KairosWorkspaceError('SOURCE_INVALID', `Invalid source "${sourceId}": ${message}`, { sourceId });
+      }
+    });
+  }
+
+  /** Record a claim bound to one or more file/section/symbol sources. */
+  async remember(input: RememberInput): Promise<RememberResult> {
+    const statement = requireText(input.statement, 'statement');
+    const rawSources = Array.isArray(input.sources) ? input.sources : [];
+    const sourceIds: string[] = [];
+    for (const raw of rawSources) {
+      if (typeof raw !== 'string' || !raw.trim()) {
+        throw new KairosWorkspaceError('INVALID_ARGUMENT', 'sources must be a non-empty array of source URIs');
+      }
+      const sourceId = raw.trim();
+      try {
+        parseSourceId(sourceId);
+      } catch (error) {
+        throw new KairosWorkspaceError(
+          'INVALID_SOURCE_URI',
+          `Invalid source URI "${sourceId}": ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+      if (!sourceIds.includes(sourceId)) sourceIds.push(sourceId);
+    }
+    if (!sourceIds.length) {
+      throw new KairosWorkspaceError('INVALID_ARGUMENT', 'At least one file:, section: or symbol: source is required');
+    }
+    const policy: ConfirmationPolicy = input.policy ?? this.defaultPolicy;
+    if (policy !== 'grounded' && policy !== 'strict') {
+      throw new KairosWorkspaceError('INVALID_ARGUMENT', 'policy must be "grounded" or "strict"');
+    }
+
+    const now = this.now();
+    const tracked = this.resolveTrackedSources(sourceIds, now);
+    const missing = sourceIds.filter((_, index) => tracked[index] === null);
+    if (missing.length) {
+      throw new KairosWorkspaceError(
+        'SOURCE_UNAVAILABLE',
+        `Source not found or not resolvable in the current workspace: ${missing.join(', ')}. Use file:<path>, section:<path>#<heading-path> or symbol:<path>#<SymbolPath>.`,
+        { sourceIds: missing },
+        missing.map((sourceId) => {
+          const parsed = tryParseSourceId(sourceId);
+          return {
+            action: 'inspect_source_uri',
+            sourceIds: [sourceId],
+            files: parsed ? [parsed.relpath] : [],
+            message: parsed?.level === 'section'
+              ? 'Check the Markdown heading slug path (nested headings use a/b) and re-run memory_remember.'
+              : parsed?.level === 'symbol'
+                ? 'Check the symbol path with the file contents (e.g. Class.method or top-level name) and re-run memory_remember.'
+                : 'Check that the repository-relative file exists and re-run memory_remember.',
+          };
+        }),
+      );
+    }
+
+    const refs: HistoricalSourceRef[] = tracked.map((source) => ({
+      sourceId: source!.sourceId,
+      sourceVersion: source!.sourceVersion,
+      sourceDigest: source!.sourceDigest,
+    }));
+    const bundle = claimBundleForSources(refs);
+    const claimId = typeof input.claimId === 'string' && input.claimId.trim()
+      ? input.claimId.trim()
+      : this.newId('claim');
+    const command: MemoryCommand = {
+      kind: 'propose_claim',
+      scopeId: this.scopeId,
+      now,
+      commandId: typeof input.commandId === 'string' && input.commandId.trim()
+        ? input.commandId.trim()
+        : this.newId('cmd'),
+      claimId,
+      statement,
+      sourceVersion: bundle.sourceVersion,
+      sourceDigest: bundle.sourceDigest,
+      sources: refs,
+      confirmationPolicy: policy,
+    };
+    if (input.validFrom !== undefined) command.validFrom = input.validFrom;
+    if (input.validUntil !== undefined) command.validUntil = input.validUntil;
+
+    try {
+      await this.adapter.execute(command);
+    } catch (error) {
+      throw wrapCommandError(error, 'memory_remember failed');
+    }
+
+    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const claim = snapshot.claims.find((row) => row.id === claimId);
+    const decision = claim
+      ? explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId })
+      : { claimId, eligible: false, blockers: [{ code: 'claim-unavailable' }] };
+    const nextActions: AgentNextAction[] = claim?.status === 'confirmed' && decision.eligible
+      ? [{ action: 'recall', message: 'Memory is confirmed and live-eligible. Use memory_recall to retrieve it.' }]
+      : actionsForBlockers(claimId, claim?.status ?? null, decision.blockers);
+    if (claim?.status === 'candidate') {
+      nextActions.unshift({
+        action: 'confirm_claim',
+        claimId,
+        tool: 'memory_reconcile',
+        arguments: { mode: 'refresh', claimId },
+        message: 'Stored as candidate (strict policy). Review it, then call memory_reconcile with mode="refresh" to confirm once eligible.',
+      });
+    }
+    return {
+      ok: true,
+      claimId,
+      status: claim?.status ?? (policy === 'grounded' ? 'confirmed' : 'candidate'),
+      policy,
+      statement: claim?.statement ?? statement,
+      sources: refs,
+      eligible: decision.eligible,
+      blockers: decision.blockers,
+      nextActions,
+    };
+  }
+
+  /** Retrieve live-eligible memories, optionally running incremental Git sync first. */
+  async recall(input: RecallInput): Promise<RecallResult> {
+    const query = requireText(input.query, 'query', 4_000);
+    const limit = validateLimit(input.limit, 10, 50);
+    let syncSummary: SyncSummary | null = null;
+    if (input.autoSync !== false) {
+      syncSummary = this.sync();
+    }
+    const now = this.now();
+    const result: MemorySearchResult = this.store.searchMemory({
+      scopeId: this.scopeId,
+      now,
+      query,
+      limit,
+      onTrace: this.emit,
+    });
+    const nextActions: AgentNextAction[] = actionsForStaleHints(result.staleHints);
+    if (!result.hits.length && !result.staleHints.length) {
+      nextActions.push({
+        action: 'remember_if_needed',
+        message: 'No eligible memory matched. If this is durable project knowledge, call memory_remember with an exact file:/section:/symbol: source.',
+      });
+    } else if (result.hits.length && !result.staleHints.length) {
+      nextActions.push({ action: 'use_hits', message: 'Use only the eligible hits as memory; they passed the live provenance gate.' });
+    }
+    if (result.staleHints.length) {
+      nextActions.unshift({
+        action: 'do_not_use_stale_memory',
+        message: 'staleHints are NOT valid memory. Re-read the listed sources and refresh each hinted claim before relying on it.',
+      });
+    }
+    return {
+      ok: true,
+      scopeId: this.scopeId,
+      query,
+      limit,
+      hits: result.hits,
+      staleHints: result.staleHints,
+      syncSummary,
+      nextActions,
+    };
+  }
+
+  private previewAt(now: string): ReconcilePreviewChange[] {
+    const snapshot: MemorySnapshotLike = this.store.readLocalSnapshot(this.scopeId);
+    return previewMemoryReconciliation(snapshot, { scopeId: this.scopeId, now });
+  }
+
+  private pendingAt(now: string): PendingClaimSummary[] {
+    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const pending: PendingClaimSummary[] = [];
+    for (const claim of snapshot.claims) {
+      if (claim.status !== 'candidate' && claim.status !== 'needs_review' && claim.status !== 'confirmed') continue;
+      const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId: claim.id });
+      if (decision.eligible) continue;
+      pending.push({
+        claimId: claim.id,
+        status: claim.status,
+        kind: claim.status === 'confirmed' ? 'stale' : claim.status,
+        blockers: decision.blockers,
+      });
+    }
+    return pending;
+  }
+
+  /** Preview/apply source-drift reconciliation, or refresh one claim from current sources. */
+  async reconcile(input: ReconcileInput): Promise<ReconcileResult> {
+    const mode = input.mode;
+    if (mode !== 'preview' && mode !== 'apply' && mode !== 'refresh') {
+      throw new KairosWorkspaceError('INVALID_ARGUMENT', 'mode must be "preview", "apply" or "refresh"');
+    }
+    const now = this.now();
+
+    if (mode === 'preview') {
+      const changes = this.previewAt(now);
+      const pending = this.pendingAt(now);
+      this.emit({ type: 'reconcile-preview', scopeId: this.scopeId, changeCount: changes.length, pendingCount: pending.length });
+      return {
+        ok: true,
+        mode,
+        changes,
+        pending,
+        nextActions: changes.length
+          ? [{
+            action: 'apply_or_refresh',
+            tool: 'memory_reconcile',
+            arguments: { mode: 'apply' },
+            message: 'Call memory_reconcile with mode="apply" to mark drifted claims needs_review, or mode="refresh" per claim after re-reading its source.',
+          }]
+          : pending.length
+            ? [{
+              action: 'review_or_refresh',
+              tool: 'memory_reconcile',
+              arguments: { mode: 'refresh', claimId: pending[0]!.claimId },
+              message: 'Pending claims need review. For a strict candidate or needs_review claim whose sources are current, call memory_reconcile mode="refresh" only after verifying the statement is still true.',
+            }]
+            : [{ action: 'no_action', message: 'No pending source-driven reconciliation changes.' }],
+      };
+    }
+
+    if (mode === 'apply') {
+      const changes = this.previewAt(now);
+      const commandId = typeof input.commandId === 'string' && input.commandId.trim()
+        ? input.commandId.trim()
+        : this.newId('cmd');
+      try {
+        await this.adapter.execute({
+          kind: 'reconcile',
+          scopeId: this.scopeId,
+          now,
+          commandId,
+        });
+      } catch (error) {
+        throw wrapCommandError(error, 'memory_reconcile apply failed');
+      }
+      const later = this.laterThan(now);
+      const remaining = this.previewAt(later);
+      const pending = this.pendingAt(later);
+      return {
+        ok: true,
+        mode,
+        changes,
+        remaining,
+        pending,
+        nextActions: changes.length
+          ? [{
+            action: 'refresh_claims',
+            tool: 'memory_reconcile',
+            arguments: { mode: 'refresh', claimId: changes[0]!.claimId },
+            message: 'Drifted claims are now needs_review. Re-read each source, then call memory_reconcile with mode="refresh" and that claimId.',
+          }]
+          : [{ action: 'no_action', message: 'No source-driven reconciliation changes were pending.' }],
+      };
+    }
+
+    const claimId = requireText(input.claimId, 'claimId');
+    return this.refreshClaim(claimId, input, now);
+  }
+
+  private async refreshClaim(claimId: string, input: ReconcileInput, now: string): Promise<ReconcileResult> {
+    const beforeSnapshot = this.store.readLocalSnapshot(this.scopeId);
+    const claim = beforeSnapshot.claims.find((row) => row.id === claimId);
+    if (!claim) {
+      throw new KairosWorkspaceError(
+        'CLAIM_NOT_FOUND',
+        `Claim "${claimId}" is not available in scope "${this.scopeId}"`,
+        { claimId },
+        [{ action: 'no_action', claimId, message: 'The claim does not exist, was deleted, or belongs to another scope.' }],
+      );
+    }
+    if (!['candidate', 'confirmed', 'needs_review'].includes(claim.status)) {
+      throw new KairosWorkspaceError(
+        'CLAIM_NOT_REFRESHABLE',
+        `Claim "${claimId}" has status "${claim.status}" and cannot be refreshed`,
+        { claimId, status: claim.status },
+        actionsForBlockers(claimId, claim.status, [{ code: 'claim-not-confirmed' }]),
+      );
+    }
+
+    const sourceIds = Array.isArray(input.sources) && input.sources.length
+      ? [...new Set(input.sources.map((value) => requireText(value, 'sources[]', 2_000)))]
+      : claim.sources.map((ref) => ref.sourceId);
+    if (!sourceIds.length) {
+      throw new KairosWorkspaceError('SOURCE_UNAVAILABLE', `Claim "${claimId}" has no source refs to refresh`, { claimId });
+    }
+
+    const tracked = this.resolveTrackedSources(sourceIds, now);
+    const missing = sourceIds.filter((_, index) => tracked[index] === null);
+    if (missing.length) {
+      // Refresh current-source invalidations so the failure is explicit in the DB.
+      this.sync();
+      throw new KairosWorkspaceError(
+        'SOURCE_UNAVAILABLE',
+        `Cannot refresh claim "${claimId}": source not found or no longer resolvable: ${missing.join(', ')}. Restore the file/symbol (or record a new memory from replacement sources).`,
+        { claimId, sourceIds: missing },
+        missing.map((sourceId) => ({
+          action: 'restore_or_rewrite',
+          claimId,
+          sourceIds: [sourceId],
+          files: filesFromSourceIds([sourceId]),
+          message: `Source "${sourceId}" no longer resolves. Re-read the current code; if the fact changed, record a new memory instead of refreshing this claim.`,
+        })),
+      );
+    }
+
+    const freshRefs: HistoricalSourceRef[] = tracked.map((source) => ({
+      sourceId: source!.sourceId,
+      sourceVersion: source!.sourceVersion,
+      sourceDigest: source!.sourceDigest,
+    }));
+    const bundle = claimBundleForSources(freshRefs);
+    const refsChanged = JSON.stringify(freshRefs) !== JSON.stringify(claim.sources)
+      || claim.sourceVersion !== bundle.sourceVersion
+      || claim.sourceDigest !== bundle.sourceDigest;
+
+    let refreshed = false;
+    let confirmed = false;
+    let currentNow = now;
+
+    if (refsChanged) {
+      if (claim.status === 'confirmed' || claim.status === 'needs_review' || claim.status === 'candidate') {
+        const editVersion = bundle.sourceVersion === claim.sourceVersion
+          ? `${bundle.sourceVersion}+refresh-${sha256Hex(JSON.stringify(freshRefs)).slice(0, 8)}`
+          : bundle.sourceVersion;
+        try {
+          await this.adapter.execute({
+            kind: 'edit',
+            scopeId: this.scopeId,
+            now: currentNow,
+            commandId: this.newId('cmd'),
+            claimId,
+            statement: claim.statement,
+            sourceVersion: editVersion,
+            sourceDigest: bundle.sourceDigest,
+            sources: freshRefs,
+          });
+        } catch (error) {
+          throw wrapCommandError(error, 'memory_reconcile refresh edit failed');
+        }
+        refreshed = true;
+        currentNow = this.laterThan(currentNow);
+      }
+    }
+
+    if (refreshed || claim.status === 'candidate' || claim.status === 'needs_review') {
+      try {
+        await this.adapter.execute({
+          kind: 'confirm',
+          scopeId: this.scopeId,
+          now: currentNow,
+          commandId: this.newId('cmd'),
+          claimId,
+        });
+      } catch (error) {
+        const wrapped = wrapCommandError(error, 'memory_reconcile refresh confirm failed');
+        throw new KairosWorkspaceError(wrapped.code, wrapped.message, {
+          ...wrapped.details,
+          claimId,
+          stage: 'confirm',
+          note: 'Source refs may have been refreshed into needs_review, but live eligibility still blocks confirmation.',
+        }, actionsForBlockers(claimId, 'needs_review', [{ code: 'claim-not-confirmed' }]));
+      }
+      confirmed = true;
+    }
+
+    const afterSnapshot = this.store.readLocalSnapshot(this.scopeId);
+    const updated = afterSnapshot.claims.find((row) => row.id === claimId);
+    const decision = explainMemoryEligibility(afterSnapshot, {
+      scopeId: this.scopeId,
+      now: this.laterThan(currentNow),
+      claimId,
+    });
+    const nextActions = decision.eligible
+      ? [{ action: 'recall', message: 'Claim is confirmed and live-eligible again. Use memory_recall to retrieve it.' }]
+      : actionsForBlockers(claimId, updated?.status ?? null, decision.blockers);
+    return {
+      ok: true,
+      mode: 'refresh',
+      claimId,
+      refreshed,
+      confirmed,
+      status: updated?.status ?? claim.status,
+      eligible: decision.eligible,
+      blockers: decision.blockers,
+      sources: freshRefs,
+      nextActions,
+    };
+  }
+
+  /** Explain live eligibility for one claim without disclosing payloads in diagnostics. */
+  explain(claimIdInput: string): ExplainResult {
+    const claimId = requireText(claimIdInput, 'claimId');
+    const now = this.now();
+    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const claim = snapshot.claims.find((row) => row.id === claimId);
+    const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId });
+    return {
+      ok: true,
+      claimId,
+      status: claim?.status ?? null,
+      eligible: decision.eligible,
+      blockers: decision.blockers,
+      nextActions: decision.eligible
+        ? [{ action: 'use_claim', message: 'Claim is confirmed and passes the live eligibility gate.' }]
+        : actionsForBlockers(claimId, claim?.status ?? null, decision.blockers),
+    };
+  }
+
+  /** Health overview for the active scope. */
+  status(): StatusResult {
+    const now = this.now();
+    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const counts: StatusCounts = {
+      total: 0,
+      confirmed: 0,
+      candidate: 0,
+      needs_review: 0,
+      drifted: 0,
+      superseded: 0,
+      archived: 0,
+    };
+    for (const claim of snapshot.claims) {
+      counts.total += 1;
+      if (claim.status === 'confirmed') counts.confirmed += 1;
+      else if (claim.status === 'candidate') counts.candidate += 1;
+      else if (claim.status === 'needs_review') counts.needs_review += 1;
+      else if (claim.status === 'superseded') counts.superseded += 1;
+      else if (claim.status === 'archived') counts.archived += 1;
+      if (['candidate', 'confirmed', 'needs_review'].includes(claim.status)) {
+        const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId: claim.id });
+        if (!decision.eligible && decision.blockers.some(isDriftBlocker)) counts.drifted += 1;
+      }
+    }
+    const lastSyncAt = this.store.getMeta(this.scopeId, 'last_sync_at')?.value ?? null;
+    let lastSync: (SyncSummary & { at?: string }) | null = null;
+    const rawSummary = this.store.getMeta(this.scopeId, 'last_sync_summary')?.value;
+    if (rawSummary) {
+      try {
+        const parsed: unknown = JSON.parse(rawSummary);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          lastSync = parsed as SyncSummary & { at?: string };
+        }
+      } catch {
+        lastSync = null;
+      }
+    }
+    const nextActions: AgentNextAction[] = [];
+    if (counts.drifted > 0) {
+      nextActions.push({
+        action: 'refresh_drifted',
+        tool: 'memory_reconcile',
+        arguments: { mode: 'preview' },
+        message: 'Drifted claims exist. Re-read their sources, then use memory_reconcile (preview/apply/refresh).',
+      });
+    }
+    if (counts.candidate + counts.needs_review > 0) {
+      nextActions.push({
+        action: 'review_pending',
+        tool: 'memory_reconcile',
+        arguments: { mode: 'preview' },
+        message: 'Pending claims need review; strict candidates can be confirmed with memory_reconcile mode="refresh".',
+      });
+    }
+    return {
+      ok: true,
+      scopeId: this.scopeId,
+      repoRoot: this.repoRoot,
+      dbPath: this.dbPath,
+      policy: this.defaultPolicy,
+      counts,
+      lastSyncAt,
+      lastSync,
+      nextActions,
+    };
+  }
+
+  /** Doctor: list every currently unavailable active claim with non-leaking blockers. */
+  doctor(options: { sync?: boolean } = {}): DoctorReport {
+    let syncSummary: SyncSummary | null = null;
+    if (options.sync !== false) syncSummary = this.sync();
+    const now = this.now();
+    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const issues: DoctorIssue[] = [];
+    let driftedCount = 0;
+    let pendingCount = 0;
+    for (const claim of snapshot.claims) {
+      if (!['candidate', 'confirmed', 'needs_review'].includes(claim.status)) continue;
+      const decision = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId: claim.id });
+      if (decision.eligible) continue;
+      const drifted = decision.blockers.some(isDriftBlocker);
+      const pending = claim.status === 'candidate' || (claim.status === 'needs_review' && !drifted);
+      if (drifted) driftedCount += 1;
+      if (pending) pendingCount += 1;
+      issues.push({
+        claimId: claim.id,
+        status: claim.status,
+        kind: drifted ? 'drifted' : pending ? 'pending' : 'blocked',
+        blockers: decision.blockers,
+        nextActions: actionsForBlockers(claim.id, claim.status, decision.blockers),
+      });
+    }
+    this.emit({
+      type: 'doctor',
+      scopeId: this.scopeId,
+      issueCount: issues.length,
+      driftedCount,
+      pendingCount,
+    });
+    return {
+      ok: issues.length === 0,
+      scopeId: this.scopeId,
+      checkedAt: now,
+      syncSummary,
+      issues,
+      driftedCount,
+      pendingCount,
+    };
+  }
+
+  /** Full local inspection (CLI only): statement, historical refs, transitions and live eligibility. */
+  inspect(claimIdInput: string): InspectResult {
+    const claimId = requireText(claimIdInput, 'claimId');
+    const now = this.now();
+    const snapshot = this.store.readLocalSnapshot(this.scopeId);
+    const claim = snapshot.claims.find((row) => row.id === claimId);
+    if (!claim) {
+      return {
+        found: false,
+        scopeId: this.scopeId,
+        claimId,
+        nextActions: actionsForBlockers(claimId, null, [{ code: 'claim-unavailable' }]),
+      };
+    }
+    const eligibility = explainMemoryEligibility(snapshot, { scopeId: this.scopeId, now, claimId });
+    return {
+      found: true,
+      scopeId: this.scopeId,
+      claimId,
+      claim: {
+        ...claim,
+        sources: claim.sources.map((ref) => ({ ...ref })),
+        transitions: (claim.transitions ?? []).map((transition) => ({ ...transition })),
+      },
+      eligibility,
+      nextActions: eligibility.eligible
+        ? [{ action: 'use_claim', message: 'Claim is confirmed and passes the live eligibility gate.' }]
+        : actionsForBlockers(claimId, claim.status, eligibility.blockers),
+    };
+  }
+}
+
+/** Convenience factory mirroring createWorkspaceMemory with sync metadata + tracing. */
+export function createWorkspaceMemoryService(options: WorkspaceMemoryServiceOptions): WorkspaceMemoryService {
+  return new WorkspaceMemoryService(options);
+}

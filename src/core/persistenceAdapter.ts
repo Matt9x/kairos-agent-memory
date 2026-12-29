@@ -13,6 +13,7 @@ import { assertIsoUtcTimestamp, canonicalTables } from './lifecycle.js';
 import { isNonEmptyText as text, refCopy, validDigest, validRefs } from './provenance.js';
 import type {
   ClaimStatus,
+  ClaimTransition,
   ExplainMemoryRequest,
   MemoryClaim,
   MemoryCommand,
@@ -145,6 +146,27 @@ function sourceFrom(row: unknown, scopeId: string): MemorySource {
   };
 }
 
+function transitionsFrom(value: unknown): ClaimTransition[] {
+  if (typeof value !== 'string' || !value) return [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed)) return [];
+    const transitions: ClaimTransition[] = [];
+    for (const item of parsed) {
+      if (item === null || typeof item !== 'object' || Array.isArray(item)) continue;
+      const from = (item as { from?: unknown }).from;
+      const to = (item as { to?: unknown }).to;
+      const at = (item as { at?: unknown }).at;
+      if (typeof from === 'string' && typeof to === 'string' && typeof at === 'string') {
+        transitions.push({ from: from as ClaimStatus, to: to as ClaimStatus, at });
+      }
+    }
+    return transitions;
+  } catch {
+    return [];
+  }
+}
+
 function claimFrom(row: unknown, scopeId: string): MemoryClaim {
   if (!isObject(row)) invalid();
   const {
@@ -178,6 +200,7 @@ function claimFrom(row: unknown, scopeId: string): MemoryClaim {
     invalidatedAt: (row.invalidated_at ?? null) as string | null,
     createdAt,
     updatedAt,
+    transitions: transitionsFrom(row.transitions_json),
   };
 }
 

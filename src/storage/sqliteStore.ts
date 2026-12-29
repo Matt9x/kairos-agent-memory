@@ -6,6 +6,7 @@ import { isNonEmptyText as text } from '../core/provenance.js';
 import { ftsQueryExpression, ftsTokensForText } from './tokenizer.js';
 import type {
   ClaimStatus,
+  ClaimTransition,
   GateMode,
   HistoricalSourceRef,
   MemoryClaim,
@@ -67,6 +68,12 @@ export interface SourceSyncEntry {
 export interface SourceSyncResult {
   upserted: number;
   invalidated: number;
+}
+
+export interface WorkspaceMetaEntry {
+  key: string;
+  value: string;
+  updatedAt: string;
 }
 
 interface ReceiptRow {
@@ -193,7 +200,44 @@ const MIGRATIONS: ReadonlyArray<{ version: number; name: string; up: string }> =
       END;
     `,
   },
+  {
+    version: 3,
+    name: 'claim_transitions_and_workspace_meta',
+    up: `
+      ALTER TABLE claims ADD COLUMN transitions_json TEXT NOT NULL DEFAULT '[]';
+
+      CREATE TABLE workspace_meta (
+        scope_id TEXT NOT NULL,
+        key TEXT NOT NULL,
+        value TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (scope_id, key),
+        FOREIGN KEY (scope_id) REFERENCES scopes(id) ON DELETE CASCADE
+      );
+    `,
+  },
 ];
+
+function parseTransitions(value: unknown): ClaimTransition[] {
+  if (typeof value !== 'string' || !value) return [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed)) return [];
+    const transitions: ClaimTransition[] = [];
+    for (const item of parsed) {
+      if (item === null || typeof item !== 'object' || Array.isArray(item)) continue;
+      const from = (item as { from?: unknown }).from;
+      const to = (item as { to?: unknown }).to;
+      const at = (item as { at?: unknown }).at;
+      if (typeof from === 'string' && typeof to === 'string' && typeof at === 'string') {
+        transitions.push({ from: from as ClaimStatus, to: to as ClaimStatus, at });
+      }
+    }
+    return transitions;
+  } catch {
+    return [];
+  }
+}
 
 const liveReceiptStatus = (status: string): boolean => status === 'deleting' || status === 'trashed';
 
@@ -325,7 +369,7 @@ export class SqliteMemoryStore {
     const claims = this.db.prepare(`
       SELECT id, scope_id, statement, status, source_version, source_digest,
              source_refs_json, valid_from, valid_until, invalidated_at,
-             created_at, updated_at
+             created_at, updated_at, transitions_json
       FROM claims WHERE scope_id = ? ORDER BY id
     `).all(scopeId) as unknown as RawClaimRow[];
     const receipts: RawLifecycleReceipt[] = this.receiptRows(scopeId).map((row) => ({
@@ -381,8 +425,8 @@ export class SqliteMemoryStore {
       const upsertClaim = this.db.prepare(`
         INSERT INTO claims
           (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
-           valid_from, valid_until, invalidated_at, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           valid_from, valid_until, invalidated_at, transitions_json, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(scope_id, id) DO UPDATE SET
           statement = excluded.statement,
           status = excluded.status,
@@ -392,6 +436,7 @@ export class SqliteMemoryStore {
           valid_from = excluded.valid_from,
           valid_until = excluded.valid_until,
           invalidated_at = excluded.invalidated_at,
+          transitions_json = excluded.transitions_json,
           updated_at = excluded.updated_at
       `);
       const selectClaimRowId = this.db.prepare('SELECT row_id FROM claims WHERE scope_id = ? AND id = ?');
@@ -408,6 +453,7 @@ export class SqliteMemoryStore {
           claim.validFrom ?? null,
           claim.validUntil ?? null,
           claim.invalidatedAt ?? null,
+          JSON.stringify(claim.transitions ?? []),
           claim.createdAt,
           claim.updatedAt,
         );
@@ -457,6 +503,39 @@ export class SqliteMemoryStore {
 
   ensureScope(scopeId: string, state = 'active'): void {
     this.db.prepare('INSERT OR IGNORE INTO scopes (id, state) VALUES (?, ?)').run(scopeId, state);
+  }
+
+  /** Persist a small per-scope metadata value (sync timestamps, etc.). */
+  setMeta(scopeId: string, key: string, value: string, updatedAt: string): void {
+    this.ensureScope(scopeId);
+    this.db.prepare(`
+      INSERT INTO workspace_meta (scope_id, key, value, updated_at)
+      VALUES (?, ?, ?, ?)
+      ON CONFLICT(scope_id, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at
+    `).run(scopeId, key, value, updatedAt);
+  }
+
+  getMeta(scopeId: string, key: string): WorkspaceMetaEntry | null {
+    const row = this.db.prepare(
+      'SELECT key, value, updated_at FROM workspace_meta WHERE scope_id = ? AND key = ?',
+    ).get(scopeId, key) as { key?: unknown; value?: unknown; updated_at?: unknown } | undefined;
+    if (!row || typeof row.value !== 'string') return null;
+    return {
+      key: typeof row.key === 'string' ? row.key : key,
+      value: row.value,
+      updatedAt: typeof row.updated_at === 'string' ? row.updated_at : '',
+    };
+  }
+
+  listMeta(scopeId: string): WorkspaceMetaEntry[] {
+    const rows = this.db.prepare(
+      'SELECT key, value, updated_at FROM workspace_meta WHERE scope_id = ? ORDER BY key',
+    ).all(scopeId) as Array<{ key?: unknown; value?: unknown; updated_at?: unknown }>;
+    return rows.map((row) => ({
+      key: String(row.key ?? ''),
+      value: String(row.value ?? ''),
+      updatedAt: String(row.updated_at ?? ''),
+    }));
   }
 
   /**
@@ -667,7 +746,7 @@ export class SqliteMemoryStore {
     const statement = (placeholders: string): string => `
       SELECT id, scope_id, statement, status, source_version, source_digest,
              source_refs_json, valid_from, valid_until, invalidated_at,
-             created_at, updated_at
+             created_at, updated_at, transitions_json
       FROM claims WHERE scope_id = ? AND id IN (${placeholders})
     `;
     for (const ids of chunked(claimIds)) {
@@ -832,6 +911,7 @@ export class SqliteMemoryStore {
         validFrom: row.valid_from ?? null,
         validUntil: row.valid_until ?? null,
         invalidatedAt: row.invalidated_at ?? null,
+        transitions: parseTransitions((row as RawClaimRow & { transitions_json?: unknown }).transitions_json),
         createdAt: typeof row.created_at === 'string' ? row.created_at : '',
         updatedAt: typeof row.updated_at === 'string' ? row.updated_at : '',
       });

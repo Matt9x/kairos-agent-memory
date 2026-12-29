@@ -397,6 +397,7 @@ export interface RawClaimRow {
   invalidated_at?: string | null;
   created_at: string;
   updated_at: string;
+  transitions_json?: string;
 }
 
 export interface ReceiptTarget {

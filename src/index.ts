@@ -15,3 +15,6 @@ export * from './code-provenance/symbolResolver.js';
 export * from './code-provenance/resolver.js';
 export * from './code-provenance/gitSync.js';
 export * from './code-provenance/workspaceMemory.js';
+export * from './version.js';
+export * from './workspace/trace.js';
+export * from './workspace/memoryService.js';
