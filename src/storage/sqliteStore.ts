@@ -402,11 +402,41 @@ export class SqliteMemoryStore {
     return JSON.parse(row.result) as MemoryCommandReceipt;
   }
 
+  // A hidden row is absent from the adapter's pre-write snapshot. Do not let an
+  // upsert replace it, recreate a purged target or add a second active deletion.
+  // Check again inside the write transaction, after the command-id retry check.
+  private assertWritableTargets(scopeId: string, claimIds: string[], sourceIds: string[]): void {
+    const receipts = this.receiptRows(scopeId);
+    if (!receipts.length) return;
+    const claims = new Set(claimIds);
+    const sources = new Set(sourceIds);
+    for (const receipt of receipts) {
+      if (receipt.status === 'restored') continue;
+      if (!liveReceiptStatus(receipt.status) && receipt.status !== 'purged') invalidProjection();
+      if (!receipt.targets?.length) invalidProjection();
+      for (const target of receipt.targets) {
+        if (!target || !canonicalTables.includes(target.table) || !text(target.id)) invalidProjection();
+        if (target.table === 'scopes') {
+          if (target.id !== scopeId) invalidProjection();
+          throw new MemoryPersistenceError('SCOPE_HIDDEN');
+        }
+        if ((target.table === 'claims' ? claims : sources).has(target.id)) {
+          throw new MemoryPersistenceError('COMMAND_NOT_APPLIED');
+        }
+      }
+    }
+  }
+
   persistMemoryCommand(request: PersistMemoryCommandRequest): MemoryCommandReceipt {
     const { commandId, scopeId, command, desiredClaims, desiredSources } = request;
     return this.withTransaction(() => {
       const existing = this.lookupMemoryCommand({ scopeId, commandId });
       if (existing !== undefined) return existing;
+      this.assertWritableTargets(scopeId, desiredClaims.map(row => row.id), desiredSources.map(row => row.id));
+      if (command.kind === 'propose_claim'
+        && this.db.prepare('SELECT 1 FROM claims WHERE scope_id = ? AND id = ?').get(scopeId, command.claimId)) {
+        throw new MemoryPersistenceError('COMMAND_NOT_APPLIED');
+      }
 
       // If the derived index was already dirty before this write (for example
       // from an external SQLite mutation), incremental updates for this command
@@ -511,6 +541,7 @@ export class SqliteMemoryStore {
     return this.withTransaction(() => {
       const existing = this.lookupMemoryCommand({ scopeId, commandId });
       if (existing !== undefined) return existing;
+      this.assertWritableTargets(scopeId, [claimId], []);
       const targets: ReceiptTarget[] = [{ table: 'claims', id: claimId }];
       this.db.prepare('INSERT INTO receipts (scope_id, id, status, targets_json) VALUES (?, ?, ?, ?)')
         .run(scopeId, receiptId, 'trashed', JSON.stringify(targets));
@@ -527,6 +558,11 @@ export class SqliteMemoryStore {
    * ----------------------------------------------------------------------- */
 
   ensureScope(scopeId: string, state = 'active'): void {
+    this.assertWritableTargets(scopeId, [], []);
+    this.insertScope(scopeId, state);
+  }
+
+  private insertScope(scopeId: string, state: string): void {
     this.db.prepare('INSERT OR IGNORE INTO scopes (id, state) VALUES (?, ?)').run(scopeId, state);
   }
 
@@ -589,7 +625,8 @@ export class SqliteMemoryStore {
       }
     }
     return this.withTransaction(() => {
-      this.ensureScope(scopeId);
+      this.assertWritableTargets(scopeId, [], [...upserts.map(row => row.id), ...invalidateIds]);
+      this.insertScope(scopeId, 'active');
       const indexState = this.db.prepare(
         'SELECT canonical_rev, indexed_rev FROM search_index_state WHERE scope_id = ?',
       ).get(scopeId) as { canonical_rev?: unknown; indexed_rev?: unknown } | undefined;
