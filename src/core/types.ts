@@ -403,6 +403,7 @@ export interface RawClaimRow {
   created_at: string;
   updated_at: string;
   transitions_json?: string;
+  superseded_by?: string | null;
 }
 
 export interface ReceiptTarget {
@@ -472,6 +473,8 @@ export interface ReadScopedMemoryRequest extends BaseQuery {}
 export interface MemoryPersistenceAdapter {
   readScopedMemory(request: ReadScopedMemoryRequest): Promise<MemorySnapshot>;
   rebuildLexicalIndex(request: ReadScopedMemoryRequest): Promise<void>;
+  /** Drop a derived cache after a separate, externally committed transaction. */
+  invalidateLexicalIndex?(scopeId: string): void;
   searchMemory(request: SearchMemoryRequest): Promise<MemorySearchResult>;
   searchEvidence(request: SearchEvidenceRequest): Promise<EvidenceSearchHit[]>;
   selectEvidence(request: SelectEvidenceRequest): Promise<SelectedEvidence[]>;

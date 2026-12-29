@@ -27,10 +27,10 @@ interface ParsedArgs {
 const MULTI_VALUE_FLAGS = new Set(['source']);
 const VALUE_FLAGS = new Set([
   'repo', 'db', 'scope', 'policy', 'trace', 'trace-file', 'granularity', 'limit', 'claim-id',
-  'statement', 'replacement-claim-id', 'receipt-id', 'command-id', ...MULTI_VALUE_FLAGS,
+  'statement', 'replacement-claim-id', 'receipt-id', 'command-id', 'review-id', 'reason', ...MULTI_VALUE_FLAGS,
 ]);
 const BOOLEAN_FLAGS = new Set([
-  'json', 'strict', 'all', 'no-sync', 'help', 'version',
+  'json', 'strict', 'all', 'no-sync', 'help', 'version', 'require-review', 'history',
 ]);
 
 const HELP = `Kairos — provenance-aware long-term memory for coding agents
@@ -44,9 +44,9 @@ Commands:
   remember <statement> Remember a fact bound to exact --source <uri> (repeatable)
   sync                 Run incremental Git sync and show drift summary
   recall <query>       Search eligible memory; show Eligible Hits and Stale Hints separately
-  reconcile <mode>     preview | apply | refresh | archive | delete | supersede <claimId> [replacementClaimId]
+  reconcile <mode>     preview | apply | suggest | review | refresh | archive | delete | supersede <claimId> [replacementClaimId]
                        refresh re-reads current sources, edits + confirms; archive/delete/supersede retire
-  inspect <claimId>    Show full state, historical refs, transitions and live eligibility
+  inspect <claimId>    Show stored state; --history includes local reviewed revisions
   doctor               Report unavailable/drifted/pending claims (--strict for CI exit code)
 
 Global options:
@@ -57,6 +57,7 @@ Global options:
   --granularity <level>  Git discovery granularity: file | section | symbol (default: file)
   --trace <file.jsonl>   Append structured TraceEvent JSONL records (alias: --trace-file;
                          env KAIROS_TRACE / KAIROS_TRACE_FILE)
+  --require-review       Require a review id for refresh in this invocation
   --json                 Emit machine-readable JSON
   -h, --help             Show help
   -v, --version          Print version
@@ -71,9 +72,11 @@ Command options:
            --policy <mode>    grounded (default) | strict for this claim
            --claim-id <id>    Optional caller-supplied claim id
            --command-id <id>  Optional idempotency key
-  reconcile preview | apply | refresh | archive | delete | supersede <claimId> [replacementClaimId]
-           --statement <text> Optional replacement statement for refresh
-           --source <uri>     Optional replacement source(s) for refresh
+  reconcile preview | apply | suggest | review | refresh | archive | delete | supersede <claimId> [replacementClaimId]
+           --statement <text> Checked statement (required for review and bound refresh)
+           --review-id <id>   Bind refresh to a prior review of the same proposal
+           --reason <text>    Required on refresh if sources are added or removed
+           --source <uri>     One symbol for suggest, or replacement sources for review/refresh
            --receipt-id <id>  Optional deterministic deletion receipt id for delete
            --command-id <id>  Optional idempotency key (delete retries return the persisted result)
 `;
@@ -174,6 +177,7 @@ function createService(args: ParsedArgs): WorkspaceMemoryService {
     dbPath,
     scopeId,
     defaultPolicy: policy,
+    requireReview: args.booleans.has('require-review'),
     traceFile,
     provenanceGranularity,
   });
@@ -298,6 +302,7 @@ async function commandRecall(args: ParsedArgs): Promise<number> {
       return 0;
     }
     out(`Kairos recall — scope "${service.scopeId}" — query: ${result.query}`);
+    if (!result.syncSummary) out('Stored projection only. Sync before use.');
     if (result.syncSummary) {
       out(`Sync: head ${result.syncSummary.head ?? 'unknown'}, updated ${result.syncSummary.updatedSources}, removed ${result.syncSummary.removedSources}, drifted ${result.syncSummary.driftedClaimIds.length} (${result.syncSummary.durationMs} ms)`);
     }
@@ -357,7 +362,7 @@ async function commandRemember(args: ParsedArgs): Promise<number> {
   }
 }
 
-const RECONCILE_MODES = ['preview', 'apply', 'refresh', 'archive', 'delete', 'supersede'] as const;
+const RECONCILE_MODES = ['preview', 'apply', 'suggest', 'review', 'refresh', 'archive', 'delete', 'supersede'] as const;
 type CliReconcileMode = typeof RECONCILE_MODES[number];
 
 async function commandReconcile(args: ParsedArgs): Promise<number> {
@@ -365,11 +370,11 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
   if (!mode || !(RECONCILE_MODES as readonly string[]).includes(mode)) {
     throw new KairosWorkspaceError(
       'INVALID_ARGUMENT',
-      'reconcile requires a mode: preview | apply | refresh | archive | delete | supersede',
+      'reconcile requires a mode: preview | apply | suggest | review | refresh | archive | delete | supersede',
     );
   }
   const claimId = args.positionals[1];
-  if (mode !== 'preview' && mode !== 'apply' && !claimId) {
+  if (mode !== 'preview' && mode !== 'apply' && mode !== 'suggest' && !claimId) {
     throw new KairosWorkspaceError('INVALID_ARGUMENT', `reconcile ${mode} requires a claimId`);
   }
   const replacementClaimId = mode === 'supersede'
@@ -388,8 +393,10 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
       mode,
       claimId,
       commandId: args.values.get('command-id'),
-      sources: mode === 'refresh' ? args.lists.get('source') : undefined,
-      statement: mode === 'refresh' ? args.values.get('statement') : undefined,
+      reviewId: args.values.get('review-id'),
+      reason: args.values.get('reason'),
+      sources: mode === 'refresh' || mode === 'review' || mode === 'suggest' ? args.lists.get('source') : undefined,
+      statement: mode === 'refresh' || mode === 'review' ? args.values.get('statement') : undefined,
       replacementClaimId,
       receiptId: mode === 'delete' ? args.values.get('receipt-id') : undefined,
     });
@@ -397,7 +404,22 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
       printJson(result);
       return 0;
     }
+    if (mode === 'suggest' && result.suggestions) {
+      out('Source suggestions: ' + result.suggestions.status + ' ' + (result.suggestions.reason ?? ''));
+      for (const id of result.suggestions.suggestedSourceIds) out('  ' + id);
+      for (const action of result.nextActions) out('  next: ' + action.message);
+      return 0;
+    }
+    if (mode === 'review' && result.evidence) {
+      out('Review ' + result.reviewId);
+      out('  required: ' + result.evidence.required.join(', '));
+      out('  added: ' + (result.evidence.added.join(', ') || '(none)'));
+      out('  removed: ' + (result.evidence.removed.join(', ') || '(none)'));
+      for (const action of result.nextActions) out('  next: ' + action.message);
+      return 0;
+    }
     if (mode === 'refresh') {
+      out('Review binding: ' + (result.reviewBound ? 'checked' : 'legacy, unbound'));
       out(`Reconciled ${result.claimId}: status=${result.status} eligible=${result.eligible} refreshed=${result.refreshed} confirmed=${result.confirmed}`);
       if (result.statement) out(`  statement: ${result.statement}`);
       if (result.blockers?.length) out(`  blockers: ${formatBlockers(result.blockers)}`);
@@ -429,6 +451,7 @@ async function commandReconcile(args: ParsedArgs): Promise<number> {
 }
 
 function printDoctorText(report: DoctorReport, strict: boolean): void {
+  if (!report.syncSummary) out('Stored projection only. Sync before use.');
   out(`Kairos doctor — scope "${report.scopeId}" — checked ${report.checkedAt}`);
   if (report.syncSummary) {
     const sync = report.syncSummary;
@@ -467,6 +490,7 @@ function printInspectText(result: InspectResult): void {
     return;
   }
   const claim = result.claim;
+  out('Stored projection only. Last workspace sync: ' + (result.observation.lastSyncAt ?? 'unknown'));
   const eligible = result.eligibility?.eligible ?? false;
   out(`Claim ${claim.id}`);
   out(`  scope:         ${claim.scopeId}`);
@@ -487,6 +511,11 @@ function printInspectText(result: InspectResult): void {
   claim.sources.forEach((ref, index) => {
     out(`    ${index + 1}. ${ref.sourceId} @ ${ref.sourceVersion} digest=${ref.sourceDigest === null ? 'null' : ref.sourceDigest}`);
   });
+  for (const revision of result.reviews ?? []) {
+    out('  reviewed at ' + revision.reviewedAt + ' (' + (revision.reason ?? 'no reason supplied') + ')');
+    out('    before: ' + revision.before.statement);
+    out('    after: ' + revision.after.statement);
+  }
   const transitions = claim.transitions ?? [];
   out(`  state transitions: ${transitions.length}`);
   transitions.forEach((transition, index) => {
@@ -504,7 +533,7 @@ function commandInspect(args: ParsedArgs): number {
   const service = createService(args);
   try {
     service.trace({ type: 'cli-command', command: 'inspect', phase: 'start', scopeId: service.scopeId, claimId });
-    const result = service.inspect(claimId);
+    const result = service.inspect(claimId, { history: args.booleans.has('history') });
     if (args.booleans.has('json')) printJson({ ok: result.found, ...result });
     else printInspectText(result);
     return result.found ? 0 : 1;

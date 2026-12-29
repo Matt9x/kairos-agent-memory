@@ -333,6 +333,23 @@ export class GitWorkspaceSyncer {
     return this.trackSource(sourceId, options);
   }
 
+  /** Read the same version that tracking would pin, without modifying canonical rows or sync state. */
+  observeSources(ids: readonly string[]): Array<SyncedSource | null> {
+    const git = this.gitState();
+    const existing = this.existingSources();
+    return ids.map(id => {
+      const parsed = parseSourceId(id);
+      if (isIgnoredPath(parsed.relpath, this.ignore)) return null;
+      const resolved = this.resolveParsed(parsed);
+      if (!resolved) return null;
+      const prior = existing.get(parsed.raw);
+      const sourceVersion = prior?.sourceDigest === resolved.digest
+        ? prior.sourceVersion
+        : this.versionFor(parsed.relpath, git.dirtyPaths, git.shortHead);
+      return { ...resolved, sourceDigest: resolved.digest, sourceVersion };
+    });
+  }
+
   /** Resolve and store/update one explicit source URI; returns null when it does not currently exist. */
   trackSource(sourceId: string, options: { now?: string | Date } = {}): SyncedSource | null {
     this.store.ensureScope(this.scopeId);
@@ -466,7 +483,6 @@ export class GitWorkspaceSyncer {
           sourceId: parsed.raw,
           relpath: parsed.relpath,
           digestChanged: !existing || existing.sourceDigest !== resolved.digest,
-          sourceVersion,
         });
       } else if (existing && existing.invalidatedAt === null) {
         invalidations.push(parsed.raw);

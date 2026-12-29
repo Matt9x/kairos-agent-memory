@@ -1,8 +1,9 @@
 import { DatabaseSync } from 'node:sqlite';
-import { evaluateCandidateClaims } from '../core/memoryCore.js';
-import { MemoryPersistenceError } from '../core/persistenceAdapter.js';
+import { isDeepStrictEqual } from 'node:util';
+import { evaluateCandidateClaims, explainMemoryEligibility as evaluateReviewEligibility } from '../core/memoryCore.js';
+import { executeReviewStep, MemoryPersistenceError } from '../core/persistenceAdapter.js';
 import { canonicalTables } from '../core/lifecycle.js';
-import { isNonEmptyText as text, validDigest } from '../core/provenance.js';
+import { isNonEmptyText as text, validDigest, validRefs } from '../core/provenance.js';
 import { ftsQueryExpression, ftsTokensForText } from './tokenizer.js';
 import type {
   ClaimStatus,
@@ -10,6 +11,7 @@ import type {
   GateMode,
   HistoricalSourceRef,
   MemoryClaim,
+  MemoryCommand,
   MemoryCommandReceipt,
   MemorySearchHit,
   MemorySearchResult,
@@ -31,6 +33,16 @@ import type {
 
 export interface SqliteMemoryStoreOptions {
   path?: string;
+}
+
+/** Local audit data. Never returned by a search or sent through a trace. */
+export interface ClaimReviewRecord {
+  commandId: string;
+  reviewId: string;
+  reason: string | null;
+  reviewedAt: string;
+  before: MemoryClaim;
+  after: MemoryClaim;
 }
 
 export interface ReceiptTargetPresence {
@@ -177,8 +189,9 @@ const MIGRATIONS: ReadonlyArray<{ version: number; name: string; up: string }> =
         FOREIGN KEY (scope_id) REFERENCES scopes(id) ON DELETE CASCADE
       );
 
+      -- Existing v1 scopes have no revision proof. Rebuild lazily on first use.
       INSERT INTO search_index_state (scope_id, canonical_rev, indexed_rev)
-        SELECT id, 0, 0 FROM scopes;
+        SELECT id, 1, 0 FROM scopes;
 
       CREATE TRIGGER scopes_ai AFTER INSERT ON scopes BEGIN
         INSERT OR IGNORE INTO search_index_state (scope_id, canonical_rev, indexed_rev)
@@ -225,6 +238,28 @@ const MIGRATIONS: ReadonlyArray<{ version: number; name: string; up: string }> =
         PRIMARY KEY (scope_id, key),
         FOREIGN KEY (scope_id) REFERENCES scopes(id) ON DELETE CASCADE
       );
+    `,
+  },
+  {
+    version: 4,
+    name: 'review_revisions_and_replacements',
+    up: `
+      ALTER TABLE claims ADD COLUMN superseded_by TEXT;
+      CREATE TABLE claim_reviews (
+        revision INTEGER PRIMARY KEY AUTOINCREMENT,
+        scope_id TEXT NOT NULL,
+        claim_id TEXT NOT NULL,
+        command_id TEXT NOT NULL,
+        review_id TEXT NOT NULL,
+        reason TEXT,
+        reviewed_at TEXT NOT NULL,
+        before_json TEXT NOT NULL,
+        after_json TEXT NOT NULL,
+        UNIQUE (scope_id, command_id),
+        UNIQUE (scope_id, review_id),
+        FOREIGN KEY (scope_id, claim_id) REFERENCES claims(scope_id, id) ON DELETE CASCADE
+      );
+      CREATE INDEX claim_reviews_history ON claim_reviews(scope_id, claim_id, revision);
     `,
   },
 ];
@@ -292,6 +327,22 @@ function invalidProjection(): never {
   throw new MemoryPersistenceError('CANONICAL_PROJECTION_INVALID');
 }
 
+function reviewSnapshot(value: unknown, scopeId: string, claimId: string, confirmed: boolean): MemoryClaim {
+  if (!text(value)) invalidProjection();
+  let claim: MemoryClaim;
+  try {
+    claim = JSON.parse(value) as MemoryClaim;
+  } catch {
+    invalidProjection();
+  }
+  if (!claim || claim.id !== claimId || claim.scopeId !== scopeId || claim.visibility !== 'active' ||
+      !text(claim.statement) || !text(claim.sourceVersion) || !validDigest(claim.sourceDigest) ||
+      !validRefs(claim.sources) || !text(claim.createdAt) || !text(claim.updatedAt) ||
+      !['confirmed', 'candidate', 'needs_review'].includes(claim.status) ||
+      (confirmed && claim.status !== 'confirmed')) invalidProjection();
+  return claim;
+}
+
 function chunked<T>(values: readonly T[], size = 400): T[][] {
   const chunks: T[][] = [];
   for (let i = 0; i < values.length; i += size) chunks.push(values.slice(i, i + size));
@@ -310,11 +361,17 @@ export class SqliteMemoryStore {
   constructor(source: string | SqliteMemoryStoreOptions = ':memory:') {
     this.path = typeof source === 'string' ? source : (source.path ?? ':memory:');
     this.db = new DatabaseSync(this.path);
-    this.db.exec('PRAGMA journal_mode = WAL');
-    this.db.exec('PRAGMA foreign_keys = ON');
-    this.db.exec('PRAGMA busy_timeout = 5000');
-    this.db.exec('PRAGMA cache_size = -32000');
-    this.applyMigrations();
+    try {
+      this.db.exec('PRAGMA busy_timeout = 5000');
+      this.checkMigrationHistory();
+      this.db.exec('PRAGMA journal_mode = WAL');
+      this.db.exec('PRAGMA foreign_keys = ON');
+      this.db.exec('PRAGMA cache_size = -32000');
+      this.applyMigrations();
+    } catch (error) {
+      this.db.close();
+      throw error;
+    }
   }
 
   close(): void {
@@ -326,6 +383,19 @@ export class SqliteMemoryStore {
       | { version?: unknown }
       | undefined;
     return typeof row?.version === 'number' ? row.version : 0;
+  }
+
+  private checkMigrationHistory(): void {
+    // Do not downgrade a newer store or replay missing steps in the middle of a
+    // damaged history. Check before changing persistent journal settings.
+    if (!this.db.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'schema_migrations'").get()) {
+      return;
+    }
+    const history = this.db.prepare('SELECT version FROM schema_migrations ORDER BY version LIMIT ?')
+      .all(MIGRATIONS.length + 1);
+    if (history.some((row, index) => row.version !== MIGRATIONS[index]?.version)) {
+      throw new MemoryPersistenceError('SCHEMA_VERSION_UNSUPPORTED');
+    }
   }
 
   private applyMigrations(): void {
@@ -382,7 +452,7 @@ export class SqliteMemoryStore {
     const claims = this.db.prepare(`
       SELECT id, scope_id, statement, status, source_version, source_digest,
              source_refs_json, valid_from, valid_until, invalidated_at,
-             created_at, updated_at, transitions_json
+             created_at, updated_at, transitions_json, superseded_by
       FROM claims WHERE scope_id = ? ORDER BY id
     `).all(scopeId) as unknown as RawClaimRow[];
     const receipts: RawLifecycleReceipt[] = this.receiptRows(scopeId).map((row) => ({
@@ -428,111 +498,193 @@ export class SqliteMemoryStore {
   }
 
   persistMemoryCommand(request: PersistMemoryCommandRequest): MemoryCommandReceipt {
+    return this.withTransaction(() => this.persistInTransaction(request));
+  }
+
+  private persistInTransaction(request: PersistMemoryCommandRequest): MemoryCommandReceipt {
     const { commandId, scopeId, command, desiredClaims, desiredSources } = request;
-    return this.withTransaction(() => {
-      const existing = this.lookupMemoryCommand({ scopeId, commandId });
-      if (existing !== undefined) return existing;
-      this.assertWritableTargets(scopeId, desiredClaims.map(row => row.id), desiredSources.map(row => row.id));
-      if (command.kind === 'propose_claim'
-        && this.db.prepare('SELECT 1 FROM claims WHERE scope_id = ? AND id = ?').get(scopeId, command.claimId)) {
-        throw new MemoryPersistenceError('COMMAND_NOT_APPLIED');
+    const existing = this.lookupMemoryCommand({ scopeId, commandId });
+    if (existing !== undefined) return existing;
+    this.assertCommandIdAvailable(scopeId, commandId);
+    this.assertWritableTargets(scopeId, desiredClaims.map(row => row.id), desiredSources.map(row => row.id));
+    if (command.kind === 'propose_claim'
+      && this.db.prepare('SELECT 1 FROM claims WHERE scope_id = ? AND id = ?').get(scopeId, command.claimId)) {
+      throw new MemoryPersistenceError('COMMAND_NOT_APPLIED');
+    }
+
+    // If the derived index was already dirty before this write (for example
+    // from an external SQLite mutation), incremental updates for this command
+    // must not mark the whole scope fresh. Leave indexed_rev behind so the
+    // next read triggers a full scope rebuild.
+    const indexState = this.db.prepare(
+      'SELECT canonical_rev, indexed_rev FROM search_index_state WHERE scope_id = ?',
+    ).get(scopeId) as { canonical_rev?: unknown; indexed_rev?: unknown } | undefined;
+    const wasFresh = indexState !== undefined
+      && Number(indexState.canonical_rev) === Number(indexState.indexed_rev);
+
+    const upsertSource = this.db.prepare(`
+      INSERT INTO sources
+        (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(scope_id, id) DO UPDATE SET
+        content = excluded.content,
+        source_version = excluded.source_version,
+        source_digest = excluded.source_digest,
+        valid_from = excluded.valid_from,
+        valid_until = excluded.valid_until,
+        invalidated_at = excluded.invalidated_at
+    `);
+    const changedSourceIds = new Set<string>();
+    for (const source of desiredSources) {
+      upsertSource.run(
+        scopeId,
+        source.id,
+        source.content,
+        source.sourceVersion,
+        source.sourceDigest ?? null,
+        source.validFrom ?? null,
+        source.validUntil ?? null,
+        source.invalidatedAt ?? null,
+      );
+      changedSourceIds.add(source.id);
+    }
+
+    const upsertClaim = this.db.prepare(`
+      INSERT INTO claims
+        (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
+         valid_from, valid_until, invalidated_at, transitions_json, created_at, updated_at, superseded_by)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(scope_id, id) DO UPDATE SET
+        statement = excluded.statement,
+        status = excluded.status,
+        source_version = excluded.source_version,
+        source_digest = excluded.source_digest,
+        source_refs_json = excluded.source_refs_json,
+        valid_from = excluded.valid_from,
+        valid_until = excluded.valid_until,
+        invalidated_at = excluded.invalidated_at,
+        transitions_json = excluded.transitions_json,
+        superseded_by = excluded.superseded_by,
+        updated_at = excluded.updated_at
+    `);
+    const selectClaimRowId = this.db.prepare('SELECT row_id FROM claims WHERE scope_id = ? AND id = ?');
+    const updatedClaimIds = new Set<string>();
+    for (const claim of desiredClaims) {
+      upsertClaim.run(
+        scopeId,
+        claim.id,
+        claim.statement,
+        claim.status,
+        claim.sourceVersion,
+        claim.sourceDigest ?? null,
+        JSON.stringify(claim.sources ?? []),
+        claim.validFrom ?? null,
+        claim.validUntil ?? null,
+        claim.invalidatedAt ?? null,
+        JSON.stringify(claim.transitions ?? []),
+        claim.createdAt,
+        claim.updatedAt,
+        claim.supersededBy ?? null,
+      );
+      const row = selectClaimRowId.get(scopeId, claim.id) as { row_id?: unknown } | undefined;
+      if (typeof row?.row_id !== 'number') {
+        throw new MemoryPersistenceError('CANONICAL_PROJECTION_INVALID');
       }
+      const tokens = this.tokensForClaim(scopeId, claim.statement, claim.sources);
+      this.replaceFtsRow(row.row_id, scopeId, claim.id, tokens);
+      updatedClaimIds.add(claim.id);
+    }
 
-      // If the derived index was already dirty before this write (for example
-      // from an external SQLite mutation), incremental updates for this command
-      // must not mark the whole scope fresh. Leave indexed_rev behind so the
-      // next read triggers a full scope rebuild.
-      const indexState = this.db.prepare(
-        'SELECT canonical_rev, indexed_rev FROM search_index_state WHERE scope_id = ?',
-      ).get(scopeId) as { canonical_rev?: unknown; indexed_rev?: unknown } | undefined;
-      const wasFresh = indexState !== undefined
-        && Number(indexState.canonical_rev) === Number(indexState.indexed_rev);
+    // Source updates can change the searchable text of claims that reference
+    // them, so refresh those derived FTS documents in the same transaction.
+    if (changedSourceIds.size) {
+      this.reindexClaimsReferencingSources(scopeId, changedSourceIds, updatedClaimIds);
+    }
 
-      const upsertSource = this.db.prepare(`
-        INSERT INTO sources
-          (scope_id, id, content, source_version, source_digest, valid_from, valid_until, invalidated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(scope_id, id) DO UPDATE SET
-          content = excluded.content,
-          source_version = excluded.source_version,
-          source_digest = excluded.source_digest,
-          valid_from = excluded.valid_from,
-          valid_until = excluded.valid_until,
-          invalidated_at = excluded.invalidated_at
-      `);
-      const changedSourceIds = new Set<string>();
-      for (const source of desiredSources) {
-        upsertSource.run(
-          scopeId,
-          source.id,
-          source.content,
-          source.sourceVersion,
-          source.sourceDigest ?? null,
-          source.validFrom ?? null,
-          source.validUntil ?? null,
-          source.invalidatedAt ?? null,
-        );
-        changedSourceIds.add(source.id);
+    const result: MemoryCommandReceipt = { command, status: 'persisted' };
+    this.db.prepare('INSERT INTO commands (scope_id, id, result) VALUES (?, ?, ?)')
+      .run(scopeId, commandId, JSON.stringify(result));
+    if (wasFresh) {
+      this.db.prepare('UPDATE search_index_state SET indexed_rev = canonical_rev WHERE scope_id = ?')
+        .run(scopeId);
+    }
+    return result;
+  }
+
+  private assertCommandIdAvailable(scopeId: string, commandId: string): void {
+    if (this.db.prepare('SELECT 1 FROM claim_reviews WHERE scope_id = ? AND command_id = ?').get(scopeId, commandId)) {
+      throw new MemoryPersistenceError('REVIEW_CONFLICT');
+    }
+  }
+
+  /** Full revisions are local inspection data. A deleted or hidden claim has no visible history. */
+  readClaimReviews(scopeId: string, claimId: string): ClaimReviewRecord[] {
+    if (!this.readLocalSnapshot(scopeId, [claimId]).claims.some(row => row.id === claimId)) return [];
+    return this.db.prepare(`
+      SELECT command_id, review_id, reason, reviewed_at, before_json, after_json
+      FROM claim_reviews WHERE scope_id = ? AND claim_id = ? ORDER BY revision
+    `).all(scopeId, claimId).map(row => ({
+      commandId: String(row.command_id),
+      reviewId: String(row.review_id),
+      reason: row.reason === null ? null : String(row.reason),
+      reviewedAt: String(row.reviewed_at),
+      before: reviewSnapshot(row.before_json, scopeId, claimId, false),
+      after: reviewSnapshot(row.after_json, scopeId, claimId, true),
+    }));
+  }
+
+  /** Keep both commands, their verified effects, FTS updates and audit in one writer transaction. */
+  commitClaimReview(
+    record: Omit<ClaimReviewRecord, 'after'> & { previousReviewId: string | null },
+    commands: readonly MemoryCommand[],
+    checkSources: () => boolean,
+  ): void {
+    const { before, commandId, reviewId, reason, reviewedAt } = record;
+    const { scopeId, id: claimId } = before;
+    this.withTransaction(() => {
+      const current = () => this.readLocalSnapshot(scopeId, [claimId]).claims.find(c => c.id === claimId);
+      const previous = this.db.prepare(
+        'SELECT review_id FROM claim_reviews WHERE scope_id = ? AND claim_id = ? ORDER BY revision DESC LIMIT 1',
+      ).get(scopeId, claimId);
+      if ((previous?.review_id ?? null) !== record.previousReviewId ||
+          JSON.stringify(current()) !== JSON.stringify(before) || !checkSources()) {
+        throw new MemoryPersistenceError('REVIEW_CHANGED');
       }
-
-      const upsertClaim = this.db.prepare(`
-        INSERT INTO claims
-          (scope_id, id, statement, status, source_version, source_digest, source_refs_json,
-           valid_from, valid_until, invalidated_at, transitions_json, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(scope_id, id) DO UPDATE SET
-          statement = excluded.statement,
-          status = excluded.status,
-          source_version = excluded.source_version,
-          source_digest = excluded.source_digest,
-          source_refs_json = excluded.source_refs_json,
-          valid_from = excluded.valid_from,
-          valid_until = excluded.valid_until,
-          invalidated_at = excluded.invalidated_at,
-          transitions_json = excluded.transitions_json,
-          updated_at = excluded.updated_at
-      `);
-      const selectClaimRowId = this.db.prepare('SELECT row_id FROM claims WHERE scope_id = ? AND id = ?');
-      const updatedClaimIds = new Set<string>();
-      for (const claim of desiredClaims) {
-        upsertClaim.run(
-          scopeId,
-          claim.id,
-          claim.statement,
-          claim.status,
-          claim.sourceVersion,
-          claim.sourceDigest ?? null,
-          JSON.stringify(claim.sources ?? []),
-          claim.validFrom ?? null,
-          claim.validUntil ?? null,
-          claim.invalidatedAt ?? null,
-          JSON.stringify(claim.transitions ?? []),
-          claim.createdAt,
-          claim.updatedAt,
-        );
-        const row = selectClaimRowId.get(scopeId, claim.id) as { row_id?: unknown } | undefined;
-        if (typeof row?.row_id !== 'number') {
-          throw new MemoryPersistenceError('CANONICAL_PROJECTION_INVALID');
+      if (this.lookupMemoryCommand({ scopeId, commandId }) ||
+          this.db.prepare('SELECT 1 FROM claim_reviews WHERE scope_id = ? AND (command_id = ? OR review_id = ?)')
+            .get(scopeId, commandId, reviewId)) {
+        throw new MemoryPersistenceError('REVIEW_CONFLICT');
+      }
+      for (const command of commands) {
+        if ((command.kind !== 'edit' && command.kind !== 'confirm') || command.claimId !== claimId ||
+            command.scopeId !== scopeId || this.lookupMemoryCommand({ scopeId, commandId: command.commandId })) {
+          throw new MemoryPersistenceError('REVIEW_CONFLICT');
         }
-        const tokens = this.tokensForClaim(scopeId, claim.statement, claim.sources);
-        this.replaceFtsRow(row.row_id, scopeId, claim.id, tokens);
-        updatedClaimIds.add(claim.id);
+        executeReviewStep(command, () => this.readMemoryScope({ scopeId }),
+          request => this.persistInTransaction(request));
       }
-
-      // Source updates can change the searchable text of claims that reference
-      // them, so refresh those derived FTS documents in the same transaction.
-      if (changedSourceIds.size) {
-        this.reindexClaimsReferencingSources(scopeId, changedSourceIds, updatedClaimIds);
+      const after = current();
+      if (!after || after.status !== 'confirmed' ||
+          !evaluateReviewEligibility(this.readLocalSnapshot(scopeId, [claimId]), { scopeId, claimId, now: reviewedAt }).eligible) {
+        throw new MemoryPersistenceError('REVIEW_INELIGIBLE');
       }
-
-      const result: MemoryCommandReceipt = { command, status: 'persisted' };
-      this.db.prepare('INSERT INTO commands (scope_id, id, result) VALUES (?, ?, ?)')
-        .run(scopeId, commandId, JSON.stringify(result));
-      if (wasFresh) {
-        this.db.prepare('UPDATE search_index_state SET indexed_rev = canonical_rev WHERE scope_id = ?')
-          .run(scopeId);
+      this.db.prepare(`
+        INSERT INTO claim_reviews
+          (scope_id, claim_id, command_id, review_id, reason, reviewed_at, before_json, after_json)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(scopeId, claimId, commandId, reviewId, reason, reviewedAt, JSON.stringify(before), JSON.stringify(after));
+      const audit = this.readClaimReviews(scopeId, claimId).at(-1);
+      if (!audit || audit.commandId !== commandId || audit.reviewId !== reviewId || audit.reason !== reason ||
+          audit.reviewedAt !== reviewedAt || JSON.stringify(audit.before) !== JSON.stringify(before) ||
+          JSON.stringify(audit.after) !== JSON.stringify(after) || JSON.stringify(current()) !== JSON.stringify(after)) {
+        throw new MemoryPersistenceError('REVIEW_NOT_COMMITTED');
       }
-      return result;
+      for (const command of commands) {
+        const receipt = this.lookupMemoryCommand({ scopeId, commandId: command.commandId });
+        if (!receipt || receipt.status !== 'persisted' ||
+            !isDeepStrictEqual(receipt.command, command)) throw new MemoryPersistenceError('REVIEW_NOT_COMMITTED');
+      }
+      if (!checkSources()) throw new MemoryPersistenceError('REVIEW_CHANGED');
     });
   }
 
@@ -541,6 +693,7 @@ export class SqliteMemoryStore {
     return this.withTransaction(() => {
       const existing = this.lookupMemoryCommand({ scopeId, commandId });
       if (existing !== undefined) return existing;
+      this.assertCommandIdAvailable(scopeId, commandId);
       this.assertWritableTargets(scopeId, [claimId], []);
       const targets: ReceiptTarget[] = [{ table: 'claims', id: claimId }];
       this.db.prepare('INSERT INTO receipts (scope_id, id, status, targets_json) VALUES (?, ?, ?, ?)')
@@ -840,7 +993,7 @@ export class SqliteMemoryStore {
     const statement = (placeholders: string): string => `
       SELECT id, scope_id, statement, status, source_version, source_digest,
              source_refs_json, valid_from, valid_until, invalidated_at,
-             created_at, updated_at, transitions_json
+             created_at, updated_at, transitions_json, superseded_by
       FROM claims WHERE scope_id = ? AND id IN (${placeholders})
     `;
     for (const ids of chunked(claimIds)) {
@@ -906,49 +1059,9 @@ export class SqliteMemoryStore {
     const sourceIds = [...sourceIdSet];
     const sourceRows = sourceIds.length ? this.selectSourcesByIds(scopeId, sourceIds) : [];
 
-    const receipts: RawLifecycleReceipt[] = [];
-    for (const receipt of this.receiptRows(scopeId)) {
-      if (receipt.targets === null) invalidProjection();
-      const associated = receipt.targets.some((target) => {
-        if (target === null || typeof target !== 'object') return false;
-        if (target.table === 'scopes') return target.id === scopeId;
-        if (target.table === 'claims') return claimIdSet.has(target.id);
-        if (target.table === 'sources') return sourceIdSet.has(target.id);
-        return false;
-      });
-      if (!associated) continue;
-      receipts.push({
-        id: receipt.id,
-        scopeId,
-        status: receipt.status,
-        targets: receipt.targets,
-      });
-    }
-
-    // Receipts may legally target several rows (for example one source and two
-    // claims). Sibling targets that were not loaded as candidates still need an
-    // existence check during local projection validation; query only their ids
-    // rather than loading or evaluating them.
-    const siblingClaimIds = new Set<string>();
-    const siblingSourceIds = new Set<string>();
-    const scopeTargets = new Set<string>();
-    for (const receipt of receipts) {
-      for (const target of receipt.targets) {
-        if (target === null || typeof target !== 'object') continue;
-        if (target.table === 'scopes') scopeTargets.add(target.id);
-        else if (target.table === 'claims' && !claimIdSet.has(target.id)) siblingClaimIds.add(target.id);
-        else if (target.table === 'sources' && !sourceIdSet.has(target.id)) siblingSourceIds.add(target.id);
-      }
-    }
-    const receiptTargets: ReceiptTargetPresence = {
-      scopes: scopeTargets.has(scopeId) ? [scopeId] : [],
-      claims: siblingClaimIds.size
-        ? this.selectExistingClaimIds(scopeId, [...siblingClaimIds])
-        : [],
-      sources: siblingSourceIds.size
-        ? this.selectExistingSourceIds(scopeId, [...siblingSourceIds])
-        : [],
-    };
+    const { receipts, receiptTargets } = this.candidateReceipts(
+      scopeId, !!scopeRow, claimIdSet, sourceIdSet, sourceRows,
+    );
 
     return {
       scopeId,
@@ -965,62 +1078,93 @@ export class SqliteMemoryStore {
     return this.loadCandidateProjection(scopeId, claimIds);
   }
 
+  private candidateReceipts(
+    scopeId: string,
+    hasScope: boolean,
+    claimIds: ReadonlySet<string>,
+    sourceIds: ReadonlySet<string>,
+    sourceRows: RawSourceRow[],
+  ): Pick<CandidateLoadResult, 'receipts' | 'receiptTargets'> {
+    const receipts: RawLifecycleReceipt[] = [];
+    const receiptTargets: ReceiptTargetPresence = { scopes: [], claims: [], sources: [] };
+    const all = this.receiptRows(scopeId);
+    if (!all.length) return { receipts, receiptTargets };
+
+    // Validate before filtering by candidate. A corrupt deletion receipt (e.g.
+    // empty or dangling targets) must not disappear and restore a deleted hit.
+    // Only query IDs for rows outside this candidate set, never their content.
+    const receiptIds = new Set<string>();
+    const activeTargets = new Set<string>();
+    const otherClaims = new Set<string>();
+    const otherSources = new Set<string>();
+    const siblingClaims = new Set<string>();
+    const siblingSources = new Set<string>();
+    for (const receipt of all) {
+      const { id, status, targets } = receipt;
+      if (!text(id) || receiptIds.has(id) || !targets?.length
+        || !['deleting', 'trashed', 'restored', 'purged'].includes(status)) {
+        invalidProjection();
+      }
+      receiptIds.add(id);
+      const localTargets = new Set<string>();
+      let associated = false;
+      for (const target of targets) {
+        if (!target || !canonicalTables.includes(target.table) || !text(target.id)
+          || (target.table === 'scopes' && target.id !== scopeId)) invalidProjection();
+        const key = JSON.stringify([target.table, target.id]);
+        if (localTargets.has(key) || (liveReceiptStatus(status) && activeTargets.has(key))) invalidProjection();
+        localTargets.add(key);
+        if (liveReceiptStatus(status)) activeTargets.add(key);
+
+        if (target.table === 'scopes') {
+          associated = true;
+          if (hasScope) receiptTargets.scopes = [scopeId];
+        } else if (target.table === 'claims' && !claimIds.has(target.id)) {
+          otherClaims.add(target.id);
+        } else if (target.table === 'sources' && !sourceIds.has(target.id)) {
+          otherSources.add(target.id);
+        } else {
+          associated = true;
+        }
+      }
+      if (!associated) continue;
+      receipts.push({ id, scopeId, status, targets });
+      for (const target of targets) {
+        if (target.table === 'claims' && otherClaims.has(target.id)) siblingClaims.add(target.id);
+        if (target.table === 'sources' && otherSources.has(target.id)) siblingSources.add(target.id);
+      }
+    }
+
+    const existingClaims = new Set(this.selectExistingClaimIds(scopeId, [...otherClaims]));
+    const existingSources = new Set(this.selectExistingSourceIds(scopeId, [...otherSources]));
+    const loadedSources = new Set(sourceRows.map(row => row.id));
+    for (const { status, targets } of all) {
+      if (status === 'restored') continue;
+      for (const target of targets!) {
+        const retained = target.table === 'scopes' ? hasScope
+          : target.table === 'claims' ? claimIds.has(target.id) || existingClaims.has(target.id)
+          : loadedSources.has(target.id) || existingSources.has(target.id);
+        if ((status === 'purged' && retained) || (liveReceiptStatus(status) && !retained)) invalidProjection();
+      }
+    }
+    receiptTargets.claims = [...siblingClaims].filter(id => existingClaims.has(id));
+    receiptTargets.sources = [...siblingSources].filter(id => existingSources.has(id));
+    return { receipts, receiptTargets };
+  }
+
   private localSnapshotFromProjection(loaded: CandidateLoadResult): MemorySnapshotLike {
-    const { scopeId, scope, claims: claimRows, sources: sourceRows, receipts, receiptTargets } = loaded;
+    const { scopeId, scope, claims: claimRows, sources: sourceRows, receipts } = loaded;
     if (!scope || scope.id !== scopeId) invalidProjection();
 
-    const ids = new Set<string>();
-    const activeTargets = new Set<string>();
     const hiddenClaims = new Set<string>();
     const hiddenSources = new Set<string>();
     let scopeHidden = false;
-
-    const rowsByTable: Record<string, Array<{ id?: unknown }>> = {
-      scopes: [scope],
-      sources: sourceRows,
-      claims: claimRows,
-    };
-    const extraPresence: Record<string, ReadonlySet<string>> = {
-      scopes: new Set(receiptTargets?.scopes ?? []),
-      sources: new Set(receiptTargets?.sources ?? []),
-      claims: new Set(receiptTargets?.claims ?? []),
-    };
-
     for (const receipt of receipts) {
-      if (
-        !text(receipt.id)
-        || receipt.scopeId !== scopeId
-        || !Array.isArray(receipt.targets)
-        || !receipt.targets.length
-        || !['deleting', 'trashed', 'restored', 'purged'].includes(receipt.status)
-      ) {
-        invalidProjection();
-      }
-      if (ids.has(receipt.id)) invalidProjection();
-      ids.add(receipt.id);
-      if (
-        receipt.targets.some((target) => target === null || typeof target !== 'object'
-          || !text(target.table) || !text(target.id))
-      ) {
-        invalidProjection();
-      }
-      const localTargets = new Set<string>();
-      const live = liveReceiptStatus(receipt.status);
+      if (!liveReceiptStatus(receipt.status)) continue;
       for (const target of receipt.targets) {
-        if (!canonicalTables.includes(target.table) || (target.table === 'scopes' && target.id !== scopeId)) {
-          invalidProjection();
-        }
-        const key = JSON.stringify([target.table, target.id]);
-        if (localTargets.has(key) || (live && activeTargets.has(key))) invalidProjection();
-        localTargets.add(key);
-        if (live) activeTargets.add(key);
-        const rows = rowsByTable[target.table];
-        const retained = (rows ? rows.some((row) => row.id === target.id) : false)
-          || (extraPresence[target.table]?.has(target.id) ?? false);
-        if ((receipt.status === 'purged' && retained) || (live && !retained)) invalidProjection();
-        if (live && target.table === 'claims') hiddenClaims.add(target.id);
-        if (live && target.table === 'sources') hiddenSources.add(target.id);
-        if (live && target.table === 'scopes') scopeHidden = true;
+        if (target.table === 'claims') hiddenClaims.add(target.id);
+        if (target.table === 'sources') hiddenSources.add(target.id);
+        if (target.table === 'scopes') scopeHidden = true;
       }
     }
 
@@ -1059,6 +1203,7 @@ export class SqliteMemoryStore {
         validFrom: row.valid_from ?? null,
         validUntil: row.valid_until ?? null,
         invalidatedAt: row.invalidated_at ?? null,
+        ...(text(row.superseded_by) ? { supersededBy: row.superseded_by } : {}),
         transitions: parseTransitions((row as RawClaimRow & { transitions_json?: unknown }).transitions_json),
         createdAt: typeof row.created_at === 'string' ? row.created_at : '',
         updatedAt: typeof row.updated_at === 'string' ? row.updated_at : '',

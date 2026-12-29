@@ -24,8 +24,10 @@ import type {
   MemorySnapshot,
   MemorySource,
   MemoryStoragePort,
+  PersistMemoryCommandRequest,
   ProposeClaimCommand,
   RawLifecycleReceipt,
+  RawScopeProjection,
   ReadScopedMemoryRequest,
   ReconcileRequest,
   SearchEvidenceRequest,
@@ -200,6 +202,7 @@ function claimFrom(row: unknown, scopeId: string): MemoryClaim {
     createdAt,
     updatedAt,
     transitions: transitionsFrom(row.transitions_json),
+    ...(text(row.superseded_by) ? { supersededBy: row.superseded_by } : {}),
   };
 }
 
@@ -491,9 +494,12 @@ function verifyApplied(loaded: LoadedScope, command: MemoryCommand, desiredSnaps
     if (!claim || claim.status !== 'archived' || claim.updatedAt !== now) bad();
   } else if (command.kind === 'supersede') {
     const claim = currentClaim(command.claimId);
+    const rows = isObject(raw) && Array.isArray(raw.claims) ? raw.claims : [];
+    const stored = rows.find((row: unknown) => isObject(row) && row.id === command.claimId);
     if (
       !claim
       || claim.status !== 'superseded'
+      || (isObject(stored) && own(stored, 'superseded_by') && claim.supersededBy !== command.replacementClaimId)
       || claim.updatedAt !== now
       || !isEligible(command.replacementClaimId)
     ) {
@@ -533,6 +539,37 @@ function verifyApplied(loaded: LoadedScope, command: MemoryCommand, desiredSnaps
 }
 
 /**
+ * A SQLite review holds one synchronous transaction across edit, confirm and
+ * audit. Reuse the adapter's strict projection, command and post-write checks.
+ * This internal path only accepts fresh edit/confirm ids; retries are checked
+ * against the complete review receipt by the caller.
+ * @internal
+ */
+export function executeReviewStep(
+  input: MemoryCommand,
+  read: () => RawScopeProjection,
+  write: (request: PersistMemoryCommandRequest) => MemoryCommandReceipt,
+): void {
+  const command = commandCopy(input);
+  if (command.kind !== 'edit' && command.kind !== 'confirm') {
+    throw new MemoryPersistenceError('COMMAND_INVALID');
+  }
+  const { scopeId, now, commandId } = command;
+  const before = project(read(), scopeId, now);
+  const desired = applyMemoryCommand(before, command);
+  const result = write({
+    scopeId,
+    commandId,
+    command: commandCopy(command),
+    desiredClaims: structuredClone(changedRows(before.claims, desired.claims, comparableClaim)),
+    desiredSources: [],
+  });
+  verifiedReceipt(result, command);
+  const raw = read();
+  verifyApplied({ raw, snapshot: project(raw, scopeId, now) }, command, desired);
+}
+
+/**
  * Memory feature boundary. The caller-supplied storage port owns persistence and
  * lifecycle receipts; callers receive only a scope-scoped feature projection.
  */
@@ -569,6 +606,7 @@ export function createMemoryPersistenceAdapter(
   return Object.freeze({
     readScopedMemory: read,
     rebuildLexicalIndex: rebuild,
+    invalidateLexicalIndex(scopeId: string) { indexes.delete(scopeId); },
     async searchMemory(request: SearchMemoryRequest) {
       const snapshot = await read({ scopeId: request.scopeId, now: request.now });
       let index = indexes.get(request.scopeId);

@@ -27,6 +27,15 @@ const ID_PART = /[A-Za-z0-9_$]/;
 const UNICODE_ID_START = /[\p{L}\p{Nl}]/u;
 const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 
+/** Identifies the policy, independent of the package or SQLite schema version. */
+export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
+
+// Keep original offsets in descriptors. Count CRLF once, at LF.
+function jsLineBreak(source: string, index: number): boolean {
+  const c = source[index];
+  return c === '\n' || c === '\u2028' || c === '\u2029' || (c === '\r' && source[index + 1] !== '\n');
+}
+
 function isIdStart(char: string | undefined): boolean {
   if (!char) return false;
   return ID_START.test(char) || (char.charCodeAt(0) > 127 && UNICODE_ID_START.test(char));
@@ -66,13 +75,14 @@ function lexJs(source: string): Token[] {
     while (j < n) {
       const c = source[j]!;
       if (c === '\\') {
-        if (source[j + 1] === '\n') ln++;
-        j += 2;
+        const crlf = source.startsWith('\r\n', j + 1);
+        if (crlf || jsLineBreak(source, j + 1)) ln++;
+        j += crlf ? 3 : 2;
         continue;
       }
-      if (c === '\n') {
+      if (jsLineBreak(source, j)) {
+        if (c === '\n' || c === '\r') return { end: j, line: ln };
         ln++;
-        if (quote !== '`') return { end: j, line: ln };
       }
       if (c === quote) return { end: j + 1, line: ln };
       j++;
@@ -89,7 +99,7 @@ function lexJs(source: string): Token[] {
         j += 2;
         continue;
       }
-      if (c === '\n') return null;
+      if (jsLineBreak(source, j)) return null;
       if (c === '[') inClass = true;
       else if (c === ']') inClass = false;
       else if (c === '/' && !inClass) {
@@ -108,8 +118,9 @@ function lexJs(source: string): Token[] {
     while (j < n) {
       const c = source[j]!;
       if (c === '\\') {
-        if (source[j + 1] === '\n') ln++;
-        j += 2;
+        const crlf = source.startsWith('\r\n', j + 1);
+        if (crlf || jsLineBreak(source, j + 1)) ln++;
+        j += crlf ? 3 : 2;
         continue;
       }
       if (c === '`') return { end: j + 1, line: ln };
@@ -119,7 +130,7 @@ function lexJs(source: string): Token[] {
         ln = expr.line;
         continue;
       }
-      if (c === '\n') ln++;
+      if (jsLineBreak(source, j)) ln++;
       j++;
     }
     return { end: n, line: ln };
@@ -138,16 +149,16 @@ function lexJs(source: string): Token[] {
 
     while (j < n && braceDepth > 0) {
       const c = source[j]!;
-      if (c === '\n') { ln++; j++; continue; }
+      if (jsLineBreak(source, j)) { ln++; j++; continue; }
       if (c === ' ' || c === '\t' || c === '\r' || c === '\f' || c === '\v') { j++; continue; }
       if (c === '/' && source[j + 1] === '/') {
-        while (j < n && source[j] !== '\n') j++;
+        while (j < n && !jsLineBreak(source, j)) j++;
         continue;
       }
       if (c === '/' && source[j + 1] === '*') {
         j += 2;
         while (j < n && !(source[j] === '*' && source[j + 1] === '/')) {
-          if (source[j] === '\n') ln++;
+          if (jsLineBreak(source, j)) ln++;
           j++;
         }
         j += 2;
@@ -199,16 +210,16 @@ function lexJs(source: string): Token[] {
 
   while (i < n) {
     const c = source[i]!;
-    if (c === '\n') { line++; i++; continue; }
+    if (jsLineBreak(source, i)) { line++; i++; continue; }
     if (c === ' ' || c === '\t' || c === '\r' || c === '\f' || c === '\v') { i++; continue; }
     if (c === '/' && source[i + 1] === '/') {
-      while (i < n && source[i] !== '\n') i++;
+      while (i < n && !jsLineBreak(source, i)) i++;
       continue;
     }
     if (c === '/' && source[i + 1] === '*') {
       i += 2;
       while (i < n && !(source[i] === '*' && source[i + 1] === '/')) {
-        if (source[i] === '\n') line++;
+        if (jsLineBreak(source, i)) line++;
         i++;
       }
       i += 2;
@@ -629,108 +640,135 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
   return symbols.sort((a, b) => a.startIndex - b.startIndex);
 }
 
+// V1 cannot tell which side of a restricted line break was reviewed. Prefix
+// *both* sides of an affected slice with one LF (impossible at the start of
+// a v1 slice). This introduces no searchable tokens. Never trim before hashing.
+function canonicalSymbol(text: string, needsV2: boolean): string {
+  return needsV2 ? '\n' + text : text;
+}
+
+function restrictedGap(tokens: Token[], index: number, update: boolean): boolean {
+  const prev = tokens[index - 1]!;
+  const token = tokens[index]!;
+  if (prev.kind === 'ident' && tokens[index - 2]?.value !== '.') {
+    switch (prev.value) {
+      case 'break':
+      case 'continue':
+        return token.kind === 'ident';
+      case 'return':
+      case 'throw':
+      case 'yield':
+        return token.value !== ';' && token.value !== '}' && token.value !== ':';
+      case 'async':
+        return token.kind === 'ident' || token.value === '(' || token.value === '*';
+    }
+  }
+  // An update before a line break may be postfix. After a break it cannot be.
+  return update && (prev.kind !== 'punct' || prev.value === ')' || prev.value === ']');
+}
+
 export function normalizeJsCode(raw: string): string {
-  return lexJs(raw).map((token) => token.value).join(' ');
+  const tokens = lexJs(raw);
+  const parts: string[] = [];
+  let needsV2 = false;
+  for (let i = 0; i < tokens.length; i++) {
+    const token = tokens[i]!;
+    const next = tokens[i + 1];
+    const sameSigns = (token.value === '+' || token.value === '-') && next?.value === token.value;
+    const update = sameSigns && next!.start === token.end;
+    // V1 also collapsed "x++ + y" and "x + ++y". Preserve contiguous pairs
+    // without changing the lexer consumed by the symbol boundary scanner.
+    if (sameSigns) needsV2 = true;
+    if (i > 0) {
+      const restricted = restrictedGap(tokens, i, update);
+      if (restricted) needsV2 = true;
+      const lineBreak = restricted && /[\r\n\u2028\u2029]/.test(raw.slice(tokens[i - 1]!.end, token.start));
+      parts.push(lineBreak ? '\n' : ' ');
+    }
+    parts.push(token.value);
+    if (update) parts.push(tokens[++i]!.value);
+  }
+  return canonicalSymbol(parts.join(''), needsV2);
 }
 
 /* ---------------------------------------------------------------------------
  * Python symbol extraction and normalization
  * ------------------------------------------------------------------------- */
 
+type PythonQuote = '"' | "'" | '"""' | "'''";
+
 interface PyLineInfo {
   raw: string;
-  line: number; // 1-based
   indent: number;
-  isCode: boolean; // non-blank, non-comment, outside multiline string
-  startsStatement: boolean; // code line at paren depth 0 before it
-  codeText: string; // line with comments/strings blanked for keyword matching
+  startsStatement: boolean;
+  codeText: string; // no comments, literal bodies or leading whitespace
+  normalized: string; // leading code indentation accounted for separately
+  startsInLiteral: boolean;
 }
 
+// The boundary scanner and normalizer must agree on quote state. Whitespace
+// before the closing delimiter of a multiline string is literal data.
 function analyzePythonLines(content: string): PyLineInfo[] {
-  const lines = content.replace(/\r\n?/g, '\n').split('\n');
   const result: PyLineInfo[] = [];
-  let triple: '"""' | "'''" | null = null;
+  let quote: PythonQuote | null = null;
   let parenDepth = 0;
   let continuedLine = false;
-
-  for (let idx = 0; idx < lines.length; idx++) {
-    const raw = lines[idx]!;
+  for (const raw of content.replace(/\r\n?/g, '\n').split('\n')) {
+    const startsInLiteral: boolean = quote !== null;
+    const leading: string = startsInLiteral ? '' : /^[ \t]*/.exec(raw)![0];
     let indent = 0;
-    let p = 0;
-    while (p < raw.length) {
-      if (raw[p] === ' ') { indent++; p++; }
-      else if (raw[p] === '\t') { indent += 4; p++; }
-      else break;
-    }
-    const depthBefore = parenDepth;
-    const continuedBefore = continuedLine;
+    for (const c of leading) indent += c === '\t' ? 8 - indent % 8 : 1;
+    const atBoundary = !startsInLiteral && parenDepth === 0 && !continuedLine;
     let codeText = '';
-    let hasCode = false;
-    let i = 0;
-    let localTriple: '"""' | "'''" | null = triple;
-
-    // Preserve leading indent in codeText (spaces only).
-    for (let k = 0; k < p; k++) codeText += raw[k] === '\t' ? '    ' : raw[k]!;
-
+    let normalized = '';
+    let pendingSpace = false;
+    let i: number = leading.length;
     while (i < raw.length) {
-      const rest = raw.slice(i);
-      if (localTriple) {
-        const closeIdx = rest.indexOf(localTriple);
-        if (closeIdx < 0) { i = raw.length; break; }
-        i += closeIdx + 3;
-        localTriple = null;
-        continue;
-      }
       const c = raw[i]!;
-      if (c === '#') break;
-      if (raw.startsWith('"""', i) || raw.startsWith("'''", i)) {
-        const quote = raw.startsWith('"""', i) ? '"""' : "'''";
-        const closeIdx = raw.indexOf(quote, i + 3);
-        if (closeIdx < 0) {
-          localTriple = quote as '"""' | "'''";
-          i = raw.length;
-          break;
-        }
-        i = closeIdx + 3;
-        codeText += '""';
-        hasCode = hasCode || codeText.trim().length > 0;
-        continue;
-      }
-      if (c === '\'' || c === '"') {
-        const quote = c;
-        i++;
-        while (i < raw.length) {
-          if (raw[i] === '\\') { i += 2; continue; }
-          if (raw[i] === quote) { i++; break; }
+      if (quote) {
+        if (c === '\\') {
+          normalized += raw.slice(i, i + 2);
+          i += 2;
+        } else if (raw.startsWith(quote, i)) {
+          normalized += quote;
+          i += quote.length;
+          quote = null;
+        } else {
+          normalized += c;
           i++;
         }
+        continue;
+      }
+      if (c === '#') break;
+      if (c === ' ' || c === '\t') {
+        pendingSpace = true;
+        i++;
+        continue;
+      }
+      if (pendingSpace) {
+        codeText += ' ';
+        normalized += ' ';
+        pendingSpace = false;
+      }
+      if (c === "'" || c === '"') {
+        quote = raw.startsWith('"""', i) ? '"""' : raw.startsWith("'''", i) ? "'''" : c;
+        normalized += quote;
         codeText += '""';
+        i += quote.length;
         continue;
       }
       if (c === '(' || c === '[' || c === '{') parenDepth++;
       else if (c === ')' || c === ']' || c === '}') parenDepth = Math.max(0, parenDepth - 1);
       codeText += c;
-      if (!/\s/.test(c)) hasCode = true;
+      normalized += c;
       i++;
     }
-    triple = localTriple;
-    const codeTrimmed = codeText.trim();
-    const isCode = hasCode && codeTrimmed.length > 0;
-    // An explicit backslash continues the current logical line even when the
-    // bracket depth is zero. Parenthesized continuations are covered by
-    // `depthBefore > 0` on the following lines.
-    const endsWithBackslash = isCode && /\\\s*$/.test(codeTrimmed);
-    continuedLine = endsWithBackslash;
+    // Only a final unpaired backslash can extend a short string over a newline.
+    if (quote?.length === 1 && i <= raw.length) quote = null;
+    continuedLine = !quote && codeText.endsWith('\\');
     result.push({
-      raw,
-      line: idx + 1,
-      indent,
-      isCode,
-      // A statement starts where a line begins at depth zero; it does NOT need
-      // to end at depth zero (multi-line def/class signatures and assignments
-      // continue over following lines).
-      startsStatement: isCode && depthBefore === 0 && !continuedBefore,
-      codeText,
+      raw, indent, codeText, normalized, startsInLiteral,
+      startsStatement: atBoundary && codeText.length > 0,
     });
   }
   return result;
@@ -749,21 +787,21 @@ interface PyHeader {
 
 function extractPythonSymbols(content: string): SymbolDescriptor[] {
   const lines = analyzePythonLines(content);
+  // Descriptors locate slices in the caller's input, including CRLF.
+  const offsets = [0];
+  for (const eol of content.matchAll(/\r\n?|\n/g)) offsets.push(eol.index + eol[0].length);
   const headers: PyHeader[] = [];
   const defRegex = /^\s*(async\s+def|def)\s+([A-Za-z_]\w*)\s*\(/;
   const classRegex = /^\s*class\s+([A-Za-z_]\w*)\b/;
 
   for (let i = 0; i < lines.length; i++) {
     const info = lines[i]!;
-    if (!info.isCode) continue;
+    if (!info.startsStatement) continue;
     const defMatch = defRegex.exec(info.codeText);
     const classMatch = classRegex.exec(info.codeText);
     if (!defMatch && !classMatch) continue;
     const kind: 'def' | 'class' = classMatch ? 'class' : 'def';
     const name = classMatch ? classMatch[1]! : defMatch![2]!;
-    // Only statement-start lines (not inside parens/continuations).
-    if (!info.startsStatement) continue;
-
     let startLineIndex = i;
     // Include directly preceding decorator lines at the same indentation.
     let d = i - 1;
@@ -772,7 +810,7 @@ function extractPythonSymbols(content: string): SymbolDescriptor[] {
       if (!prev.raw.trim()) break;
       const trimmed = prev.raw.trim();
       const prevIndent = prev.indent;
-      if (trimmed.startsWith('@') && prevIndent === info.indent) {
+      if (prev.startsStatement && trimmed.startsWith('@') && prevIndent === info.indent) {
         startLineIndex = d;
         d--;
         continue;
@@ -796,7 +834,6 @@ function extractPythonSymbols(content: string): SymbolDescriptor[] {
     header.endLineIndex = lines.length - 1;
     for (let j = header.headerLineIndex + 1; j < lines.length; j++) {
       const line = lines[j]!;
-      if (!line.isCode) continue;
       if (!line.startsStatement) continue;
       if (line.indent <= header.indent) {
         header.endLineIndex = j - 1;
@@ -832,18 +869,11 @@ function extractPythonSymbols(content: string): SymbolDescriptor[] {
     seen.add(header.symbolPath);
     const startLine = header.startLineIndex;
     const endLine = Math.max(header.headerLineIndex, header.endLineIndex);
-    let startIndex = 0;
-    for (let k = 0; k < startLine; k++) startIndex += lines[k]!.raw.length + 1;
-    let endIndex = startIndex;
-    for (let k = startLine; k <= endLine && k < lines.length; k++) {
-      endIndex += lines[k]!.raw.length + (k < lines.length - 1 ? 1 : 0);
-    }
-    // Trim trailing newline added by slice up to end of last included line.
     symbols.push({
       symbolPath: header.symbolPath,
       kind: header.kind === 'class' ? 'class' : header.parentClass ? 'method' : 'function',
-      startIndex,
-      endIndex,
+      startIndex: offsets[startLine]!,
+      endIndex: offsets[endLine + 1] ?? content.length,
       startLine: startLine + 1,
       endLine: endLine + 1,
     });
@@ -852,83 +882,22 @@ function extractPythonSymbols(content: string): SymbolDescriptor[] {
 }
 
 export function normalizePythonCode(raw: string): string {
-  // Remove line comments and collapse insignificant whitespace while preserving
-  // indentation structure and string literals.
-  const src = raw.replace(/\r\n?/g, '\n');
-  const lines = src.split('\n');
-  const output: Array<{ indent: number; text: string }> = [];
-  let triple: '"""' | "'''" | null = null;
-
+  const lines = analyzePythonLines(raw).filter((line) => line.startsInLiteral || line.normalized);
+  if (lines.length === 0) return '';
+  let minIndent = Infinity;
+  let multiline = false;
+  const levels = new Set<number>();
   for (const line of lines) {
-    let i = 0;
-    let out = '';
-    let prevSpace = false;
-    const leadingMatch = /^[ \t]*/.exec(line)![0];
-    const leading = leadingMatch.replace(/\t/g, '    ').length;
-    i = leadingMatch.length;
-    out += ' '.repeat(leading);
-    while (i < line.length) {
-      const rest = line.slice(i);
-      if (triple) {
-        const close = rest.indexOf(triple);
-        if (close < 0) {
-          out += rest.replace(/[ \t]+$/, '');
-          i = line.length;
-          break;
-        }
-        out += rest.slice(0, close + 3);
-        i += close + 3;
-        triple = null;
-        continue;
-      }
-      const c = line[i]!;
-      if (c === '#') break;
-      if (line.startsWith('"""', i) || line.startsWith("'''", i)) {
-        const quote = line.startsWith('"""', i) ? '"""' : "'''";
-        out += quote;
-        i += 3;
-        triple = quote as '"""' | "'''";
-        continue;
-      }
-      if (c === '\'' || c === '"') {
-        const quote = c;
-        out += c;
-        i++;
-        while (i < line.length) {
-          const sc = line[i]!;
-          out += sc;
-          if (sc === '\\' && i + 1 < line.length) {
-            out += line[i + 1]!;
-            i += 2;
-            continue;
-          }
-          i++;
-          if (sc === quote) break;
-        }
-        prevSpace = false;
-        continue;
-      }
-      if (c === ' ' || c === '\t') {
-        if (!prevSpace) out += ' ';
-        prevSpace = true;
-        i++;
-        continue;
-      }
-      out += c;
-      prevSpace = false;
-      i++;
-    }
-    const trimmedEnd = out.replace(/[ \t]+$/, '');
-    if (!trimmedEnd.trim()) continue; // blank / comment-only lines are insignificant
-    const indentPart = /^ */.exec(trimmedEnd)![0];
-    output.push({ indent: indentPart.length, text: trimmedEnd.slice(indentPart.length) });
+    if (line.startsInLiteral) multiline = true;
+    else minIndent = Math.min(minIndent, line.indent);
+    if (line.startsStatement) levels.add(line.indent);
   }
-
-  if (!output.length) return '';
-  const minIndent = Math.min(...output.map((entry) => entry.indent));
-  return output
-    .map((entry) => `${' '.repeat(Math.max(0, entry.indent - minIndent))}${entry.text}`)
-    .join('\n');
+  const normalized = lines.map((line) => line.startsInLiteral
+    ? line.normalized
+    : ' '.repeat(line.indent - minIndent) + line.normalized).join('\n');
+  // V1's fixed four spaces per tab could collapse a nested suite into its
+  // parent. Recheck nested suites even when the current file uses only spaces.
+  return canonicalSymbol(normalized, multiline || levels.size > 2);
 }
 
 /* ---------------------------------------------------------------------------
