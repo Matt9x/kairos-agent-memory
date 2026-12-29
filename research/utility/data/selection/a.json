@@ -1,0 +1,102 @@
+{
+  "created": "2026-12-29 UTC",
+  "scope": "Science A. Purposive public Python APIs. Selection frozen before tag resolution or upstream fetch. For each repository seek one independently verifiable breaking change and one body-changed stable declaration. Explicit parameters only. If first target is missing, ambiguous or **kwargs obscures binding, inspect alternative symbols in the same listed modules. Permit path corrections for moved modules and license notices. Record all exclusions and corrections. Parse files statically only. No semantic or runtime claims.",
+  "projects": [
+    {
+      "repo": "scikit-learn/scikit-learn",
+      "old": "1.0.2",
+      "new": "1.6.1",
+      "licenses": "COPYING",
+      "paths": "sklearn/preprocessing/_encoders.py",
+      "targets": "OneHotEncoder.__init__: sparse to sparse_output; OneHotEncoder.transform"
+    },
+    {
+      "repo": "pandas-dev/pandas",
+      "old": "v1.4.4",
+      "new": "v2.2.3",
+      "licenses": "LICENSE",
+      "paths": "pandas/core/generic.py",
+      "targets": "NDFrame.to_csv: line_terminator to lineterminator; NDFrame.sample"
+    },
+    {
+      "repo": "scipy/scipy",
+      "old": "v1.10.1",
+      "new": "v1.14.1",
+      "licenses": "LICENSE.txt",
+      "paths": "scipy/integrate/_quadrature.py",
+      "targets": "simpson: positional to keyword-only; trapezoid, cumulative_trapezoid"
+    },
+    {
+      "repo": "numpy/numpy",
+      "old": "v1.26.4",
+      "new": "v2.4.0",
+      "licenses": "LICENSE.txt",
+      "paths": "numpy/core/fromnumeric.py|numpy/_core/fromnumeric.py",
+      "targets": "reshape: newshape to shape; take or sum"
+    },
+    {
+      "repo": "matplotlib/matplotlib",
+      "old": "v3.8.4",
+      "new": "v3.11.0",
+      "licenses": "LICENSE/LICENSE",
+      "paths": "lib/matplotlib/axes/_axes.py",
+      "targets": "Axes.boxplot: labels to tick_labels; Axes.bxp or other explicit signature"
+    },
+    {
+      "repo": "mwaskom/seaborn",
+      "old": "v0.8.1",
+      "new": "v0.13.2",
+      "licenses": "LICENSE.md",
+      "paths": "seaborn/axisgrid.py;seaborn/utils.py",
+      "targets": "FacetGrid.__init__: size to height; desaturate or relative_luminance"
+    },
+    {
+      "repo": "scikit-image/scikit-image",
+      "old": "v0.18.3",
+      "new": "v0.24.0",
+      "licenses": "LICENSE.txt",
+      "paths": "skimage/filters/rank/generic.py;skimage/exposure/exposure.py",
+      "targets": "mean: selem to footprint; histogram or equalize_hist"
+    },
+    {
+      "repo": "networkx/networkx",
+      "old": "networkx-3.1",
+      "new": "networkx-3.6",
+      "licenses": "LICENSE.txt",
+      "paths": "networkx/readwrite/json_graph/node_link.py;networkx/algorithms/shortest_paths/generic.py",
+      "targets": "node_link_data: link to edges; shortest_path"
+    },
+    {
+      "repo": "statsmodels/statsmodels",
+      "old": "v0.11.1",
+      "new": "v0.14.4",
+      "licenses": "LICENSE.txt",
+      "paths": "statsmodels/tsa/stattools.py",
+      "targets": "acf: unbiased to adjusted; adfuller or pacf"
+    },
+    {
+      "repo": "pydata/xarray",
+      "old": "v0.16.2",
+      "new": "v2025.03.1",
+      "licenses": "LICENSE",
+      "paths": "xarray/core/dataarray.py",
+      "targets": "DataArray.integrate, differentiate or quantile if unambiguous alias removal; DataArray.combine_first or isel if no **kwargs"
+    },
+    {
+      "repo": "python-pillow/Pillow",
+      "old": "7.2.0",
+      "new": "12.0.0",
+      "licenses": "LICENSE",
+      "paths": "src/PIL/Image.py;src/PIL/ImageOps.py",
+      "targets": "Image.resize or Image.convert; explicit rename if found"
+    },
+    {
+      "repo": "plotly/plotly.py",
+      "old": "v4.14.3",
+      "new": "v6.2.0",
+      "licenses": "LICENSE.txt",
+      "paths": "packages/python/plotly/plotly/express/_chart_types.py",
+      "targets": "scatter or histogram; explicit rename if found"
+    }
+  ]
+}

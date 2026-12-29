@@ -1,0 +1,33 @@
+{
+  "objective": "Negative control with identical symbol digest at both release tags. Keep old and new refs unchanged. Additional modules searched for repositories without suitable unchanged unambiguous public symbols. At most one selected per repository. Prefer existing unchanged symbols, then standalone ordinary functions. No aliasing or arbitrary keyword collectors.",
+  "extra": {
+    "0": [
+      "sklearn/utils/extmath.py",
+      "sklearn/metrics/cluster/_supervised.py",
+      "sklearn/utils/multiclass.py"
+    ],
+    "3": [
+      "numpy/polynomial/polynomial.py",
+      "numpy/polynomial/polyutils.py",
+      "numpy/testing/_private/utils.py"
+    ],
+    "7": [
+      "networkx/utils/misc.py",
+      "networkx/utils/random_sequence.py",
+      "networkx/classes/function.py"
+    ],
+    "9": [
+      "xarray/core/duck_array_ops.py",
+      "xarray/core/utils.py",
+      "xarray/core/formatting.py"
+    ],
+    "10": [
+      "src/PIL/ImageChops.py",
+      "src/PIL/ImageColor.py",
+      "src/PIL/ImageStat.py"
+    ]
+  },
+  "omitted": {
+    "11": "Package-level reorganization changed the full module paths across these releases, unsuitable for a same-path control."
+  }
+}

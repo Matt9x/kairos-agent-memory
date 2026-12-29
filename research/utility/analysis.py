@@ -24,7 +24,10 @@ def summarize(rows):
     q=lambda key,p:float(np.quantile([r[key] for r in rows],p))
     by_repo=parts(rows,'repo')
     primary=statistics.mean(statistics.mean(row['passed'] for row in group) for group in by_repo.values())
+    adoption=statistics.mean(statistics.mean(row['reused'] for row in group) for group in by_repo.values())
     return dict(n=count,**z,success=z['passed']/count,repoWeightedSuccess=primary,perSuccess=ratio(z['tokens'],z['passed']),
+        repoWeightedReuse=adoption,conditionalReuse=ratio(z['reused'],z['delivered']),
+        reposWithDelivery=sum(any(row['delivered'] for row in group) for group in by_repo.values()),
         sourceChecks=sum(r['read'] and not r['autoRead'] for r in rows),badAfterDelivery=sum(r['stalePattern'] and r['delivered'] for r in rows),
         staleWithoutDelivery=sum(r['stalePattern'] and not r['delivered'] for r in rows),
         migrations=sum(r['category']=='migration' for r in rows),outcomes=dict(Counter(r['reason'] for r in rows)),
