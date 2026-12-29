@@ -24,7 +24,8 @@ def check_totals(rows,arms):
             assert math.isclose(z['repoWeightedSuccess'],mean(mean(g) for g in groups.values()),abs_tol=1e-12)
 
 def verify(evidence):
-    assignments={'main':'test','dev':'development','dev0':'development','sensitivity':'sensitivity','live':'live','transfer':'transfer'}
+    assignments={'main':'test','dev':'development','dev0':'development','sensitivity':'sensitivity',
+                 'live':'live','transfer':'transfer','live-followup':'live-followup'}
     assert sha(HERE/'data'/'tasks.json')=='769a74ae75f30214674cff8dd4c0f5f6ce65fc1109c2dbb9e2c528f11ae00d46'
     total=0
     for folder,design in assignments.items():
@@ -50,7 +51,7 @@ def verify(evidence):
             check_totals([r for r in scores if r['model']==model],o.get('arms',o))
         total+=len(planned)
         print(folder,len(planned),'planned observations and token accounting verified')
-    assert total==4908
+    assert total==5196
     assert data(evidence/'main-check.json')['status']=='consistent'
     assert not data(evidence/'bindings-check.json')['disagreementIndices']
     rejects=data(evidence/'rejection-check.json')

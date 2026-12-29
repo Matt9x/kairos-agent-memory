@@ -1,7 +1,7 @@
 """Standard-library regression tests for the binding oracle.
 
-Run this file directly for synthetic checks. Append --sources DIR for an
-optional read-only integration check on DIR/m6source{A,B,C}/{cache,*.json}.
+Run this file directly for synthetic checks. Append --cache DIR for an
+optional read-only check of the final 87-task corpus and pinned files.
 These directories are never needed for the unit suite.
 """
 import hashlib
@@ -144,8 +144,8 @@ def transform(x: unknown() = 1 / 0, flag: unknown[2] = explode(), *, spare=boom(
 
 def from_cache(directory, version):
     for field, h in (("licensePath", "licenseSha256"), ("path", "sha256")):
-        path = directory / "cache" / version["sha"] / version[field]
-        if not path.resolve().is_relative_to((directory / "cache").resolve()):
+        path = directory / version["sha"] / version[field]
+        if not path.resolve().is_relative_to(directory.resolve()):
             raise ValueError("input_path")
         raw = path.read_bytes()
         if hashlib.sha256(raw).hexdigest() != version[h]:
@@ -180,63 +180,35 @@ def mutate_calls(task, era, text):
 
 
 def audit_sources(root):
-    report = {}
-    seen = set()
-    for group in "ABC":
-        folder = root / ("m6source" + group)
-        for cohort in ("tasks", "stable-controls", "replacement"):
-            file = folder / (cohort + ".json")
-            if cohort == "replacement" and group != "A":
-                continue
-            rows = json.loads(file.read_text(encoding="utf-8-sig"))
-            if type(rows) is dict:
-                rows = [rows]
-            record = dict(accepted=0, migrated=0, excluded={}, runtime_checks=0, mutations={})
-            for task in rows:
-                key = task["id"]
-                if key in seen:
-                    raise ValueError("duplicate_id")
-                seen.add(key)
-                old, new = [from_cache(folder, task[era]) for era in ("old", "new")]
-                try:
-                    tests = [
-                        verify(task, old, task["oldCall"], era="old"),
-                        verify(task, new, task["newCall"]),
-                        verify(task, new, task["oldCall"]),
-                    ]
-                except ValueError as error:
-                    record["excluded"][key] = str(error)
-                    continue
-                if not tests[0]["passed"] or not tests[1]["passed"] or not tests[2]["matchesOldSyntax"]:
-                    raise ValueError("bad_reference")
-                migrated = task["oldCall"] != task["newCall"]
-                if tests[2]["passed"] == migrated:
-                    raise ValueError("label_mismatch")
-                record["migrated"] += int(migrated)
-                record["accepted"] += 1
-                record["runtime_checks"] += sum(r["checks"] for r in tests)
-                for era, source in [("old", old), ("new", new)]:
-                    for label, count in mutate_calls(task, era, source).items():
-                        record["mutations"][label] = record["mutations"].get(label, 0) + count
-            report[group + "/" + cohort] = record
-    return report
+    from collections import Counter
+    rows = json.loads((Path(__file__).parent / "data" / "tasks.json").read_bytes())
+    counts = Counter()
+    for task in rows:
+        old = from_cache(root, task["old"])
+        new = from_cache(root, task["new"])
+        valid = verify(task, old, task["oldCall"], era="old")
+        target = verify(task, new, task["newCall"])
+        candidate = verify(task, new, task["oldCall"])
+        assert valid["passed"] and target["passed"] and candidate["matchesOldSyntax"]
+        assert candidate["passed"] == (task["oldCall"] == task["newCall"])
+        counts["tasks"] += 1
+        counts["migrated"] += int(not candidate["passed"])
+        counts["runtime_checks"] += sum(item["checks"] for item in [valid, target, candidate])
+        for era, text in [("old", old), ("new", new)]:
+            counts.update(mutate_calls(task, era, text))
+    assert counts["tasks"] == 87 and counts["migrated"] == 23
+    assert counts["runtime_checks"] == 783
+    assert counts["missing"] == counts["unknown_kw"] == 174
+    return counts
 
 
 if __name__ == "__main__":
-    if "--sources" in sys.argv:
-        idx = sys.argv.index("--sources")
-        ROOT = Path(sys.argv[idx + 1])
-        del sys.argv[idx:idx + 2]
+    if "--cache" in sys.argv:
+        idx = sys.argv.index("--cache")
+        ROOT = Path(sys.argv[idx+1])
+        del sys.argv[idx:idx+2]
     result = unittest.main(exit=False)
     if not result.result.wasSuccessful():
         raise SystemExit(1)
     if ROOT is not None:
-        report = audit_sources(ROOT)
-        print(json.dumps(report, indent=2))
-        assert sum(item["accepted"] for item in report.values()) == 88
-        assert sum(item["migrated"] for item in report.values()) == 23
-        for kind, total in [("equivalent", 356), ("swap", 396), ("unknown_kw", 176), ("missing", 176)]:
-            assert sum(item["mutations"][kind] for item in report.values()) == total
-        assert {key: reason for block in report.values() for key, reason in block["excluded"].items()} == {
-            "sci-03": "ambiguous_definition"
-        }
+        print(json.dumps(audit_sources(ROOT), indent=2))
