@@ -30,7 +30,7 @@ const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 /** Identifies the policy, independent of the package or SQLite schema version. */
 export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
 /** Selection of JS / TS callable slices precedes normalization. */
-export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v2';
+export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v3';
 
 // Keep original offsets in descriptors. Count CRLF once, at LF.
 function jsLineBreak(source: string, index: number): boolean {
@@ -346,7 +346,7 @@ function declarationPrefixStart(tokens: Token[], idx: number): number {
   return start;
 }
 
-function findStatementEnd(tokens: Token[], startIdx: number): number {
+function findStatementEnd(tokens: Token[], startIdx: number, declineVariable?: () => void): number {
   let depth = 0;
   for (let i = startIdx; i < tokens.length; i++) {
     const token = tokens[i]!;
@@ -360,10 +360,50 @@ function findStatementEnd(tokens: Token[], startIdx: number): number {
     if (depth !== 0) continue;
     if (value === ';') return i;
     if (i > startIdx && token.line > tokens[i - 1]!.line && DECLARATION_STARTERS.has(value)) {
-      if (!CONTINUATION_END.has(tokens[i - 1]!.value)) return i - 1;
+      const previous = tokens[i - 1]!.value;
+      if (CONTINUATION_END.has(previous)) continue;
+      if (declineVariable && tokens[i - 2]?.value !== '.' &&
+          ((previous === 'as' && value === 'const') ||
+           (['function', 'class', 'async'].includes(value) &&
+            ['typeof', 'new', 'void', 'delete', 'await', 'in', 'instanceof'].includes(previous)))) {
+        // These may be expression continuations. Reject the partial prefix
+        // and keep looking for the end without promoting a nested name.
+        declineVariable();
+        continue;
+      }
+      return i - 1;
     }
   }
   return tokens.length - 1;
+}
+
+const OPERAND_PREFIXES = new Set([
+  'typeof', 'void', 'delete', 'new', 'await', 'in', 'instanceof', 'function', 'class',
+  'as', 'satisfies', 'extends', 'keyof', 'readonly', 'infer',
+]);
+
+// An initializer followed by a new statement can look like one long callable
+// declaration without a semicolon. Leave the URI unavailable rather than
+// inventing a cut. This guard never advances the scanner or extends a slice.
+function uncertainInitializer(tokens: Token[], content: string, start: number, end: number): boolean {
+  let depth = 0;
+  for (let i = start; i <= end; i++) {
+    const token = tokens[i]!;
+    const v = token.value;
+    const prev = tokens[i - 1]!;
+    if (depth === 0 && i > start && token.line > prev.line &&
+        /[\r\n\u2028\u2029]/.test(content.slice(prev.end, token.start))) {
+      const prefix = prev.kind === 'ident' && tokens[i - 2]?.value !== '.' && OPERAND_PREFIXES.has(prev.value);
+      const operand = prev.kind !== 'punct' || prev.value === ')' || prev.value === ']' || prev.value === '}';
+      const update = (v === '+' || v === '-') && tokens[i + 1]?.value === v && tokens[i + 1]?.start === token.end;
+      const newTerm = token.kind === 'number' || token.kind === 'string' ||
+        (token.kind === 'ident' && v !== 'in' && v !== 'instanceof');
+      if (operand && !prefix && (newTerm || update)) return true;
+    }
+    if (v === '(' || v === '[' || v === '{') depth++;
+    if (v === ')' || v === ']' || v === '}') depth--;
+  }
+  return false;
 }
 
 // The same parentheses and braces can appear in a generic constraint, a
@@ -493,6 +533,15 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       if (nameToken.kind === 'ident' || nameToken.kind === 'string' || nameToken.kind === 'number') {
         name = nameToken.kind === 'string' ? nameToken.value.slice(1, -1) : nameToken.value;
         m++;
+        // "get field()" and "set field(v)" do not declare get()/set().
+        // The old URI could also collide with a real method in the same class.
+        // Never retarget it to another member or synthesize a property anchor.
+        const next = tokens[m];
+        if ((nameToken.value === 'get' || nameToken.value === 'set') && next &&
+            (next.kind === 'ident' || next.kind === 'number' || next.kind === 'string' ||
+             next.value === '[' || next.value === '#')) {
+          ambiguous.add(className + '.' + name);
+        }
       } else if (nameToken.value === '[') {
         const closed = match.get(m);
         if (closed === undefined) { m++; continue; }
@@ -668,8 +717,9 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
         if (v === '=' && tokens[k + 1]?.value !== '>') { eq = k; break; }
       }
       if (eq < 0) { i++; continue; }
-      const end = findStatementEnd(tokens, i);
+      const end = findStatementEnd(tokens, i, () => ambiguous.add(nameToken.value));
       if (containsArrowOrFunction(tokens, eq + 1, end)) {
+        if (uncertainInitializer(tokens, content, eq + 1, end)) ambiguous.add(nameToken.value);
         add(nameToken.value, 'function', startTok, end);
       }
       i = end + 1;

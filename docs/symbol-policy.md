@@ -7,11 +7,84 @@ and custom `SymbolExtractorPort` implementations keep their own policies.
 
 ## JS / TS callable boundaries
 
-`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v2`. This
+`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v3`. This
 separately versions which bytes enter the JS / TS normalizer. The rule at
 `7c42fd3` had no exported boundary identifier. Normalization remains
 `kairos-lexical-v2`, with no new hash prefix, URI or database migration.
 The Python extractor is unchanged.
+
+### v3 · Refuse uncertain accessor and variable anchors
+
+Two examples reproduce the previously observed mistakes.
+
+```js
+class Draft { get rank() { return 1; } }
+const walk = () => 1
+paint();
+```
+
+The accessor was formerly stored as `Draft.get`. A getter or setter uses
+a separate property name. The scanner now withholds that keyword URI,
+including a possible name collision in the same class. It does not create
+an implicit `Draft.rank` source. An ordinary method such as `get()`,
+`set(x)`, a generic method or an arrow field remains usable when the name
+is unambiguous.
+
+The variable anchor for `walk` included the next call. The reader now
+declines a suspicious top-level continuation with a new term after an
+operand, including a separate prefix update. It skips uncertain splits
+such as a line break between `as` and `const` or between `typeof` and a
+function expression. Ordinary chained calls, bracket access, operators,
+balanced argument groups and function bodies can still span lines. This
+guard is conservative and does not implement automatic semicolon insertion.
+Some valid variables may need a file source. Do not rely on this heuristic
+to validate arbitrary JavaScript or TypeScript.
+
+The following is a **previously inspected input regression** against the
+v2 reader at `a482d7654a23967a38da74db1f3447101cb8e663`. The three resolver
+Git blobs are identical at `5b905eb9baba67490e1890f080deed2c50ea70cc`.
+All retained descriptors match v2 exactly. There are no new descriptors
+in these inputs. The middle row is a subset of the first.
+
+| Input group | Files | v2 anchors | Unchanged in v3 | Accessor name withheld | Variable span withheld |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Screened old files for the 37 original owners | 2,894 | 12,409 | 12,270 | 84 | 55 |
+| Old files with an enrolled assertion | 133 | 2,879 | 2,857 | 22 | 0 |
+| Verified follow-up files at the enrolled paths | 98 | 2,187 | 2,183 | 4 | 0 |
+
+For each withheld accessor the v2 name disagreed with the property name
+in the TypeScript syntax tree. Each affected variable extended beyond the
+end of its declaration. In a separate comparison of the 28 TypeScript
+files under `src/` at `a482d76`, all 497 descriptors stayed identical.
+These are descriptor counts. The original replay scores remain frozen.
+
+After a normal sync an unavailable source blocks dependent claims.
+Re-read the evidence, choose a reviewed file or a valid unambiguous
+symbol, and perform an explicit review before using a replacement.
+Changing the source set requires a new review and an explanation.
+A disk SQLite drill seeded two affected claims and one stable neighbor
+through the v2 service. The v3 service retained only the neighbor after
+sync and after changing the source to an ordinary method and explicit
+semicolon. Both old review IDs and both attempts without a review ID were
+rejected in protected mode. Explicit review restored both revised claims
+across reopen. Returning the source to its old form blocked both again.
+The legacy reader on a separate upgraded copy also blocked both revised
+claims. The closed pre-upgrade backup remained byte-identical.
+
+The optional final command requires a local Git repository containing the
+v2 blobs, a trusted test build and the previously authorized private cache.
+It compiles only the three pinned Kairos blobs, checks their emitted bytes
+and parses the external inputs without loading them as modules. No data is
+downloaded. The two data arguments are the directory containing `old/` and
+`next/` and the first release study's `evidence/holdout/` directory.
+
+```sh
+npm run build:test
+node --test dist-test/tests/js-uncertain-declarations.test.js
+node scripts/check-js-declaration-guards.mjs /private/cache /study/evidence/holdout
+```
+
+### v2 · Match the complete implementation
 
 Here is an original reproduction of a formerly truncated anchor.
 
