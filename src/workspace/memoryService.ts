@@ -245,6 +245,7 @@ export interface InspectResult {
 }
 
 export const DEFAULT_SCOPE_ID = 'workspace';
+export const CALL_HOST_SCOPE = 'kairos-ide-bindings-v1';
 
 const ROOT_BINDING = 'workspace_root_v1';
 
@@ -525,7 +526,7 @@ export class WorkspaceMemoryService {
   private readonly fileTrace?: TraceSink;
   private closed = false;
 
-  constructor(options: WorkspaceMemoryServiceOptions) {
+  constructor(options: WorkspaceMemoryServiceOptions, role?: 'call-host') {
     try {
       requireSqliteFts5();
     } catch (error) {
@@ -542,6 +543,9 @@ export class WorkspaceMemoryService {
       ? ':memory:'
       : resolve(configuredDb ?? join(this.repoRoot, '.kairos', 'memory.db'));
     this.scopeId = (options.scopeId ?? DEFAULT_SCOPE_ID).trim() || DEFAULT_SCOPE_ID;
+    if (this.scopeId === CALL_HOST_SCOPE && role !== 'call-host') {
+      throw new KairosWorkspaceError('SCOPE_RESERVED', 'Use the IDE host to check this private call scope.');
+    }
     const adopt = options.adoptUnboundScope === true;
     if (workspace && existsSync(this.dbPath)) {
       // A rejected open must not upgrade an old database or switch its journal mode.
@@ -619,7 +623,7 @@ export class WorkspaceMemoryService {
 
   // A long-lived MCP server can outlive its checkout. Recheck the physical
   // directory and one indexed metadata row before a workspace operation.
-  private assertWorkspace(): void {
+  assertWorkspace(): void {
     if (!this.workspaceIdentity) return;
     if (canonicalWorkspaceRoot(this.repoRoot).identity !== this.workspaceIdentity ||
         this.store.getMeta(this.scopeId, ROOT_BINDING)?.value !== this.workspaceIdentity) {

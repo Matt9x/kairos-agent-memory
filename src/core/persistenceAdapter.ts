@@ -539,19 +539,18 @@ function verifyApplied(loaded: LoadedScope, command: MemoryCommand, desiredSnaps
 }
 
 /**
- * A SQLite review holds one synchronous transaction across edit, confirm and
- * audit. Reuse the adapter's strict projection, command and post-write checks.
- * This internal path only accepts fresh edit/confirm ids; retries are checked
- * against the complete review receipt by the caller.
+ * SQLite groups review or registration steps under one synchronous transaction.
+ * Reuse the adapter's strict projection, command and post-write checks.
+ * Callers enforce the exact command sequence and fresh command IDs.
  * @internal
  */
-export function executeReviewStep(
+export function executeVerifiedStep(
   input: MemoryCommand,
   read: () => RawScopeProjection,
   write: (request: PersistMemoryCommandRequest) => MemoryCommandReceipt,
 ): void {
   const command = commandCopy(input);
-  if (command.kind !== 'edit' && command.kind !== 'confirm') {
+  if (!['edit','confirm','upsert_source','propose_claim'].includes(command.kind)) {
     throw new MemoryPersistenceError('COMMAND_INVALID');
   }
   const { scopeId, now, commandId } = command;
@@ -562,7 +561,7 @@ export function executeReviewStep(
     commandId,
     command: commandCopy(command),
     desiredClaims: structuredClone(changedRows(before.claims, desired.claims, comparableClaim)),
-    desiredSources: [],
+    desiredSources: structuredClone(changedRows(before.sources, desired.sources, comparableSource)),
   });
   verifiedReceipt(result, command);
   const raw = read();

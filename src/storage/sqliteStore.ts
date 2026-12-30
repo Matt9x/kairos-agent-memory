@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { isDeepStrictEqual } from 'node:util';
 import { evaluateCandidateClaims, explainMemoryEligibility as evaluateReviewEligibility } from '../core/memoryCore.js';
-import { executeReviewStep, MemoryPersistenceError } from '../core/persistenceAdapter.js';
+import { executeVerifiedStep, MemoryPersistenceError } from '../core/persistenceAdapter.js';
 import { canonicalTables } from '../core/lifecycle.js';
 import { isNonEmptyText as text, validDigest, validRefs } from '../core/provenance.js';
 import { ftsQueryExpression, ftsTokensForText } from './tokenizer.js';
@@ -677,7 +677,7 @@ export class SqliteMemoryStore {
             command.scopeId !== scopeId || this.lookupMemoryCommand({ scopeId, commandId: command.commandId })) {
           throw new MemoryPersistenceError('REVIEW_CONFLICT');
         }
-        executeReviewStep(command, () => this.readMemoryScope({ scopeId }),
+        executeVerifiedStep(command, () => this.readMemoryScope({ scopeId }),
           request => this.persistInTransaction(request));
       }
       const after = current();
@@ -702,6 +702,43 @@ export class SqliteMemoryStore {
             !isDeepStrictEqual(receipt.command, command)) throw new MemoryPersistenceError('REVIEW_NOT_COMMITTED');
       }
       if (!checkSources()) throw new MemoryPersistenceError('REVIEW_CHANGED');
+    });
+  }
+
+  /** Atomically publish an IDE registration. Validate the physical observation
+   * under the same writer lock as the claim, FTS, receipts and metadata pointer. */
+  registerHostCall(
+    source: MemoryCommand,
+    proposal: MemoryCommand,
+    pointer: { key: string; previous?: string; value: string },
+    validate: () => boolean,
+  ): void {
+    const { scopeId, now } = source;
+    if (source.kind !== 'upsert_source' || proposal.kind !== 'propose_claim' ||
+        proposal.scopeId !== scopeId || !pointer.key.startsWith('call-v1/') ||
+        proposal.sources.length !== 1 || proposal.sources[0]?.sourceId !== source.source.id) {
+      throw new MemoryPersistenceError('COMMAND_INVALID');
+    }
+    this.withTransaction(() => {
+      if (this.getMeta(scopeId,pointer.key)?.value !== pointer.previous ||
+          this.db.prepare('SELECT 1 FROM sources WHERE scope_id=? AND id=?').get(scopeId,source.source.id)) {
+        throw new MemoryPersistenceError('REGISTRATION_CONFLICT');
+      }
+      for (const command of [source, proposal]) {
+        if (this.lookupMemoryCommand({scopeId,commandId:command.commandId})) {
+          throw new MemoryPersistenceError('REGISTRATION_CONFLICT');
+        }
+        executeVerifiedStep(command, () => this.readMemoryScope({scopeId}),
+          request => this.persistInTransaction(request));
+        const receipt=this.lookupMemoryCommand({scopeId,commandId:command.commandId});
+        if (receipt?.status!=='persisted' || !isDeepStrictEqual(receipt.command,command)) {
+          throw new MemoryPersistenceError('REGISTRATION_NOT_COMMITTED');
+        }
+      }
+      this.setMeta(scopeId,pointer.key,pointer.value,now);
+      if (this.getMeta(scopeId,pointer.key)?.value!==pointer.value || validate()!==true) {
+        throw new MemoryPersistenceError('REGISTRATION_NOT_COMMITTED');
+      }
     });
   }
 
