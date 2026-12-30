@@ -67,7 +67,8 @@ def ready(a):
 
 def envelope(arm,key,brief,historical,packet,recall,signature):
     view=dict(project=brief['repo'],target=brief['targetVersion'],callable=brief['symbol'],
-              request=brief['request'],variables=brief['variables'])
+              request=brief['request'],variables=brief['variables'],
+              output='Use each listed local name exactly once in api(...). Do not add literals or substitute formal names for local variables.')
     if arm=='date':
         view.update(previousVersion=historical['version'],previousDate=historical['date'])
     if arm=='current' and signature:view['signature']=signature
@@ -107,6 +108,7 @@ def run_pair(a,c,engine):
             m=m4.remember(root,home/'baseline'/key/'m4.db',a.baseline,key,
                           initial['sourceId'].split('#')[1],initial['example'])
             check('example' in m and m.pop('example') is None,'write_response')
+            check(m['status'] in ('stored','anchor_unavailable'),'m4_write_infrastructure')
             stamp.update(m)
         elif arm=='candidate':
             stamp.update(status='stored' if ob['registered'] else 'declined',reason=ob.get('reason'),
@@ -128,6 +130,7 @@ def run_pair(a,c,engine):
         if arm=='m4':
             if seed[key]['status']=='stored':
                 recall=m4.recall(root,home/'baseline'/key/'m4.db',a.baseline,key,brief['symbol'])
+                check(recall['status'] in ('hit','blocked','miss'),'m4_read_infrastructure')
             else:recall=dict(status='unavailable',example=None,reason='write_unavailable',elapsedMs=0.)
         if arm=='date':history=read(home/'dates'/(key+'.json'))
         retrieval=ms(tick)
@@ -136,15 +139,13 @@ def run_pair(a,c,engine):
         signature,lines,text=current(src,brief['symbol'])
         current_ms=ms(tick)
         view=envelope(arm,key,brief,history,ob['packet'],recall,signature)
-        marker=sha((key+'|'+str(c['seed'])).encode())[:16]
+        marker=sha(compact([n,client,arm,c['hint'],c['seed'],key]))[:20]
         ticket=dict(key=key,marker=marker,docSha256=ob['docSha256'],sourceSha256=ob['sourceSha256'],
                     signature=signature,lines=lines,open=view)
         if not signature:ticket['signature']='unavailable'
         check(hfile(src)==ticket['sourceSha256'],'changed_before_command')
         tick=time.perf_counter()
-        if a.cold:
-            engine.unload()
-            engine.verify()
+        prep=engine.cold_start() if a.cold else None
         reset=ms(tick)
         trace=home/'actors'/key
         data=provider.episode(client,engine,c['seed'],ticket,root,trace,c['hint'])
@@ -157,12 +158,12 @@ def run_pair(a,c,engine):
         # Model refusals/invalidities and unsuccessful invocations stay in the denominator.
         ok=cli['completed'] and data['error'] is None and data['stepNames']==cli['calls'] and len(data['events'])==len(cli['calls'])
         if not ok:code=None;reason='client_failure'
-        if data['error'] in ('wrong_handoff','changed_receipt','wrong_read','stale_editor','unexpected_auth'):
+        if data['error'] in ('wrong_handoff','changed_receipt','changed_tool_arguments','wrong_read','stale_editor','unexpected_auth'):
             raise RuntimeError('integrity_failure')
-        if not data['turns'] or data['error'] in ('runtime','RuntimeError','AssertionError','TimeoutError','ConnectionRefusedError'):
+        if not data['turns'] or data['error'] not in (None,'missing_tool_receipt'):
             raise RuntimeError('infrastructure_failure')
         if arm=='m4':recall.pop('example',None)
-        result=dict(key=key,arm=arm,client=client,seed=c['seed'],hint=c['hint'],write=seed[key],
+        result=dict(key=key,arm=arm,client=client,seed=c['seed'],hint=c['hint'],write=seed[key],modelSetup=prep,
            recall=recall,retrievalMs=retrieval,inspectionMs=current_ms,verifyMs=ensure_ms,cacheResetMs=reset,
            bootPayloadDigest=sha(compact(view)),session=marker,priorAvailable=bool(view.get('prior')),
            signatureAvailable=bool(view.get('signature')),lens=ob['lens'],currentResolved=bool(signature),

@@ -93,6 +93,12 @@ def evaluate(home,block,entry,initial,record,historical,overhead,cold):
     item=read(home/'measurements'/(key+'.json'))
     seed=read(home/'measurements'/(key+'.seed.json'))
     check(item['write']==seed and item['key']==key and all(item[k]==block[k] for k in ('client','seed','arm','hint')),'assignment')
+    check(item['session']==sha(compact([block['pair'],block['client'],arm,block['hint'],block['seed'],key]))[:20],
+          'session_binding')
+    if arm=='m4':
+        check(seed['status'] in ('stored','anchor_unavailable') and
+           item['recall']['status'] in (('hit','blocked','miss') if seed['status']=='stored' else ('unavailable',)),
+           'm4_not_operational')
     ticket=read(home/'actors'/key/'handoff/active.json')
     check(set(ticket)=={'key','marker','docSha256','sourceSha256','signature','lines','open'} and
           ticket['key']==key and ticket['marker']==item['session'],'envelope')
@@ -143,6 +149,10 @@ def evaluate(home,block,entry,initial,record,historical,overhead,cold):
     check(len(reads)<=1 and all(e['signature'] for e in reads),'reread')
     accepted=[e for e in events if e['name']=='lab_finish' and not e['decision']]
     check(len(accepted)==int(actor['proposal'] is not None),'submission_receipt')
+    if accepted:
+        prop=actor['proposal']
+        check(accepted[0]['argumentDigest']==sha(compact(['lab_finish',prop['action'],prop['code'],None])),
+              'actual_submission_changed')
     steps=actor['turns']
     check(0<len(steps)<=provider.LIMIT and all(0<t['inputTokens'] and 0<=t['outputTokens']<=180 and
         t['inputTokens']+t['outputTokens']<t['contextLimit'] and len(t['requestDigest'])==64 for t in steps),'costs')
@@ -159,7 +169,8 @@ def evaluate(home,block,entry,initial,record,historical,overhead,cold):
     text=entry['policy'].decode('utf-8-sig')
     op=item['operation']
     submitted=actor['proposal'] or {}
-    attempt=prior if op=='reuse' and example else submitted.get('code','').strip() if op=='write' else ''
+    reused=op=='reuse' and example and not submitted.get('code','').strip()
+    attempt=prior if reused else submitted.get('code','').strip() if op=='write' else ''
     if applied:
         check(syntax==attempt and item['actualCommand'] and sha(syntax.encode())==record['proposalSha256']
               ==item['proposalSha256'],'unauthorized_edit')
@@ -179,7 +190,7 @@ def evaluate(home,block,entry,initial,record,historical,overhead,cold):
                      (op=='reuse' and (not example or submitted.get('code','').strip()!='')))
     # The previous reference check may use the old task on a newer, incompatible
     # signature. Parse historical syntax independently of its ability to bind.
-    adopted=(op=='reuse' and example) if not example or op in ('reuse','abstain') else None
+    adopted=True if reused else False if not example or op=='abstain' else None
     it=sum(t['inputTokens'] for t in steps);ot=sum(t['outputTokens'] for t in steps)
     reg=seed['elapsedMs']
     row=dict(id=key,repo=entry['repo'],category=entry['category'],client=block['client'],pair=block['pair'],
@@ -197,6 +208,7 @@ def evaluate(home,block,entry,initial,record,historical,overhead,cold):
         deliveryMs=record['deliveryMs'],activationMs=record['activationMs'],lens=record['lens'],
         elapsedMs=round(initial['elapsedMs']+record['elapsedMs']+overhead,3),taskMs=record['elapsedMs'],
         initialMs=initial['elapsedMs'],clientMs=run['ms'],startupMs=steps[0]['clientDelayMs'],registrationMs=reg,
+        coldAttempts=item['modelSetup']['attempts'] if cold else 0,reuseSaved=bool(reused and applied),
         retrievalMs=round(item['retrievalMs']+(record['deliveryMs'] or 0),3),
         reviewMs=round(record['validationAndSaveMs']+item['verifyMs'],3),
         inspectionMs=item['inspectionMs'],cacheResetMs=item['cacheResetMs'],

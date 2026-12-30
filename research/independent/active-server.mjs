@@ -40,7 +40,8 @@ server.setRequestHandler(CallToolRequestSchema,async({params:{name,arguments:arg
   const now=performance.now();
   const q=args??{};
   const respond=(value,failed=false)=>{
-    const payload={session:ticket.marker,step:++seq,name,value,serverUs:Math.round((performance.now()-now)*1000)};
+    const argumentDigest=sha(JSON.stringify([name,q.action??null,q.code??null,q.view??null]));
+    const payload={session:ticket.marker,step:++seq,name,value,argumentDigest,serverUs:Math.round((performance.now()-now)*1000)};
     return {isError:failed,content:[{type:'text',text:JSON.stringify(payload)}]};
   };
   try {

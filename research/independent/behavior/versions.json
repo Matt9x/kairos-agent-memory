@@ -1,0 +1,314 @@
+{
+  "probes": {
+    "probes_data.py": "4f7f8c562973fe1b718e5f39e6d4677ad29639ed558fc00a117c6b527cd5d8b0",
+    "probes_misc.py": "94e47e2e8fb3ed71f621de64fe30c158c1b1a624c628d2b9cb544dab5b9d783e",
+    "probes_text.py": "36d07a985285256be85d8cd853723b1957d807b23d0abf08d4fab8c8ae8a0953"
+  },
+  "python": "3.14.0",
+  "rows": [
+    {
+      "allowed": [
+        "timeframe",
+        "delta",
+        "only_distance"
+      ],
+      "distribution": "arrow",
+      "id": "k619e232266",
+      "installed": "1.4.0",
+      "match": "byte-identical",
+      "module": "arrow/locales.py",
+      "parent": 4,
+      "release": "1.4.0",
+      "releaseHash": "87ac80d93d4dabb183f77629aafa96fef5902e9039136f2de1a714e3261f84fc",
+      "sha256": "87ac80d93d4dabb183f77629aafa96fef5902e9039136f2de1a714e3261f84fc",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "fieldname",
+        "column",
+        "valign"
+      ],
+      "distribution": "prettytable",
+      "id": "k7f03324d44",
+      "installed": "3.18.0",
+      "match": "compatibility",
+      "module": "prettytable/prettytable.py",
+      "parent": 7,
+      "release": "3.17.0",
+      "releaseHash": "25080ebfbcf43507f50ecdc48a5b8460c3824944396f1ce240730febceb51fd8",
+      "sha256": "4107edcc625689e65fe84011bde47d2063d5bd4cbb7051c5232226003c55dc73",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "pwcs",
+        "n",
+        "unicode_version"
+      ],
+      "distribution": "wcwidth",
+      "id": "k61562c7c63",
+      "installed": "0.8.2",
+      "match": "compatibility",
+      "module": "wcwidth/wcwidth.py",
+      "parent": 9,
+      "release": "0.2.14",
+      "releaseHash": "4b1f39173c8f989cd73d239266fab7203a92e9c66ba7f7fa9f58c7752e0ec7bb",
+      "sha256": "597eba94e3ed8a01ff6b1a9cbd4d0931315df79d23c55e0c1ab644047a06904b",
+      "status": "partial"
+    },
+    {
+      "allowed": [
+        "callback",
+        "stream",
+        "method"
+      ],
+      "distribution": "tqdm",
+      "id": "k11ed925bb0",
+      "installed": "4.67.3",
+      "match": "compatibility",
+      "module": "tqdm/utils.py",
+      "parent": 12,
+      "release": "4.67.1",
+      "releaseHash": "e84d01430dd283bb8658a04cfdc0e7dcfe36b57b30461ce48206e10602c38e5f",
+      "sha256": "76919951eaa82cf8a733e904b142d349ed84de3ce9f3052e9cbe9e2b39183a09",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "state",
+        "rules"
+      ],
+      "distribution": "mistune",
+      "id": "k28296f1c40",
+      "installed": "3.3.4",
+      "match": "compatibility",
+      "module": "mistune/block_parser.py",
+      "parent": 14,
+      "release": "3.2.0",
+      "releaseHash": "cc40ffdf0eb42751b8191773f6eb86292f90f82b65486afc85a22f5264461969",
+      "sha256": "3eecb2e9f2ca27213c1d041c42cb009835a59f36beb961e2481ae6840c657351",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "state",
+        "startLine",
+        "endLine"
+      ],
+      "distribution": "markdown-it-py",
+      "id": "k7381d82c71",
+      "installed": "4.2.0",
+      "match": "byte-identical",
+      "module": "markdown_it/parser_block.py",
+      "parent": 17,
+      "release": "4.0.0",
+      "releaseHash": "f8ccae81707add37bbd6ce0d71241988ae5b13a04791d17266ffdbbe2b9ab5d2",
+      "sha256": "f8ccae81707add37bbd6ce0d71241988ae5b13a04791d17266ffdbbe2b9ab5d2",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "seq",
+        "key",
+        "value"
+      ],
+      "distribution": "lark",
+      "id": "kb1d1eed5af",
+      "installed": "1.3.1",
+      "match": "byte-identical",
+      "module": "lark/utils.py",
+      "parent": 28,
+      "release": "1.3.1",
+      "releaseHash": "14dfbde47312db3681b968a81f341561953d7e0bb2ff8be8b673d9321eaa4a38",
+      "sha256": "14dfbde47312db3681b968a81f341561953d7e0bb2ff8be8b673d9321eaa4a38",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "validator",
+        "version",
+        "format_checker"
+      ],
+      "distribution": "jsonschema",
+      "id": "k2a3bd52a50",
+      "installed": "4.26.0",
+      "match": "compatibility",
+      "module": "jsonschema/validators.py",
+      "parent": 29,
+      "release": "4.25.1",
+      "releaseHash": "008d1b42b189a6f107d5148edf29f059c36f7e4a8de9624f832cb454ded69521",
+      "sha256": "97f171b995b4b0ca05530a9366a1252fb1753f99f3cb7b1068b6d9aab1096fa5",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "patterns_spec",
+        "ignore_patterns_spec",
+        "separator"
+      ],
+      "distribution": "watchdog",
+      "id": "ke9f1a14bac",
+      "installed": "6.0.0",
+      "match": "byte-identical",
+      "module": "watchdog/watchmedo.py",
+      "parent": 35,
+      "release": "6.0.0",
+      "releaseHash": "00c4d4a4d4a542602ac5fe4486d7ca2a1e5e6223d9a03620526d467fcc43dfe8",
+      "sha256": "00c4d4a4d4a542602ac5fe4486d7ca2a1e5e6223d9a03620526d467fcc43dfe8",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "paths",
+        "path2",
+        "exists"
+      ],
+      "distribution": "fsspec",
+      "id": "k7795fe7fc9",
+      "installed": "2026.6.0",
+      "match": "compatibility",
+      "module": "fsspec/utils.py",
+      "parent": 37,
+      "release": "2025.12.0",
+      "releaseHash": "e433b107f784fb0347c2b73ace9de1fa8329e6608bc38b6c419aaa3d38cb0e63",
+      "sha256": "136e238b45cb582ea7ddbc36b07036f0e631ac653d5b2fda9765f276c460ad19",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "node",
+        "previsit",
+        "postvisit"
+      ],
+      "distribution": "asttokens",
+      "id": "k6a39f392fb",
+      "installed": "3.0.2",
+      "match": "compatibility",
+      "module": "asttokens/util.py",
+      "parent": 39,
+      "release": "3.0.1",
+      "releaseHash": "47fa87673adf929414280ee12f27ae7f9a239ceba4af4f162282e53a68b1d747",
+      "sha256": "0cebc3a81d28fa1acf9e56e8f598928de5e32af183ceb993f03bfc062560cc5b",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "nb",
+        "from_version",
+        "from_minor"
+      ],
+      "distribution": "nbformat",
+      "id": "ke52cf184dd",
+      "installed": "5.11.1",
+      "match": "byte-identical",
+      "module": "nbformat/v3/convert.py",
+      "parent": 45,
+      "release": "5.10.4",
+      "releaseHash": "730b9b6caf2440f5fc28157cfbf40dcdbbd75f765f085997eaf54bc1496ce2ce",
+      "sha256": "730b9b6caf2440f5fc28157cfbf40dcdbbd75f765f085997eaf54bc1496ce2ce",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "validate",
+        "ignore",
+        "context"
+      ],
+      "distribution": "altair",
+      "id": "k2f1fb2f6a3",
+      "installed": "6.2.1",
+      "match": "compatibility",
+      "module": "altair/utils/schemapi.py",
+      "parent": 58,
+      "release": "6.0.0",
+      "releaseHash": "e78cfd1f12426d00e3d91b83a49dbb502940f7731982f36a2d15d276e2393355",
+      "sha256": "cb51a4d1dde9a6d63c5c466d900a4c473e51f74dd930f15900c837c07bca7798",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "geoms",
+        "node_capacity"
+      ],
+      "distribution": "shapely",
+      "id": "kae8289b2da",
+      "installed": "2.1.2",
+      "match": "normalized-LF",
+      "module": "shapely/strtree.py",
+      "parent": 64,
+      "release": "2.1.2",
+      "releaseHash": "22a4beacf62ef1b54f579d076dfd46688b4b38f287d7bd912f765ed59f6e3d22",
+      "sha256": "819462a89f6e87822effc7b06a20e64806fad8e9b0c9beb972a7761ea50e7630",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "logger",
+        "log_level",
+        "exc_info"
+      ],
+      "distribution": "tenacity",
+      "id": "k7d3f32bd16",
+      "installed": "9.1.4",
+      "match": "compatibility",
+      "module": "tenacity/before_sleep.py",
+      "parent": 91,
+      "release": "9.1.2",
+      "releaseHash": "27c7a680b2fe8e4cdb72d5c4eeecc451f0b158be1229f1ae3a68a55a8c023fd7",
+      "sha256": "289acd9d3d85eaae547b862ce766fbd5cf209afba1606caeadf5ce4f2f2bceb3",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "base",
+        "factor",
+        "max_value"
+      ],
+      "distribution": "backoff",
+      "id": "k45357f4c03",
+      "installed": "2.2.1",
+      "match": "byte-identical",
+      "module": "backoff/_wait_gen.py",
+      "parent": 92,
+      "release": "2.2.1",
+      "releaseHash": "539011dc8b1fe1a66cd920b4c7d3c62375a1f0947b5c6915f744a2539eb05afc",
+      "sha256": "539011dc8b1fe1a66cd920b4c7d3c62375a1f0947b5c6915f744a2539eb05afc",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "maxsize",
+        "choice",
+        "typed"
+      ],
+      "distribution": "cachetools",
+      "id": "kebf9bce9bf",
+      "installed": "7.1.4",
+      "match": "compatibility",
+      "module": "cachetools/func.py",
+      "parent": 93,
+      "release": "6.2.4",
+      "releaseHash": "701da00430910e864c7a291ecee1af683c51859e0fe3852609af2bfb75038531",
+      "sha256": "750ef718eb11fd64193bd0d020e3de575e670194682196560665369fa7bca628",
+      "status": "scored"
+    },
+    {
+      "allowed": [
+        "wrapped",
+        "wrapper",
+        "enabled"
+      ],
+      "distribution": "wrapt",
+      "id": "k7f94c39395",
+      "installed": "2.4.1",
+      "match": "compatibility",
+      "module": "wrapt/wrappers.py",
+      "parent": 95,
+      "release": "2.0.1",
+      "releaseHash": "6eda6e3649455dda675a5415ae089bd5c634f0ce6d9b5bd349dfd71237c4831b",
+      "sha256": "263e2f07679f0048e86b2925ea32a1f1b6d6f0aaae7e74b23669bd53406f8c53",
+      "status": "scored"
+    }
+  ]
+}

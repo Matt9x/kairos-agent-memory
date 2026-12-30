@@ -56,6 +56,21 @@ class Engine:
         r=[x for x in self.call('ps')['models'] if x['name'].split('/')[-1]==self.name]
         assert len(r)==1 and r[0]['size_vram']>3700000000
         return dict(gpu=r[0]['size_vram'],size=r[0]['size'],ctx=r[0].get('context_length'))
+    def cold_start(self):
+        """Load an empty context. Only pre-prompt failures may retry. No task input is sent here."""
+        for attempt in range(3):
+            try:
+                self.unload()
+                self.verify()
+                reply=self.call('generate',dict(model=self.name,prompt='',stream=False,keep_alive='12m',
+                        options={'num_ctx':CONTEXT,'num_gpu':99,'num_thread':4}))
+                assert reply.get('done') and not reply.get('eval_count') and not reply.get('prompt_eval_count')
+                active=[r for r in self.call('ps')['models'] if r['name'].split('/')[-1]==self.name]
+                assert len(active)==1 and active[0]['size_vram']>=3700000000 and active[0]['context_length']==CONTEXT
+                return dict(attempts=attempt+1,gpu=active[0]['size_vram'],size=active[0]['size'])
+            except (RuntimeError,OSError,http.client.HTTPException):
+                if attempt==2:raise
+                time.sleep(3*(attempt+1))
     def unload(self):
         self.call('generate',dict(model=self.name,prompt='',stream=False,keep_alive=0))
         for i in range(40):

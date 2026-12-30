@@ -141,7 +141,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Content-Length',str(len(data)))
             self.end_headers();self.wfile.write(data)
         except Exception as err:
-            run.failure=str(err) if isinstance(err,WireFailure) else type(err).__name__
+            safe=str(err) if isinstance(err,WireFailure) else type(err).__name__
+            if re.fullmatch(r'Local HTTP status \d+',str(err)):safe='local_http_'+str(err)[-3:]
+            run.failure=safe
             self.send_error(400)
 
 class Request:
@@ -162,6 +164,8 @@ class Request:
             if i<len(self.receipts):ensure(self.receipts[i]==q,'changed_receipt')
         if len(receipts)>len(self.receipts):
             q=receipts[-1];name,args=self.sent[-1];value=q['value']
+            ensure(q['argumentDigest']==sha(compact([name,args.get('action'),args.get('code'),args.get('view')])),
+                   'changed_tool_arguments')
             ensure(value.get('blocked')!='context_changed','stale_editor')
             if name=='lab_begin' and 'blocked' not in value:ensure(value==self.ticket['open'],'wrong_handoff')
             if name=='lab_read' and 'blocked' not in value:ensure(value.get('signature')==self.ticket['signature'],'wrong_read')
@@ -223,7 +227,7 @@ def episode(client,engine,seed,ticket,repo,where,hint=False):
     ack=[]
     for q in req.receipts:
         item=q['value']
-        ack.append(dict(name=q['name'],serverUs=q['serverUs'],digest=sha(compact(item)),
+        ack.append(dict(name=q['name'],serverUs=q['serverUs'],digest=sha(compact(item)),argumentDigest=q['argumentDigest'],
             prior=bool(item.get('prior')),signature=bool(item.get('signature')),
             excerpt=bool(item.get('excerpt')),decision=item.get('blocked')))
     data=dict(client=client,run=result,turns=req.steps,events=ack,proposal=req.proposal,stop=req.stop,error=req.failure,
