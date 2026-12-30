@@ -215,12 +215,13 @@ export class DeliveryHost {
   }
 
   /** Explicit evidence-only control. This never reads a stored example. */
-  current(sourceId:string) {
+  current(sourceId:string, includeRevision=false) {
     return this.serial(async()=>{
       const o=this.observe(sourceId);
       const data=await this.inspector.inspect({text:o.text,symbol:o.symbol});
       this.unchanged(sourceId,o);
-      return {status:'current' as const,evidence:{sourceId,signature:data.signature},flags:data.flags};
+      return {status:'current' as const,evidence:{sourceId,signature:data.signature},flags:data.flags,
+        ...(includeRevision?{revision:o.digest}:{})};
     });
   }
 

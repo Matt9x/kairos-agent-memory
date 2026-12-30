@@ -29,6 +29,7 @@ async function dispatch(host:DeliveryHost,method:string,p:any) {
     case 'remember': only('key','sourceId','example','mode');return host.remember(p);
     case 'deliver': only('key','intent');return host.deliver(p.key,p.intent);
     case 'current': only('sourceId');return host.current(p.sourceId);
+    case 'guardCurrent': only('sourceId');return host.current(p.sourceId,true);
     case 'checkCall': only('sourceId','example');return host.checkCall(p.sourceId,p.example);
     case 'retire': only('key');return host.retire(p.key);
     case 'status': only();return host.status();

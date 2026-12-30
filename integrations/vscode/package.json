@@ -4,7 +4,7 @@
   "description": "Bring verified previous Python calls and current declarations to the active editor.",
   "publisher": "kairos-local",
   "license": "MIT",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "engines": { "vscode": "^1.95.0" },
   "categories": ["Programming Languages", "Other"],
   "main": "./extension.cjs",
@@ -15,6 +15,7 @@
     "commands": [
       { "command": "kairos.enable", "category": "Kairos", "title": "Enable in This Workspace" },
       { "command": "kairos.remember", "category": "Kairos", "title": "Remember Selected Python Call" },
+      { "command": "kairos.rememberGuarded", "category": "Kairos", "title": "Remember a Guarded Python Call" },
       { "command": "kairos.show", "category": "Kairos", "title": "Review Active Evidence" },
       { "command": "kairos.draft", "category": "Kairos", "title": "Preview a Local Python Call" },
       { "command": "kairos.retire", "category": "Kairos", "title": "Retire This File's Example" },

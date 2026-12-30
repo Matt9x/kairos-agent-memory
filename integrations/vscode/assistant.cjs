@@ -131,7 +131,7 @@ function parseCall(text, variables, names = ['api']) {
   }
   requireThat(unique(values) && unique(keywords), 'INVALID_CALL');
   if (variables) requireThat(values.length === variables.length && variables.every(v => values.includes(v)), 'WRONG_VARIABLES');
-  return { code: 'api(' + parts.join(', ') + ')', values };
+  return { code: 'api(' + parts.join(', ') + ')', values, keywords };
 }
 
 function renderMapping(fields, variables, answer) {
@@ -288,4 +288,4 @@ function singleRequired(task,packet) {
   const code=renderMapping(fields,variables,{[variables[0]]:required[0].name});
   return {action:'local_map',code,inputTokens:0,outputTokens:0,requestHash:'',modelMs:0};
 }
-module.exports = { propose, singleRequired };
+module.exports = { propose, singleRequired, parseCall, declaration, identifier };

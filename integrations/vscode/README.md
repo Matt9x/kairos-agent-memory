@@ -9,6 +9,30 @@ Opt in to a local evidence CodeLens for a Python file. This extension starts onl
 
 After opt-in, the user setting `kairos.automaticDelivery` defaults to true. Set it to false for on-demand access only. Review Active Evidence and explicit draft requests still recheck disk. A stale, unsaved or replaced consumer cannot inherit a pending action. A physical replacement can require retirement and re-enrollment even when its bytes are identical.
 
+## Optional role protection (0.2.3)
+
+Use **Kairos: Remember a Guarded Python Call** on a saved, selected call to opt in for that file. Ordinary registrations keep their existing behavior. If the declaration cannot be uniquely resolved or the example cannot bind, you can separately authorize future current-declaration checks for that exact consumer, key, and source. Declining leaves the file unregistered. This limited grant stores no example. It can be retired with the same command as a normal registration.
+
+Select one call or the three dots in a direct Python return statement. Run **Kairos: Preview a Local Python Call**, supply the inputs and confirm whether their roles continue. A guarded file waits for this information before publishing a lens. Choose the current declaration when the request has changed, even if the same local names happen to appear.
+
+- A visible, eligible example can be shown alone when the saved simple function header and complete set of variable names match and the old call still binds. A changed default or direct deprecation warning requests fresh evidence instead.
+- A different task or a change in explicit argument binding gets the verified current signature without an example. An unavailable, retired, disabled or detached binding cannot silently switch to current-only access.
+- On a continued task, both reuse and new proposals must send each local variable to its prior formal destination. Equivalent keyword order is fine. Swapped destinations need manual review. The extension never corrects the mapping, applies a proposal without approval, or saves the file.
+
+For a trusted partner extension, call the following with the active editor and selection still in place. A supplied variable list must contain one to 64 distinct simple names. An explicit adaptation always suppresses the prior.
+
+~~~js
+const packet = await api.guardedContext(key, variables, 'auto')
+if (!packet) return
+// Present only this packet. Obtain a proposal and explicit approval separately.
+const result = await api.validateGuardedCall(packet, proposedCall)
+if (!result.ok) return
+~~~
+
+Use the exact packet object returned by the API, not a serialized copy. The optional intent is auto, repeat or adapt. When automatic delivery is enabled the extension publishes this same packet once with the lens. The validation result carries a fixed reason on refusal. ROLE_CONFLICT means the call is syntactically allowed and binds, but would change a protected mapping. Stop for review. Other refusals indicate invalid input, an unbindable call or a changed context. Recheck immediately before any edit, including after waiting for approval. The legacy validateCall API checks binding only. Neither validation method writes a file.
+
+Protection covers explicit argument destinations only. It cannot verify business intent, a previously incorrect mapping, or behavior inside the callable. A matching header is a conservative heuristic. Keep all user approval and source freshness checks in the consuming workflow.
+
 ## Optional local drafting
 
 In **map** mode, one supplied variable and exactly one required parameter on a non-variadic declaration determine the only supported assignment. In this case you can review a fully local draft without a model. The same live checks and explicit replacement confirmation still apply. Other draft requests use the selected local model.
