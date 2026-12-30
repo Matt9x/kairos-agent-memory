@@ -1,0 +1,19 @@
+{
+  ".gitignore": "7cdbc8951a6310a65910b00e2108436e5928caf6a742129a68abe399d5c4d55a",
+  "BLIND.zh-CN.md": "0ad7385675f347d5e4f3bebd60ca0e40d789c4e984da202701aa8db3eb8676b9",
+  "README.zh-CN.md": "ce3a49d7cc264aee499e736b75cc5cd6ddc8d7fa7122792f83ef30eb45b21f1f",
+  "browser_test.py": "7433eccdda1ad0cb41b465994f13e0b939fbf6e0d26e213a0ef892bac0389197",
+  "build.mjs": "9f5b725c72071c7d5334b2602e7a0fa6eb91bc1491346136d80301a04687a04a",
+  "compare.mjs": "d79903e3c5e5bbcf8200a0ee8dd265c5577b098685d9400f0b3188c521171fa8",
+  "forms/full.blank.json": "2fdf47a06d02cdb1668bcad020dd41d0eb452b03d8915c071d05e658a40d1efe",
+  "forms/index.json": "b341c26e9a743963d2349b5dee7e7fcf4c30fdb810e7e0ab44915d8c8105ac04",
+  "forms/starter.blank.json": "5756a38ec453060e20756eb937ad6f35a4959312a444e86443d2e396096788fc",
+  "old.mjs": "022881db2e1ad1e5d5bb3e0f8d3a849b16fbe5d2dbb8a47e0fad78e494d012f8",
+  "prepare.mjs": "8ca1e2304aaf5b1f00e87976bb5ef76a09e0d101f6b2035201585e2265429658",
+  "reader.html.in": "b81291b1a22b4efd77964f2f496321bbdb4d9ac2a3bafb59c59f64f31a159956",
+  "reader.mjs": "6dc9006e1654226f2c3eb305c36835f4b7e024d7200fb992c540309faee726cc",
+  "researcher.mjs": "7accbdabf6a0908c72eb9bfb3d19e51e307fcf16964e14b25f70ae8be32628b4",
+  "schema.mjs": "c9e6c02a684ebd513f33f62742819af715e8c4cc03a17f4bfb67fecb787c9a8d",
+  "tests.mjs": "82a65a131ba40a68f3c36ffbbad6b8e6248f6251fe4f7978db9c71ff1f6af8da",
+  "verification.json": "9dfe6daf1db98be179ba671735dfb5300b1b5a3365aa2042c415913e6effeba5"
+}
