@@ -1,0 +1,5438 @@
+{
+  "crossOwners": [
+    "acornjs",
+    "adaltas",
+    "applitopia",
+    "babel",
+    "beautify-web",
+    "blakeembrey",
+    "chalk",
+    "chartjs",
+    "cheeriojs",
+    "cli-table",
+    "colinhacks",
+    "csstree",
+    "cytoscape",
+    "d3",
+    "dagrejs",
+    "date-fns",
+    "doowb",
+    "dubzzz",
+    "eemeli",
+    "enquirer",
+    "ericsmekens",
+    "eslint",
+    "estools",
+    "evercoder",
+    "fb55",
+    "floating-ui",
+    "formium",
+    "gka",
+    "highlightjs",
+    "i18next",
+    "iamkun",
+    "immerjs",
+    "immutable-js",
+    "infusion",
+    "inikulin",
+    "isaacs",
+    "jakubroztocil",
+    "janl",
+    "jashkenas",
+    "josdejong",
+    "jprichardson",
+    "jquense",
+    "jsdom",
+    "juliangarnier",
+    "konvajs",
+    "kpdecker",
+    "leaflet",
+    "leonidas-from-xiv",
+    "less",
+    "lit",
+    "mapbox",
+    "markdown-it",
+    "markedjs",
+    "mathjax",
+    "mde",
+    "mholt",
+    "micromatch",
+    "mikemcl",
+    "mljs",
+    "mobxjs",
+    "mozilla",
+    "mrmlnc",
+    "naturalintelligence",
+    "naturalnode",
+    "nodeca",
+    "nolimits4web",
+    "npkgz",
+    "npm",
+    "openlayers",
+    "pmndrs",
+    "postcss",
+    "prettier",
+    "prismjs",
+    "prosemirror",
+    "qix-",
+    "ramda",
+    "react-hook-form",
+    "reactivex",
+    "reduxjs",
+    "remeda",
+    "rich-harris",
+    "rollup",
+    "showdownjs",
+    "simonhaenisch",
+    "simov",
+    "sindresorhus",
+    "solidjs",
+    "syntax-tree",
+    "taoqf",
+    "terkelg",
+    "terser",
+    "thysultan",
+    "tj",
+    "toji",
+    "unifiedjs",
+    "vercel",
+    "wanasit",
+    "webreflection",
+    "wycats",
+    "yargs"
+  ],
+  "lock": "7c3ab2362fa59812610550ff17da0be49fe238f089708b66d7e940881ba44823",
+  "selected": [
+    {
+      "category": "migration",
+      "id": "k9ee75c39e9",
+      "newForm": [
+        [],
+        [
+          "iterable",
+          "n",
+          "fillvalue"
+        ]
+      ],
+      "newLine": 399,
+      "newParams": [
+        [
+          "iterable",
+          "both",
+          true
+        ],
+        [
+          "n",
+          "both",
+          true
+        ],
+        [
+          "incomplete",
+          "both",
+          false
+        ],
+        [
+          "fillvalue",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "more_itertools/recipes.py",
+      "newSha": "31afa4b813590c585a4036c82604669eb1bce96cdaba96cec94577bfc8dedf1c",
+      "oldForm": [
+        [
+          "iterable",
+          "n",
+          "fillvalue"
+        ],
+        []
+      ],
+      "oldLine": 287,
+      "oldParams": [
+        [
+          "iterable",
+          "both",
+          true
+        ],
+        [
+          "n",
+          "both",
+          true
+        ],
+        [
+          "fillvalue",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "more_itertools/recipes.py",
+      "oldSha": "37a6820f0a083ef13e6a2aa9194fa76c5c2a88cdd7f0c29173104cf389da5bcf",
+      "oldSlotMap": {
+        "fillvalue": "v2",
+        "iterable": "v0",
+        "n": "v1"
+      },
+      "parent": 1,
+      "rank": [
+        0,
+        0,
+        false,
+        false,
+        4,
+        "6127880455d615e7192682307f0c6c5503e5e09a5d111e6d72768a640078e17a"
+      ],
+      "repo": "more-itertools/more-itertools",
+      "roleChange": false,
+      "symbol": "grouper"
+    },
+    {
+      "category": "transfer",
+      "id": "k458c5bf520",
+      "newForm": [
+        [],
+        [
+          "prob",
+          "seq",
+          "random_state"
+        ]
+      ],
+      "newLine": 1021,
+      "newParams": [
+        [
+          "prob",
+          "both",
+          true
+        ],
+        [
+          "seq",
+          "both",
+          true
+        ],
+        [
+          "random_state",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "toolz/itertoolz.py",
+      "newSha": "648edb0b45df62329a7745d87844de649447046b846819291e6cb3fd7cc8f0da",
+      "oldForm": [
+        [
+          "prob",
+          "seq"
+        ],
+        []
+      ],
+      "oldLine": 1022,
+      "oldParams": [
+        [
+          "prob",
+          "both",
+          true
+        ],
+        [
+          "seq",
+          "both",
+          true
+        ],
+        [
+          "random_state",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "toolz/itertoolz.py",
+      "oldSha": "f236080f05e3bf6833d7fdeb37c46f89df9bc86bb2620398c23bf82c9d912d5a",
+      "oldSlotMap": {
+        "prob": "v0",
+        "seq": "v1"
+      },
+      "parent": 2,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "13905e6263c0112c615bae09d16a58992f3f4f62fb5a402875386c90e7cb2b85"
+      ],
+      "repo": "pytoolz/toolz",
+      "roleChange": true,
+      "symbol": "random_sample"
+    },
+    {
+      "category": "repeat",
+      "id": "k471e424fda",
+      "newForm": [
+        [],
+        [
+          "bin_counts",
+          "width",
+          "format_bin"
+        ]
+      ],
+      "newLine": 771,
+      "newParams": [
+        [
+          "bin_counts",
+          "both",
+          true
+        ],
+        [
+          "width",
+          "both",
+          false
+        ],
+        [
+          "format_bin",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "boltons/statsutils.py",
+      "newSha": "cfd6dd5fe727c4b168beeeeaf1ff9736e73dd195037fc8d1ad03c106d1579745",
+      "oldForm": [
+        [
+          "bin_counts"
+        ],
+        [
+          "width",
+          "format_bin"
+        ]
+      ],
+      "oldLine": 778,
+      "oldParams": [
+        [
+          "bin_counts",
+          "both",
+          true
+        ],
+        [
+          "width",
+          "both",
+          false
+        ],
+        [
+          "format_bin",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "boltons/statsutils.py",
+      "oldSha": "7ebe26adde074013bf61e062173808c8f939b7e0c1b019787da282cad877b546",
+      "oldSlotMap": {
+        "bin_counts": "v0",
+        "format_bin": "v2",
+        "width": "v1"
+      },
+      "parent": 3,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "01569b82105846729c094181be0fb4e1e2d454ec46c80e680ff50f16f78454b7"
+      ],
+      "repo": "mahmoud/boltons",
+      "roleChange": false,
+      "symbol": "format_histogram_counts"
+    },
+    {
+      "category": "repeat",
+      "id": "k619e232266",
+      "newForm": [
+        [],
+        [
+          "timeframe",
+          "delta",
+          "only_distance"
+        ]
+      ],
+      "newLine": 2109,
+      "newParams": [
+        [
+          "timeframe",
+          "both",
+          true
+        ],
+        [
+          "delta",
+          "both",
+          false
+        ],
+        [
+          "only_distance",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "arrow/locales.py",
+      "newSha": "87ac80d93d4dabb183f77629aafa96fef5902e9039136f2de1a714e3261f84fc",
+      "oldForm": [
+        [
+          "timeframe"
+        ],
+        [
+          "delta",
+          "only_distance"
+        ]
+      ],
+      "oldLine": 1970,
+      "oldParams": [
+        [
+          "timeframe",
+          "both",
+          true
+        ],
+        [
+          "delta",
+          "both",
+          false
+        ],
+        [
+          "only_distance",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "arrow/locales.py",
+      "oldSha": "bb91eac359e88469717d10f03c9030028eac1d52f7bc9bff4962cd4379981e82",
+      "oldSlotMap": {
+        "delta": "v1",
+        "only_distance": "v2",
+        "timeframe": "v0"
+      },
+      "parent": 4,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        3,
+        "153526cebf8c99a8e5d70ba8456d42107965049fb818419cacc44bd54f7c6539"
+      ],
+      "repo": "arrow-py/arrow",
+      "roleChange": false,
+      "symbol": "GermanBaseLocale.describe"
+    },
+    {
+      "category": "repeat",
+      "id": "k1a58219cd9",
+      "newForm": [
+        [],
+        [
+          "date_string",
+          "date_formats",
+          "settings"
+        ]
+      ],
+      "newLine": 176,
+      "newParams": [
+        [
+          "date_string",
+          "both",
+          true
+        ],
+        [
+          "date_formats",
+          "both",
+          true
+        ],
+        [
+          "settings",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "dateparser/date.py",
+      "newSha": "025b85cf7faecee44be98d5c179b85823a5cc44993b292401c631d211d680731",
+      "oldForm": [
+        [
+          "date_string",
+          "date_formats"
+        ],
+        [
+          "settings"
+        ]
+      ],
+      "oldLine": 127,
+      "oldParams": [
+        [
+          "date_string",
+          "both",
+          true
+        ],
+        [
+          "date_formats",
+          "both",
+          true
+        ],
+        [
+          "settings",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "dateparser/date.py",
+      "oldSha": "5003203f8656b990685b1734da2b7e1b4cfdd628647442d63c088d6923baec9c",
+      "oldSlotMap": {
+        "date_formats": "v1",
+        "date_string": "v0",
+        "settings": "v2"
+      },
+      "parent": 5,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "05b9867b73fd320f226a4f5ced6598ca6a38f4f89ca06239a29dbb86d21d4363"
+      ],
+      "repo": "scrapinghub/dateparser",
+      "roleChange": false,
+      "symbol": "parse_with_formats"
+    },
+    {
+      "category": "migration",
+      "id": "k2cc650943c",
+      "newForm": [
+        [],
+        [
+          "value",
+          "months"
+        ]
+      ],
+      "newLine": 95,
+      "newParams": [
+        [
+          "value",
+          "both",
+          true
+        ],
+        [
+          "months",
+          "both",
+          false
+        ],
+        [
+          "minimum_unit",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/humanize/time.py",
+      "newSha": "c99027b715b3bcc530755ebcf923f0e45da4914d7b5331226f4f4b6d8f4f243f",
+      "oldForm": [
+        [
+          "value",
+          "months"
+        ],
+        [
+          "when"
+        ]
+      ],
+      "oldLine": 159,
+      "oldParams": [
+        [
+          "value",
+          "both",
+          true
+        ],
+        [
+          "months",
+          "both",
+          false
+        ],
+        [
+          "minimum_unit",
+          "both",
+          false
+        ],
+        [
+          "when",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "src/humanize/time.py",
+      "oldSha": "ddfdac16e606d02b93758f9409ddf7e52a5b29f6c5b499e63fc6076952a8b525",
+      "oldSlotMap": {
+        "months": "v1",
+        "value": "v0",
+        "when": "v2"
+      },
+      "parent": 6,
+      "rank": [
+        1,
+        1,
+        false,
+        false,
+        3,
+        "1e09079d2c13fd8a11098056b0ccfd9418c4f5a5cf454d89e59e66ec98581f19"
+      ],
+      "repo": "python-humanize/humanize",
+      "roleChange": true,
+      "symbol": "naturaldelta"
+    },
+    {
+      "category": "transfer",
+      "id": "k7f03324d44",
+      "newForm": [
+        [],
+        [
+          "fieldname",
+          "column",
+          "valign"
+        ]
+      ],
+      "newLine": 1740,
+      "newParams": [
+        [
+          "fieldname",
+          "both",
+          true
+        ],
+        [
+          "column",
+          "both",
+          true
+        ],
+        [
+          "align",
+          "both",
+          false
+        ],
+        [
+          "valign",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/prettytable/prettytable.py",
+      "newSha": "25080ebfbcf43507f50ecdc48a5b8460c3824944396f1ce240730febceb51fd8",
+      "oldForm": [
+        [],
+        [
+          "fieldname",
+          "column",
+          "align",
+          "valign"
+        ]
+      ],
+      "oldLine": 1368,
+      "oldParams": [
+        [
+          "fieldname",
+          "both",
+          true
+        ],
+        [
+          "column",
+          "both",
+          true
+        ],
+        [
+          "align",
+          "both",
+          false
+        ],
+        [
+          "valign",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "src/prettytable/prettytable.py",
+      "oldSha": "c1a3cf769c8b2eb55380186b535cb31eebd2aa3a843217d9857f2a4fc384fd1f",
+      "oldSlotMap": {
+        "align": "v2",
+        "column": "v1",
+        "fieldname": "v0",
+        "valign": "v3"
+      },
+      "parent": 7,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        4,
+        "15f4cc896d278518593f4d5c7f925f6ce4322d7f4824abf2ed316477ba22ffb3"
+      ],
+      "repo": "prettytable/prettytable",
+      "roleChange": true,
+      "symbol": "PrettyTable.add_column"
+    },
+    {
+      "category": "repeat",
+      "id": "k61562c7c63",
+      "newForm": [
+        [],
+        [
+          "pwcs",
+          "n",
+          "unicode_version"
+        ]
+      ],
+      "newLine": 148,
+      "newParams": [
+        [
+          "pwcs",
+          "both",
+          true
+        ],
+        [
+          "n",
+          "both",
+          false
+        ],
+        [
+          "unicode_version",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "wcwidth/wcwidth.py",
+      "newSha": "4b1f39173c8f989cd73d239266fab7203a92e9c66ba7f7fa9f58c7752e0ec7bb",
+      "oldForm": [
+        [
+          "pwcs",
+          "n",
+          "unicode_version"
+        ],
+        []
+      ],
+      "oldLine": 222,
+      "oldParams": [
+        [
+          "pwcs",
+          "both",
+          true
+        ],
+        [
+          "n",
+          "both",
+          false
+        ],
+        [
+          "unicode_version",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "wcwidth/wcwidth.py",
+      "oldSha": "d1b800f14d7b432bd21ec732e73bb5256eeb4d670469dc3a1f034d6c0f4f86f9",
+      "oldSlotMap": {
+        "n": "v1",
+        "pwcs": "v0",
+        "unicode_version": "v2"
+      },
+      "parent": 9,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "08bee2c2dad7208f58e872e16f6d1193d1f31326ac93674b5c713fd9a734f7ba"
+      ],
+      "repo": "jquast/wcwidth",
+      "roleChange": false,
+      "symbol": "wcswidth"
+    },
+    {
+      "category": "transfer",
+      "id": "k250f706320",
+      "newForm": [
+        [],
+        [
+          "wrapped",
+          "convert",
+          "autoreset"
+        ]
+      ],
+      "newLine": 81,
+      "newParams": [
+        [
+          "wrapped",
+          "both",
+          true
+        ],
+        [
+          "convert",
+          "both",
+          false
+        ],
+        [
+          "strip",
+          "both",
+          false
+        ],
+        [
+          "autoreset",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "colorama/ansitowin32.py",
+      "newSha": "bcf3586b73996f18dbb85c9a568d139a19b2d4567594a3160a74fba1d5e922d9",
+      "oldForm": [
+        [
+          "wrapped"
+        ],
+        [
+          "convert"
+        ]
+      ],
+      "oldLine": 73,
+      "oldParams": [
+        [
+          "wrapped",
+          "both",
+          true
+        ],
+        [
+          "convert",
+          "both",
+          false
+        ],
+        [
+          "strip",
+          "both",
+          false
+        ],
+        [
+          "autoreset",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "colorama/ansitowin32.py",
+      "oldSha": "c95ec212609bd7d3239c928e0d9104bcc1ff7e76c98709e9ce8e2cc59b865e60",
+      "oldSlotMap": {
+        "convert": "v1",
+        "wrapped": "v0"
+      },
+      "parent": 11,
+      "rank": [
+        2,
+        0,
+        true,
+        true,
+        4,
+        "2b372ebfacb21d4154dd211d2563a9f0ed06e2e66d871e9f7c75d3e1f50f090b"
+      ],
+      "repo": "tartley/colorama",
+      "roleChange": true,
+      "symbol": "AnsiToWin32.__init__"
+    },
+    {
+      "category": "transfer",
+      "id": "k11ed925bb0",
+      "newForm": [
+        [],
+        [
+          "callback",
+          "stream",
+          "method"
+        ]
+      ],
+      "newLine": 227,
+      "newParams": [
+        [
+          "callback",
+          "both",
+          true
+        ],
+        [
+          "stream",
+          "both",
+          true
+        ],
+        [
+          "method",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "tqdm/utils.py",
+      "newSha": "e84d01430dd283bb8658a04cfdc0e7dcfe36b57b30461ce48206e10602c38e5f",
+      "oldForm": [
+        [],
+        [
+          "callback",
+          "stream"
+        ]
+      ],
+      "oldLine": 176,
+      "oldParams": [
+        [
+          "callback",
+          "both",
+          true
+        ],
+        [
+          "stream",
+          "both",
+          true
+        ],
+        [
+          "method",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "tqdm/utils.py",
+      "oldSha": "2af1340ccdbc5fffcd1d82a01a5e6352b93a08ce4157ad06e0d7f9e484cf7892",
+      "oldSlotMap": {
+        "callback": "v0",
+        "stream": "v1"
+      },
+      "parent": 12,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        3,
+        "18200305b334f867b8a8b3d117b2774f3469e41cea6900f1a8297af4781c07df"
+      ],
+      "repo": "tqdm/tqdm",
+      "roleChange": true,
+      "symbol": "CallbackIOWrapper.__init__"
+    },
+    {
+      "category": "transfer",
+      "id": "k10c800d05e",
+      "newForm": [
+        [],
+        [
+          "target",
+          "capturing",
+          "listeners"
+        ]
+      ],
+      "newLine": 124,
+      "newParams": [
+        [
+          "target",
+          "both",
+          true
+        ],
+        [
+          "capturing",
+          "both",
+          false
+        ],
+        [
+          "listeners",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "progressbar/utils.py",
+      "newSha": "820d2119e8798f782d091cc0c3fee362b8fc19d411118f02ae543bc0f6b157e0",
+      "oldForm": [
+        [
+          "target"
+        ],
+        [
+          "capturing"
+        ]
+      ],
+      "oldLine": 188,
+      "oldParams": [
+        [
+          "target",
+          "both",
+          true
+        ],
+        [
+          "capturing",
+          "both",
+          false
+        ],
+        [
+          "listeners",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "progressbar/utils.py",
+      "oldSha": "90ab09fde73170515acb701f264d15fbec977bfd5ee128fd22ba9f4219628205",
+      "oldSlotMap": {
+        "capturing": "v1",
+        "target": "v0"
+      },
+      "parent": 13,
+      "rank": [
+        2,
+        0,
+        true,
+        true,
+        3,
+        "1f43c65f154e96012edc38d2b5326a981de9a563279d7dfa75250aa0f8f7f72d"
+      ],
+      "repo": "WoLpH/python-progressbar",
+      "roleChange": true,
+      "symbol": "WrappingIO.__init__"
+    },
+    {
+      "category": "migration",
+      "id": "k28296f1c40",
+      "newForm": [
+        [],
+        [
+          "state",
+          "rules"
+        ]
+      ],
+      "newLine": 444,
+      "newParams": [
+        [
+          "state",
+          "both",
+          true
+        ],
+        [
+          "rules",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/mistune/block_parser.py",
+      "newSha": "cc40ffdf0eb42751b8191773f6eb86292f90f82b65486afc85a22f5264461969",
+      "oldForm": [
+        [],
+        [
+          "s",
+          "state",
+          "rules"
+        ]
+      ],
+      "oldLine": 266,
+      "oldParams": [
+        [
+          "s",
+          "both",
+          true
+        ],
+        [
+          "state",
+          "both",
+          true
+        ],
+        [
+          "rules",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "mistune/block_parser.py",
+      "oldSha": "567cadfd6c87b83a5b7e35f6325c6e354fd70ef0a76b5001c08d63b03fdd57ed",
+      "oldSlotMap": {
+        "rules": "v2",
+        "s": "v0",
+        "state": "v1"
+      },
+      "parent": 14,
+      "rank": [
+        1,
+        1,
+        true,
+        true,
+        2,
+        "2118a98f7f818e99e21f2e46c0a6cfffb40dfd7871016c6fc6722e6cfffee06c"
+      ],
+      "repo": "lepture/mistune",
+      "roleChange": true,
+      "symbol": "BlockParser.parse"
+    },
+    {
+      "category": "transfer",
+      "id": "kae766601b7",
+      "newForm": [
+        [],
+        [
+          "path",
+          "use_file_vars"
+        ]
+      ],
+      "newLine": 168,
+      "newParams": [
+        [
+          "path",
+          "both",
+          true
+        ],
+        [
+          "encoding",
+          "both",
+          false
+        ],
+        [
+          "html4tags",
+          "both",
+          false
+        ],
+        [
+          "tab_width",
+          "both",
+          false
+        ],
+        [
+          "safe_mode",
+          "both",
+          false
+        ],
+        [
+          "extras",
+          "both",
+          false
+        ],
+        [
+          "link_patterns",
+          "both",
+          false
+        ],
+        [
+          "footnote_title",
+          "both",
+          false
+        ],
+        [
+          "footnote_return_symbol",
+          "both",
+          false
+        ],
+        [
+          "use_file_vars",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "lib/markdown2.py",
+      "newSha": "6e98610498b1a3eb7f407161cf5a504e20a3514f153ebf376e9b474834b294b1",
+      "oldForm": [
+        [],
+        [
+          "path",
+          "footnote_title",
+          "use_file_vars"
+        ]
+      ],
+      "oldLine": 159,
+      "oldParams": [
+        [
+          "path",
+          "both",
+          true
+        ],
+        [
+          "encoding",
+          "both",
+          false
+        ],
+        [
+          "html4tags",
+          "both",
+          false
+        ],
+        [
+          "tab_width",
+          "both",
+          false
+        ],
+        [
+          "safe_mode",
+          "both",
+          false
+        ],
+        [
+          "extras",
+          "both",
+          false
+        ],
+        [
+          "link_patterns",
+          "both",
+          false
+        ],
+        [
+          "footnote_title",
+          "both",
+          false
+        ],
+        [
+          "footnote_return_symbol",
+          "both",
+          false
+        ],
+        [
+          "use_file_vars",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "lib/markdown2.py",
+      "oldSha": "f68dd7179f5a384b34eaf79906a9fdc79001c8329a553733a76ebd3977e29192",
+      "oldSlotMap": {
+        "footnote_title": "v1",
+        "path": "v0",
+        "use_file_vars": "v2"
+      },
+      "parent": 15,
+      "rank": [
+        2,
+        1,
+        false,
+        true,
+        10,
+        "0b6fcd90ac0d3bbf6572e74cd900bd786076909ae8b283a8617a43e06b38eb2a"
+      ],
+      "repo": "trentm/python-markdown2",
+      "roleChange": true,
+      "symbol": "markdown_path"
+    },
+    {
+      "category": "repeat",
+      "id": "kec5f767a14",
+      "newForm": [
+        [],
+        [
+          "text",
+          "pad_char"
+        ]
+      ],
+      "newLine": 434,
+      "newParams": [
+        [
+          "text",
+          "both",
+          true
+        ],
+        [
+          "pad_char",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "markdownify/__init__.py",
+      "newSha": "68e33d11aed49a820e3bf43647210d36eb0093c03fc5a7c64a63fdad70b500e2",
+      "oldForm": [
+        [
+          "text"
+        ],
+        [
+          "pad_char"
+        ]
+      ],
+      "oldLine": 199,
+      "oldParams": [
+        [
+          "text",
+          "both",
+          true
+        ],
+        [
+          "pad_char",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "markdownify/__init__.py",
+      "oldSha": "fa1bf24689be9056652a057bafbf3a22041f3accce87d46137b95d871e9ff20f",
+      "oldSlotMap": {
+        "pad_char": "v1",
+        "text": "v0"
+      },
+      "parent": 16,
+      "rank": [
+        3,
+        1,
+        true,
+        true,
+        2,
+        "256584eb6ccd17a312072489d7fb65d3b8c3226764b9446a988a657a8754915c"
+      ],
+      "repo": "matthewwithanm/python-markdownify",
+      "roleChange": false,
+      "symbol": "MarkdownConverter.underline"
+    },
+    {
+      "category": "migration",
+      "id": "k7381d82c71",
+      "newForm": [
+        [],
+        [
+          "state",
+          "startLine",
+          "endLine"
+        ]
+      ],
+      "newLine": 60,
+      "newParams": [
+        [
+          "state",
+          "both",
+          true
+        ],
+        [
+          "startLine",
+          "both",
+          true
+        ],
+        [
+          "endLine",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "markdown_it/parser_block.py",
+      "newSha": "f8ccae81707add37bbd6ce0d71241988ae5b13a04791d17266ffdbbe2b9ab5d2",
+      "oldForm": [
+        [
+          "state"
+        ],
+        [
+          "startLine",
+          "endLine",
+          "silent"
+        ]
+      ],
+      "oldLine": 48,
+      "oldParams": [
+        [
+          "state",
+          "both",
+          true
+        ],
+        [
+          "startLine",
+          "both",
+          true
+        ],
+        [
+          "endLine",
+          "both",
+          true
+        ],
+        [
+          "silent",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "markdown_it/parser_block.py",
+      "oldSha": "65b6067b21ef7b114b4496f56114bc024d96bc34338b7d2a12c6170df43db8fa",
+      "oldSlotMap": {
+        "endLine": "v2",
+        "silent": "v3",
+        "startLine": "v1",
+        "state": "v0"
+      },
+      "parent": 17,
+      "rank": [
+        1,
+        0,
+        true,
+        false,
+        3,
+        "1e6080bb2d8a1757ebd3c6d2d46f819b03c99e2751ace33ac9a5c15036b6023c"
+      ],
+      "repo": "executablebooks/markdown-it-py",
+      "roleChange": true,
+      "symbol": "ParserBlock.tokenize"
+    },
+    {
+      "category": "migration",
+      "id": "k37989bd963",
+      "newForm": [
+        [],
+        [
+          "pdf",
+          "page_obj",
+          "page_number"
+        ]
+      ],
+      "newLine": 191,
+      "newParams": [
+        [
+          "pdf",
+          "both",
+          true
+        ],
+        [
+          "page_obj",
+          "both",
+          true
+        ],
+        [
+          "page_number",
+          "both",
+          true
+        ],
+        [
+          "initial_doctop",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "pdfplumber/page.py",
+      "newSha": "ef423b47ed5a2a467275277f4a672ac2a1b8a1af103aa424248f85d5a0be4bba",
+      "oldForm": [
+        [],
+        [
+          "pdf",
+          "page_obj"
+        ]
+      ],
+      "oldLine": 49,
+      "oldParams": [
+        [
+          "pdf",
+          "both",
+          true
+        ],
+        [
+          "page_obj",
+          "both",
+          true
+        ],
+        [
+          "page_number",
+          "both",
+          false
+        ],
+        [
+          "initial_doctop",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "pdfplumber/page.py",
+      "oldSha": "2697b8ab7f7a544531f95550b272383065f4ddfbe81804ac9ead358ee6fdae2c",
+      "oldSlotMap": {
+        "page_obj": "v1",
+        "pdf": "v0"
+      },
+      "parent": 22,
+      "rank": [
+        1,
+        0,
+        true,
+        true,
+        4,
+        "203aaccc4d23dcc5cc3ddbce7cc8f2371450beda2111d1987d0502d9c3d6199a"
+      ],
+      "repo": "jsvine/pdfplumber",
+      "roleChange": true,
+      "symbol": "Page.__init__"
+    },
+    {
+      "category": "repeat",
+      "id": "k144c3f654c",
+      "newForm": [
+        [],
+        [
+          "selector",
+          "prefix",
+          "translate_pseudo_elements"
+        ]
+      ],
+      "newLine": 226,
+      "newParams": [
+        [
+          "selector",
+          "both",
+          true
+        ],
+        [
+          "prefix",
+          "both",
+          false
+        ],
+        [
+          "translate_pseudo_elements",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "cssselect/xpath.py",
+      "newSha": "f7b0dde11c879e300d40f80e7ecb9d4625957cdcc13b8c6864398ec785352147",
+      "oldForm": [
+        [
+          "selector",
+          "prefix"
+        ],
+        [
+          "translate_pseudo_elements"
+        ]
+      ],
+      "oldLine": 194,
+      "oldParams": [
+        [
+          "selector",
+          "both",
+          true
+        ],
+        [
+          "prefix",
+          "both",
+          false
+        ],
+        [
+          "translate_pseudo_elements",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "cssselect/xpath.py",
+      "oldSha": "233cb809798aeb3307835dcf3faddb069d3ae5e1593417cf25e3728634ac4bb4",
+      "oldSlotMap": {
+        "prefix": "v1",
+        "selector": "v0",
+        "translate_pseudo_elements": "v2"
+      },
+      "parent": 25,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        3,
+        "1cd5bf1944714fa6a32e2dc4958270b2df8a7979d1486b150a9277d9cece20c0"
+      ],
+      "repo": "scrapy/cssselect",
+      "roleChange": false,
+      "symbol": "GenericTranslator.selector_to_xpath"
+    },
+    {
+      "category": "repeat",
+      "id": "kead2a551cd",
+      "newForm": [
+        [],
+        [
+          "el",
+          "attr",
+          "prefix"
+        ]
+      ],
+      "newLine": 709,
+      "newParams": [
+        [
+          "el",
+          "both",
+          true
+        ],
+        [
+          "attr",
+          "both",
+          true
+        ],
+        [
+          "prefix",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "soupsieve/css_match.py",
+      "newSha": "b691ea0050be52d657bb0df7ececa5094dff94a0db79ab8caeaba3e369a5fcc4",
+      "oldForm": [
+        [
+          "el",
+          "attr"
+        ],
+        [
+          "prefix"
+        ]
+      ],
+      "oldLine": 646,
+      "oldParams": [
+        [
+          "el",
+          "both",
+          true
+        ],
+        [
+          "attr",
+          "both",
+          true
+        ],
+        [
+          "prefix",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "soupsieve/css_match.py",
+      "oldSha": "6b19447fcef0004b42335522b260dd9258d72dc5dca659463022f249d2682bc8",
+      "oldSlotMap": {
+        "attr": "v1",
+        "el": "v0",
+        "prefix": "v2"
+      },
+      "parent": 26,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        3,
+        "2b9d5ab6154e3063942732f6f455a909ac7b696f75a04be76eb114de666036a2"
+      ],
+      "repo": "facelessuser/soupsieve",
+      "roleChange": false,
+      "symbol": "CSSMatch.match_attribute_name"
+    },
+    {
+      "category": "transfer",
+      "id": "kb1d1eed5af",
+      "newForm": [
+        [],
+        [
+          "seq",
+          "key",
+          "value"
+        ]
+      ],
+      "newLine": 25,
+      "newParams": [
+        [
+          "seq",
+          "both",
+          true
+        ],
+        [
+          "key",
+          "both",
+          false
+        ],
+        [
+          "value",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "lark/utils.py",
+      "newSha": "14dfbde47312db3681b968a81f341561953d7e0bb2ff8be8b673d9321eaa4a38",
+      "oldForm": [
+        [],
+        [
+          "seq",
+          "value"
+        ]
+      ],
+      "oldLine": 19,
+      "oldParams": [
+        [
+          "seq",
+          "both",
+          true
+        ],
+        [
+          "key",
+          "both",
+          false
+        ],
+        [
+          "value",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "lark/utils.py",
+      "oldSha": "dcf88ba3a0f827c27a0093cfc042d112f939f55dae79c68e907cd797bf9b313e",
+      "oldSlotMap": {
+        "seq": "v0",
+        "value": "v1"
+      },
+      "parent": 28,
+      "rank": [
+        2,
+        0,
+        false,
+        true,
+        3,
+        "1389f7e6533588647c26f841cb6b64a7f9f5b795d503e0bdb0f03d48de1b5e1d"
+      ],
+      "repo": "lark-parser/lark",
+      "roleChange": true,
+      "symbol": "classify"
+    },
+    {
+      "category": "transfer",
+      "id": "k2a3bd52a50",
+      "newForm": [
+        [],
+        [
+          "validator",
+          "version",
+          "format_checker"
+        ]
+      ],
+      "newLine": 517,
+      "newParams": [
+        [
+          "validator",
+          "both",
+          true
+        ],
+        [
+          "validators",
+          "both",
+          false
+        ],
+        [
+          "version",
+          "both",
+          false
+        ],
+        [
+          "type_checker",
+          "both",
+          false
+        ],
+        [
+          "format_checker",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "jsonschema/validators.py",
+      "newSha": "008d1b42b189a6f107d5148edf29f059c36f7e4a8de9624f832cb454ded69521",
+      "oldForm": [
+        [
+          "validator"
+        ],
+        [
+          "version"
+        ]
+      ],
+      "oldLine": 279,
+      "oldParams": [
+        [
+          "validator",
+          "both",
+          true
+        ],
+        [
+          "validators",
+          "both",
+          false
+        ],
+        [
+          "version",
+          "both",
+          false
+        ],
+        [
+          "type_checker",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "jsonschema/validators.py",
+      "oldSha": "5218ee66a039d5143647e02d2c1c4a5ec7ce924e12ca3a9583a5c9dbc57313d9",
+      "oldSlotMap": {
+        "validator": "v0",
+        "version": "v1"
+      },
+      "parent": 29,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        5,
+        "09b9ce384e1f6d4247c7a5ee171a3abe0f8b6e8c8c5c3aa38c0c6df7654f6fa2"
+      ],
+      "repo": "python-jsonschema/jsonschema",
+      "roleChange": true,
+      "symbol": "extend"
+    },
+    {
+      "category": "transfer",
+      "id": "k15a91880a8",
+      "newForm": [
+        [],
+        [
+          "data",
+          "validation_error",
+          "max_sub_error_length"
+        ]
+      ],
+      "newLine": 26,
+      "newParams": [
+        [
+          "data",
+          "both",
+          true
+        ],
+        [
+          "validation_error",
+          "both",
+          true
+        ],
+        [
+          "max_sub_error_length",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "voluptuous/humanize.py",
+      "newSha": "09606bac4e9f2bbde238cd7dc3508af7f7ff42b73ddaed8f4088e7806f3e102d",
+      "oldForm": [
+        [
+          "data"
+        ],
+        [
+          "validation_error"
+        ]
+      ],
+      "oldLine": 19,
+      "oldParams": [
+        [
+          "data",
+          "both",
+          true
+        ],
+        [
+          "validation_error",
+          "both",
+          true
+        ],
+        [
+          "max_sub_error_length",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "voluptuous/humanize.py",
+      "oldSha": "85996174de1a55e18321776d4937b211b9a4bbae520cf46ebadde639fb9140fd",
+      "oldSlotMap": {
+        "data": "v0",
+        "validation_error": "v1"
+      },
+      "parent": 32,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "2fa6a751c28a8e2576c082b3e045aecff3aff94c356724f6067d321053029673"
+      ],
+      "repo": "alecthomas/voluptuous",
+      "roleChange": true,
+      "symbol": "humanize_error"
+    },
+    {
+      "category": "migration",
+      "id": "ke9f1a14bac",
+      "newForm": [
+        [],
+        [
+          "patterns_spec",
+          "ignore_patterns_spec",
+          "separator"
+        ]
+      ],
+      "newLine": 154,
+      "newParams": [
+        [
+          "patterns_spec",
+          "both",
+          true
+        ],
+        [
+          "ignore_patterns_spec",
+          "both",
+          true
+        ],
+        [
+          "separator",
+          "kw",
+          false
+        ]
+      ],
+      "newPath": "src/watchdog/watchmedo.py",
+      "newSha": "00c4d4a4d4a542602ac5fe4486d7ca2a1e5e6223d9a03620526d467fcc43dfe8",
+      "oldForm": [
+        [
+          "patterns_spec",
+          "ignore_patterns_spec",
+          "separator"
+        ],
+        []
+      ],
+      "oldLine": 143,
+      "oldParams": [
+        [
+          "patterns_spec",
+          "both",
+          true
+        ],
+        [
+          "ignore_patterns_spec",
+          "both",
+          true
+        ],
+        [
+          "separator",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "src/watchdog/watchmedo.py",
+      "oldSha": "d300370fc55a896b9a2c31d8efab9d88d475922f72e372b16b6a3ee56e2758ed",
+      "oldSlotMap": {
+        "ignore_patterns_spec": "v1",
+        "patterns_spec": "v0",
+        "separator": "v2"
+      },
+      "parent": 35,
+      "rank": [
+        0,
+        0,
+        false,
+        false,
+        3,
+        "2905f7f924b281ae630e09e0c0015264ac5b5f957a5e6721fc41fd499407a3d1"
+      ],
+      "repo": "gorakhargosh/watchdog",
+      "roleChange": false,
+      "symbol": "parse_patterns"
+    },
+    {
+      "category": "migration",
+      "id": "k7795fe7fc9",
+      "newForm": [
+        [],
+        [
+          "paths",
+          "path2",
+          "exists"
+        ]
+      ],
+      "newLine": 373,
+      "newParams": [
+        [
+          "paths",
+          "both",
+          true
+        ],
+        [
+          "path2",
+          "both",
+          true
+        ],
+        [
+          "exists",
+          "both",
+          false
+        ],
+        [
+          "flatten",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "fsspec/utils.py",
+      "newSha": "e433b107f784fb0347c2b73ace9de1fa8329e6608bc38b6c419aaa3d38cb0e63",
+      "oldForm": [
+        [
+          "paths",
+          "path2",
+          "is_dir"
+        ],
+        [
+          "exists"
+        ]
+      ],
+      "oldLine": 340,
+      "oldParams": [
+        [
+          "paths",
+          "both",
+          true
+        ],
+        [
+          "path2",
+          "both",
+          true
+        ],
+        [
+          "is_dir",
+          "both",
+          false
+        ],
+        [
+          "exists",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "fsspec/utils.py",
+      "oldSha": "4a805a15cef20e9bccd753362b1251f749cee3215589d11acd8eb127f84f7ad3",
+      "oldSlotMap": {
+        "exists": "v3",
+        "is_dir": "v2",
+        "path2": "v1",
+        "paths": "v0"
+      },
+      "parent": 37,
+      "rank": [
+        1,
+        0,
+        false,
+        false,
+        4,
+        "1c4d3a6a5ff9c8069515d667db1b241a34169d7ec6f138620d2fbf6c5d82f073"
+      ],
+      "repo": "fsspec/filesystem_spec",
+      "roleChange": true,
+      "symbol": "other_paths"
+    },
+    {
+      "category": "repeat",
+      "id": "k6a39f392fb",
+      "newForm": [
+        [],
+        [
+          "node",
+          "previsit",
+          "postvisit"
+        ]
+      ],
+      "newLine": 254,
+      "newParams": [
+        [
+          "node",
+          "both",
+          true
+        ],
+        [
+          "previsit",
+          "both",
+          true
+        ],
+        [
+          "postvisit",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "asttokens/util.py",
+      "newSha": "47fa87673adf929414280ee12f27ae7f9a239ceba4af4f162282e53a68b1d747",
+      "oldForm": [
+        [
+          "node",
+          "previsit"
+        ],
+        [
+          "postvisit"
+        ]
+      ],
+      "oldLine": 166,
+      "oldParams": [
+        [
+          "node",
+          "both",
+          true
+        ],
+        [
+          "previsit",
+          "both",
+          true
+        ],
+        [
+          "postvisit",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "asttokens/util.py",
+      "oldSha": "89bf6259c323aa0c69ebff5547630059c07c2731bbf0f88e6c760c43cdae58eb",
+      "oldSlotMap": {
+        "node": "v0",
+        "postvisit": "v2",
+        "previsit": "v1"
+      },
+      "parent": 39,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "042f3527f0f2e39808b70d1bebc37eaa4dc81f203b03569545b263db888e3465"
+      ],
+      "repo": "gristlabs/asttokens",
+      "roleChange": false,
+      "symbol": "visit_tree"
+    },
+    {
+      "category": "migration",
+      "id": "k9ab875129c",
+      "newForm": [
+        [],
+        [
+          "code",
+          "lines",
+          "version_info"
+        ]
+      ],
+      "newLine": 89,
+      "newParams": [
+        [
+          "code",
+          "both",
+          true
+        ],
+        [
+          "lines",
+          "both",
+          true
+        ],
+        [
+          "version_info",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "libcst/_parser/wrapped_tokenize.py",
+      "newSha": "8062dec6b808ff4d177269c2f3546a680ba18cfa74c96f56a683a7ed5ecdafc8",
+      "oldForm": [
+        [
+          "lines",
+          "version_info"
+        ],
+        []
+      ],
+      "oldLine": 86,
+      "oldParams": [
+        [
+          "lines",
+          "both",
+          true
+        ],
+        [
+          "version_info",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "libcst/_parser/wrapped_tokenize.py",
+      "oldSha": "2a12e29652c82ba83a7b43d516f468af3e7719c8135b1cba3332daaca72e95ea",
+      "oldSlotMap": {
+        "lines": "v0",
+        "version_info": "v1"
+      },
+      "parent": 40,
+      "rank": [
+        1,
+        0,
+        false,
+        true,
+        3,
+        "1b7013af2c74a968563a4c4d124cd6b89e16696c2d729b54b9c2faacaa38480f"
+      ],
+      "repo": "Instagram/LibCST",
+      "roleChange": true,
+      "symbol": "tokenize_lines"
+    },
+    {
+      "category": "repeat",
+      "id": "k62cefce2ad",
+      "newForm": [
+        [],
+        [
+          "inference_state",
+          "definitions",
+          "new_name"
+        ]
+      ],
+      "newLine": 147,
+      "newParams": [
+        [
+          "inference_state",
+          "both",
+          true
+        ],
+        [
+          "definitions",
+          "both",
+          true
+        ],
+        [
+          "new_name",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "jedi/api/refactoring/__init__.py",
+      "newSha": "f0bcaff45f4ace3e5e3941783f8c609e2c484729fb8a1a27aa690480792c58b0",
+      "oldForm": [
+        [
+          "inference_state",
+          "definitions",
+          "new_name"
+        ],
+        []
+      ],
+      "oldLine": 135,
+      "oldParams": [
+        [
+          "inference_state",
+          "both",
+          true
+        ],
+        [
+          "definitions",
+          "both",
+          true
+        ],
+        [
+          "new_name",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "jedi/api/refactoring/__init__.py",
+      "oldSha": "e3eff99976b99427d5bb0202ad767e6dc3aefb8993965f7528a638e981a228db",
+      "oldSlotMap": {
+        "definitions": "v1",
+        "inference_state": "v0",
+        "new_name": "v2"
+      },
+      "parent": 41,
+      "rank": [
+        3,
+        0,
+        false,
+        true,
+        3,
+        "039afeaaca826977ba6c62004aabda33d674de0277e23676687d000b65be3c6d"
+      ],
+      "repo": "davidhalter/jedi",
+      "roleChange": false,
+      "symbol": "rename"
+    },
+    {
+      "category": "migration",
+      "id": "k3bdaf7b36d",
+      "newForm": [
+        [],
+        [
+          "theme_name",
+          "str_detail_level",
+          "parent"
+        ]
+      ],
+      "newLine": 395,
+      "newParams": [
+        [
+          "theme_name",
+          "kw",
+          true
+        ],
+        [
+          "str_detail_level",
+          "kw",
+          false
+        ],
+        [
+          "parent",
+          "kw",
+          false
+        ],
+        [
+          "config",
+          "kw",
+          false
+        ]
+      ],
+      "newPath": "IPython/core/oinspect.py",
+      "newSha": "fc13c54c9f1167c2cdc11c74ac991e2073a72df066e28b16e6b12d1af2454a8c",
+      "oldForm": [
+        [],
+        [
+          "str_detail_level",
+          "parent"
+        ]
+      ],
+      "oldLine": 356,
+      "oldParams": [
+        [
+          "color_table",
+          "both",
+          false
+        ],
+        [
+          "code_color_table",
+          "both",
+          false
+        ],
+        [
+          "scheme",
+          "both",
+          false
+        ],
+        [
+          "str_detail_level",
+          "both",
+          false
+        ],
+        [
+          "parent",
+          "both",
+          false
+        ],
+        [
+          "config",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "IPython/core/oinspect.py",
+      "oldSha": "f19504841b6bc087bd049f4113a2fd95c84401bc53e8f6014dc921b75c9cf467",
+      "oldSlotMap": {
+        "parent": "v1",
+        "str_detail_level": "v0"
+      },
+      "parent": 44,
+      "rank": [
+        1,
+        0,
+        true,
+        true,
+        4,
+        "6b5c7e0e73407e8e2d2f690476be0152572db6ccc25fd52e676ba8e0a73ee256"
+      ],
+      "repo": "ipython/ipython",
+      "roleChange": true,
+      "symbol": "Inspector.__init__"
+    },
+    {
+      "category": "repeat",
+      "id": "ke52cf184dd",
+      "newForm": [
+        [],
+        [
+          "nb",
+          "from_version",
+          "from_minor"
+        ]
+      ],
+      "newLine": 27,
+      "newParams": [
+        [
+          "nb",
+          "both",
+          true
+        ],
+        [
+          "from_version",
+          "both",
+          false
+        ],
+        [
+          "from_minor",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "nbformat/v3/convert.py",
+      "newSha": "730b9b6caf2440f5fc28157cfbf40dcdbbd75f765f085997eaf54bc1496ce2ce",
+      "oldForm": [
+        [
+          "nb",
+          "from_version"
+        ],
+        [
+          "from_minor"
+        ]
+      ],
+      "oldLine": 29,
+      "oldParams": [
+        [
+          "nb",
+          "both",
+          true
+        ],
+        [
+          "from_version",
+          "both",
+          false
+        ],
+        [
+          "from_minor",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "nbformat/v3/convert.py",
+      "oldSha": "3eacf0981830e1896b42af3a6a5110aa2d63cbeeae1c181785aa003d9c92f56a",
+      "oldSlotMap": {
+        "from_minor": "v2",
+        "from_version": "v1",
+        "nb": "v0"
+      },
+      "parent": 45,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "004e1692a270a3abadff1eb7a3816f5476f4ac2562221714fa108a9c9093a876"
+      ],
+      "repo": "jupyter/nbformat",
+      "roleChange": false,
+      "symbol": "upgrade"
+    },
+    {
+      "category": "repeat",
+      "id": "kb81cf294c5",
+      "newForm": [
+        [],
+        [
+          "a",
+          "p",
+          "random"
+        ]
+      ],
+      "newLine": 57,
+      "newParams": [
+        [
+          "a",
+          "both",
+          true
+        ],
+        [
+          "p",
+          "both",
+          true
+        ],
+        [
+          "random",
+          "both",
+          false
+        ],
+        [
+          "length",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "faker/utils/distribution.py",
+      "newSha": "0c22c462d8d2c6bc75719db1988c6e874e1b712c414746ee8cc8d73ac4db4284",
+      "oldForm": [
+        [
+          "a",
+          "p",
+          "random"
+        ],
+        []
+      ],
+      "oldLine": 57,
+      "oldParams": [
+        [
+          "a",
+          "both",
+          true
+        ],
+        [
+          "p",
+          "both",
+          true
+        ],
+        [
+          "random",
+          "both",
+          false
+        ],
+        [
+          "length",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "faker/utils/distribution.py",
+      "oldSha": "7935111e12daad0a3805d3d9e4435229b5ccc80701b08358444dda289b9f7f9e",
+      "oldSlotMap": {
+        "a": "v0",
+        "p": "v1",
+        "random": "v2"
+      },
+      "parent": 48,
+      "rank": [
+        2,
+        0,
+        false,
+        true,
+        4,
+        "502f4710ede82c217eedfa95bc481f35fef99e908d9b08feeb4e067b0b87ddbd"
+      ],
+      "repo": "joke2k/faker",
+      "roleChange": false,
+      "symbol": "choices_distribution"
+    },
+    {
+      "category": "repeat",
+      "id": "k100fe308e8",
+      "newForm": [
+        [],
+        [
+          "ignore",
+          "as_kwarg"
+        ]
+      ],
+      "newLine": 956,
+      "newParams": [
+        [
+          "time_to_freeze",
+          "both",
+          false
+        ],
+        [
+          "tz_offset",
+          "both",
+          false
+        ],
+        [
+          "ignore",
+          "both",
+          false
+        ],
+        [
+          "tick",
+          "both",
+          false
+        ],
+        [
+          "as_arg",
+          "both",
+          false
+        ],
+        [
+          "as_kwarg",
+          "both",
+          false
+        ],
+        [
+          "auto_tick_seconds",
+          "both",
+          false
+        ],
+        [
+          "real_asyncio",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "freezegun/api.py",
+      "newSha": "93d8936a576732a9b8020bfc92640c3da57186bd4e5be6152065e68a5c64c213",
+      "oldForm": [
+        [],
+        [
+          "ignore",
+          "as_kwarg"
+        ]
+      ],
+      "oldLine": 789,
+      "oldParams": [
+        [
+          "time_to_freeze",
+          "both",
+          false
+        ],
+        [
+          "tz_offset",
+          "both",
+          false
+        ],
+        [
+          "ignore",
+          "both",
+          false
+        ],
+        [
+          "tick",
+          "both",
+          false
+        ],
+        [
+          "as_arg",
+          "both",
+          false
+        ],
+        [
+          "as_kwarg",
+          "both",
+          false
+        ],
+        [
+          "auto_tick_seconds",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "freezegun/api.py",
+      "oldSha": "560ace1d4c59213efd8bfe56de150b0b8813995ce81ee3c043b8ee055db6bc38",
+      "oldSlotMap": {
+        "as_kwarg": "v1",
+        "ignore": "v0"
+      },
+      "parent": 49,
+      "rank": [
+        2,
+        1,
+        false,
+        false,
+        8,
+        "0450ccdb9109ed3a9336dbb25cd33f386a7bb3aad5cb2e57b73a1cdeb9e70359"
+      ],
+      "repo": "spulec/freezegun",
+      "roleChange": false,
+      "symbol": "freeze_time"
+    },
+    {
+      "category": "repeat",
+      "id": "kff1904bfb3",
+      "newForm": [
+        [],
+        [
+          "decls",
+          "base_pre",
+          "base_post"
+        ]
+      ],
+      "newLine": 145,
+      "newParams": [
+        [
+          "decls",
+          "both",
+          true
+        ],
+        [
+          "base_pre",
+          "both",
+          false
+        ],
+        [
+          "base_post",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "factory/builder.py",
+      "newSha": "39fe888da9d91ece081e4f61611e378ffabed26e7d7fa7cb5f17ba5eebef5542",
+      "oldForm": [
+        [
+          "decls"
+        ],
+        [
+          "base_pre",
+          "base_post"
+        ]
+      ],
+      "oldLine": 137,
+      "oldParams": [
+        [
+          "decls",
+          "both",
+          true
+        ],
+        [
+          "base_pre",
+          "both",
+          false
+        ],
+        [
+          "base_post",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "factory/builder.py",
+      "oldSha": "8c0a92cd6a277a38d93ddfb2adbb4a1690bbf0a2236c0336b6bd6d499dc7dba4",
+      "oldSlotMap": {
+        "base_post": "v2",
+        "base_pre": "v1",
+        "decls": "v0"
+      },
+      "parent": 50,
+      "rank": [
+        2,
+        0,
+        false,
+        true,
+        3,
+        "37c780e04e16b8846d3a2b85df07ee1167202915480257b392aff886e65447a7"
+      ],
+      "repo": "FactoryBoy/factory_boy",
+      "roleChange": false,
+      "symbol": "parse_declarations"
+    },
+    {
+      "category": "repeat",
+      "id": "ka291093013",
+      "newForm": [
+        [],
+        [
+          "p",
+          "func",
+          "name"
+        ]
+      ],
+      "newLine": 612,
+      "newParams": [
+        [
+          "p",
+          "both",
+          true
+        ],
+        [
+          "func",
+          "both",
+          true
+        ],
+        [
+          "name",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "parameterized/parameterized.py",
+      "newSha": "11ef1273cb055d9f7c8c41ee55ad6640b5080a6a61c6d3011e8be005da6b2ff3",
+      "oldForm": [
+        [
+          "p",
+          "func"
+        ],
+        [
+          "name"
+        ]
+      ],
+      "oldLine": 530,
+      "oldParams": [
+        [
+          "p",
+          "both",
+          true
+        ],
+        [
+          "func",
+          "both",
+          true
+        ],
+        [
+          "name",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "parameterized/parameterized.py",
+      "oldSha": "c4ba8fe5b4a5d05b56cb60579f656197522bd499b831ab4d16dcb17acfe5406c",
+      "oldSlotMap": {
+        "func": "v1",
+        "name": "v2",
+        "p": "v0"
+      },
+      "parent": 51,
+      "rank": [
+        2,
+        0,
+        true,
+        true,
+        3,
+        "728403814dbe2297dff1ef65403c99dd816e1458e43842b431415f57066e9dd9"
+      ],
+      "repo": "wolever/parameterized",
+      "roleChange": false,
+      "symbol": "parameterized.param_as_standalone_func"
+    },
+    {
+      "category": "migration",
+      "id": "k1bb53ce6d3",
+      "newForm": [
+        [],
+        [
+          "modelinstance",
+          "bounding_box",
+          "order"
+        ]
+      ],
+      "newLine": 4405,
+      "newParams": [
+        [
+          "modelinstance",
+          "both",
+          true
+        ],
+        [
+          "bounding_box",
+          "both",
+          true
+        ],
+        [
+          "ignored",
+          "both",
+          false
+        ],
+        [
+          "order",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "astropy/modeling/core.py",
+      "newSha": "6ce0a7cef1f6672f44252c573accb8e267b6e8d18bdb7cbe45014caa409fe93d",
+      "oldForm": [
+        [
+          "modelinstance",
+          "bounding_box",
+          "order"
+        ],
+        []
+      ],
+      "oldLine": 3943,
+      "oldParams": [
+        [
+          "modelinstance",
+          "both",
+          true
+        ],
+        [
+          "bounding_box",
+          "both",
+          true
+        ],
+        [
+          "order",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "astropy/modeling/core.py",
+      "oldSha": "399534996a15c0a1bb0ef6f0882fd65f7474fbd9a6db63caf6a5ebdd754be2ac",
+      "oldSlotMap": {
+        "bounding_box": "v1",
+        "modelinstance": "v0",
+        "order": "v2"
+      },
+      "parent": 53,
+      "rank": [
+        0,
+        0,
+        false,
+        false,
+        4,
+        "32fe66b5f25fc9b1ccc34979001f431aa525caa10240feac91431f520f30383a"
+      ],
+      "repo": "astropy/astropy",
+      "roleChange": false,
+      "symbol": "bind_bounding_box"
+    },
+    {
+      "category": "migration",
+      "id": "kb6a8e2e2d7",
+      "newForm": [
+        [],
+        [
+          "a",
+          "b",
+          "check_nan"
+        ]
+      ],
+      "newLine": 232,
+      "newParams": [
+        [
+          "a",
+          "both",
+          true
+        ],
+        [
+          "b",
+          "both",
+          true
+        ],
+        [
+          "check_ndim",
+          "both",
+          false
+        ],
+        [
+          "check_nan",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "dask/array/utils.py",
+      "newSha": "81cf8734a52111ab4a1e2341fa29ec6fc17e70b9ac53d249052eb66e1f223852",
+      "oldForm": [
+        [
+          "a",
+          "b",
+          "check_nan"
+        ],
+        []
+      ],
+      "oldLine": 208,
+      "oldParams": [
+        [
+          "a",
+          "both",
+          true
+        ],
+        [
+          "b",
+          "both",
+          true
+        ],
+        [
+          "check_nan",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "dask/array/utils.py",
+      "oldSha": "3c549cad20759ffe8db108ac1af8826e891cd19f03504c44578bfab3d6366f81",
+      "oldSlotMap": {
+        "a": "v0",
+        "b": "v1",
+        "check_nan": "v2"
+      },
+      "parent": 56,
+      "rank": [
+        0,
+        0,
+        false,
+        true,
+        4,
+        "4ca66021dad256e2422de97fecc791cc026f03f1bc95d2894fc3a8d63b8189c0"
+      ],
+      "repo": "dask/dask",
+      "roleChange": false,
+      "symbol": "assert_eq_shape"
+    },
+    {
+      "category": "migration",
+      "id": "k2f1fb2f6a3",
+      "newForm": [
+        [],
+        [
+          "validate",
+          "ignore"
+        ]
+      ],
+      "newLine": 1186,
+      "newParams": [
+        [
+          "validate",
+          "both",
+          false
+        ],
+        [
+          "ignore",
+          "kw",
+          false
+        ],
+        [
+          "context",
+          "kw",
+          false
+        ]
+      ],
+      "newPath": "altair/utils/schemapi.py",
+      "newSha": "e78cfd1f12426d00e3d91b83a49dbb502940f7731982f36a2d15d276e2393355",
+      "oldForm": [
+        [
+          "validate",
+          "ignore"
+        ],
+        []
+      ],
+      "oldLine": 290,
+      "oldParams": [
+        [
+          "validate",
+          "both",
+          false
+        ],
+        [
+          "ignore",
+          "both",
+          false
+        ],
+        [
+          "context",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "altair/utils/schemapi.py",
+      "oldSha": "f5fc0b9c70f122312587cb4b1591d1b0a9d03f78bdbf5dc11d3112c0470dab74",
+      "oldSlotMap": {
+        "ignore": "v1",
+        "validate": "v0"
+      },
+      "parent": 58,
+      "rank": [
+        0,
+        1,
+        true,
+        false,
+        3,
+        "a537d999502ea5ba5bec09f159c79cd1bed4a85deda93f7197e47656c9453ed3"
+      ],
+      "repo": "vega/altair",
+      "roleChange": false,
+      "symbol": "SchemaBase.to_dict"
+    },
+    {
+      "category": "transfer",
+      "id": "k240cc278ab",
+      "newForm": [
+        [],
+        [
+          "cmap",
+          "ncolors",
+          "categorical"
+        ]
+      ],
+      "newLine": 583,
+      "newParams": [
+        [
+          "cmap",
+          "both",
+          true
+        ],
+        [
+          "ncolors",
+          "both",
+          false
+        ],
+        [
+          "categorical",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "holoviews/plotting/util.py",
+      "newSha": "fa6380c3b1d986349fc0d17d61afb8b5c372bb91f0b0d2df3e75347d8b00cd27",
+      "oldForm": [
+        [
+          "cmap"
+        ],
+        [
+          "categorical"
+        ]
+      ],
+      "oldLine": 544,
+      "oldParams": [
+        [
+          "cmap",
+          "both",
+          true
+        ],
+        [
+          "ncolors",
+          "both",
+          false
+        ],
+        [
+          "categorical",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "holoviews/plotting/util.py",
+      "oldSha": "c8162c79b4c13c2a738639959ddced3ec1f0699640428b82f050ed178ac02c28",
+      "oldSlotMap": {
+        "categorical": "v1",
+        "cmap": "v0"
+      },
+      "parent": 60,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "04cf1723114221bca28814768f1d6358cf88e79d48c75d065c274e8104d84541"
+      ],
+      "repo": "holoviz/holoviews",
+      "roleChange": true,
+      "symbol": "mplcmap_to_palette"
+    },
+    {
+      "category": "repeat",
+      "id": "k127655c5e1",
+      "newForm": [
+        [],
+        [
+          "iio_format",
+          "overwrite"
+        ]
+      ],
+      "newLine": 770,
+      "newParams": [
+        [
+          "iio_format",
+          "both",
+          true
+        ],
+        [
+          "overwrite",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "imageio/core/format.py",
+      "newSha": "82541c24e64710e493deed2339adf7f19c49057fdd6847bac65efe50ac6e53a1",
+      "oldForm": [
+        [],
+        [
+          "iio_format",
+          "overwrite"
+        ]
+      ],
+      "oldLine": 643,
+      "oldParams": [
+        [
+          "iio_format",
+          "both",
+          true
+        ],
+        [
+          "overwrite",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "imageio/core/format.py",
+      "oldSha": "ca093ab2b8e8e3ea43e0cc318e75bb3864037d4aca46f5bce799f31748fe1714",
+      "oldSlotMap": {
+        "iio_format": "v0",
+        "overwrite": "v1"
+      },
+      "parent": 61,
+      "rank": [
+        3,
+        1,
+        true,
+        false,
+        2,
+        "1c47f9976ef25c8f5f7a15c4441dbca9c5f56dbb52885bb2bd784c7d029edf15"
+      ],
+      "repo": "imageio/imageio",
+      "roleChange": false,
+      "symbol": "FormatManager.add_format"
+    },
+    {
+      "category": "migration",
+      "id": "kae8289b2da",
+      "newForm": [
+        [],
+        [
+          "geoms",
+          "node_capacity"
+        ]
+      ],
+      "newLine": 76,
+      "newParams": [
+        [
+          "geoms",
+          "both",
+          true
+        ],
+        [
+          "node_capacity",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "shapely/strtree.py",
+      "newSha": "22a4beacf62ef1b54f579d076dfd46688b4b38f287d7bd912f765ed59f6e3d22",
+      "oldForm": [
+        [
+          "geoms"
+        ],
+        [
+          "items",
+          "node_capacity"
+        ]
+      ],
+      "oldLine": 94,
+      "oldParams": [
+        [
+          "geoms",
+          "both",
+          true
+        ],
+        [
+          "items",
+          "both",
+          false
+        ],
+        [
+          "node_capacity",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "shapely/strtree.py",
+      "oldSha": "e7b0c30060acc7078fb49bdb9fd86bbbaf3feab6e65c1fc2dd9801138377739f",
+      "oldSlotMap": {
+        "geoms": "v0",
+        "items": "v1",
+        "node_capacity": "v2"
+      },
+      "parent": 64,
+      "rank": [
+        1,
+        1,
+        true,
+        false,
+        2,
+        "2082157dcfdf9b2a73dcedbf4030b0c1132245004f9fd8a601f1e9c243b6ea9e"
+      ],
+      "repo": "shapely/shapely",
+      "roleChange": true,
+      "symbol": "STRtree.__init__"
+    },
+    {
+      "category": "migration",
+      "id": "kee9fd959c3",
+      "newForm": [
+        [],
+        [
+          "p1",
+          "p2",
+          "points"
+        ]
+      ],
+      "newLine": 1257,
+      "newParams": [
+        [
+          "p1",
+          "both",
+          true
+        ],
+        [
+          "p2",
+          "both",
+          true
+        ],
+        [
+          "points",
+          "both",
+          true
+        ],
+        [
+          "switch",
+          "both",
+          false
+        ],
+        [
+          "time_3rd",
+          "both",
+          false
+        ],
+        [
+          "radians",
+          "both",
+          false
+        ],
+        [
+          "errcheck",
+          "both",
+          false
+        ],
+        [
+          "always_xy",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "pyproj/transformer.py",
+      "newSha": "755b5dfffea4220b821bde4c7667f2f028f4ede63f8bc4b8881a128c1d03722d",
+      "oldForm": [
+        [],
+        [
+          "p1",
+          "p2",
+          "points",
+          "skip_equivalent"
+        ]
+      ],
+      "oldLine": 1199,
+      "oldParams": [
+        [
+          "p1",
+          "both",
+          true
+        ],
+        [
+          "p2",
+          "both",
+          true
+        ],
+        [
+          "points",
+          "both",
+          true
+        ],
+        [
+          "switch",
+          "both",
+          false
+        ],
+        [
+          "time_3rd",
+          "both",
+          false
+        ],
+        [
+          "radians",
+          "both",
+          false
+        ],
+        [
+          "errcheck",
+          "both",
+          false
+        ],
+        [
+          "skip_equivalent",
+          "both",
+          false
+        ],
+        [
+          "always_xy",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "pyproj/transformer.py",
+      "oldSha": "b0873cc665153b9ef640766272185eeee6ef40282209c0c813877ae9f1e1fe1b",
+      "oldSlotMap": {
+        "p1": "v0",
+        "p2": "v1",
+        "points": "v2",
+        "skip_equivalent": "v3"
+      },
+      "parent": 65,
+      "rank": [
+        1,
+        0,
+        false,
+        false,
+        8,
+        "7bb88544a978c42195d223797432e467ea7c450c8b7b384af4d1b1ce1c7147fc"
+      ],
+      "repo": "pyproj4/pyproj",
+      "roleChange": true,
+      "symbol": "itransform"
+    },
+    {
+      "category": "transfer",
+      "id": "keee97e75a0",
+      "newForm": [
+        [],
+        [
+          "window",
+          "height",
+          "width"
+        ]
+      ],
+      "newLine": 468,
+      "newParams": [
+        [
+          "window",
+          "both",
+          true
+        ],
+        [
+          "height",
+          "both",
+          false
+        ],
+        [
+          "width",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "rasterio/windows.py",
+      "newSha": "d28d9b921ba9531bcb92b7e794f6fd1abde2826dfe310ebf5b66fc1c404f7033",
+      "oldForm": [
+        [
+          "window"
+        ],
+        [
+          "width"
+        ]
+      ],
+      "oldLine": 449,
+      "oldParams": [
+        [
+          "window",
+          "both",
+          true
+        ],
+        [
+          "height",
+          "both",
+          false
+        ],
+        [
+          "width",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "rasterio/windows.py",
+      "oldSha": "f6a63ebdb5969b6b57557a5b470f343ee403104c2cd88e5104afa550cbbf4e93",
+      "oldSlotMap": {
+        "width": "v1",
+        "window": "v0"
+      },
+      "parent": 66,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "837dffd6b07272df4a40c095b4c1e024f9b8c48167092585e1953cc9b97e8b13"
+      ],
+      "repo": "rasterio/rasterio",
+      "roleChange": true,
+      "symbol": "window_index"
+    },
+    {
+      "category": "repeat",
+      "id": "k003da162f1",
+      "newForm": [
+        [],
+        [
+          "x",
+          "y",
+          "crs"
+        ]
+      ],
+      "newLine": 264,
+      "newParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ],
+        [
+          "z",
+          "both",
+          false
+        ],
+        [
+          "crs",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "geopandas/array.py",
+      "newSha": "3b9c21a733c79e221c7e98e6fb88e37b34e466387efe6ab6efeee31c5c1ee4e0",
+      "oldForm": [
+        [
+          "x",
+          "y"
+        ],
+        [
+          "crs"
+        ]
+      ],
+      "oldLine": 215,
+      "oldParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ],
+        [
+          "z",
+          "both",
+          false
+        ],
+        [
+          "crs",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "geopandas/array.py",
+      "oldSha": "5d35a0f41720fa9300254c8b75df605bc241466bf1362c2f1cfca77e15b42406",
+      "oldSlotMap": {
+        "crs": "v2",
+        "x": "v0",
+        "y": "v1"
+      },
+      "parent": 67,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        4,
+        "1520ce3b715f18a84b2085acc6e16ce7c9b2a8cd4be38aae3d0d92a913e4853e"
+      ],
+      "repo": "geopandas/geopandas",
+      "roleChange": false,
+      "symbol": "points_from_xy"
+    },
+    {
+      "category": "migration",
+      "id": "k0064957cc6",
+      "newForm": [
+        [],
+        [
+          "name",
+          "size"
+        ]
+      ],
+      "newLine": 3931,
+      "newParams": [
+        [
+          "name",
+          "both",
+          true
+        ],
+        [
+          "field_type",
+          "both",
+          false
+        ],
+        [
+          "size",
+          "both",
+          false
+        ],
+        [
+          "decimal",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/shapefile.py",
+      "newSha": "14e93bc3ea5d0eb2d4237501662e2e4c72f51a2c99c82483b85a31c070f06a53",
+      "oldForm": [
+        [
+          "name",
+          "fieldType"
+        ],
+        [
+          "size"
+        ]
+      ],
+      "oldLine": 2074,
+      "oldParams": [
+        [
+          "name",
+          "both",
+          true
+        ],
+        [
+          "fieldType",
+          "both",
+          false
+        ],
+        [
+          "size",
+          "both",
+          false
+        ],
+        [
+          "decimal",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "shapefile.py",
+      "oldSha": "56a2e834f7a6fbecaeab888a7cda79e2c2f66f9c4380ce0670f4a6ae37cbcdc6",
+      "oldSlotMap": {
+        "fieldType": "v1",
+        "name": "v0",
+        "size": "v2"
+      },
+      "parent": 69,
+      "rank": [
+        1,
+        1,
+        true,
+        false,
+        4,
+        "38ba56dcc26f12ec51fcd943ae890bb37083f70b8d300260c7c9fffb8d8b6e2a"
+      ],
+      "repo": "GeospatialPython/pyshp",
+      "roleChange": true,
+      "symbol": "Writer.field"
+    },
+    {
+      "category": "repeat",
+      "id": "k211a6b4c82",
+      "newForm": [
+        [],
+        [
+          "stream",
+          "encoding"
+        ]
+      ],
+      "newLine": 37,
+      "newParams": [
+        [
+          "stream",
+          "both",
+          true
+        ],
+        [
+          "encoding",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "sqlparse/__init__.py",
+      "newSha": "8001f48f43f636653f00a1f556d8cbed48f25588dccc63e6aa20d72edabb5b25",
+      "oldForm": [
+        [],
+        [
+          "stream",
+          "encoding"
+        ]
+      ],
+      "oldLine": 33,
+      "oldParams": [
+        [
+          "stream",
+          "both",
+          true
+        ],
+        [
+          "encoding",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "sqlparse/__init__.py",
+      "oldSha": "01391167ae314b55eea8ba277b458d0754805b7097d7402f99b5cf51e49262e3",
+      "oldSlotMap": {
+        "encoding": "v1",
+        "stream": "v0"
+      },
+      "parent": 70,
+      "rank": [
+        2,
+        1,
+        false,
+        false,
+        2,
+        "07687468e5e96aed6c1a4c30aaaa406feadf3aa5fcccfafcaf1d02016924508b"
+      ],
+      "repo": "andialbrecht/sqlparse",
+      "roleChange": false,
+      "symbol": "parsestream"
+    },
+    {
+      "category": "migration",
+      "id": "k821f2d501d",
+      "newForm": [
+        [],
+        [
+          "sql",
+          "sep"
+        ]
+      ],
+      "newLine": 860,
+      "newParams": [
+        [
+          "sql",
+          "both",
+          true
+        ],
+        [
+          "sep",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "sqlglot/generator.py",
+      "newSha": "a4138d47d3014c188d0848d56bd261f1bc0dd93cf34b93f797da0310e83915eb",
+      "oldForm": [
+        [
+          "sql",
+          "sep"
+        ],
+        [
+          "pad"
+        ]
+      ],
+      "oldLine": 133,
+      "oldParams": [
+        [
+          "sql",
+          "both",
+          true
+        ],
+        [
+          "sep",
+          "both",
+          false
+        ],
+        [
+          "level",
+          "both",
+          false
+        ],
+        [
+          "pad",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "sqlglot/generator.py",
+      "oldSha": "5b9800b9a052577d9e21c71c21737480ac0cb54750200fb94fed6be818b6063e",
+      "oldSlotMap": {
+        "pad": "v2",
+        "sep": "v1",
+        "sql": "v0"
+      },
+      "parent": 71,
+      "rank": [
+        1,
+        1,
+        true,
+        true,
+        2,
+        "09493724b59fef9a3a3335d14ee92f0e89e6073cb8166738d63b9427aadfadd2"
+      ],
+      "repo": "tobymao/sqlglot",
+      "roleChange": true,
+      "symbol": "Generator.seg"
+    },
+    {
+      "category": "migration",
+      "id": "ka93b2b2a05",
+      "newForm": [
+        [],
+        [
+          "sq",
+          "subqueries",
+          "prefetch_type"
+        ]
+      ],
+      "newLine": 8115,
+      "newParams": [
+        [
+          "sq",
+          "both",
+          true
+        ],
+        [
+          "subqueries",
+          "both",
+          true
+        ],
+        [
+          "prefetch_type",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "peewee.py",
+      "newSha": "bc3124f6699251c94a24d60288fdcc5631c1fda3df27e60abea1110aac69079c",
+      "oldForm": [
+        [
+          "sq",
+          "subqueries"
+        ],
+        []
+      ],
+      "oldLine": 7736,
+      "oldParams": [
+        [
+          "sq",
+          "both",
+          true
+        ],
+        [
+          "subqueries",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "peewee.py",
+      "oldSha": "30bc5bc6cdae2a05cf8f33e4f176552653fbb79b237f2b6a42e310b13ffd777c",
+      "oldSlotMap": {
+        "sq": "v0",
+        "subqueries": "v1"
+      },
+      "parent": 72,
+      "rank": [
+        1,
+        0,
+        false,
+        true,
+        3,
+        "435749cd252014c18ae5f90b7e4cdefbb31c6195f18dbb78f67342c354895902"
+      ],
+      "repo": "coleifer/peewee",
+      "roleChange": true,
+      "symbol": "prefetch_add_subquery"
+    },
+    {
+      "category": "repeat",
+      "id": "k481716524f",
+      "newForm": [
+        [],
+        [
+          "storage",
+          "name",
+          "cache_size"
+        ]
+      ],
+      "newLine": 98,
+      "newParams": [
+        [
+          "storage",
+          "both",
+          true
+        ],
+        [
+          "name",
+          "both",
+          true
+        ],
+        [
+          "cache_size",
+          "both",
+          false
+        ],
+        [
+          "persist_empty",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "tinydb/table.py",
+      "newSha": "02fe25fc7da803487a631ac29d380e8e8b8537de7fd9b09adbfc5309248712fc",
+      "oldForm": [
+        [
+          "storage",
+          "name"
+        ],
+        [
+          "cache_size"
+        ]
+      ],
+      "oldLine": 97,
+      "oldParams": [
+        [
+          "storage",
+          "both",
+          true
+        ],
+        [
+          "name",
+          "both",
+          true
+        ],
+        [
+          "cache_size",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "tinydb/table.py",
+      "oldSha": "4388b723d9eb2495777bcb624c7d580fe5754c3da88deaccb948a0beae39d7b4",
+      "oldSlotMap": {
+        "cache_size": "v2",
+        "name": "v1",
+        "storage": "v0"
+      },
+      "parent": 74,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        4,
+        "07e7db6e884db68f5aae7fa55fd54b01a6cf6321ff3ab2e5dc89606d2c2938c2"
+      ],
+      "repo": "msiemens/tinydb",
+      "roleChange": false,
+      "symbol": "Table.__init__"
+    },
+    {
+      "category": "transfer",
+      "id": "k50fb72e2af",
+      "newForm": [
+        [],
+        [
+          "component",
+          "trace",
+          "verbose"
+        ]
+      ],
+      "newLine": 50,
+      "newParams": [
+        [
+          "component",
+          "both",
+          true
+        ],
+        [
+          "trace",
+          "both",
+          false
+        ],
+        [
+          "verbose",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "fire/helptext.py",
+      "newSha": "8d232362f2f65baf72a654a2ebfc39f0e107fe8c83197b98239ecb06258c13c0",
+      "oldForm": [
+        [],
+        [
+          "component",
+          "verbose"
+        ]
+      ],
+      "oldLine": 52,
+      "oldParams": [
+        [
+          "component",
+          "both",
+          true
+        ],
+        [
+          "trace",
+          "both",
+          false
+        ],
+        [
+          "verbose",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "fire/helptext.py",
+      "oldSha": "e99d680dddb1e5793f25df7ef7494bfbc09190f9a54369e58e3499571ee0ed39",
+      "oldSlotMap": {
+        "component": "v0",
+        "verbose": "v1"
+      },
+      "parent": 79,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "12a2a9de2b25e26999b124afeccf3780be0b7a753684522c55bf346dbe829b32"
+      ],
+      "repo": "google/python-fire",
+      "roleChange": true,
+      "symbol": "HelpText"
+    },
+    {
+      "category": "transfer",
+      "id": "kbe9210dcae",
+      "newForm": [
+        [],
+        [
+          "val",
+          "out_stream",
+          "err_stream"
+        ]
+      ],
+      "newLine": 1638,
+      "newParams": [
+        [
+          "val",
+          "both",
+          true
+        ],
+        [
+          "out_stream",
+          "both",
+          false
+        ],
+        [
+          "err_stream",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "invoke/runners.py",
+      "newSha": "e16247a23f14160803e9ef85d76845b138874c704ee5f1c465900876e14d58da",
+      "oldForm": [
+        [
+          "val"
+        ],
+        [
+          "out_stream"
+        ]
+      ],
+      "oldLine": 1589,
+      "oldParams": [
+        [
+          "val",
+          "both",
+          true
+        ],
+        [
+          "out_stream",
+          "both",
+          false
+        ],
+        [
+          "err_stream",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "invoke/runners.py",
+      "oldSha": "1486203160e10928ec55c126965fec6a0ecd3305c8b13084e017ba842cb86f0f",
+      "oldSlotMap": {
+        "out_stream": "v1",
+        "val": "v0"
+      },
+      "parent": 80,
+      "rank": [
+        2,
+        0,
+        false,
+        true,
+        3,
+        "309fb3187fc753b344326498d32a5eb0414315fb92a7faf219c70869061c65e4"
+      ],
+      "repo": "pyinvoke/invoke",
+      "roleChange": true,
+      "symbol": "normalize_hide"
+    },
+    {
+      "category": "repeat",
+      "id": "k7927d3f93b",
+      "newForm": [
+        [],
+        [
+          "handlers",
+          "filter",
+          "bubble"
+        ]
+      ],
+      "newLine": 168,
+      "newParams": [
+        [
+          "handlers",
+          "both",
+          true
+        ],
+        [
+          "filter",
+          "both",
+          false
+        ],
+        [
+          "bubble",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/logbook/more.py",
+      "newSha": "2b87b5e6d17922df8fa9c4c4823d10801327bf3b3cf0558fe5d3fb9add7b959d",
+      "oldForm": [
+        [
+          "handlers",
+          "filter"
+        ],
+        [
+          "bubble"
+        ]
+      ],
+      "oldLine": 146,
+      "oldParams": [
+        [
+          "handlers",
+          "both",
+          true
+        ],
+        [
+          "filter",
+          "both",
+          false
+        ],
+        [
+          "bubble",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "logbook/more.py",
+      "oldSha": "c4bf0106efe2a0153f228a29f7eea945c2720e76c6bf7dca9a02b60fcaa34d43",
+      "oldSlotMap": {
+        "bubble": "v2",
+        "filter": "v1",
+        "handlers": "v0"
+      },
+      "parent": 81,
+      "rank": [
+        2,
+        0,
+        true,
+        true,
+        3,
+        "283ba669c8f08919cd3451a140357099ee9bfe10ba3c40645a08fd7859f12456"
+      ],
+      "repo": "getlogbook/logbook",
+      "roleChange": false,
+      "symbol": "TaggingHandler.__init__"
+    },
+    {
+      "category": "transfer",
+      "id": "kf59cd6c1bc",
+      "newForm": [
+        [],
+        [
+          "prefix",
+          "outputFunction",
+          "contextAbsPath"
+        ]
+      ],
+      "newLine": 234,
+      "newParams": [
+        [
+          "prefix",
+          "both",
+          false
+        ],
+        [
+          "outputFunction",
+          "both",
+          false
+        ],
+        [
+          "argToStringFunction",
+          "both",
+          false
+        ],
+        [
+          "includeContext",
+          "both",
+          false
+        ],
+        [
+          "contextAbsPath",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "icecream/icecream.py",
+      "newSha": "1f2ea31bd2ee14a4a70c170acb349ea71c3900ef87967194050dfabb0649e953",
+      "oldForm": [
+        [
+          "prefix",
+          "outputFunction"
+        ],
+        []
+      ],
+      "oldLine": 168,
+      "oldParams": [
+        [
+          "prefix",
+          "both",
+          false
+        ],
+        [
+          "outputFunction",
+          "both",
+          false
+        ],
+        [
+          "argToStringFunction",
+          "both",
+          false
+        ],
+        [
+          "includeContext",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "icecream/icecream.py",
+      "oldSha": "79bc8e410feb4f153d900c6e84271bd60524f1121f59b4060f2f61fcb02d04e4",
+      "oldSlotMap": {
+        "outputFunction": "v1",
+        "prefix": "v0"
+      },
+      "parent": 83,
+      "rank": [
+        2,
+        0,
+        true,
+        true,
+        5,
+        "0596992a8be5b0bfb79132c1c37c79a88c8a9ba0bfbf56b7d0a94d6687fb0b0b"
+      ],
+      "repo": "gruns/icecream",
+      "roleChange": true,
+      "symbol": "IceCreamDebugger.__init__"
+    },
+    {
+      "category": "transfer",
+      "id": "kaefe737abf",
+      "newForm": [
+        [],
+        [
+          "url",
+          "path",
+          "stat_cache"
+        ]
+      ],
+      "newLine": 122,
+      "newParams": [
+        [
+          "url",
+          "both",
+          true
+        ],
+        [
+          "path",
+          "both",
+          true
+        ],
+        [
+          "stat_cache",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/whitenoise/base.py",
+      "newSha": "c8f0069e8b15f89f8904e685351170d0a03e03bdd404cba7f6dce7121f51c8fb",
+      "oldForm": [
+        [
+          "url",
+          "path"
+        ],
+        []
+      ],
+      "oldLine": 127,
+      "oldParams": [
+        [
+          "url",
+          "both",
+          true
+        ],
+        [
+          "path",
+          "both",
+          true
+        ],
+        [
+          "stat_cache",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "whitenoise/base.py",
+      "oldSha": "cce0ce80c9c7db705ce0cdd763ab254a62977f43f468b29a4af316640acd63e9",
+      "oldSlotMap": {
+        "path": "v1",
+        "url": "v0"
+      },
+      "parent": 85,
+      "rank": [
+        2,
+        0,
+        true,
+        true,
+        3,
+        "25e7bf4e4a6140aa07edb337ec3e11c757a6cecec40fc47c3b9ea6c1a0f686e7"
+      ],
+      "repo": "evansd/whitenoise",
+      "roleChange": true,
+      "symbol": "WhiteNoise.add_file_to_dictionary"
+    },
+    {
+      "category": "migration",
+      "id": "kc16cf8d9a2",
+      "newForm": [
+        [],
+        [
+          "name",
+          "host",
+          "strict_slashes"
+        ]
+      ],
+      "newLine": 113,
+      "newParams": [
+        [
+          "name",
+          "both",
+          true
+        ],
+        [
+          "url_prefix",
+          "both",
+          false
+        ],
+        [
+          "host",
+          "both",
+          false
+        ],
+        [
+          "version",
+          "both",
+          false
+        ],
+        [
+          "strict_slashes",
+          "both",
+          false
+        ],
+        [
+          "version_prefix",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "sanic/blueprints.py",
+      "newSha": "8c6689449693006d4f8980b0acf03519a21ad360b80af062d6007f4b15e5990b",
+      "oldForm": [
+        [],
+        [
+          "host",
+          "strict_slashes"
+        ]
+      ],
+      "oldLine": 110,
+      "oldParams": [
+        [
+          "name",
+          "both",
+          false
+        ],
+        [
+          "url_prefix",
+          "both",
+          false
+        ],
+        [
+          "host",
+          "both",
+          false
+        ],
+        [
+          "version",
+          "both",
+          false
+        ],
+        [
+          "strict_slashes",
+          "both",
+          false
+        ],
+        [
+          "version_prefix",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "sanic/blueprints.py",
+      "oldSha": "cbfec92c06f3283fb6c12e4c88ad9afbbc6a194bc5a8e4033137e8faf20a9dc6",
+      "oldSlotMap": {
+        "host": "v0",
+        "strict_slashes": "v1"
+      },
+      "parent": 86,
+      "rank": [
+        1,
+        0,
+        true,
+        true,
+        6,
+        "25d69f1f93abb91234d7d73b59244eabcf22ff9d742d672aadb0528daf521829"
+      ],
+      "repo": "sanic-org/sanic",
+      "roleChange": true,
+      "symbol": "Blueprint.__init__"
+    },
+    {
+      "category": "repeat",
+      "id": "k27ba6be775",
+      "newForm": [
+        [],
+        [
+          "params",
+          "comma_delimited_lists",
+          "prefix"
+        ]
+      ],
+      "newLine": 223,
+      "newParams": [
+        [
+          "params",
+          "both",
+          true
+        ],
+        [
+          "comma_delimited_lists",
+          "both",
+          false
+        ],
+        [
+          "prefix",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "falcon/util/misc.py",
+      "newSha": "994020237bfabf1baac22a55ed9ac73ded7e7bf417c47645e49bd18fc59b5673",
+      "oldForm": [
+        [
+          "params",
+          "comma_delimited_lists",
+          "prefix"
+        ],
+        []
+      ],
+      "oldLine": 203,
+      "oldParams": [
+        [
+          "params",
+          "both",
+          true
+        ],
+        [
+          "comma_delimited_lists",
+          "both",
+          false
+        ],
+        [
+          "prefix",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "falcon/util/misc.py",
+      "oldSha": "4865f9e7204fd774564fb9c3fa5e875a933846dfaac7fd5a515281797c219280",
+      "oldSlotMap": {
+        "comma_delimited_lists": "v1",
+        "params": "v0",
+        "prefix": "v2"
+      },
+      "parent": 87,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "11476e2d0ca09407f8675235c9bb1762417ff8e6fa1e4355784516736efdb2ea"
+      ],
+      "repo": "falconry/falcon",
+      "roleChange": false,
+      "symbol": "to_query_str"
+    },
+    {
+      "category": "migration",
+      "id": "k3a819e810f",
+      "newForm": [
+        [],
+        [
+          "source",
+          "namespace"
+        ]
+      ],
+      "newLine": 2430,
+      "newParams": [
+        [
+          "source",
+          "both",
+          true
+        ],
+        [
+          "namespace",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "bottle.py",
+      "newSha": "e7e27201eda83d31324484235b1f17b77b26c1d1c015023101fdd84f5fd70176",
+      "oldForm": [
+        [],
+        [
+          "source",
+          "namespace",
+          "make_namespaces"
+        ]
+      ],
+      "oldLine": 2111,
+      "oldParams": [
+        [
+          "source",
+          "both",
+          true
+        ],
+        [
+          "namespace",
+          "both",
+          false
+        ],
+        [
+          "make_namespaces",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "bottle.py",
+      "oldSha": "0483123aa3f8d1a9afe8b5a800f35153ab18f121510ae851a9ac89d60aea423b",
+      "oldSlotMap": {
+        "make_namespaces": "v2",
+        "namespace": "v1",
+        "source": "v0"
+      },
+      "parent": 88,
+      "rank": [
+        1,
+        1,
+        true,
+        false,
+        2,
+        "775935767acdc6f2b280ba6e05213c9b6f42264836037f0e911f062e58ace755"
+      ],
+      "repo": "bottlepy/bottle",
+      "roleChange": true,
+      "symbol": "ConfigDict.load_dict"
+    },
+    {
+      "category": "repeat",
+      "id": "k7d3f32bd16",
+      "newForm": [
+        [],
+        [
+          "logger",
+          "log_level",
+          "exc_info"
+        ]
+      ],
+      "newLine": 31,
+      "newParams": [
+        [
+          "logger",
+          "both",
+          true
+        ],
+        [
+          "log_level",
+          "both",
+          true
+        ],
+        [
+          "exc_info",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "tenacity/before_sleep.py",
+      "newSha": "27c7a680b2fe8e4cdb72d5c4eeecc451f0b158be1229f1ae3a68a55a8c023fd7",
+      "oldForm": [
+        [
+          "logger",
+          "log_level",
+          "exc_info"
+        ],
+        []
+      ],
+      "oldLine": 31,
+      "oldParams": [
+        [
+          "logger",
+          "both",
+          true
+        ],
+        [
+          "log_level",
+          "both",
+          true
+        ],
+        [
+          "exc_info",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "tenacity/before_sleep.py",
+      "oldSha": "f2ce460208ad660b60c8a0e3bc2851aaabb6a254446958b790d03c0f3db27c7e",
+      "oldSlotMap": {
+        "exc_info": "v2",
+        "log_level": "v1",
+        "logger": "v0"
+      },
+      "parent": 91,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "0d56439961ff05e7df066ab22853db492c22ca9bdec48366fe996768d04df0fd"
+      ],
+      "repo": "jd/tenacity",
+      "roleChange": false,
+      "symbol": "before_sleep_log"
+    },
+    {
+      "category": "repeat",
+      "id": "k45357f4c03",
+      "newForm": [
+        [],
+        [
+          "base",
+          "max_value"
+        ]
+      ],
+      "newLine": 7,
+      "newParams": [
+        [
+          "base",
+          "both",
+          false
+        ],
+        [
+          "factor",
+          "both",
+          false
+        ],
+        [
+          "max_value",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "backoff/_wait_gen.py",
+      "newSha": "539011dc8b1fe1a66cd920b4c7d3c62375a1f0947b5c6915f744a2539eb05afc",
+      "oldForm": [
+        [
+          "base"
+        ],
+        [
+          "max_value"
+        ]
+      ],
+      "oldLine": 6,
+      "oldParams": [
+        [
+          "base",
+          "both",
+          false
+        ],
+        [
+          "factor",
+          "both",
+          false
+        ],
+        [
+          "max_value",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "backoff/_wait_gen.py",
+      "oldSha": "e2d22547e7198e18ac7df1e431b34a27d924b8bdaa2c3680468a9b966de20fe8",
+      "oldSlotMap": {
+        "base": "v0",
+        "max_value": "v1"
+      },
+      "parent": 92,
+      "rank": [
+        2,
+        1,
+        false,
+        false,
+        3,
+        "42101734a3009669be0a47675173ee0e3f362db73a2c3d2fe749e5ce94c58c85"
+      ],
+      "repo": "litl/backoff",
+      "roleChange": false,
+      "symbol": "expo"
+    },
+    {
+      "category": "transfer",
+      "id": "kebf9bce9bf",
+      "newForm": [
+        [],
+        [
+          "maxsize",
+          "choice",
+          "typed"
+        ]
+      ],
+      "newLine": 77,
+      "newParams": [
+        [
+          "maxsize",
+          "both",
+          false
+        ],
+        [
+          "choice",
+          "both",
+          false
+        ],
+        [
+          "typed",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/cachetools/func.py",
+      "newSha": "701da00430910e864c7a291ecee1af683c51859e0fe3852609af2bfb75038531",
+      "oldForm": [
+        [
+          "maxsize"
+        ],
+        [
+          "choice"
+        ]
+      ],
+      "oldLine": 147,
+      "oldParams": [
+        [
+          "maxsize",
+          "both",
+          false
+        ],
+        [
+          "choice",
+          "both",
+          false
+        ],
+        [
+          "typed",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "src/cachetools/func.py",
+      "oldSha": "56e1b20adedc3a594dd4552e123062535a9082c5b3adf087b9a8de4ee7d0c240",
+      "oldSlotMap": {
+        "choice": "v1",
+        "maxsize": "v0"
+      },
+      "parent": 93,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "14c1ee76df96bdcd6c324fa5c0ea88947df2aa774dcc9afc4e84b82f7fdd9a5c"
+      ],
+      "repo": "tkem/cachetools",
+      "roleChange": true,
+      "symbol": "rr_cache"
+    },
+    {
+      "category": "transfer",
+      "id": "k119f051ecd",
+      "newForm": [
+        [],
+        [
+          "prefix",
+          "default",
+          "side"
+        ]
+      ],
+      "newLine": 1606,
+      "newParams": [
+        [
+          "prefix",
+          "both",
+          false
+        ],
+        [
+          "default",
+          "both",
+          false
+        ],
+        [
+          "side",
+          "both",
+          false
+        ],
+        [
+          "expire_time",
+          "both",
+          false
+        ],
+        [
+          "tag",
+          "both",
+          false
+        ],
+        [
+          "retry",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "diskcache/core.py",
+      "newSha": "a229e61e76025ef476417551681a2a3dff2233bf4ce6901e8b16a395a27d4cdb",
+      "oldForm": [
+        [],
+        [
+          "prefix",
+          "default"
+        ]
+      ],
+      "oldLine": 1605,
+      "oldParams": [
+        [
+          "prefix",
+          "both",
+          false
+        ],
+        [
+          "default",
+          "both",
+          false
+        ],
+        [
+          "side",
+          "both",
+          false
+        ],
+        [
+          "expire_time",
+          "both",
+          false
+        ],
+        [
+          "tag",
+          "both",
+          false
+        ],
+        [
+          "retry",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "diskcache/core.py",
+      "oldSha": "6e5cd5bdbc7fcea4624ff55d17a66c719bb68d417916ba57456e17d5dd859d1a",
+      "oldSlotMap": {
+        "default": "v1",
+        "prefix": "v0"
+      },
+      "parent": 94,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        6,
+        "01938ac36c926d8b31b03362c7a77f6a5cffab3f3665b64bb9b373dcaf857318"
+      ],
+      "repo": "grantjenks/python-diskcache",
+      "roleChange": true,
+      "symbol": "Cache.peek"
+    },
+    {
+      "category": "transfer",
+      "id": "k7f94c39395",
+      "newForm": [
+        [],
+        [
+          "wrapped",
+          "wrapper",
+          "enabled"
+        ]
+      ],
+      "newLine": 865,
+      "newParams": [
+        [
+          "wrapped",
+          "both",
+          true
+        ],
+        [
+          "wrapper",
+          "both",
+          true
+        ],
+        [
+          "enabled",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/wrapt/wrappers.py",
+      "newSha": "6eda6e3649455dda675a5415ae089bd5c634f0ce6d9b5bd349dfd71237c4831b",
+      "oldForm": [
+        [
+          "wrapped"
+        ],
+        [
+          "wrapper"
+        ]
+      ],
+      "oldLine": 665,
+      "oldParams": [
+        [
+          "wrapped",
+          "both",
+          true
+        ],
+        [
+          "wrapper",
+          "both",
+          true
+        ],
+        [
+          "enabled",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "src/wrapt/wrappers.py",
+      "oldSha": "1d36fb4e0e0724a2a952c950734acb18bda81009cb36f48d60eaa4006c2b6d1d",
+      "oldSlotMap": {
+        "wrapped": "v0",
+        "wrapper": "v1"
+      },
+      "parent": 95,
+      "rank": [
+        2,
+        0,
+        true,
+        false,
+        3,
+        "2f000fa9f6bf90298259a88346352a5e327e1eacbaad0162ba17db5e3a29620d"
+      ],
+      "repo": "GrahamDumpleton/wrapt",
+      "roleChange": true,
+      "symbol": "FunctionWrapper.__init__"
+    },
+    {
+      "category": "migration",
+      "id": "k0c84ff5abc",
+      "newForm": [
+        [],
+        [
+          "timeout",
+          "key_func"
+        ]
+      ],
+      "newLine": 34,
+      "newParams": [
+        [
+          "timeout",
+          "both",
+          true
+        ],
+        [
+          "key_func",
+          "kw",
+          false
+        ]
+      ],
+      "newPath": "funcy/calc.py",
+      "newSha": "303a1611f1ab7ed44f56703733fbecfebabc46465ad3f90ed67f6bbfde1cce2b",
+      "oldForm": [
+        [
+          "timeout",
+          "key_func"
+        ],
+        []
+      ],
+      "oldLine": 41,
+      "oldParams": [
+        [
+          "timeout",
+          "both",
+          true
+        ],
+        [
+          "key_func",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "funcy/calc.py",
+      "oldSha": "09e589760b7477db781cf2636792f4089929d078487fcd53ccee5d31d29cf624",
+      "oldSlotMap": {
+        "key_func": "v1",
+        "timeout": "v0"
+      },
+      "parent": 96,
+      "rank": [
+        0,
+        1,
+        false,
+        false,
+        2,
+        "6a3fe568299532d730dc105260c57185508a5e77cfa02094d0014b89a1e8aeb1"
+      ],
+      "repo": "Suor/funcy",
+      "roleChange": false,
+      "symbol": "cache"
+    },
+    {
+      "category": "transfer",
+      "id": "k1386dd384a",
+      "newForm": [
+        [],
+        [
+          "text",
+          "width",
+          "fillchar"
+        ]
+      ],
+      "newLine": 79,
+      "newParams": [
+        [
+          "text",
+          "both",
+          true
+        ],
+        [
+          "width",
+          "both",
+          true
+        ],
+        [
+          "fillchar",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "ftfy/formatting.py",
+      "newSha": "a5b981ba76327603ecddbc4c8425c5b5a4ccd3fdea4ffca9e9eb19be3bce2999",
+      "oldForm": [
+        [
+          "text"
+        ],
+        [
+          "width"
+        ]
+      ],
+      "oldLine": 76,
+      "oldParams": [
+        [
+          "text",
+          "both",
+          true
+        ],
+        [
+          "width",
+          "both",
+          true
+        ],
+        [
+          "fillchar",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "ftfy/formatting.py",
+      "oldSha": "ecae9df5a92ea12a89f3bb29fd10a998ba240489a8e6a53614207ba93d0ab377",
+      "oldSlotMap": {
+        "text": "v0",
+        "width": "v1"
+      },
+      "parent": 100,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "15d9244b213cc1fc8b66c12c10f85ed9bd6e5fa87b422063253ae4fc0a2aed3d"
+      ],
+      "repo": "rspeer/python-ftfy",
+      "roleChange": true,
+      "symbol": "display_ljust"
+    },
+    {
+      "category": "repeat",
+      "id": "kfa6c05703e",
+      "newForm": [
+        [],
+        [
+          "string",
+          "max_length",
+          "save_order"
+        ]
+      ],
+      "newLine": 27,
+      "newParams": [
+        [
+          "string",
+          "both",
+          true
+        ],
+        [
+          "max_length",
+          "both",
+          false
+        ],
+        [
+          "word_boundary",
+          "both",
+          false
+        ],
+        [
+          "separator",
+          "both",
+          false
+        ],
+        [
+          "save_order",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "slugify/slugify.py",
+      "newSha": "3103ecc34bb68362d4fbc0414fb2b40ce946b40848c68287403e1f5a5b4a9656",
+      "oldForm": [
+        [
+          "string"
+        ],
+        [
+          "max_length",
+          "save_order"
+        ]
+      ],
+      "oldLine": 35,
+      "oldParams": [
+        [
+          "string",
+          "both",
+          true
+        ],
+        [
+          "max_length",
+          "both",
+          false
+        ],
+        [
+          "word_boundary",
+          "both",
+          false
+        ],
+        [
+          "separator",
+          "both",
+          false
+        ],
+        [
+          "save_order",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "slugify/slugify.py",
+      "oldSha": "67c595b5ba5328c097ab1a3679e214fc047eca27c1c72b4a24ddf601bdb09190",
+      "oldSlotMap": {
+        "max_length": "v1",
+        "save_order": "v2",
+        "string": "v0"
+      },
+      "parent": 102,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        5,
+        "1c430e5cf95c48db99f4e7371517d796bbc4bd991350bcd9308d5e8639301b52"
+      ],
+      "repo": "un33k/python-slugify",
+      "roleChange": false,
+      "symbol": "smart_truncate"
+    },
+    {
+      "category": "repeat",
+      "id": "k5ab73a54db",
+      "newForm": [
+        [],
+        [
+          "alg",
+          "sep",
+          "pre_sep"
+        ]
+      ],
+      "newLine": 386,
+      "newParams": [
+        [
+          "alg",
+          "both",
+          true
+        ],
+        [
+          "sep",
+          "both",
+          true
+        ],
+        [
+          "pre_sep",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "natsort/utils.py",
+      "newSha": "64e2ac81a33c6a407e7a318b6d9fa04380dcf17a6f7e4cd44163a5c5e4f1cbed",
+      "oldForm": [
+        [
+          "alg",
+          "sep",
+          "pre_sep"
+        ],
+        []
+      ],
+      "oldLine": 387,
+      "oldParams": [
+        [
+          "alg",
+          "both",
+          true
+        ],
+        [
+          "sep",
+          "both",
+          true
+        ],
+        [
+          "pre_sep",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "natsort/utils.py",
+      "oldSha": "a03af970ac5ba0f259a9af7fa613937c3911d8d303bfdefae6dfae201ec3781e",
+      "oldSlotMap": {
+        "alg": "v0",
+        "pre_sep": "v2",
+        "sep": "v1"
+      },
+      "parent": 103,
+      "rank": [
+        2,
+        0,
+        false,
+        false,
+        3,
+        "5d7099d0c150e4ccb496625ab2daf929611491ec9f0fb30c1a858633a07909fc"
+      ],
+      "repo": "SethMMorton/natsort",
+      "roleChange": false,
+      "symbol": "parse_number_or_none_factory"
+    },
+    {
+      "category": "migration",
+      "id": "k0a0e980b13",
+      "newForm": [
+        [
+          "directory"
+        ],
+        [
+          "default"
+        ]
+      ],
+      "newLine": 95,
+      "newParams": [
+        [
+          "directory",
+          "pos",
+          true
+        ],
+        [
+          "default",
+          "kw",
+          false
+        ]
+      ],
+      "newPath": "graphviz/_tools.py",
+      "newSha": "6fec83eb31c4e46744274b052f88a0f6c8c16a657c58c3c23f5ab06c09c50203",
+      "oldForm": [
+        [],
+        [
+          "directory",
+          "default"
+        ]
+      ],
+      "oldLine": 96,
+      "oldParams": [
+        [
+          "directory",
+          "both",
+          true
+        ],
+        [
+          "default",
+          "kw",
+          false
+        ]
+      ],
+      "oldPath": "graphviz/_tools.py",
+      "oldSha": "a56b986925fa8477bd5183b678411194955a782b17d99fa28ea6380b02bc8040",
+      "oldSlotMap": {
+        "default": "v1",
+        "directory": "v0"
+      },
+      "parent": 108,
+      "rank": [
+        0,
+        1,
+        false,
+        false,
+        2,
+        "12532693c6e4025fce3f51f21d38b3283635a00b96c01471beeb0581ffcb480e"
+      ],
+      "repo": "xflr6/graphviz",
+      "roleChange": false,
+      "symbol": "promote_pathlike_directory"
+    }
+  ],
+  "skips": [
+    {
+      "index": 8,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": 1,
+      "index": 9,
+      "why": "exclude a bin diagnostic script"
+    },
+    {
+      "index": 10,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": 1,
+      "index": 14,
+      "why": "avoid direct filesystem read in the first task, use block parser"
+    },
+    {
+      "chosenIndex": 1,
+      "index": 15,
+      "why": "exclude release tool"
+    },
+    {
+      "index": 30,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": null,
+      "index": 33,
+      "why": "vendored modules and application configuration writers"
+    },
+    {
+      "index": 34,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": 1,
+      "index": 37,
+      "why": "exclude remote filesystem operations"
+    },
+    {
+      "chosenIndex": 1,
+      "index": 44,
+      "why": "exclude personal configuration copier"
+    },
+    {
+      "index": 57,
+      "why": "no_verified_pair"
+    },
+    {
+      "index": 63,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": 2,
+      "index": 67,
+      "why": "exclude generated versioneer scripts"
+    },
+    {
+      "chosenIndex": null,
+      "index": 68,
+      "why": "remote geocoding"
+    },
+    {
+      "index": 75,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": 3,
+      "index": 81,
+      "why": "avoid email, database and remote log sinks"
+    },
+    {
+      "index": 84,
+      "why": "no_verified_pair"
+    },
+    {
+      "index": 90,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": 2,
+      "index": 94,
+      "why": "avoid persistent collection constructors, prefer peek"
+    },
+    {
+      "index": 99,
+      "why": "no_verified_pair"
+    },
+    {
+      "chosenIndex": null,
+      "index": 105,
+      "why": "external process conversion tool"
+    },
+    {
+      "index": 77,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 76,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 98,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 38,
+      "why": "cap_reserve"
+    }
+  ]
+}

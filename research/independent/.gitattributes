@@ -1,0 +1,3 @@
+# These two files were hashed by the isolated baseline replay before integration.
+m4.py -text whitespace=cr-at-eol
+test_m4.py -text whitespace=cr-at-eol

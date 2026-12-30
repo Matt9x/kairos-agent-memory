@@ -1,0 +1,857 @@
+[
+  {
+    "parent": 1,
+    "prior": {
+      "fillvalue": "gap_marker",
+      "iterable": "readings",
+      "n": "batch_size"
+    },
+    "request": "Group the samples in readings into batches of batch_size items. Use gap_marker for each empty slot in the last batch. Leave all other options at their defaults.",
+    "roles": {
+      "fillvalue": "gap_marker",
+      "iterable": "readings",
+      "n": "batch_size"
+    }
+  },
+  {
+    "parent": 2,
+    "prior": {
+      "prob": "fraction",
+      "seq": "records"
+    },
+    "request": "Build an audit sample from events, keeping each entry independently with probability keep_rate. Seed the random generator with the integer draw_seed so the sample is reproducible. Keep the remaining defaults.",
+    "roles": {
+      "prob": "keep_rate",
+      "random_state": "draw_seed",
+      "seq": "events"
+    }
+  },
+  {
+    "parent": 3,
+    "prior": {
+      "bin_counts": "buckets",
+      "format_bin": "labeler",
+      "width": "line_limit"
+    },
+    "request": "Fit a text histogram into line_limit character columns. Render the boundary and frequency pairs in buckets, using the function labeler to turn each boundary into a label. Leave other options at their defaults.",
+    "roles": {
+      "bin_counts": "buckets",
+      "format_bin": "labeler",
+      "width": "line_limit"
+    }
+  },
+  {
+    "parent": 4,
+    "prior": {
+      "delta": "shift",
+      "only_distance": "bare",
+      "timeframe": "unit_tag"
+    },
+    "request": "Write a German relative time caption for the signed amount shift in the unit identified by unit_tag. When bare is true, omit words indicating past or future. Keep all other defaults.",
+    "roles": {
+      "delta": "shift",
+      "only_distance": "bare",
+      "timeframe": "unit_tag"
+    }
+  },
+  {
+    "parent": 5,
+    "prior": {
+      "date_formats": "layouts",
+      "date_string": "stamp",
+      "settings": "prefs"
+    },
+    "request": "Parse the invoice date in stamp by trying the patterns in layouts in order. Use the parser configuration prefs to handle missing calendar fields and leave the other options at their defaults.",
+    "roles": {
+      "date_formats": "layouts",
+      "date_string": "stamp",
+      "settings": "prefs"
+    }
+  },
+  {
+    "parent": 6,
+    "prior": {
+      "months": "use_months",
+      "value": "elapsed",
+      "when": "reference"
+    },
+    "request": "Describe the time interval in elapsed in plain language, without referring to the past or future. Let use_months determine whether to allow month-based estimates. Keep all other options at their defaults.",
+    "roles": {
+      "months": "use_months",
+      "value": "elapsed"
+    }
+  },
+  {
+    "parent": 7,
+    "prior": {
+      "align": "h_pos",
+      "column": "scores",
+      "fieldname": "metric",
+      "valign": "v_pos"
+    },
+    "request": "Add a field to the report table with heading as its title and one item from entries for each row. Use row_pos to place the contents vertically within tall cells. Leave the remaining options at their defaults.",
+    "roles": {
+      "column": "entries",
+      "fieldname": "heading",
+      "valign": "row_pos"
+    }
+  },
+  {
+    "parent": 9,
+    "prior": {
+      "n": "char_limit",
+      "pwcs": "caption",
+      "unicode_version": "ucd_release"
+    },
+    "request": "Measure how many terminal cells the first char_limit characters of caption occupy. Use the Unicode tables for ucd_release and keep the remaining defaults.",
+    "roles": {
+      "n": "char_limit",
+      "pwcs": "caption",
+      "unicode_version": "ucd_release"
+    }
+  },
+  {
+    "parent": 11,
+    "prior": {
+      "convert": "win_calls",
+      "wrapped": "sink"
+    },
+    "request": "Wrap the output stream console for colored terminal messages. The flag translate controls whether ANSI sequences become Win32 operations, and reset_each controls whether colors reset after each write. Keep all other defaults.",
+    "roles": {
+      "autoreset": "reset_each",
+      "convert": "translate",
+      "wrapped": "console"
+    }
+  },
+  {
+    "parent": 12,
+    "prior": {
+      "callback": "tally",
+      "stream": "archive"
+    },
+    "request": "Wrap the file object payload_file for progress reporting. Use io_name to choose which operation to monitor and notify the function advance of the length of each chunk. Leave all other options at their defaults.",
+    "roles": {
+      "callback": "advance",
+      "method": "io_name",
+      "stream": "payload_file"
+    }
+  },
+  {
+    "parent": 13,
+    "prior": {
+      "capturing": "hold_output",
+      "target": "log_sink"
+    },
+    "request": "Wrap the output stream destination for a progress display. Let buffered control whether writes are held in memory, and use bars as the set of progress indicators to notify when a captured line ends. Use the defaults for everything else.",
+    "roles": {
+      "capturing": "buffered",
+      "listeners": "bars",
+      "target": "destination"
+    }
+  },
+  {
+    "parent": 14,
+    "prior": {
+      "rules": "enabled_names",
+      "s": "markdown",
+      "state": "block_ctx"
+    },
+    "request": "Parse Markdown blocks using block_ctx, which holds the document and current cursor. Restrict recognition to the constructs listed in enabled_names. Leave other options at their defaults.",
+    "roles": {
+      "rules": "enabled_names",
+      "state": "block_ctx"
+    }
+  },
+  {
+    "parent": 15,
+    "prior": {
+      "footnote_title": "note_label",
+      "path": "draft_file",
+      "use_file_vars": "trust_hints"
+    },
+    "request": "Turn the Markdown file located at chapter_file into HTML. Let allow_hints decide whether to honor conversion options embedded in the file. Keep all other defaults.",
+    "roles": {
+      "path": "chapter_file",
+      "use_file_vars": "allow_hints"
+    }
+  },
+  {
+    "parent": 16,
+    "prior": {
+      "pad_char": "marker",
+      "text": "headline"
+    },
+    "request": "Format headline as a Markdown heading with a line underneath it. Repeat the character marker across that line and leave any other options at their defaults.",
+    "roles": {
+      "pad_char": "marker",
+      "text": "headline"
+    }
+  },
+  {
+    "parent": 17,
+    "prior": {
+      "endLine": "stop_row",
+      "silent": "quiet",
+      "startLine": "first_row",
+      "state": "parse_ctx"
+    },
+    "request": "Tokenize the Markdown blocks in parse_ctx beginning at line first_row and stopping just before line stop_row. Leave all other options at their defaults.",
+    "roles": {
+      "endLine": "stop_row",
+      "startLine": "first_row",
+      "state": "parse_ctx"
+    }
+  },
+  {
+    "parent": 22,
+    "prior": {
+      "page_obj": "raw_page",
+      "pdf": "report"
+    },
+    "request": "Initialize a wrapper for page ordinal of the open document report using the low-level page object raw_page. Leave the remaining options at their defaults.",
+    "roles": {
+      "page_number": "ordinal",
+      "page_obj": "raw_page",
+      "pdf": "report"
+    }
+  },
+  {
+    "parent": 25,
+    "prior": {
+      "prefix": "axis",
+      "selector": "parsed_rule",
+      "translate_pseudo_elements": "include_pseudo"
+    },
+    "request": "Translate the parsed CSS pattern parsed_rule into XPath and prepend the string axis to the expression. Let include_pseudo decide whether to translate pseudo-elements. Keep all other defaults.",
+    "roles": {
+      "prefix": "axis",
+      "selector": "parsed_rule",
+      "translate_pseudo_elements": "include_pseudo"
+    }
+  },
+  {
+    "parent": 26,
+    "prior": {
+      "attr": "local_name",
+      "el": "tag",
+      "prefix": "ns_alias"
+    },
+    "request": "Look up the attribute named local_name on the markup node tag. Resolve its namespace using ns_alias and return the matching attribute's contents. Leave all other options at their defaults.",
+    "roles": {
+      "attr": "local_name",
+      "el": "tag",
+      "prefix": "ns_alias"
+    }
+  },
+  {
+    "parent": 28,
+    "prior": {
+      "seq": "rows",
+      "value": "extract"
+    },
+    "request": "Group the records in tickets by team. For each record, use the function team_for to select its group and summary_for to produce the item stored there. Leave the remaining options at their defaults.",
+    "roles": {
+      "key": "team_for",
+      "seq": "tickets",
+      "value": "summary_for"
+    }
+  },
+  {
+    "parent": 29,
+    "prior": {
+      "validator": "parent_cls",
+      "version": "release"
+    },
+    "request": "Derive a JSON Schema validation class from base_cls. Give the new class the release label dialect and use format_rules to check declared formats. Keep other options at their defaults.",
+    "roles": {
+      "format_checker": "format_rules",
+      "validator": "base_cls",
+      "version": "dialect"
+    }
+  },
+  {
+    "parent": 32,
+    "prior": {
+      "data": "record",
+      "validation_error": "fault"
+    },
+    "request": "Produce a readable message for the validation exception problem raised on the submitted object payload. Limit the printed representation of each offending item to clip_at characters. Leave other options at their defaults.",
+    "roles": {
+      "data": "payload",
+      "max_sub_error_length": "clip_at",
+      "validation_error": "problem"
+    }
+  },
+  {
+    "parent": 35,
+    "prior": {
+      "ignore_patterns_spec": "drop_globs",
+      "patterns_spec": "keep_globs",
+      "separator": "divider"
+    },
+    "request": "Prepare the file watcher's inclusion list from keep_globs and its exclusion list from drop_globs. Both pattern strings use divider between entries. Use defaults for everything else.",
+    "roles": {
+      "ignore_patterns_spec": "drop_globs",
+      "patterns_spec": "keep_globs",
+      "separator": "divider"
+    }
+  },
+  {
+    "parent": 37,
+    "prior": {
+      "exists": "folder_ready",
+      "is_dir": "as_folder",
+      "path2": "destination",
+      "paths": "source_files"
+    },
+    "request": "For a batch copy, derive the target locations for the entries in source_files under destination. The flag folder_ready tells you whether the destination directory is already present. Leave all other options at their defaults.",
+    "roles": {
+      "exists": "folder_ready",
+      "path2": "destination",
+      "paths": "source_files"
+    }
+  },
+  {
+    "parent": 39,
+    "prior": {
+      "node": "tree_root",
+      "postvisit": "on_leave",
+      "previsit": "on_enter"
+    },
+    "request": "Walk the syntax tree starting at tree_root in depth-first order. Use on_enter before visiting each subtree and on_leave after visiting its children, with defaults for all other settings.",
+    "roles": {
+      "node": "tree_root",
+      "postvisit": "on_leave",
+      "previsit": "on_enter"
+    }
+  },
+  {
+    "parent": 40,
+    "prior": {
+      "lines": "source_lines",
+      "version_info": "py_version"
+    },
+    "request": "Produce tokens for the full module text in module_text. Supply its line sequence source_lines and the target Python version in py_version. Keep all other settings at their defaults.",
+    "roles": {
+      "code": "module_text",
+      "lines": "source_lines",
+      "version_info": "py_version"
+    }
+  },
+  {
+    "parent": 41,
+    "prior": {
+      "definitions": "targets",
+      "inference_state": "analysis_state",
+      "new_name": "replacement"
+    },
+    "request": "Prepare a rename for the symbols in targets using the inference context in analysis_state. Use replacement as the new identifier and leave the other options at their defaults.",
+    "roles": {
+      "definitions": "targets",
+      "inference_state": "analysis_state",
+      "new_name": "replacement"
+    }
+  },
+  {
+    "parent": 44,
+    "prior": {
+      "parent": "owner",
+      "str_detail_level": "text_threshold"
+    },
+    "request": "Create an object inspector attached to owner with the visual theme specified by color_theme. Show string representations starting at the detail level in text_threshold. Use defaults for all other options.",
+    "roles": {
+      "parent": "owner",
+      "str_detail_level": "text_threshold",
+      "theme_name": "color_theme"
+    }
+  },
+  {
+    "parent": 45,
+    "prior": {
+      "from_minor": "source_minor",
+      "from_version": "source_major",
+      "nb": "notebook_doc"
+    },
+    "request": "Upgrade notebook_doc to notebook format v3. Its original major version is source_major and its minor version is source_minor. Retain the defaults for everything else.",
+    "roles": {
+      "from_minor": "source_minor",
+      "from_version": "source_major",
+      "nb": "notebook_doc"
+    }
+  },
+  {
+    "parent": 48,
+    "prior": {
+      "a": "candidates",
+      "p": "weights",
+      "random": "rng"
+    },
+    "request": "Draw from candidates using weights as the relative sampling probabilities and rng as the generator. Keep the sample count and other settings at their defaults.",
+    "roles": {
+      "a": "candidates",
+      "p": "weights",
+      "random": "rng"
+    }
+  },
+  {
+    "parent": 49,
+    "prior": {
+      "as_kwarg": "clock_arg",
+      "ignore": "exempt_modules"
+    },
+    "request": "Prepare a time-freezing decorator that leaves the modules in exempt_modules on real time. Pass the frozen clock to the decorated test under the keyword specified by clock_arg. Leave all other options at their defaults.",
+    "roles": {
+      "as_kwarg": "clock_arg",
+      "ignore": "exempt_modules"
+    }
+  },
+  {
+    "parent": 50,
+    "prior": {
+      "base_post": "after_set",
+      "base_pre": "before_set",
+      "decls": "field_specs"
+    },
+    "request": "Split field_specs into factory declarations for the phases before and after object creation. Start the first phase with before_set and the second with after_set. Keep any other settings at their defaults.",
+    "roles": {
+      "base_post": "after_set",
+      "base_pre": "before_set",
+      "decls": "field_specs"
+    }
+  },
+  {
+    "parent": 51,
+    "prior": {
+      "func": "test_body",
+      "name": "test_id",
+      "p": "case_data"
+    },
+    "request": "Turn the parameter set in case_data into a standalone test based on the function test_body. Give the generated function the identifier in test_id and use defaults for any remaining options.",
+    "roles": {
+      "func": "test_body",
+      "name": "test_id",
+      "p": "case_data"
+    }
+  },
+  {
+    "parent": 53,
+    "prior": {
+      "bounding_box": "bounds",
+      "modelinstance": "target_model",
+      "order": "layout"
+    },
+    "request": "Attach the bounding box in bounds to target_model. Interpret the axes of the tuple according to the convention in layout. Leave all other settings at their defaults.",
+    "roles": {
+      "bounding_box": "bounds",
+      "modelinstance": "target_model",
+      "order": "layout"
+    }
+  },
+  {
+    "parent": 56,
+    "prior": {
+      "a": "actual_shape",
+      "b": "expected_shape",
+      "check_nan": "match_missing"
+    },
+    "request": "Assert that the shape tuples actual_shape and expected_shape agree. Use match_missing to decide whether NaNs must occur at matching positions. Keep all other checks at their defaults.",
+    "roles": {
+      "a": "actual_shape",
+      "b": "expected_shape",
+      "check_nan": "match_missing"
+    }
+  },
+  {
+    "parent": 58,
+    "prior": {
+      "ignore": "omit_keys",
+      "validate": "check_schema"
+    },
+    "request": "Convert the chart specification to a dictionary without the keys listed in omit_keys. Let check_schema control schema validation and keep the remaining options at their defaults.",
+    "roles": {
+      "ignore": "omit_keys",
+      "validate": "check_schema"
+    }
+  },
+  {
+    "parent": 60,
+    "prior": {
+      "categorical": "by_group",
+      "cmap": "shade_map"
+    },
+    "request": "Build a palette of hexadecimal colors from the Matplotlib colormap color_scale. Request swatch_count entries and let discrete control whether to treat the colors as categories. Use the defaults for everything else.",
+    "roles": {
+      "categorical": "discrete",
+      "cmap": "color_scale",
+      "ncolors": "swatch_count"
+    }
+  },
+  {
+    "parent": 61,
+    "prior": {
+      "iio_format": "handler",
+      "overwrite": "allow_replace"
+    },
+    "request": "Register the image format object in handler. Use allow_replace to decide whether it may replace an existing format with the same name. Leave all other settings at their defaults.",
+    "roles": {
+      "iio_format": "handler",
+      "overwrite": "allow_replace"
+    }
+  },
+  {
+    "parent": 64,
+    "prior": {
+      "geoms": "shapes",
+      "items": "labels",
+      "node_capacity": "fanout"
+    },
+    "request": "Build a spatial index over the geometries in shapes. Limit each parent node to at most fanout children and use defaults for all other settings.",
+    "roles": {
+      "geoms": "shapes",
+      "node_capacity": "fanout"
+    }
+  },
+  {
+    "parent": 65,
+    "prior": {
+      "p1": "src_proj",
+      "p2": "dest_proj",
+      "points": "samples",
+      "skip_equivalent": "skip_same"
+    },
+    "request": "Transform the coordinate tuples in samples as a stream from the source projection src_proj to the destination projection dest_proj. Retain the defaults for all other conversion options.",
+    "roles": {
+      "p1": "src_proj",
+      "p2": "dest_proj",
+      "points": "samples"
+    }
+  },
+  {
+    "parent": 66,
+    "prior": {
+      "width": "cols",
+      "window": "region"
+    },
+    "request": "Convert tile into row and column slices for indexing a raster array. The raster has row_count rows and col_count columns. Leave the remaining settings at their defaults.",
+    "roles": {
+      "height": "row_count",
+      "width": "col_count",
+      "window": "tile"
+    }
+  },
+  {
+    "parent": 67,
+    "prior": {
+      "crs": "spatial_ref",
+      "x": "eastings",
+      "y": "northings"
+    },
+    "request": "Build an array of point geometries using eastings for the horizontal coordinates and northings for the vertical coordinates. Assign the coordinate reference system in spatial_ref and leave all other options at their defaults.",
+    "roles": {
+      "crs": "spatial_ref",
+      "x": "eastings",
+      "y": "northings"
+    }
+  },
+  {
+    "parent": 69,
+    "prior": {
+      "fieldType": "kind",
+      "name": "column_label",
+      "size": "column_width"
+    },
+    "request": "Add a DBF column with the label in column_label and the field width in column_width. Use the default values for all other properties.",
+    "roles": {
+      "name": "column_label",
+      "size": "column_width"
+    }
+  },
+  {
+    "parent": 70,
+    "prior": {
+      "encoding": "codec_name",
+      "stream": "source_file"
+    },
+    "request": "Parse statements from the file-like object source_file, decoding its contents with codec_name. Leave other options at their defaults.",
+    "roles": {
+      "encoding": "codec_name",
+      "stream": "source_file"
+    }
+  },
+  {
+    "parent": 71,
+    "prior": {
+      "pad": "extra_indent",
+      "sep": "joiner",
+      "sql": "fragment"
+    },
+    "request": "Format the generator segment for fragment. Use joiner as the separation text before that fragment. Leave other options at their defaults.",
+    "roles": {
+      "sep": "joiner",
+      "sql": "fragment"
+    }
+  },
+  {
+    "parent": 72,
+    "prior": {
+      "sq": "root_query",
+      "subqueries": "children"
+    },
+    "request": "Plan prefetch for root_query and the related queries children. Use strategy to choose the prefetch technique. Leave other options at their defaults.",
+    "roles": {
+      "prefetch_type": "strategy",
+      "sq": "root_query",
+      "subqueries": "children"
+    }
+  },
+  {
+    "parent": 74,
+    "prior": {
+      "cache_size": "result_limit",
+      "name": "table_id",
+      "storage": "backend"
+    },
+    "request": "Construct the table identified by table_id on backend. Limit the query cache to result_limit entries. Leave other options at their defaults.",
+    "roles": {
+      "cache_size": "result_limit",
+      "name": "table_id",
+      "storage": "backend"
+    }
+  },
+  {
+    "parent": 79,
+    "prior": {
+      "component": "part",
+      "verbose": "long_form"
+    },
+    "request": "Create help for target using invocation as the recorded call trail. Let details control how much is shown. Leave other options at their defaults.",
+    "roles": {
+      "component": "target",
+      "trace": "invocation",
+      "verbose": "details"
+    }
+  },
+  {
+    "parent": 80,
+    "prior": {
+      "out_stream": "destination",
+      "val": "hidden"
+    },
+    "request": "Normalize hide_setting for a runner whose standard output goes to normal_sink and standard error goes to diagnostic_sink. Leave other options at their defaults.",
+    "roles": {
+      "err_stream": "diagnostic_sink",
+      "out_stream": "normal_sink",
+      "val": "hide_setting"
+    }
+  },
+  {
+    "parent": 81,
+    "prior": {
+      "bubble": "propagate",
+      "filter": "keep_record",
+      "handlers": "routes"
+    },
+    "request": "Build a tagging handler from the tag-to-handler mapping routes. Apply keep_record to select records and let propagate control whether records continue to other log sinks. Leave other options at their defaults.",
+    "roles": {
+      "bubble": "propagate",
+      "filter": "keep_record",
+      "handlers": "routes"
+    }
+  },
+  {
+    "parent": 83,
+    "prior": {
+      "outputFunction": "writer",
+      "prefix": "label"
+    },
+    "request": "Construct the diagnostic formatter with leader before each line. Use emit to receive output and full_paths to decide whether context should include absolute paths. Leave other options at their defaults.",
+    "roles": {
+      "contextAbsPath": "full_paths",
+      "outputFunction": "emit",
+      "prefix": "leader"
+    }
+  },
+  {
+    "parent": 85,
+    "prior": {
+      "path": "filename",
+      "url": "asset_route"
+    },
+    "request": "Index the local file local_artwork under public_location. Use the cached file-stat information in file_info. Leave other options at their defaults.",
+    "roles": {
+      "path": "local_artwork",
+      "stat_cache": "file_info",
+      "url": "public_location"
+    }
+  },
+  {
+    "parent": 86,
+    "prior": {
+      "host": "domain",
+      "strict_slashes": "slash_sensitive"
+    },
+    "request": "Create the route group identified by blueprint_id. Constrain it to domain and use slash_sensitive to decide whether a trailing slash matters. Leave other options at their defaults.",
+    "roles": {
+      "host": "domain",
+      "name": "blueprint_id",
+      "strict_slashes": "slash_sensitive"
+    }
+  },
+  {
+    "parent": 87,
+    "prior": {
+      "comma_delimited_lists": "join_values",
+      "params": "fields",
+      "prefix": "leading_question"
+    },
+    "request": "Format fields as a query string. Use join_values for whether to combine list items with commas and leading_question for whether the result begins with a question mark. Leave other options at their defaults.",
+    "roles": {
+      "comma_delimited_lists": "join_values",
+      "params": "fields",
+      "prefix": "leading_question"
+    }
+  },
+  {
+    "parent": 88,
+    "prior": {
+      "make_namespaces": "nested",
+      "namespace": "section",
+      "source": "options"
+    },
+    "request": "Load the in-memory options dictionary into the configuration section named by section. Leave other options at their defaults.",
+    "roles": {
+      "namespace": "section",
+      "source": "options"
+    }
+  },
+  {
+    "parent": 91,
+    "prior": {
+      "exc_info": "with_trace",
+      "log_level": "severity",
+      "logger": "destination"
+    },
+    "request": "Create the retry hook that logs to destination at severity before a wait. Use with_trace to determine whether exception information is included. Leave other options at their defaults.",
+    "roles": {
+      "exc_info": "with_trace",
+      "log_level": "severity",
+      "logger": "destination"
+    }
+  },
+  {
+    "parent": 92,
+    "prior": {
+      "base": "radix",
+      "max_value": "ceiling"
+    },
+    "request": "Build an exponential backoff sequence using successive powers of radix and upper bound ceiling. Leave other options at their defaults.",
+    "roles": {
+      "base": "radix",
+      "max_value": "ceiling"
+    }
+  },
+  {
+    "parent": 93,
+    "prior": {
+      "choice": "pick",
+      "maxsize": "limit"
+    },
+    "request": "Create a random replacement cache with space for capacity results. Use choose_victim to pick evictions and separate_types to distinguish arguments of different types. Leave other options at their defaults.",
+    "roles": {
+      "choice": "choose_victim",
+      "maxsize": "capacity",
+      "typed": "separate_types"
+    }
+  },
+  {
+    "parent": 94,
+    "prior": {
+      "default": "fallback",
+      "prefix": "group"
+    },
+    "request": "Inspect the end selected by endpoint of the queue identified by queue_label, returning missing_pair if empty. Leave other options at their defaults.",
+    "roles": {
+      "default": "missing_pair",
+      "prefix": "queue_label",
+      "side": "endpoint"
+    }
+  },
+  {
+    "parent": 95,
+    "prior": {
+      "wrapped": "original",
+      "wrapper": "around"
+    },
+    "request": "Wrap the original function target. Use intercept to handle calls and active to switch wrapping on or off. Leave other options at their defaults.",
+    "roles": {
+      "enabled": "active",
+      "wrapped": "target",
+      "wrapper": "intercept"
+    }
+  },
+  {
+    "parent": 96,
+    "prior": {
+      "key_func": "make_key",
+      "timeout": "lifetime"
+    },
+    "request": "Build a function-result cache lasting lifetime seconds. Use make_key to derive the lookup key from each call. Leave other options at their defaults.",
+    "roles": {
+      "key_func": "make_key",
+      "timeout": "lifetime"
+    }
+  },
+  {
+    "parent": 100,
+    "prior": {
+      "text": "title",
+      "width": "span"
+    },
+    "request": "Left-align caption in a terminal field of columns display cells. Use padding as the character for spare cells. Leave other options at their defaults.",
+    "roles": {
+      "fillchar": "padding",
+      "text": "caption",
+      "width": "columns"
+    }
+  },
+  {
+    "parent": 102,
+    "prior": {
+      "max_length": "limit",
+      "save_order": "retain_order",
+      "string": "slug"
+    },
+    "request": "Shorten slug to a maximum of limit characters. Let retain_order decide whether to preserve the original word sequence. Leave other options at their defaults.",
+    "roles": {
+      "max_length": "limit",
+      "save_order": "retain_order",
+      "string": "slug"
+    }
+  },
+  {
+    "parent": 103,
+    "prior": {
+      "alg": "mode",
+      "pre_sep": "group_lead",
+      "sep": "marker"
+    },
+    "request": "Build the numeric sort-key formatter with mode as the ordering algorithm. Insert marker before the numeric part and use group_lead for the extra leading group in ungrouped-letter mode. Leave other options at their defaults.",
+    "roles": {
+      "alg": "mode",
+      "pre_sep": "group_lead",
+      "sep": "marker"
+    }
+  },
+  {
+    "parent": 108,
+    "prior": {
+      "default": "fallback",
+      "directory": "folder"
+    },
+    "request": "Convert folder into a path object, using fallback if the input is missing. Leave other options at their defaults.",
+    "roles": {
+      "default": "fallback",
+      "directory": "folder"
+    }
+  }
+]

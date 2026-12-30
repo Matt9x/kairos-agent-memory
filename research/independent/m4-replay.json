@@ -1,0 +1,3302 @@
+{
+  "kind": "prior-ide-inputs-only",
+  "baseCommit": "d0f44e056bb1820eb2be623e4bd8ef6d55fe1e28",
+  "adapterSha256": "3d89a485020acccdeda84e7a9df6b308c6c9d3a8b072e84fb719d5d9db01f8b3",
+  "replaySha256": "e5a236f37e3f92fc1445e0fdb523a16020b6a03929f574ebe89a2bd955b1e4cf",
+  "distSha256": "b3b14c9366c66651c28dfdc494a589af08bc6ac3828f85e66ec6b86bbb7e0e97",
+  "summary": {
+    "controlWrite": {
+      "stored": 34
+    },
+    "unchanged": {
+      "hit": 34
+    },
+    "s1": {
+      "stored": 34
+    },
+    "s2": {
+      "blocked": 31,
+      "hit": 3
+    }
+  },
+  "rows": [
+    {
+      "case": "k05714b4203",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1339.766,
+        "stages": {
+          "preflightMs": 173.851,
+          "startupMs": 766.54,
+          "toolMs": 378.504,
+          "exitMs": 19.905,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1293.262,
+        "stages": {
+          "preflightMs": 131.91,
+          "startupMs": 734.858,
+          "toolMs": 404.117,
+          "exitMs": 21.281,
+          "syncMs": 392.565,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1275.058,
+        "stages": {
+          "preflightMs": 138.667,
+          "startupMs": 769.082,
+          "toolMs": 349.731,
+          "exitMs": 16.734,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1217.837,
+        "stages": {
+          "preflightMs": 119.088,
+          "startupMs": 695.34,
+          "toolMs": 379.858,
+          "exitMs": 22.609,
+          "syncMs": 371.214,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k0a71b8f91f",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1287.07,
+        "stages": {
+          "preflightMs": 174.88,
+          "startupMs": 744.024,
+          "toolMs": 349.999,
+          "exitMs": 17.213,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1254.303,
+        "stages": {
+          "preflightMs": 128.136,
+          "startupMs": 709.635,
+          "toolMs": 399.595,
+          "exitMs": 16.0,
+          "syncMs": 384.544,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1270.531,
+        "stages": {
+          "preflightMs": 124.447,
+          "startupMs": 785.246,
+          "toolMs": 340.541,
+          "exitMs": 19.443,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1230.539,
+        "stages": {
+          "preflightMs": 116.475,
+          "startupMs": 718.708,
+          "toolMs": 376.675,
+          "exitMs": 17.404,
+          "syncMs": 369.62,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k1bc081ebc7",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1337.747,
+        "stages": {
+          "preflightMs": 169.543,
+          "startupMs": 764.618,
+          "toolMs": 384.662,
+          "exitMs": 17.759,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1297.929,
+        "stages": {
+          "preflightMs": 132.02,
+          "startupMs": 730.33,
+          "toolMs": 418.743,
+          "exitMs": 15.685,
+          "syncMs": 401.389,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1289.336,
+        "stages": {
+          "preflightMs": 138.691,
+          "startupMs": 772.195,
+          "toolMs": 358.405,
+          "exitMs": 19.061,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1208.2,
+        "stages": {
+          "preflightMs": 122.913,
+          "startupMs": 674.034,
+          "toolMs": 390.12,
+          "exitMs": 20.346,
+          "syncMs": 382.414,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k23cb1b0768",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1348.628,
+        "stages": {
+          "preflightMs": 173.643,
+          "startupMs": 763.594,
+          "toolMs": 388.54,
+          "exitMs": 22.01,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1314.381,
+        "stages": {
+          "preflightMs": 124.436,
+          "startupMs": 748.263,
+          "toolMs": 420.694,
+          "exitMs": 20.08,
+          "syncMs": 407.805,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1282.194,
+        "stages": {
+          "preflightMs": 131.825,
+          "startupMs": 756.409,
+          "toolMs": 371.201,
+          "exitMs": 21.871,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1253.423,
+        "stages": {
+          "preflightMs": 131.338,
+          "startupMs": 685.381,
+          "toolMs": 410.78,
+          "exitMs": 24.972,
+          "syncMs": 401.897,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k2830a240f3",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1225.659,
+        "stages": {
+          "preflightMs": 119.975,
+          "startupMs": 747.894,
+          "toolMs": 339.548,
+          "exitMs": 16.637,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1207.554,
+        "stages": {
+          "preflightMs": 114.147,
+          "startupMs": 709.574,
+          "toolMs": 363.449,
+          "exitMs": 19.255,
+          "syncMs": 348.275,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1290.904,
+        "stages": {
+          "preflightMs": 157.668,
+          "startupMs": 750.294,
+          "toolMs": 364.46,
+          "exitMs": 17.16,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-invalidated",
+        "elapsedMs": 1230.587,
+        "stages": {
+          "preflightMs": 123.888,
+          "startupMs": 728.751,
+          "toolMs": 361.185,
+          "exitMs": 15.879,
+          "syncMs": 352.418,
+          "scannedFiles": 1,
+          "updatedSources": 1,
+          "removedSources": 1,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k3b17d54bb9",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1249.581,
+        "stages": {
+          "preflightMs": 134.823,
+          "startupMs": 726.383,
+          "toolMs": 366.075,
+          "exitMs": 20.953,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1290.18,
+        "stages": {
+          "preflightMs": 120.901,
+          "startupMs": 693.775,
+          "toolMs": 455.0,
+          "exitMs": 19.409,
+          "syncMs": 437.962,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1312.446,
+        "stages": {
+          "preflightMs": 143.854,
+          "startupMs": 766.314,
+          "toolMs": 381.269,
+          "exitMs": 20.274,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1289.01,
+        "stages": {
+          "preflightMs": 134.73,
+          "startupMs": 715.862,
+          "toolMs": 417.495,
+          "exitMs": 19.87,
+          "syncMs": 408.453,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k4372edfa9b",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1249.138,
+        "stages": {
+          "preflightMs": 137.269,
+          "startupMs": 726.531,
+          "toolMs": 363.286,
+          "exitMs": 21.163,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1293.265,
+        "stages": {
+          "preflightMs": 122.182,
+          "startupMs": 697.001,
+          "toolMs": 454.489,
+          "exitMs": 18.77,
+          "syncMs": 437.896,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1259.226,
+        "stages": {
+          "preflightMs": 143.532,
+          "startupMs": 731.336,
+          "toolMs": 363.342,
+          "exitMs": 19.643,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1231.944,
+        "stages": {
+          "preflightMs": 119.189,
+          "startupMs": 703.861,
+          "toolMs": 391.672,
+          "exitMs": 16.415,
+          "syncMs": 381.608,
+          "scannedFiles": 1,
+          "updatedSources": 1,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      }
+    },
+    {
+      "case": "k4659673897",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1194.862,
+        "stages": {
+          "preflightMs": 133.578,
+          "startupMs": 692.127,
+          "toolMs": 348.984,
+          "exitMs": 18.6,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1276.332,
+        "stages": {
+          "preflightMs": 115.584,
+          "startupMs": 699.543,
+          "toolMs": 443.236,
+          "exitMs": 16.478,
+          "syncMs": 424.433,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1309.006,
+        "stages": {
+          "preflightMs": 144.328,
+          "startupMs": 757.694,
+          "toolMs": 388.069,
+          "exitMs": 17.98,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1292.273,
+        "stages": {
+          "preflightMs": 137.643,
+          "startupMs": 714.236,
+          "toolMs": 417.808,
+          "exitMs": 21.673,
+          "syncMs": 409.006,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k4839fed4ba",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1489.538,
+        "stages": {
+          "preflightMs": 149.423,
+          "startupMs": 876.884,
+          "toolMs": 439.88,
+          "exitMs": 22.058,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1773.953,
+        "stages": {
+          "preflightMs": 190.344,
+          "startupMs": 1110.755,
+          "toolMs": 451.858,
+          "exitMs": 19.648,
+          "syncMs": 437.155,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 2060.092,
+        "stages": {
+          "preflightMs": 184.422,
+          "startupMs": 1203.506,
+          "toolMs": 640.571,
+          "exitMs": 30.261,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-invalidated",
+        "elapsedMs": 1377.22,
+        "stages": {
+          "preflightMs": 157.282,
+          "startupMs": 803.955,
+          "toolMs": 398.443,
+          "exitMs": 16.634,
+          "syncMs": 390.444,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 1,
+          "trackedSources": 1,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k553554a14e",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1481.038,
+        "stages": {
+          "preflightMs": 127.437,
+          "startupMs": 867.007,
+          "toolMs": 463.745,
+          "exitMs": 21.756,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1758.478,
+        "stages": {
+          "preflightMs": 180.376,
+          "startupMs": 1071.677,
+          "toolMs": 477.109,
+          "exitMs": 27.765,
+          "syncMs": 461.526,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 2013.811,
+        "stages": {
+          "preflightMs": 210.716,
+          "startupMs": 1201.028,
+          "toolMs": 576.985,
+          "exitMs": 24.026,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1387.316,
+        "stages": {
+          "preflightMs": 135.141,
+          "startupMs": 796.193,
+          "toolMs": 435.469,
+          "exitMs": 19.432,
+          "syncMs": 427.065,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k57923b2ba0",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1664.827,
+        "stages": {
+          "preflightMs": 183.082,
+          "startupMs": 889.181,
+          "toolMs": 565.575,
+          "exitMs": 25.55,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1806.218,
+        "stages": {
+          "preflightMs": 194.45,
+          "startupMs": 996.969,
+          "toolMs": 590.706,
+          "exitMs": 22.685,
+          "syncMs": 572.234,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1873.796,
+        "stages": {
+          "preflightMs": 186.511,
+          "startupMs": 1205.904,
+          "toolMs": 462.503,
+          "exitMs": 18.051,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1422.094,
+        "stages": {
+          "preflightMs": 194.491,
+          "startupMs": 804.114,
+          "toolMs": 400.573,
+          "exitMs": 21.896,
+          "syncMs": 392.175,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k58e6619ff4",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1671.196,
+        "stages": {
+          "preflightMs": 188.315,
+          "startupMs": 891.143,
+          "toolMs": 565.216,
+          "exitMs": 25.222,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1806.579,
+        "stages": {
+          "preflightMs": 192.834,
+          "startupMs": 996.51,
+          "toolMs": 590.118,
+          "exitMs": 25.972,
+          "syncMs": 571.306,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1870.096,
+        "stages": {
+          "preflightMs": 183.569,
+          "startupMs": 1208.365,
+          "toolMs": 457.33,
+          "exitMs": 19.715,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1425.103,
+        "stages": {
+          "preflightMs": 195.997,
+          "startupMs": 781.389,
+          "toolMs": 426.09,
+          "exitMs": 20.366,
+          "syncMs": 417.879,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k5a7f39bca6",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1617.105,
+        "stages": {
+          "preflightMs": 146.378,
+          "startupMs": 950.192,
+          "toolMs": 494.218,
+          "exitMs": 25.124,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1802.632,
+        "stages": {
+          "preflightMs": 191.357,
+          "startupMs": 1087.654,
+          "toolMs": 500.368,
+          "exitMs": 21.995,
+          "syncMs": 484.807,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 2059.289,
+        "stages": {
+          "preflightMs": 213.583,
+          "startupMs": 1356.08,
+          "toolMs": 464.715,
+          "exitMs": 23.315,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1402.93,
+        "stages": {
+          "preflightMs": 134.71,
+          "startupMs": 832.538,
+          "toolMs": 413.919,
+          "exitMs": 20.846,
+          "syncMs": 403.984,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k5f1584d224",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1631.145,
+        "stages": {
+          "preflightMs": 139.873,
+          "startupMs": 944.223,
+          "toolMs": 520.489,
+          "exitMs": 25.402,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1832.946,
+        "stages": {
+          "preflightMs": 174.052,
+          "startupMs": 1116.194,
+          "toolMs": 514.674,
+          "exitMs": 26.413,
+          "syncMs": 498.243,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 2016.761,
+        "stages": {
+          "preflightMs": 261.549,
+          "startupMs": 1287.808,
+          "toolMs": 442.236,
+          "exitMs": 23.869,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1366.37,
+        "stages": {
+          "preflightMs": 135.114,
+          "startupMs": 805.813,
+          "toolMs": 408.208,
+          "exitMs": 16.279,
+          "syncMs": 399.904,
+          "scannedFiles": 1,
+          "updatedSources": 1,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      }
+    },
+    {
+      "case": "k5fdd0e7ccb",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1752.377,
+        "stages": {
+          "preflightMs": 163.755,
+          "startupMs": 1016.844,
+          "toolMs": 546.418,
+          "exitMs": 23.858,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1901.218,
+        "stages": {
+          "preflightMs": 174.623,
+          "startupMs": 1044.629,
+          "toolMs": 657.28,
+          "exitMs": 22.937,
+          "syncMs": 637.21,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1796.602,
+        "stages": {
+          "preflightMs": 243.124,
+          "startupMs": 1119.428,
+          "toolMs": 409.822,
+          "exitMs": 23.181,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1384.309,
+        "stages": {
+          "preflightMs": 131.131,
+          "startupMs": 787.483,
+          "toolMs": 444.543,
+          "exitMs": 20.004,
+          "syncMs": 434.601,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k60e41deb4c",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1741.487,
+        "stages": {
+          "preflightMs": 158.056,
+          "startupMs": 1011.878,
+          "toolMs": 549.245,
+          "exitMs": 21.156,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1960.611,
+        "stages": {
+          "preflightMs": 178.24,
+          "startupMs": 1082.171,
+          "toolMs": 677.451,
+          "exitMs": 21.395,
+          "syncMs": 655.944,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1764.032,
+        "stages": {
+          "preflightMs": 234.85,
+          "startupMs": 1095.942,
+          "toolMs": 414.774,
+          "exitMs": 17.518,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1423.768,
+        "stages": {
+          "preflightMs": 135.558,
+          "startupMs": 802.47,
+          "toolMs": 459.082,
+          "exitMs": 25.317,
+          "syncMs": 447.883,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k66204dd48f",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1661.819,
+        "stages": {
+          "preflightMs": 164.693,
+          "startupMs": 935.286,
+          "toolMs": 533.889,
+          "exitMs": 26.635,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1899.444,
+        "stages": {
+          "preflightMs": 173.819,
+          "startupMs": 1132.197,
+          "toolMs": 570.15,
+          "exitMs": 21.991,
+          "syncMs": 550.615,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1757.259,
+        "stages": {
+          "preflightMs": 188.14,
+          "startupMs": 1151.139,
+          "toolMs": 396.436,
+          "exitMs": 20.644,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1352.773,
+        "stages": {
+          "preflightMs": 123.374,
+          "startupMs": 803.994,
+          "toolMs": 403.563,
+          "exitMs": 21.01,
+          "syncMs": 395.334,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k6a4a05a1b4",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1660.619,
+        "stages": {
+          "preflightMs": 168.628,
+          "startupMs": 925.402,
+          "toolMs": 540.082,
+          "exitMs": 25.114,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1872.084,
+        "stages": {
+          "preflightMs": 193.991,
+          "startupMs": 1145.474,
+          "toolMs": 510.556,
+          "exitMs": 20.44,
+          "syncMs": 493.82,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1776.428,
+        "stages": {
+          "preflightMs": 225.279,
+          "startupMs": 1129.251,
+          "toolMs": 398.057,
+          "exitMs": 22.922,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1325.809,
+        "stages": {
+          "preflightMs": 138.459,
+          "startupMs": 769.597,
+          "toolMs": 398.484,
+          "exitMs": 18.46,
+          "syncMs": 388.827,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k6b83dfb67d",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1710.311,
+        "stages": {
+          "preflightMs": 147.364,
+          "startupMs": 973.85,
+          "toolMs": 566.122,
+          "exitMs": 21.414,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1928.858,
+        "stages": {
+          "preflightMs": 195.636,
+          "startupMs": 1086.999,
+          "toolMs": 617.947,
+          "exitMs": 26.957,
+          "syncMs": 600.484,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1577.944,
+        "stages": {
+          "preflightMs": 196.333,
+          "startupMs": 965.345,
+          "toolMs": 398.449,
+          "exitMs": 16.633,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1330.673,
+        "stages": {
+          "preflightMs": 128.995,
+          "startupMs": 769.408,
+          "toolMs": 414.008,
+          "exitMs": 17.317,
+          "syncMs": 403.143,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k7c3ad24b6d",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1678.925,
+        "stages": {
+          "preflightMs": 147.803,
+          "startupMs": 948.86,
+          "toolMs": 556.478,
+          "exitMs": 24.539,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1933.124,
+        "stages": {
+          "preflightMs": 187.509,
+          "startupMs": 1082.323,
+          "toolMs": 632.381,
+          "exitMs": 29.304,
+          "syncMs": 612.232,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1583.104,
+        "stages": {
+          "preflightMs": 189.985,
+          "startupMs": 969.44,
+          "toolMs": 401.976,
+          "exitMs": 20.765,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1339.401,
+        "stages": {
+          "preflightMs": 125.414,
+          "startupMs": 779.439,
+          "toolMs": 409.669,
+          "exitMs": 24.132,
+          "syncMs": 400.001,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k88b2ba75f6",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1670.428,
+        "stages": {
+          "preflightMs": 163.914,
+          "startupMs": 1014.727,
+          "toolMs": 469.794,
+          "exitMs": 20.778,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1895.327,
+        "stages": {
+          "preflightMs": 164.746,
+          "startupMs": 1130.015,
+          "toolMs": 568.335,
+          "exitMs": 30.525,
+          "syncMs": 551.326,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1552.525,
+        "stages": {
+          "preflightMs": 258.996,
+          "startupMs": 906.134,
+          "toolMs": 369.423,
+          "exitMs": 16.949,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1477.476,
+        "stages": {
+          "preflightMs": 150.789,
+          "startupMs": 816.455,
+          "toolMs": 489.673,
+          "exitMs": 19.454,
+          "syncMs": 479.65,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k899fb210e9",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1703.525,
+        "stages": {
+          "preflightMs": 186.096,
+          "startupMs": 1012.97,
+          "toolMs": 480.744,
+          "exitMs": 22.442,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1861.341,
+        "stages": {
+          "preflightMs": 162.838,
+          "startupMs": 1108.693,
+          "toolMs": 563.291,
+          "exitMs": 25.002,
+          "syncMs": 544.566,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1512.387,
+        "stages": {
+          "preflightMs": 246.289,
+          "startupMs": 880.401,
+          "toolMs": 368.855,
+          "exitMs": 15.665,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1479.221,
+        "stages": {
+          "preflightMs": 149.401,
+          "startupMs": 812.513,
+          "toolMs": 493.617,
+          "exitMs": 22.281,
+          "syncMs": 481.393,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "k932deae864",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1774.574,
+        "stages": {
+          "preflightMs": 179.446,
+          "startupMs": 1021.237,
+          "toolMs": 545.692,
+          "exitMs": 26.793,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1969.625,
+        "stages": {
+          "preflightMs": 195.742,
+          "startupMs": 1126.08,
+          "toolMs": 630.797,
+          "exitMs": 15.957,
+          "syncMs": 611.408,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1414.229,
+        "stages": {
+          "preflightMs": 143.14,
+          "startupMs": 828.084,
+          "toolMs": 423.631,
+          "exitMs": 18.52,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1553.468,
+        "stages": {
+          "preflightMs": 125.254,
+          "startupMs": 898.168,
+          "toolMs": 505.081,
+          "exitMs": 23.766,
+          "syncMs": 492.139,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "ka7ccd96756",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1775.239,
+        "stages": {
+          "preflightMs": 180.219,
+          "startupMs": 1031.576,
+          "toolMs": 534.808,
+          "exitMs": 27.229,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1971.728,
+        "stages": {
+          "preflightMs": 199.488,
+          "startupMs": 1137.735,
+          "toolMs": 616.293,
+          "exitMs": 17.252,
+          "syncMs": 598.311,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1403.444,
+        "stages": {
+          "preflightMs": 141.075,
+          "startupMs": 829.036,
+          "toolMs": 413.008,
+          "exitMs": 19.585,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1552.756,
+        "stages": {
+          "preflightMs": 127.41,
+          "startupMs": 901.358,
+          "toolMs": 495.861,
+          "exitMs": 27.026,
+          "syncMs": 482.974,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "kb5527d4d47",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1839.602,
+        "stages": {
+          "preflightMs": 183.408,
+          "startupMs": 1140.94,
+          "toolMs": 483.27,
+          "exitMs": 30.666,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 2064.301,
+        "stages": {
+          "preflightMs": 221.79,
+          "startupMs": 1273.855,
+          "toolMs": 552.503,
+          "exitMs": 14.844,
+          "syncMs": 532.971,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1514.22,
+        "stages": {
+          "preflightMs": 137.357,
+          "startupMs": 944.221,
+          "toolMs": 410.112,
+          "exitMs": 21.435,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1568.423,
+        "stages": {
+          "preflightMs": 149.203,
+          "startupMs": 902.509,
+          "toolMs": 493.479,
+          "exitMs": 22.219,
+          "syncMs": 482.637,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "kba621f7c13",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1833.125,
+        "stages": {
+          "preflightMs": 177.408,
+          "startupMs": 1149.966,
+          "toolMs": 474.708,
+          "exitMs": 29.576,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 2076.972,
+        "stages": {
+          "preflightMs": 222.049,
+          "startupMs": 1303.715,
+          "toolMs": 535.374,
+          "exitMs": 14.987,
+          "syncMs": 517.419,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1504.291,
+        "stages": {
+          "preflightMs": 139.117,
+          "startupMs": 937.281,
+          "toolMs": 405.398,
+          "exitMs": 21.564,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1559.034,
+        "stages": {
+          "preflightMs": 147.483,
+          "startupMs": 887.817,
+          "toolMs": 496.488,
+          "exitMs": 25.693,
+          "syncMs": 479.501,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      }
+    },
+    {
+      "case": "kbb67a19b1f",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1893.591,
+        "stages": {
+          "preflightMs": 203.698,
+          "startupMs": 1076.638,
+          "toolMs": 585.815,
+          "exitMs": 25.869,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1842.845,
+        "stages": {
+          "preflightMs": 215.513,
+          "startupMs": 1146.568,
+          "toolMs": 457.141,
+          "exitMs": 22.68,
+          "syncMs": 443.925,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1395.292,
+        "stages": {
+          "preflightMs": 142.443,
+          "startupMs": 799.921,
+          "toolMs": 432.119,
+          "exitMs": 19.81,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1890.058,
+        "stages": {
+          "preflightMs": 149.563,
+          "startupMs": 915.752,
+          "toolMs": 798.458,
+          "exitMs": 24.903,
+          "syncMs": 784.268,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "kc835bd9e51",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1890.529,
+        "stages": {
+          "preflightMs": 197.809,
+          "startupMs": 1083.868,
+          "toolMs": 584.627,
+          "exitMs": 22.855,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1833.573,
+        "stages": {
+          "preflightMs": 217.896,
+          "startupMs": 1142.257,
+          "toolMs": 451.354,
+          "exitMs": 21.169,
+          "syncMs": 437.342,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1407.638,
+        "stages": {
+          "preflightMs": 150.184,
+          "startupMs": 800.07,
+          "toolMs": 434.408,
+          "exitMs": 22.058,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1882.683,
+        "stages": {
+          "preflightMs": 146.303,
+          "startupMs": 915.425,
+          "toolMs": 790.766,
+          "exitMs": 28.986,
+          "syncMs": 780.438,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "kcb90a1a0f4",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 2034.844,
+        "stages": {
+          "preflightMs": 194.43,
+          "startupMs": 1128.86,
+          "toolMs": 673.843,
+          "exitMs": 36.382,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1902.557,
+        "stages": {
+          "preflightMs": 246.756,
+          "startupMs": 1223.503,
+          "toolMs": 410.809,
+          "exitMs": 19.86,
+          "syncMs": 395.237,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1446.394,
+        "stages": {
+          "preflightMs": 132.287,
+          "startupMs": 879.822,
+          "toolMs": 414.926,
+          "exitMs": 18.2,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1331.517,
+        "stages": {
+          "preflightMs": 138.583,
+          "startupMs": 774.987,
+          "toolMs": 399.33,
+          "exitMs": 17.505,
+          "syncMs": 388.874,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "kd30c37ce21",
+      "category": "native",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1997.858,
+        "stages": {
+          "preflightMs": 203.228,
+          "startupMs": 1121.613,
+          "toolMs": 641.686,
+          "exitMs": 29.768,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1925.068,
+        "stages": {
+          "preflightMs": 217.937,
+          "startupMs": 1241.366,
+          "toolMs": 445.688,
+          "exitMs": 19.225,
+          "syncMs": 430.21,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1448.43,
+        "stages": {
+          "preflightMs": 141.515,
+          "startupMs": 870.258,
+          "toolMs": 415.281,
+          "exitMs": 20.244,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1329.743,
+        "stages": {
+          "preflightMs": 149.263,
+          "startupMs": 789.649,
+          "toolMs": 371.739,
+          "exitMs": 18.346,
+          "syncMs": 361.403,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "kdf63549e6b",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 2217.181,
+        "stages": {
+          "preflightMs": 205.982,
+          "startupMs": 1300.03,
+          "toolMs": 681.654,
+          "exitMs": 28.079,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1584.278,
+        "stages": {
+          "preflightMs": 201.145,
+          "startupMs": 974.931,
+          "toolMs": 391.867,
+          "exitMs": 15.273,
+          "syncMs": 378.022,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1447.486,
+        "stages": {
+          "preflightMs": 165.084,
+          "startupMs": 824.852,
+          "toolMs": 436.3,
+          "exitMs": 19.911,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1267.578,
+        "stages": {
+          "preflightMs": 133.193,
+          "startupMs": 718.16,
+          "toolMs": 396.296,
+          "exitMs": 19.149,
+          "syncMs": 386.904,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "ke1b6c5f6d1",
+      "category": "body",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 2199.413,
+        "stages": {
+          "preflightMs": 205.913,
+          "startupMs": 1298.041,
+          "toolMs": 662.64,
+          "exitMs": 30.794,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1584.734,
+        "stages": {
+          "preflightMs": 191.745,
+          "startupMs": 986.02,
+          "toolMs": 389.893,
+          "exitMs": 16.093,
+          "syncMs": 376.645,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1415.646,
+        "stages": {
+          "preflightMs": 155.674,
+          "startupMs": 828.064,
+          "toolMs": 412.495,
+          "exitMs": 18.177,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1267.809,
+        "stages": {
+          "preflightMs": 126.677,
+          "startupMs": 733.505,
+          "toolMs": 389.41,
+          "exitMs": 17.291,
+          "syncMs": 379.141,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "keeab48c2be",
+      "category": "transfer",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1192.863,
+        "stages": {
+          "preflightMs": 132.497,
+          "startupMs": 692.873,
+          "toolMs": 351.624,
+          "exitMs": 15.064,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1214.765,
+        "stages": {
+          "preflightMs": 125.014,
+          "startupMs": 705.324,
+          "toolMs": 368.504,
+          "exitMs": 15.045,
+          "syncMs": 354.814,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1245.578,
+        "stages": {
+          "preflightMs": 127.283,
+          "startupMs": 744.587,
+          "toolMs": 356.054,
+          "exitMs": 16.7,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1185.957,
+        "stages": {
+          "preflightMs": 127.237,
+          "startupMs": 676.845,
+          "toolMs": 365.461,
+          "exitMs": 15.477,
+          "syncMs": 358.563,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    },
+    {
+      "case": "kf4073efafa",
+      "category": "migration",
+      "controlWrite": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1188.108,
+        "stages": {
+          "preflightMs": 125.289,
+          "startupMs": 694.193,
+          "toolMs": 352.445,
+          "exitMs": 15.401,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "unchanged": {
+        "status": "hit",
+        "reason": null,
+        "elapsedMs": 1229.754,
+        "stages": {
+          "preflightMs": 122.858,
+          "startupMs": 713.682,
+          "toolMs": 377.626,
+          "exitMs": 14.734,
+          "syncMs": 363.304,
+          "scannedFiles": 1,
+          "updatedSources": 0,
+          "removedSources": 0,
+          "trackedSources": 1,
+          "skippedSources": 1,
+          "driftedClaims": 0,
+          "hits": 1,
+          "staleHints": 0
+        }
+      },
+      "s1": {
+        "status": "stored",
+        "reason": null,
+        "elapsedMs": 1225.534,
+        "stages": {
+          "preflightMs": 125.391,
+          "startupMs": 727.14,
+          "toolMs": 356.897,
+          "exitMs": 15.038,
+          "syncMs": null,
+          "scannedFiles": null,
+          "updatedSources": null,
+          "removedSources": null,
+          "trackedSources": null,
+          "skippedSources": null,
+          "driftedClaims": null,
+          "hits": null,
+          "staleHints": null
+        }
+      },
+      "s2": {
+        "status": "blocked",
+        "reason": "source-digest-mismatch",
+        "elapsedMs": 1213.023,
+        "stages": {
+          "preflightMs": 129.307,
+          "startupMs": 681.174,
+          "toolMs": 380.547,
+          "exitMs": 21.309,
+          "syncMs": 373.849,
+          "scannedFiles": 1,
+          "updatedSources": 2,
+          "removedSources": 0,
+          "trackedSources": 2,
+          "skippedSources": 0,
+          "driftedClaims": 1,
+          "hits": 0,
+          "staleHints": 1
+        }
+      }
+    }
+  ],
+  "checks": {
+    "stored": {
+      "status": "stored",
+      "reason": null,
+      "elapsedMs": 1183.89,
+      "stages": {
+        "preflightMs": 121.856,
+        "startupMs": 714.456,
+        "toolMs": 331.494,
+        "exitMs": 14.912,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "duplicate": {
+      "status": "write_failed",
+      "reason": "db_already_exists",
+      "elapsedMs": 11.803,
+      "stages": {
+        "preflightMs": 11.798,
+        "startupMs": null,
+        "toolMs": null,
+        "exitMs": null,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "hit": {
+      "status": "hit",
+      "reason": null,
+      "elapsedMs": 1169.136,
+      "stages": {
+        "preflightMs": 122.421,
+        "startupMs": 708.513,
+        "toolMs": 323.894,
+        "exitMs": 13.463,
+        "syncMs": 313.917,
+        "scannedFiles": 1,
+        "updatedSources": 0,
+        "removedSources": 0,
+        "trackedSources": 1,
+        "skippedSources": 1,
+        "driftedClaims": 0,
+        "hits": 1,
+        "staleHints": 0
+      }
+    },
+    "wrong_key": {
+      "status": "miss",
+      "reason": "no_candidate",
+      "elapsedMs": 1128.091,
+      "stages": {
+        "preflightMs": 111.557,
+        "startupMs": 686.092,
+        "toolMs": 316.361,
+        "exitMs": 13.405,
+        "syncMs": 307.766,
+        "scannedFiles": 0,
+        "updatedSources": 0,
+        "removedSources": 0,
+        "trackedSources": 0,
+        "skippedSources": 0,
+        "driftedClaims": 0,
+        "hits": 0,
+        "staleHints": 0
+      }
+    },
+    "wrong_symbol": {
+      "status": "unknown",
+      "reason": "source_identity",
+      "elapsedMs": 1138.155,
+      "stages": {
+        "preflightMs": 116.847,
+        "startupMs": 681.424,
+        "toolMs": 326.287,
+        "exitMs": 12.776,
+        "syncMs": 315.381,
+        "scannedFiles": 1,
+        "updatedSources": 0,
+        "removedSources": 0,
+        "trackedSources": 1,
+        "skippedSources": 1,
+        "driftedClaims": 0,
+        "hits": 1,
+        "staleHints": 0
+      }
+    },
+    "wrong_repo": {
+      "status": "miss",
+      "reason": "no_candidate",
+      "elapsedMs": 1134.07,
+      "stages": {
+        "preflightMs": 110.938,
+        "startupMs": 674.617,
+        "toolMs": 332.404,
+        "exitMs": 15.209,
+        "syncMs": 324.288,
+        "scannedFiles": 0,
+        "updatedSources": 0,
+        "removedSources": 0,
+        "trackedSources": 0,
+        "skippedSources": 0,
+        "driftedClaims": 0,
+        "hits": 0,
+        "staleHints": 0
+      }
+    },
+    "copied_db": {
+      "status": "miss",
+      "reason": "no_candidate",
+      "elapsedMs": 1162.507,
+      "stages": {
+        "preflightMs": 118.024,
+        "startupMs": 694.209,
+        "toolMs": 336.317,
+        "exitMs": 13.158,
+        "syncMs": 327.864,
+        "scannedFiles": 0,
+        "updatedSources": 0,
+        "removedSources": 0,
+        "trackedSources": 0,
+        "skippedSources": 0,
+        "driftedClaims": 0,
+        "hits": 0,
+        "staleHints": 0
+      }
+    },
+    "missing_db": {
+      "status": "unknown",
+      "reason": "db_missing",
+      "elapsedMs": 10.137,
+      "stages": {
+        "preflightMs": 10.133,
+        "startupMs": null,
+        "toolMs": null,
+        "exitMs": null,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "db_inside_repo": {
+      "status": "unknown",
+      "reason": "db_in_workspace",
+      "elapsedMs": 1.566,
+      "stages": {
+        "preflightMs": 1.564,
+        "startupMs": null,
+        "toolMs": null,
+        "exitMs": null,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "bad_key": {
+      "status": "unknown",
+      "reason": "input_invalid",
+      "elapsedMs": 0.006,
+      "stages": {
+        "preflightMs": 0.005,
+        "startupMs": null,
+        "toolMs": null,
+        "exitMs": null,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "missing_anchor": {
+      "status": "anchor_unavailable",
+      "reason": "source_unavailable",
+      "elapsedMs": 881.4,
+      "stages": {
+        "preflightMs": 124.886,
+        "startupMs": 729.123,
+        "toolMs": 7.952,
+        "exitMs": 18.724,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "broken_db": {
+      "status": "unknown",
+      "reason": "server_exit",
+      "elapsedMs": 798.001,
+      "stages": {
+        "preflightMs": 109.582,
+        "startupMs": 685.305,
+        "toolMs": null,
+        "exitMs": 2.388,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "bad_git": {
+      "status": "unknown",
+      "reason": "git_project_invalid",
+      "elapsedMs": 113.086,
+      "stages": {
+        "preflightMs": 113.08,
+        "startupMs": null,
+        "toolMs": null,
+        "exitMs": null,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "invalid_example": {
+      "status": "write_failed",
+      "reason": "example_invalid",
+      "elapsedMs": 11.154,
+      "stages": {
+        "preflightMs": 11.149,
+        "startupMs": null,
+        "toolMs": null,
+        "exitMs": null,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "deadline": {
+      "status": "unknown",
+      "reason": "timeout",
+      "elapsedMs": 167.823,
+      "stages": {
+        "preflightMs": 119.829,
+        "startupMs": 45.505,
+        "toolMs": null,
+        "exitMs": 1.409,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "after_deadline": {
+      "status": "hit",
+      "reason": null,
+      "elapsedMs": 1144.232,
+      "stages": {
+        "preflightMs": 118.279,
+        "startupMs": 675.912,
+        "toolMs": 334.703,
+        "exitMs": 14.292,
+        "syncMs": 323.17,
+        "scannedFiles": 1,
+        "updatedSources": 0,
+        "removedSources": 0,
+        "trackedSources": 1,
+        "skippedSources": 1,
+        "driftedClaims": 0,
+        "hits": 1,
+        "staleHints": 0
+      }
+    },
+    "unrelated_edit": {
+      "status": "hit",
+      "reason": null,
+      "elapsedMs": 1166.215,
+      "stages": {
+        "preflightMs": 112.007,
+        "startupMs": 690.693,
+        "toolMs": 348.21,
+        "exitMs": 14.485,
+        "syncMs": 341.434,
+        "scannedFiles": 1,
+        "updatedSources": 1,
+        "removedSources": 0,
+        "trackedSources": 2,
+        "skippedSources": 1,
+        "driftedClaims": 0,
+        "hits": 1,
+        "staleHints": 0
+      }
+    },
+    "bound_edit": {
+      "status": "blocked",
+      "reason": "source-digest-mismatch",
+      "elapsedMs": 1167.403,
+      "stages": {
+        "preflightMs": 116.428,
+        "startupMs": 698.043,
+        "toolMs": 338.218,
+        "exitMs": 13.694,
+        "syncMs": 330.985,
+        "scannedFiles": 1,
+        "updatedSources": 2,
+        "removedSources": 0,
+        "trackedSources": 2,
+        "skippedSources": 0,
+        "driftedClaims": 1,
+        "hits": 0,
+        "staleHints": 1
+      }
+    },
+    "rollback": {
+      "status": "hit",
+      "reason": null,
+      "elapsedMs": 1115.655,
+      "stages": {
+        "preflightMs": 105.801,
+        "startupMs": 659.663,
+        "toolMs": 333.458,
+        "exitMs": 15.867,
+        "syncMs": 326.483,
+        "scannedFiles": 1,
+        "updatedSources": 2,
+        "removedSources": 0,
+        "trackedSources": 2,
+        "skippedSources": 0,
+        "driftedClaims": 0,
+        "hits": 1,
+        "staleHints": 0
+      }
+    },
+    "incorrect_original_write": {
+      "status": "stored",
+      "reason": null,
+      "elapsedMs": 1160.592,
+      "stages": {
+        "preflightMs": 109.276,
+        "startupMs": 690.889,
+        "toolMs": 343.014,
+        "exitMs": 16.646,
+        "syncMs": null,
+        "scannedFiles": null,
+        "updatedSources": null,
+        "removedSources": null,
+        "trackedSources": null,
+        "skippedSources": null,
+        "driftedClaims": null,
+        "hits": null,
+        "staleHints": null
+      }
+    },
+    "incorrect_original_recall": {
+      "status": "hit",
+      "reason": null,
+      "elapsedMs": 1227.974,
+      "stages": {
+        "preflightMs": 114.591,
+        "startupMs": 713.431,
+        "toolMs": 383.67,
+        "exitMs": 15.558,
+        "syncMs": 369.954,
+        "scannedFiles": 1,
+        "updatedSources": 0,
+        "removedSources": 0,
+        "trackedSources": 1,
+        "skippedSources": 1,
+        "driftedClaims": 0,
+        "hits": 1,
+        "staleHints": 0
+      }
+    }
+  }
+}
