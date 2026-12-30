@@ -23,6 +23,7 @@
     "replay:clients": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/client-replay.js",
     "test:review": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/bound-review.test.js",
     "demo": "npm run build:test && node dist-test/examples/offline-memory.js",
+    "demo:review": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning scripts/review-workflow.mjs",
     "test:store": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-store.test.js",
     "test:equivalence": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/local-vs-full-equivalence.test.js",
     "test:hybrid": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/hybrid-retriever.test.js",

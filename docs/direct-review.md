@@ -4,6 +4,10 @@
 
 Suppose a claim says that `maxRetries` calls `quota` directly. The same function also calls `color`. A change to the color palette should not send this particular claim back for review. The guide shows both calls and lets you choose which one matters.
 
+## Try four decisions in disposable repositories
+
+Run `npm run demo:review` after installing the locked development dependencies. The script uses four generated Git fixtures and real disk-backed stores. It checks keeping, rewriting, replacing and retiring a claim, including duplicate submissions, invalidated review tickets, neighbor isolation and reopening the store. It reports scoped timings and outcomes. Scripted choices carry no human-review or held-out task credit. Your existing projects and databases are outside the demonstration.
+
 ## Inspect the calls
 
 Use this development checkout with dependencies installed. Run `npm run build` and `npm run build:test` once. TypeScript is a development dependency. The guide never opens a database, edits files, follows imports or runs repository code. The normal Kairos CLI still opens its configured store to prepare a review.
