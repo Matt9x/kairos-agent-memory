@@ -7,11 +7,30 @@ and custom `SymbolExtractorPort` implementations keep their own policies.
 
 ## JS / TS callable boundaries
 
-`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v5`. This
+`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v6`. This
 separately versions which bytes enter the JS / TS normalizer. The rule at
 `7c42fd3` had no exported boundary identifier. Normalization remains
 `kairos-lexical-v2`, with no new hash prefix, URI or database migration.
 The Python extractor is unchanged.
+
+### v6 · Track additional bindings and semicolon-free fields
+
+A later initialized variable can replace an earlier callable even when
+the first declarator has no initializer. The reader checks each binding,
+including ordinary destructuring and recognizable block-scoped uses of
+`var`. A same-name field can also hide a method even without an initializer.
+The reader separates bare fields and private names from following members.
+Uncertain or conflicting declarations may be withheld. This lexical rule
+cannot model arbitrary control flow, runtime assignments, escapes,
+computed names, imported effects or all TypeScript syntax.
+
+The [disk checks](../research/v6-migration/README.zh-CN.md) reproduce
+stale results and approvals on the previous reader. Synchronize a separate
+copy of existing databases with the new reader before trusting earlier
+claims. Recheck the relevant code and the entire source set. A successful
+historical review cannot guarantee that the old extractor selected the
+right source. Keep a matched backup and avoid switching a live database
+between reader versions.
 
 ### v5 · Preserve separate declarations beside type parameter defaults
 

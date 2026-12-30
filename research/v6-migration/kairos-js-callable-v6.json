@@ -1,0 +1,155 @@
+{
+  "version": "kairos-js-callable-v6",
+  "rows": [
+    {
+      "edit": "var spare, quota = () => 5;",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "var spare, extra, quota = () => 5;",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "var {quota} = {quota: () => 5};",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "var [{x:quota}] = [{x: () => 5}];",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "var spare, {quota} = {quota: () => 5};",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "var [spare] = [1], quota = () => 5;",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "var {nested: {x: quota = () => 5}} = {nested:{}};",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "var {first, ...quota} = {first: 1};",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside"
+      ]
+    },
+    {
+      "edit": "quota",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside",
+        "A"
+      ]
+    },
+    {
+      "edit": "\"quota\"",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside",
+        "A"
+      ]
+    },
+    {
+      "edit": "quota\nextra() {return 1;}",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside",
+        "A",
+        "A.extra"
+      ]
+    },
+    {
+      "edit": "quota\nextra = () => 1;",
+      "oldTruth": true,
+      "newTruth": false,
+      "oldClaimHit": false,
+      "stable": true,
+      "review": "SOURCE_UNAVAILABLE",
+      "reviewCount": 0,
+      "ids": [
+        "beside",
+        "A",
+        "A.extra"
+      ]
+    }
+  ]
+}
