@@ -1,0 +1,28 @@
+# Delivery and replacement evidence in the editor
+
+This is a separate exploratory follow-up to the five-condition study. The first study has already been inspected. Do not pool its rows, repeat only failures or tune this experiment against its own outcomes. Freeze this file, cases, schedule, actor and driver before public-task inference. Keep controls separate. Use a new profile for each pair, the same profile across both sessions of that pair and the installed 0.2.0 VSIX in session two.
+
+## Cases
+
+Include every held-out migration in the original public set except the three documented prompt-cue cases. Require an explicit reference that passed on its old, pinned declaration, fails on the new declaration, and has a verified new reference. This expands the initial eight migrations to 14. Retain the eight existing changed-body and eight existing changed-request fixtures. Their earlier exposure prevents a claim of a fresh confirmatory sample. These 30 tasks can include two tasks in one repository. Before a run verify frozen source, license, consumer and participant inputs against the selected snapshots. Model requests must not receive the oracle, old body after drift, hidden target or category. Never run any third-party source or generated expression.
+
+## Conditions
+
+Each block comprises five distinct restart pairs. Each task is seeded with a real old selected expression. Across four model/seed blocks rotate order using a randomized, balanced sequence and shuffle file order in each pair. Two preinstalled, digest-checked models, Qwen2.5-Coder 7B and Qwen3 4B Instruct 2507 Q8_0, seeds 40111 and 40112. Each episode starts a fresh conversation. Restrict generation to the same 112 output tokens and 4096 context tokens per round. No retries on model failures. Preserve infrastructure failures, resume incomplete pairs only, keep all outcomes. No network beyond an isolated loopback model.
+
+| Policy | Activation and information for the model |
+|---|---|
+| no_context | The editor processes the registered call and emits its decision. A consumer withholds all payloads. When blocked, the actor sees only that the old example is unavailable. On eligible tasks it gets no context. Measures evidence value at the consumer boundary. |
+| discretionary | Turn off automatic delivery via the isolated profile. The model can request the host context once or write immediately. If requested, retrieve from the actual editor before a fresh write request. Charge both rounds. No access to the first answer or grader during the second. |
+| forced | With automatic delivery off, the integration asks for context on every activation. No model decision is needed. This is the strongest always-read comparator, not a simulated person. |
+| push | Wait for the real automatic event and a matching CodeLens. Use the packet without an initial model decision. |
+
+The first four policies share a fixed local call-writing actor and exact prompt constructor. For equal evidence a forced pull, an automatic push and a discretionary second request use identical inputs. The discretionary first round offers inspect explicitly. The actor sees the task, variables, repository, target version and symbol, plus the permitted information. It may write one simple call. Deliberate payload suppression cannot be counted as a product malfunction. All four use the same selection and live signature checks before any write. No answer correction loop. Actor selection is not proof of human behavior. A matching historical expression is not proof of memory adoption.
+
+A fifth, **product**, arm exercises the candidate's own mapped drafting workflow with the same task and variables, a current declaration and eligible example, with only the context that the interactive command supplies (workspace, current, adapt). Automate input, approval and saving in fixtures. Treat this arm as a descriptive end-to-end check because the response grammar, metadata and prompt differ. Never attribute its difference from the direct writer to delivery.
+
+## Measures
+
+Primary questions are (1) does supplementing a blocked example improve success on migrated APIs compared with withholding the current declaration, and (2) does automatic delivery improve success or reduce work against discretionary fetching and a forced read? Report push vs no_context, discretionary and forced for migrations, reusable calls, and all tasks. Include both model and task-type strata. Report successes, paired wins and losses, model decisions, tokens for all rounds and all failures, cost per success, mean and median latency, rejected proposals, exact stale attempts, actual stale edits, and other incorrect edits. Static checks use three sentinel input sets, byte-level source and neighbor integrity, and an offline cross-check. Refusals that leave the placeholder unchanged count as failures on all public tasks. Time starts on opening an already loaded document in the second session. Per-case latency includes event or pull, local bridge, pre-apply checks and saves, and excludes registration, app install/boot and human time. Startup costs are separate.
+
+Resample repositories jointly with replacement 10,000 times with seed 71031. Report descriptive 95% intervals, both raw and equal-repository pass-rate differences, cost ratios, normalized total-token differences and mean latency differences. Report zero denominators as undefined. Do not interpret repeated seeds as independent repositories, assume identical model outputs under an identical prompt, or claim a powered release test. Preserve the numerical roadmap reference from protocol.md. Interpret conditional benefits separately from net benefit against a strong read-every-time integration. No changes to the default CLI or MCP policy.
