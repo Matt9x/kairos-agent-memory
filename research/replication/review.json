@@ -1,0 +1,179 @@
+{
+  "reject": [
+    {
+      "category": "repeat",
+      "index": 25,
+      "position": 0,
+      "why": "Range validation needs a calendar input absent from the requested slots."
+    },
+    {
+      "category": "repeat",
+      "index": 25,
+      "position": 1,
+      "why": "Timestamp bounds validation needs an omitted calendar."
+    },
+    {
+      "category": "migration",
+      "index": 43,
+      "position": 0,
+      "why": "Mutates streams and parameters on an external solver task."
+    },
+    {
+      "category": "migration",
+      "index": 46,
+      "position": 0,
+      "why": "Seed affects only the omitted constraint in this release."
+    },
+    {
+      "category": "migration",
+      "index": 61,
+      "position": 0,
+      "why": "Delegates mesh operations to an external Blender process."
+    },
+    {
+      "category": "migration",
+      "index": 68,
+      "position": 0,
+      "why": "SVG backend checks file paths and its module launches external display programs."
+    },
+    {
+      "category": "transfer",
+      "index": 70,
+      "position": 0,
+      "why": "Prints to a stream and can emit terminal control sequences."
+    },
+    {
+      "category": "transfer",
+      "index": 72,
+      "position": 0,
+      "why": "Explicitly test-only comparison helper that may invoke asynchronous dependencies."
+    },
+    {
+      "category": "transfer",
+      "index": 79,
+      "position": 0,
+      "why": "Writes CSV files."
+    },
+    {
+      "category": "transfer",
+      "index": 79,
+      "position": 1,
+      "why": "Reads CSV files."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 0,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 1,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 2,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 3,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 4,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 5,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 6,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 82,
+      "position": 7,
+      "why": "Single-file CLI also loads local configuration and handles filesystem edits."
+    },
+    {
+      "category": "transfer",
+      "index": 84,
+      "position": 0,
+      "why": "Current API documentation explicitly discourages this entry point."
+    },
+    {
+      "category": "migration",
+      "index": 90,
+      "position": 0,
+      "why": "Terminal backend tied to a live stream and terminal query controls."
+    },
+    {
+      "category": "transfer",
+      "index": 90,
+      "position": 0,
+      "why": "Queues an asynchronous callback on a running event loop."
+    },
+    {
+      "category": "transfer",
+      "index": 97,
+      "position": 0,
+      "why": "Earlier base class needs a subclass boundary that the old call does not supply."
+    },
+    {
+      "category": "repeat",
+      "index": 98,
+      "position": 0,
+      "why": "Free function with implicit table receiver exposed as an explicit slot."
+    },
+    {
+      "category": "repeat",
+      "index": 98,
+      "position": 1,
+      "why": "Table-set receiver and printed output."
+    },
+    {
+      "category": "transfer",
+      "index": 102,
+      "position": 0,
+      "why": "Command-line entry point with process exit."
+    },
+    {
+      "category": "transfer",
+      "index": 102,
+      "position": 1,
+      "why": "Filesystem enumeration helper."
+    },
+    {
+      "category": "transfer",
+      "index": 102,
+      "position": 2,
+      "why": "Reads grammar files and invokes translation."
+    },
+    {
+      "category": "transfer",
+      "index": 119,
+      "position": 0,
+      "why": "Benchmark script that invokes an external timing callback."
+    },
+    {
+      "category": "migration",
+      "index": 123,
+      "position": 0,
+      "why": "Source module includes dynamic expression evaluation."
+    }
+  ],
+  "shortlist": "b39e6472370cf8c0e3ddfa9d51a267efe01d871b744691397387ac565f4f5101"
+}
