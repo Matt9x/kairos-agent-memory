@@ -57,3 +57,30 @@ python -I -B -S tests/host/test_call_evidence.py --cache CACHE
 ```
 
 The first command uses synthetic input only. The optional second command checks the SHA-256-pinned [public cohort](../research/utility/data/tasks.json) and its license inputs before parsing each upstream text. CACHE is a prepopulated local folder in the [utility study format](../research/utility/README.zh-CN.md). No network access is performed. This replay compares the old and new declaration using the exact old plan, and independently checks that the fixture's new reference can be bound. Across 87 tasks it blocks 23 known migrations, retains 63 compatible examples and conservatively asks for one more check on a renamed positional slot. These are replay checks on previously selected declarations. They do not measure IDE adoption or task utility.
+
+## Local host protocol v1
+
+Build with `npm run build`. Start the persistent child using absolute paths to a trusted installation, a single worktree, a dedicated SQLite database outside the project, and an installed Python interpreter. Close standard input to stop. Keep filesystem writes to a single cooperating host for each database.
+
+```text
+node /opt/kairos/dist/host/bin.js --repo /work/example --db /local/ide/example.db --python /usr/bin/python3
+```
+
+The host reads one JSON object per line with an `id`, a method and an optional `params` object. A successful response has the same ID, `ok: true` and a result. A rejected request returns a short error code. A missing or ineligible example is an ordinary decision, so check the status even after a successful request. Example requests for a hypothetical saved `policy.py` follow.
+
+```jsonl
+{"id":1,"method":"status"}
+{"id":2,"method":"remember","params":{"key":"batch","sourceId":"symbol:policy.py#batch","example":"api(items, limit=count)"}}
+{"id":3,"method":"deliver","params":{"key":"batch","intent":"repeat"}}
+{"id":4,"method":"deliver","params":{"key":"batch","intent":"adapt"}}
+{"id":5,"method":"current","params":{"sourceId":"symbol:policy.py#batch"}}
+{"id":6,"method":"checkCall","params":{"sourceId":"symbol:policy.py#batch","example":"api(items, cap=count)"}}
+{"id":7,"method":"retire","params":{"key":"batch"}}
+```
+
+- `remember` requires a new or explicitly retired key. Default binding mode checks the saved explicit input destinations. Optional `mode: "symbol"` also checks the normalized symbol. The write covers the claim, its source and the plan under one SQLite transaction.
+- `deliver` may record invalidation when the registered evidence has drifted. Only `eligible` permits an example. With `repeat`, the host can omit the current signature for a matching example. With `adapt` it adds the current declaration. Changes in omitted defaults and direct deprecation cues also trigger supplementation. A `changed` reply contains a fresh declaration only. Treat `unavailable`, `retired`, `not_found`, an error or an interrupted connection as an absence of usable evidence. Never fall back to a cached success.
+- `current` describes the current declaration independently of a saved example. `checkCall` checks a candidate and returns a `binds` boolean without registering it. Both rely on current disk bytes. Re-read the editor state and verify authorization after any asynchronous call.
+- `retire` ends delivery for that record. It does not securely erase prior database contents. Do not store sensitive examples.
+
+Run `npm run test:host` to exercise fresh processes, fault injection, same-size source edits, scope isolation, checks before writing a candidate and explicit retirement.

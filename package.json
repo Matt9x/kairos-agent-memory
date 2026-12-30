@@ -31,6 +31,7 @@
     "test:mcp": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/mcp-server.test.js",
     "test:cli": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/cli.test.js",
     "test:host": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/ide-host.test.js",
+    "test:ide": "node --test integrations/vscode/assistant.test.cjs && python -I -B -S integrations/vscode/test_selection.py && python -I -B -S tests/host/test_call_evidence.py",
     "prepublishOnly": "npm test"
   },
   "dependencies": {
@@ -65,6 +66,7 @@
     "dist",
     "host-assets/inspect_call.py",
     "docs/host-python.md",
+    "docs/ide.zh-CN.md",
     "README.md",
     "SPEC.md",
     "LICENSE"

@@ -6,6 +6,12 @@ Kairos links each claim to files, Markdown sections or code symbols. A synchroni
 
 **Local development build 0.3.0-dev.0** · [中文路线图](ROADMAP.zh-CN.md) · [Protocol](SPEC.md) · [Recovery](docs/worktree-isolation.md)
 
+### Try cross-session Python call evidence
+
+The opt-in [VS Code](integrations/vscode/README.md) and [PyCharm](integrations/jetbrains/README.md) previews recheck a selected call when the user returns to its task. If the explicit arguments no longer bind as recorded, the editor can show the current declaration without exposing the old example. Missing or ambiguous source yields no usable context. The local [host protocol](docs/host-python.md) needs Git, a supported Node runtime and Python 3.10+. The viewer works without a model. VS Code also offers an optional, individually approved local draft. CLI and MCP clients retain their normal retrieval policy.
+
+See the [Chinese guide](docs/ide.zh-CN.md) and [two-session experiments](research/ide/README.zh-CN.md). The test drivers generate isolated projects and automate decisions there. Do not infer human uptake, runtime compatibility or a stable release from these tasks.
+
 This checkout adds SQLite schema 4, a new symbol normalization policy and opt-in bound review. Use a new database for the demo. Back up existing databases and verify ownership before [adopting a legacy scope](docs/worktree-isolation.md). Existing symbol references may require a [one-time review](docs/symbol-policy.md).
 
 ```text
@@ -196,7 +202,7 @@ npm run demo -- --explain
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the same typecheck/build/test/pack checks on Node 22 and 24.
 
-Run `npm test` for the complete local suite. It builds TypeScript, then discovers source test and smoke files, including rollback, real process interruption, worktree isolation, trace redaction, client replay, and the storage port conformance suite. These use generated data. Public source text is a separate optional offline analysis.
+Run `npm test` for the core and host suite. The IDE host tests use Python 3.10+ (override discovery with an absolute `KAIROS_TEST_PYTHON` path). The runner builds TypeScript, then discovers source test and smoke files, including rollback, real process interruption, worktree isolation, trace redaction, client replay, and storage port conformance. These use generated data. Desktop, headless platform and public input studies are separate opt-in runs.
 
 - [Git, CLI and MCP replay](docs/client-replay.md) and [retrieval diagnosis](docs/retrieval-replay.md).
 - [Historical replay](docs/historical-replay.md), [task evaluator](docs/task-evaluation.md) and [internal pilot protocol](docs/agent-pilot.md).

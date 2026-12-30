@@ -595,3 +595,11 @@ The workspace service binds each disk scope to the physical directory identity. 
 ### 19.4 Release evidence
 
 The exported `runStorageConformance` writes fixtures into two empty, active test scopes. Use only a disposable isolated backend. Run the supplied recovery, corruption, CLI, MCP, review and worktree tests in addition to conformance. Storage checks, syntactic call coverage, independent behavioral labels and agent outcomes answer different questions. No single local test or replay implies product readiness.
+
+### 19.5 Optional IDE call host
+
+The local preview reserves `kairos-ide-bindings-v1` for a private call registry. Normal workspace clients reject that scope. An opt-in editor starts the host with a trusted external interpreter and a separate local database. The host verifies physical workspace identity and reads one explicitly registered Python symbol again on each delivery. It does not add a general-purpose MCP tool, enable a background model or grant repository files authority over launch settings.
+
+The historical receipt and the keyed plan are committed together. Eligible records may yield their previous example. An explicit binding change with a resolvable declaration returns only current call evidence. Source loss, ambiguity, corruption or retirement withholds the example. Reverting the source alone does not clear a recorded invalidation. A user may deliberately retire the record and register another one. A preview never updates the record. For precise input limits, syntax, warnings, side effects and examples, see [the local protocol](docs/host-python.md).
+
+Subscriptions describe an instant in a particular editor. Consumers must withdraw stale displays and recheck before use. The VS Code preview verifies the active file identity, selection, saved-state and live binding around approval. There is no atomic lock across an external filesystem writer and a human editor. A valid binding is insufficient evidence of behavior or intent.
