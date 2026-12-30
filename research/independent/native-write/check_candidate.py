@@ -17,11 +17,15 @@ from acquire import put,hfile,check,read
 from verify_native import verify_pair,CASES
 BUILD='9557eb99c9753b10fe842ca6cc7aaa04e6657068'
 DIST='82fac7a6dbfdb115aee83b84732f3a6bd866550b99b52f3bec01de40033c9101'
+V4='43b9889ca924fe8dbd70baa8480767ddf69bc03f'
+V5='3f07a9701457c1ff7529f7b14b2f6cb7410f59a6'
+BUILD_PINS={BUILD:DIST,V5:'931c2b44079d4a17f5a125f9cfa14536c0810d16fb0af7c5538e9c9e3b944466',
+            V4:'63f359bc347ffdecd878ef5e81f5a2975a15e44a0ae69ad3e2cfb396865819ad'}
 MODEL='qwen3:4b-instruct-2507-q8_0'
 SEED=90641
 
 def verify(data):
-    check(data['serverBuild']==BUILD and data['dist']==DIST and
+    check(data['serverBuild'] in BUILD_PINS and data['dist']==BUILD_PINS[data['serverBuild']] and
           data['script']==hfile(HERE/'native_write.py'),'wrong_candidate')
     records=data['records']
     check(len(records)==12 and {(r['pair']['client'],r['pair']['case']) for r in records}==
@@ -59,8 +63,9 @@ def run(args):
     model_mode=args.model_host is not None
     # The 'field' slot identifies the non-M4 fixture in this self-contained invocation.
     # Never accept an arbitrary build or change the digests in earlier evidence.
-    native.TREES={**native.TREES,'field':DIST}
-    data=dict(serverBuild=BUILD,dist=DIST,driver='pinned-local-tool-choice' if model_mode else 'fixed-protocol',
+    build=V5 if args.v5 else V4 if args.v4 else BUILD
+    native.TREES={**native.TREES,'field':BUILD_PINS[build]}
+    data=dict(serverBuild=build,dist=BUILD_PINS[build],driver='pinned-local-tool-choice' if model_mode else 'fixed-protocol',
               script=hfile(HERE/'native_write.py'),records=[])
     engine=None
     if model_mode:
@@ -91,6 +96,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for opt in ('current','m4','out','model-host','verify'):
         p.add_argument('--'+opt,type=lambda s:Path(s).resolve())
+    releases=p.add_mutually_exclusive_group()
+    releases.add_argument('--v4',action='store_true')
+    releases.add_argument('--v5',action='store_true')
     a=p.parse_args()
     if a.verify:print(verify(read(a.verify)))
     else:run(a)
