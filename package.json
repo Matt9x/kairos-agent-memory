@@ -30,6 +30,7 @@
     "test:git-sync": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/git-workspace-sync.test.js",
     "test:mcp": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/mcp-server.test.js",
     "test:cli": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/cli.test.js",
+    "test:host": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/ide-host.test.js",
     "prepublishOnly": "npm test"
   },
   "dependencies": {
@@ -54,16 +55,23 @@
       "types": "./dist/cli/index.d.ts",
       "import": "./dist/cli/index.js"
     },
+    "./host": {
+      "types": "./dist/host/delivery.d.ts",
+      "import": "./dist/host/delivery.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "host-assets/inspect_call.py",
+    "docs/host-python.md",
     "README.md",
     "SPEC.md",
     "LICENSE"
   ],
   "bin": {
     "kairos": "./dist/cli/index.js",
-    "kairos-mcp": "./dist/mcp/server.js"
+    "kairos-mcp": "./dist/mcp/server.js",
+    "kairos-host": "./dist/host/bin.js"
   }
 }

@@ -730,13 +730,23 @@ export class SqliteMemoryStore {
         }
         executeVerifiedStep(command, () => this.readMemoryScope({scopeId}),
           request => this.persistInTransaction(request));
-        const receipt=this.lookupMemoryCommand({scopeId,commandId:command.commandId});
+      }
+      this.setMeta(scopeId,pointer.key,pointer.value,now);
+      if (this.getMeta(scopeId,pointer.key)?.value!==pointer.value || validate()!==true) {
+        throw new MemoryPersistenceError('REGISTRATION_NOT_COMMITTED');
+      }
+      for (const command of [source, proposal]) {
+        const receipt = this.lookupMemoryCommand({scopeId,commandId:command.commandId});
         if (receipt?.status!=='persisted' || !isDeepStrictEqual(receipt.command,command)) {
           throw new MemoryPersistenceError('REGISTRATION_NOT_COMMITTED');
         }
       }
-      this.setMeta(scopeId,pointer.key,pointer.value,now);
-      if (this.getMeta(scopeId,pointer.key)?.value!==pointer.value || validate()!==true) {
+      const row = this.db.prepare(`
+        SELECT f.scope_id, f.claim_id, f.tokens FROM claims c
+        LEFT JOIN claims_fts f ON f.rowid=c.row_id WHERE c.scope_id=? AND c.id=?
+      `).get(scopeId,proposal.claimId);
+      if (row?.scope_id !== scopeId || row.claim_id !== proposal.claimId ||
+          row.tokens !== this.tokensForClaim(scopeId,proposal.statement,proposal.sources)) {
         throw new MemoryPersistenceError('REGISTRATION_NOT_COMMITTED');
       }
     });
@@ -755,6 +765,12 @@ export class SqliteMemoryStore {
       const result: MemoryCommandReceipt = { command, status: 'trashed' };
       this.db.prepare('INSERT INTO commands (scope_id, id, result) VALUES (?, ?, ?)')
         .run(scopeId, commandId, JSON.stringify(result));
+      const saved = this.db.prepare('SELECT status,targets_json FROM receipts WHERE scope_id=? AND id=?')
+        .get(scopeId,receiptId);
+      if (saved?.status!=='trashed' || saved.targets_json!==JSON.stringify(targets) ||
+          !isDeepStrictEqual(this.lookupMemoryCommand({scopeId,commandId}),result)) {
+        throw new MemoryPersistenceError('COMMAND_NOT_APPLIED');
+      }
       return result;
     });
   }

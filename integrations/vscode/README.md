@@ -1,0 +1,12 @@
+# Kairos • Python Call Memory
+
+Opt in to a local evidence CodeLens for a Python file. This extension starts only the trusted Node.js and Python executables that you select. It uses a local SQLite file in VS Code workspace storage and does not contact a model, upload source, install dependencies, or edit your files automatically.
+
+1. Open one trusted local folder. Use **Kairos: Enable in This Workspace**. Select an installed Node.js 22.16+ (22.x) or 24+ build with SQLite FTS5, and Python 3.10 or later. Do not choose files from a checkout. Optional user settings are `kairos.nodePath` and `kairos.pythonPath`.
+2. In your saved consumer file select a single call such as `quota(values, limit=take)`. Run **Kairos: Remember Selected Python Call**. Supply a short unique name and the target URI, for example `symbol:policy.py#quota` relative to the open folder. The source must be saved. Positional and keyword values must be distinct simple variables, not literals or expressions.
+3. Reopen that workspace or switch back to the consumer file. The first line shows the verified example or a current signature for review. Click the lens or use **Kairos: Review Active Evidence** to recheck. The status bar remains available with CodeLens turned off. A change in the consumer's simple function header requests the signature alongside eligible evidence. The placeholder name `api` stands for the supplied callable.
+4. Review behavior, flags and defaults independently. Changes to explicit argument binding block the old example. A missing or ambiguous source yields no example. To intentionally replace a record, retire it, re-read the code, and register the new example explicitly. **Kairos: Disable in This Workspace** stops delivery and the helper processes. Retirement hides an example; audit and database history can retain it.
+
+The first release supports one named registration per saved Python consumer file. A marker such as `# kairos: quota` only proposes a name during enrollment. It does not grant access. The API is local to a trusted extension host. A partner can subscribe to `onDidDeliver` or call `contextForActiveEditor()` immediately before an action to get a fresh decision. Do not interpret a previously delivered packet as ongoing permission. A registered source is checked on disk and should not be edited while an external client is acting.
+
+Use only non-sensitive examples in trusted projects. Static call shape does not certify library behavior. Do not store secrets or rely on the extension to detect every side effect or editor buffer alias.
