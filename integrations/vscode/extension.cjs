@@ -275,7 +275,8 @@ class Controller {
       const matches=p=>path.relative(p,uri.fsPath)==='';
       if (matches(source) || matches(path.resolve(root(),b.file))) this.refresh(100);
     };
-    listen(win.onDidChangeActiveTextEditor,()=>this.refresh());
+    // Coalesce focus changes within one turn. Keep save/watcher debouncing separate.
+    listen(win.onDidChangeActiveTextEditor,()=>this.refresh(0));
     listen(ws.onDidChangeConfiguration,e=>{if (e.affectsConfiguration('kairos.automaticDelivery')) this.refresh();});
     listen(ws.onDidChangeWorkspaceFolders,()=>{this.disconnect();this.refresh();});
     listen(ws.onDidChangeTextDocument,e=>changed(e.document.uri));
@@ -353,19 +354,19 @@ async function activate(ctx) {
     if (!variables) return;
     const format=await win.showQuickPick(['map','call'],{title:'Map inputs to current parameters or generate a call'});
     if (!format) return;
-    const model=await win.showQuickPick(['qwen2.5-coder:7b','qwen3:4b-instruct-2507-q8_0'],{title:'Choose an already installed local model'});
-    if (!model) return;
     const port=ws.getConfiguration('kairos').inspect('ollamaPort')?.globalValue ?? 11434;
     if (editor!==win.activeTextEditor || editor.document.version!==version || epoch!==service.epoch) throw Error('CONTEXT_CHANGED');
     const packet=await service.active(format==='map');
     const task={key:binding.key,symbol,request,variables:variables.split(',').map(v=>v.trim()),intent:'adapt'};
     const result=await draft(vscode,{...checks,contextForActiveEditor:()=>service.active(format==='map')},{
-      packet,task,editor,range,model,format,port,seed:30101,
-      authorize:async()=>await win.showInformationMessage('Send the following context to the local model?',{
+      packet,task,editor,range,format,port,seed:30101,
+      chooseModel:()=>win.showQuickPick(['qwen2.5-coder:7b','qwen3:4b-instruct-2507-q8_0'],{title:'Choose an already installed local model'}),
+      authorize:async({model})=>await win.showInformationMessage('Send the following context to the local model?',{
         modal:true,detail:['127.0.0.1:'+port+'  '+model,symbol,request,task.variables.join(', '),
           packet?.example,packet?.evidence?.signature,packet?.flags?.join(', ')].filter(Boolean).join('\n')},'Draft once')==='Draft once',
-      approve:async call=>await win.showInformationMessage('Replace the selected expression?',{
-        modal:true,detail:call+'\n\nVerify the names, defaults and behavior. An ellipsis becomes a call to api. The editor will not save it automatically.'},'Replace')==='Replace',
+      approve:async(call,local)=>await win.showInformationMessage('Replace the selected expression?',{
+        modal:true,detail:call+(local?'\n\nOne variable and one required parameter. No model request was made.':'')+
+          '\n\nVerify the names, defaults and behavior. An ellipsis becomes a call to api. The editor will not save it automatically.'},'Replace')==='Replace',
     });
     if (!result.applied && result.reason) throw Error(result.reason);
   });

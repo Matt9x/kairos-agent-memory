@@ -58,6 +58,41 @@ function offline(t, plan) {
 }
 const mockChat = (t,answer) => offline(t,p=>p==='/api/tags'?tags:answer());
 
+test('a single required destination gives an offline preview, never an automatic edit',async t=>{
+  const {draft}=require('./workflow.cjs');
+  const trace=mockChat(t,()=>success(write));
+  let picks=0,sends=0,edits=0,checked=0,approve=false;
+  const range={start:{line:1},end:{line:1},isEqual:r=>r===range};
+  const editor={document:{version:1,getText:()=> '...'},selection:range,edit:async()=>{edits++;return true;}};
+  const localTask={...task,variables:['items']};
+  async function run(text,expected,invalid=false) {
+    const packet={key:'q',status:'changed',evidence:{...evidence,signature:text}};
+    const api={validateSelection:async()=>true,contextForActiveEditor:async()=>packet,
+      validateCall:async(k,call)=>{checked++;assert.equal(k,task.key);assert.equal(call,expected);return !invalid;}};
+    return draft({window:{activeTextEditor:editor}},api,{editor,range,packet,format:'map',task:localTask,
+      chooseModel:async()=>{picks++;return name;},authorize:async()=>{sends++;return false;},
+      approve:async(call,local)=>{assert.ok(local);assert.equal(call,expected);return approve;}});
+  }
+  const declined=await run('api(value, mode=...)','api(value=items)');
+  assert.equal(declined.applied,false);
+  assert.equal(declined.action,'local_map');
+  assert.equal(declined.inputTokens+declined.outputTokens,0);
+  assert.equal(edits,0);
+  approve=true;
+  assert.ok((await run('api(value, /, *, scale=...)','api(items)')).applied);
+  assert.ok((await run('api(value=..., *, raw)','api(raw=items)')).applied);
+  assert.equal((await run('api(value)','api(value=items)',true)).reason,'UNBINDABLE_CALL');
+  assert.equal(checked,6);
+  assert.equal(edits,2);
+  assert.equal(picks+sends+trace.length,0);
+  for(const text of ['api(a=..., b=...)','api(a, *args)','api(value, **rest)']) {
+    assert.ok((await run(text)).cancelled);
+  }
+  assert.equal(picks,3);
+  assert.equal(sends,3);
+  assert.equal(trace.length,0);
+});
+
 test('a proposal sends one pinned loopback tags check and one deterministic non-streaming call',async t=>{
   const trace=mockChat(t,()=>success(write));
   const result=await propose(options);

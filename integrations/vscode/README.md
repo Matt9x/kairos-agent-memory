@@ -11,11 +11,13 @@ After opt-in, the user setting `kairos.automaticDelivery` defaults to true. Set 
 
 ## Optional local drafting
 
+In **map** mode, one supplied variable and exactly one required parameter on a non-variadic declaration determine the only supported assignment. In this case you can review a fully local draft without a model. The same live checks and explicit replacement confirmation still apply. Other draft requests use the selected local model.
+
 On a saved, registered file, select a simple call or the three dots in `return ...`. Choose **Kairos: Preview a Local Python Call**, describe the task and list the variables available at the call site. **Map** assigns each variable to a current formal parameter. **Call** writes a constrained expression. An ellipsis becomes a call to a variable named `api`; selecting a simple existing call preserves its callee. The dialog shows exactly the proposed input context before a request. Review the draft before replacing the selection. The command leaves the buffer unsaved and never runs the code.
 
 An isolated local Python process checks the full selection against the saved editor buffer, including its exact AST location. Use a standalone name matching the registered function, a constructor, or an explicit `api` alias. Attribute access, comments, unrelated calls and strings are rejected. Proposed calls are checked against the current declaration before preview and again after approval. This does not detect two valid parameters with the wrong meaning.
 
-Drafting requires an already running local-only Ollama service, port 11434 by default, with one of the two verified Qwen builds (qwen2.5-coder:7b or qwen3:4b-instruct-2507-q8_0). Set OLLAMA_NO_CLOUD=1 in your service environment. No model downloads, cloud models or alternative network endpoints are supported. Only an explicitly approved request can use the local model. Without a supported model the evidence viewer still works.
+Model-assisted drafting requires an already running local-only Ollama service, port 11434 by default, with one of the two verified Qwen builds (qwen2.5-coder:7b or qwen3:4b-instruct-2507-q8_0). Set OLLAMA_NO_CLOUD=1 in your service environment. No model downloads, cloud models or alternative network endpoints are supported. Only an explicitly approved request can use the local model. Without a supported model the evidence viewer still works.
 
 ## Boundaries
 

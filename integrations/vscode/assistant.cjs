@@ -274,4 +274,15 @@ async function propose(options = {}) {
   }
   return outcome;
 }
-module.exports = { propose };
+// All inputs must be used exactly once and omitted defaults stay omitted.
+// With one variable and one mandatory slot there is only one supported map.
+// Do not infer intent from an example, optional slots or variadic arguments.
+function singleRequired(task,packet) {
+  if (task?.paused || task?.authorized===false || task?.variables?.length!==1) return;
+  const {variables,fields}=prepare(task,packet,'map');
+  const required=fields.filter(f=>f.required);
+  if (required.length!==1 || fields.some(f=>f.kind==='args' || f.kind==='kwargs')) return;
+  const code=renderMapping(fields,variables,{[variables[0]]:required[0].name});
+  return {action:'local_map',code,inputTokens:0,outputTokens:0,requestHash:'',modelMs:0};
+}
+module.exports = { propose, singleRequired };
