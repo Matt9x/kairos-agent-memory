@@ -1,0 +1,6193 @@
+{
+  "schema": "kairos/m6-helper-facts-report/1",
+  "observationsHash": "13d5557e2fb1b5550e4e4ce8ea9e018dfbd1578841184eb3777afab50c16f6f1",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 122930
+  },
+  "screening": {
+    "files": 5209,
+    "declarations": 6376,
+    "candidateEdges": 2430,
+    "filesWithEdges": 487,
+    "verifiedEdges": 1564,
+    "selectedEdges": 1187,
+    "lexical": 2071,
+    "outsideInterpreter": 1180,
+    "neighbor": 406,
+    "withoutLexicalFact": 66,
+    "archiveExcluded": 10,
+    "ambiguous": 2,
+    "old-unknown-ambiguous": 21,
+    "behavior": 7,
+    "parseFailed": 34,
+    "modelFailure": 2,
+    "old-missing-edge": 1
+  },
+  "coverage": {
+    "lexical": {
+      "frozen": 2071,
+      "owners": 68,
+      "status": {
+        "missing-edge": 33,
+        "missing-helper": 57,
+        "missing-caller": 59,
+        "absent-path": 472,
+        "retained": 1374,
+        "unknown-sensitive-or-unsupported-topic": 43,
+        "unknown-line-too-long": 2,
+        "unknown-missing-or-ambiguous-license": 31
+      },
+      "value": {
+        "false": 726,
+        "true": 1269,
+        "unknown-sensitive-or-unsupported-topic": 43,
+        "unknown-line-too-long": 2,
+        "unknown-missing-or-ambiguous-license": 31
+      },
+      "known": 1995,
+      "paired": 1989,
+      "pairedRate": 0.9604056011588604,
+      "unpaired": 82,
+      "knownButUnpaired": 6,
+      "invalid": {
+        "file": {},
+        "symbol": {
+          "next-different-kind": 6
+        },
+        "builtin": {
+          "next-different-kind": 6
+        },
+        "compiler": {
+          "next-different-kind": 6
+        },
+        "reference": {
+          "next-different-kind": 6
+        },
+        "directed": {
+          "next-different-kind": 6
+        }
+      },
+      "separateArmCoverage": {
+        "file": {
+          "known": 1995,
+          "flipped": 726,
+          "stale": 0,
+          "stillTrue": 1269,
+          "extra": 1034
+        },
+        "symbol": {
+          "known": 1989,
+          "flipped": 720,
+          "stale": 11,
+          "stillTrue": 1269,
+          "extra": 519
+        },
+        "builtin": {
+          "known": 1989,
+          "flipped": 720,
+          "stale": 11,
+          "stillTrue": 1269,
+          "extra": 519
+        },
+        "compiler": {
+          "known": 1989,
+          "flipped": 720,
+          "stale": 0,
+          "stillTrue": 1269,
+          "extra": 708
+        },
+        "reference": {
+          "known": 1989,
+          "flipped": 720,
+          "stale": 0,
+          "stillTrue": 1269,
+          "extra": 637
+        },
+        "directed": {
+          "known": 1989,
+          "flipped": 720,
+          "stale": 0,
+          "stillTrue": 1269,
+          "extra": 637
+        }
+      },
+      "extremeBounds": {
+        "stale": {
+          "file": {
+            "rate": [
+              0,
+              0.10224438902743142
+            ],
+            "relativeReduction": [
+              -6.454545454545454,
+              1
+            ]
+          },
+          "symbol": {
+            "rate": [
+              0.01371571072319202,
+              0.11596009975062344
+            ],
+            "relativeReduction": [
+              0,
+              0
+            ]
+          },
+          "builtin": {
+            "rate": [
+              0.01371571072319202,
+              0.11596009975062344
+            ],
+            "relativeReduction": [
+              -7.454545454545454,
+              0.8817204301075269
+            ]
+          },
+          "compiler": {
+            "rate": [
+              0,
+              0.10224438902743142
+            ],
+            "relativeReduction": [
+              -6.454545454545454,
+              1
+            ]
+          },
+          "reference": {
+            "rate": [
+              0,
+              0.10224438902743142
+            ],
+            "relativeReduction": [
+              -6.454545454545454,
+              1
+            ]
+          },
+          "directed": {
+            "rate": [
+              0,
+              0.10224438902743142
+            ],
+            "relativeReduction": [
+              -6.454545454545454,
+              1
+            ]
+          }
+        },
+        "extra": {
+          "file": {
+            "rate": [
+              0.765358993338268,
+              0.8260547742413027
+            ],
+            "relativeReduction": [
+              0,
+              0
+            ]
+          },
+          "symbol": {
+            "rate": [
+              0.384159881569208,
+              0.4448556624722428
+            ],
+            "relativeReduction": [
+              0.41876208897485495,
+              0.5349462365591398
+            ]
+          },
+          "builtin": {
+            "rate": [
+              0.384159881569208,
+              0.4448556624722428
+            ],
+            "relativeReduction": [
+              0.41876208897485495,
+              0.5349462365591398
+            ]
+          },
+          "compiler": {
+            "rate": [
+              0.5240562546262029,
+              0.5847520355292376
+            ],
+            "relativeReduction": [
+              0.23597678916827852,
+              0.3655913978494624
+            ]
+          },
+          "reference": {
+            "rate": [
+              0.47150259067357514,
+              0.5321983715766099
+            ],
+            "relativeReduction": [
+              0.30464216634429403,
+              0.4292114695340502
+            ]
+          },
+          "directed": {
+            "rate": [
+              0.47150259067357514,
+              0.5321983715766099
+            ],
+            "relativeReduction": [
+              0.30464216634429403,
+              0.4292114695340502
+            ]
+          }
+        }
+      }
+    },
+    "behavior": {
+      "frozen": 7,
+      "owners": 5,
+      "status": {
+        "absent-path": 4,
+        "missing-caller": 2,
+        "retained": 1
+      },
+      "value": {
+        "false": 6,
+        "unknown-outside-interpreter": 1
+      },
+      "known": 6,
+      "paired": 5,
+      "pairedRate": 0.7142857142857143,
+      "unpaired": 2,
+      "knownButUnpaired": 1,
+      "invalid": {
+        "file": {},
+        "symbol": {
+          "next-different-kind": 1
+        },
+        "builtin": {
+          "next-different-kind": 1
+        },
+        "compiler": {
+          "next-different-kind": 1
+        },
+        "reference": {
+          "next-different-kind": 1
+        },
+        "directed": {
+          "next-different-kind": 1
+        }
+      },
+      "separateArmCoverage": {
+        "file": {
+          "known": 6,
+          "flipped": 6,
+          "stale": 0,
+          "stillTrue": 0,
+          "extra": 0
+        },
+        "symbol": {
+          "known": 5,
+          "flipped": 5,
+          "stale": 0,
+          "stillTrue": 0,
+          "extra": 0
+        },
+        "builtin": {
+          "known": 5,
+          "flipped": 5,
+          "stale": 0,
+          "stillTrue": 0,
+          "extra": 0
+        },
+        "compiler": {
+          "known": 5,
+          "flipped": 5,
+          "stale": 0,
+          "stillTrue": 0,
+          "extra": 0
+        },
+        "reference": {
+          "known": 5,
+          "flipped": 5,
+          "stale": 0,
+          "stillTrue": 0,
+          "extra": 0
+        },
+        "directed": {
+          "known": 5,
+          "flipped": 5,
+          "stale": 0,
+          "stillTrue": 0,
+          "extra": 0
+        }
+      },
+      "extremeBounds": {
+        "stale": {
+          "file": {
+            "rate": [
+              0,
+              0.2857142857142857
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "symbol": {
+            "rate": [
+              0,
+              0.2857142857142857
+            ],
+            "relativeReduction": [
+              null,
+              null
+            ]
+          },
+          "builtin": {
+            "rate": [
+              0,
+              0.2857142857142857
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "compiler": {
+            "rate": [
+              0,
+              0.2857142857142857
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "reference": {
+            "rate": [
+              0,
+              0.2857142857142857
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "directed": {
+            "rate": [
+              0,
+              0.2857142857142857
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          }
+        },
+        "extra": {
+          "file": {
+            "rate": [
+              0,
+              1
+            ],
+            "relativeReduction": [
+              null,
+              null
+            ]
+          },
+          "symbol": {
+            "rate": [
+              0,
+              1
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "builtin": {
+            "rate": [
+              0,
+              1
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "compiler": {
+            "rate": [
+              0,
+              1
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "reference": {
+            "rate": [
+              0,
+              1
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "directed": {
+            "rate": [
+              0,
+              1
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "neighbor": {
+      "frozen": 406,
+      "owners": 58,
+      "status": {
+        "absent-path": 76,
+        "retained": 287,
+        "missing-caller": 27,
+        "unknown-sensitive-or-unsupported-topic": 9,
+        "unknown-missing-or-ambiguous-license": 7
+      },
+      "value": {
+        "false": 115,
+        "true": 275,
+        "unknown-sensitive-or-unsupported-topic": 9,
+        "unknown-missing-or-ambiguous-license": 7
+      },
+      "known": 390,
+      "paired": 390,
+      "pairedRate": 0.9605911330049262,
+      "unpaired": 16,
+      "knownButUnpaired": 0,
+      "invalid": {
+        "file": {},
+        "symbol": {},
+        "builtin": {},
+        "compiler": {},
+        "reference": {},
+        "directed": {}
+      },
+      "separateArmCoverage": {
+        "file": {
+          "known": 390,
+          "flipped": 115,
+          "stale": 0,
+          "stillTrue": 275,
+          "extra": 235
+        },
+        "symbol": {
+          "known": 390,
+          "flipped": 115,
+          "stale": 0,
+          "stillTrue": 275,
+          "extra": 85
+        },
+        "builtin": {
+          "known": 390,
+          "flipped": 115,
+          "stale": 0,
+          "stillTrue": 275,
+          "extra": 85
+        },
+        "compiler": {
+          "known": 390,
+          "flipped": 115,
+          "stale": 0,
+          "stillTrue": 275,
+          "extra": 87
+        },
+        "reference": {
+          "known": 390,
+          "flipped": 115,
+          "stale": 0,
+          "stillTrue": 275,
+          "extra": 85
+        },
+        "directed": {
+          "known": 390,
+          "flipped": 115,
+          "stale": 0,
+          "stillTrue": 275,
+          "extra": 85
+        }
+      },
+      "extremeBounds": {
+        "stale": {
+          "file": {
+            "rate": [
+              0,
+              0.12213740458015267
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "symbol": {
+            "rate": [
+              0,
+              0.12213740458015267
+            ],
+            "relativeReduction": [
+              null,
+              null
+            ]
+          },
+          "builtin": {
+            "rate": [
+              0,
+              0.12213740458015267
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "compiler": {
+            "rate": [
+              0,
+              0.12213740458015267
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "reference": {
+            "rate": [
+              0,
+              0.12213740458015267
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          },
+          "directed": {
+            "rate": [
+              0,
+              0.12213740458015267
+            ],
+            "relativeReduction": [
+              null,
+              1
+            ]
+          }
+        },
+        "extra": {
+          "file": {
+            "rate": [
+              0.8075601374570447,
+              0.8625429553264605
+            ],
+            "relativeReduction": [
+              0,
+              0
+            ]
+          },
+          "symbol": {
+            "rate": [
+              0.2920962199312715,
+              0.3470790378006873
+            ],
+            "relativeReduction": [
+              0.5702127659574469,
+              0.6613545816733067
+            ]
+          },
+          "builtin": {
+            "rate": [
+              0.2920962199312715,
+              0.3470790378006873
+            ],
+            "relativeReduction": [
+              0.5702127659574469,
+              0.6613545816733067
+            ]
+          },
+          "compiler": {
+            "rate": [
+              0.29896907216494845,
+              0.3539518900343643
+            ],
+            "relativeReduction": [
+              0.5617021276595745,
+              0.6533864541832669
+            ]
+          },
+          "reference": {
+            "rate": [
+              0.2920962199312715,
+              0.3470790378006873
+            ],
+            "relativeReduction": [
+              0.5702127659574469,
+              0.6613545816733067
+            ]
+          },
+          "directed": {
+            "rate": [
+              0.2920962199312715,
+              0.3470790378006873
+            ],
+            "relativeReduction": [
+              0.5702127659574469,
+              0.6613545816733067
+            ]
+          }
+        }
+      }
+    }
+  },
+  "main": {
+    "n": 1374,
+    "owners": 55,
+    "metrics": {
+      "stale": {
+        "denominator": 105,
+        "owners": 21,
+        "baselineErrorOwners": 8,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 10.476190476190476,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 3.7037037037037037,
+                "hi": 24.489795918367346,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 11,
+            "rate": 0.10476190476190476,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 10.476190476190476,
+            "ci": {
+              "rate": {
+                "lo": 0.037037037037037035,
+                "hi": 0.24489795918367346,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 3.7037037037037037,
+                "hi": 24.489795918367346,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 11,
+            "rate": 0.10476190476190476,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 10.476190476190476,
+            "ci": {
+              "rate": {
+                "lo": 0.037037037037037035,
+                "hi": 0.24489795918367346,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 3.7037037037037037,
+                "hi": 24.489795918367346,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 10.476190476190476,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 3.7037037037037037,
+                "hi": 24.489795918367346,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 10.476190476190476,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 3.7037037037037037,
+                "hi": 24.489795918367346,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 10.476190476190476,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 3.7037037037037037,
+                "hi": 24.489795918367346,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      },
+      "extra": {
+        "denominator": 1269,
+        "owners": 54,
+        "baselineErrorOwners": 46,
+        "arms": {
+          "file": {
+            "errors": 1034,
+            "rate": 0.8148148148148148,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 31.28447596532703,
+            "ci": {
+              "rate": {
+                "lo": 0.6616450400194033,
+                "hi": 0.9397998136133912,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 21.307149190900315,
+                "hi": 41.12984585989559,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 519,
+            "rate": 0.408983451536643,
+            "absoluteGainPP": 40.58313632781718,
+            "relativeReduction": 0.49806576402321084,
+            "gapToReferencePP": -9.29866036249015,
+            "ci": {
+              "rate": {
+                "lo": 0.2962955447330447,
+                "hi": 0.5357935120520656,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 28.85426894803885,
+                "hi": 51.39377579412063,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.37602987633249496,
+                "hi": 0.607185539427043,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -13.230533099450886,
+                "hi": -5.571038643502182,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 519,
+            "rate": 0.408983451536643,
+            "absoluteGainPP": 40.58313632781718,
+            "relativeReduction": 0.49806576402321084,
+            "gapToReferencePP": -9.29866036249015,
+            "ci": {
+              "rate": {
+                "lo": 0.2962955447330447,
+                "hi": 0.5357935120520656,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 28.85426894803885,
+                "hi": 51.39377579412063,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.37602987633249496,
+                "hi": 0.607185539427043,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -13.230533099450886,
+                "hi": -5.571038643502182,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 708,
+            "rate": 0.557919621749409,
+            "absoluteGainPP": 25.689519306540582,
+            "relativeReduction": 0.3152804642166344,
+            "gapToReferencePP": 5.594956658786446,
+            "ci": {
+              "rate": {
+                "lo": 0.42649535223742285,
+                "hi": 0.688212817375863,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 16.8660752254246,
+                "hi": 34.89947054961767,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.21592646517497963,
+                "hi": 0.4186065678507539,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 2.800282373453105,
+                "hi": 8.502559653302946,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 637,
+            "rate": 0.5019700551615445,
+            "absoluteGainPP": 31.28447596532703,
+            "relativeReduction": 0.3839458413926499,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.37707580268803265,
+                "hi": 0.6345455508474575,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 21.307149190900315,
+                "hi": 41.12984585989559,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.27150235622347785,
+                "hi": 0.4937977388988811,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 637,
+            "rate": 0.5019700551615445,
+            "absoluteGainPP": 31.28447596532703,
+            "relativeReduction": 0.3839458413926499,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.37707580268803265,
+                "hi": 0.6345455508474575,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 21.307149190900315,
+                "hi": 41.12984585989559,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.27150235622347785,
+                "hi": 0.4937977388988811,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "unchangedCaller": {
+    "n": 722,
+    "owners": 43,
+    "metrics": {
+      "stale": {
+        "denominator": 11,
+        "owners": 8,
+        "baselineErrorOwners": 8,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 100,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "absoluteGainPP": {
+                "lo": 100,
+                "hi": 100,
+                "valid": 9999
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              }
+            }
+          },
+          "symbol": {
+            "errors": 11,
+            "rate": 1,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 100,
+            "ci": {
+              "rate": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 100,
+                "hi": 100,
+                "valid": 9999
+              }
+            }
+          },
+          "builtin": {
+            "errors": 11,
+            "rate": 1,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 100,
+            "ci": {
+              "rate": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 100,
+                "hi": 100,
+                "valid": 9999
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 100,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "absoluteGainPP": {
+                "lo": 100,
+                "hi": 100,
+                "valid": 9999
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 100,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "absoluteGainPP": {
+                "lo": 100,
+                "hi": 100,
+                "valid": 9999
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 100,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "absoluteGainPP": {
+                "lo": 100,
+                "hi": 100,
+                "valid": 9999
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              }
+            }
+          }
+        }
+      },
+      "extra": {
+        "denominator": 711,
+        "owners": 41,
+        "baselineErrorOwners": 32,
+        "arms": {
+          "file": {
+            "errors": 476,
+            "rate": 0.6694796061884669,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 51.75808720112518,
+            "ci": {
+              "rate": {
+                "lo": 0.4651444397377339,
+                "hi": 0.8714351851851851,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 34.6664546899841,
+                "hi": 68.4997385944637,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 66.9479606188467,
+            "relativeReduction": 1,
+            "gapToReferencePP": -15.189873417721518,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 46.51444397377339,
+                "hi": 87.1435185185185,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -23.909102770285028,
+                "hi": -8.753478829686014,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 66.9479606188467,
+            "relativeReduction": 1,
+            "gapToReferencePP": -15.189873417721518,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 46.51444397377339,
+                "hi": 87.1435185185185,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -23.909102770285028,
+                "hi": -8.753478829686014,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 174,
+            "rate": 0.24472573839662448,
+            "absoluteGainPP": 42.47538677918425,
+            "relativeReduction": 0.634453781512605,
+            "gapToReferencePP": 9.282700421940929,
+            "ci": {
+              "rate": {
+                "lo": 0.14897782347855704,
+                "hi": 0.363450078693875,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 27.52158438621426,
+                "hi": 57.885936392156104,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.51157350110011,
+                "hi": 0.7416989375937715,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 4.560214185621352,
+                "hi": 14.79951221602474,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 108,
+            "rate": 0.1518987341772152,
+            "absoluteGainPP": 51.75808720112518,
+            "relativeReduction": 0.773109243697479,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.08753478829686014,
+                "hi": 0.23909102770285023,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 34.6664546899841,
+                "hi": 68.4997385944637,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.6756726726726726,
+                "hi": 0.8547501609339386,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 108,
+            "rate": 0.1518987341772152,
+            "absoluteGainPP": 51.75808720112518,
+            "relativeReduction": 0.773109243697479,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.08753478829686014,
+                "hi": 0.23909102770285023,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 34.6664546899841,
+                "hi": 68.4997385944637,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.6756726726726726,
+                "hi": 0.8547501609339386,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "byEdge": {
+    "n": 744,
+    "owners": 55,
+    "metrics": {
+      "stale": {
+        "denominator": 80,
+        "owners": 21,
+        "baselineErrorOwners": 8,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 12.5,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 4.544600136705401,
+                "hi": 28.205128205128204,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 10,
+            "rate": 0.125,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 12.5,
+            "ci": {
+              "rate": {
+                "lo": 0.045446001367054005,
+                "hi": 0.28205128205128205,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 4.544600136705401,
+                "hi": 28.205128205128204,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 10,
+            "rate": 0.125,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 12.5,
+            "ci": {
+              "rate": {
+                "lo": 0.045446001367054005,
+                "hi": 0.28205128205128205,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 4.544600136705401,
+                "hi": 28.205128205128204,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 12.5,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 4.544600136705401,
+                "hi": 28.205128205128204,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 12.5,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 4.544600136705401,
+                "hi": 28.205128205128204,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 12.5,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 4.544600136705401,
+                "hi": 28.205128205128204,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      },
+      "extra": {
+        "denominator": 664,
+        "owners": 52,
+        "baselineErrorOwners": 44,
+        "arms": {
+          "file": {
+            "errors": 535,
+            "rate": 0.8057228915662651,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 35.54216867469879,
+            "ci": {
+              "rate": {
+                "lo": 0.6466565458667132,
+                "hi": 0.9402985074626866,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 24.637379729436446,
+                "hi": 45.917358402870065,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 247,
+            "rate": 0.37198795180722893,
+            "absoluteGainPP": 43.373493975903614,
+            "relativeReduction": 0.5383177570093458,
+            "gapToReferencePP": -7.831325301204819,
+            "ci": {
+              "rate": {
+                "lo": 0.2705160944740645,
+                "hi": 0.49683020922086524,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 31.308309630231612,
+                "hi": 54.30052047259905,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.4183972537878788,
+                "hi": 0.6381582217222979,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -11.141364114497005,
+                "hi": -4.651069618366131,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 247,
+            "rate": 0.37198795180722893,
+            "absoluteGainPP": 43.373493975903614,
+            "relativeReduction": 0.5383177570093458,
+            "gapToReferencePP": -7.831325301204819,
+            "ci": {
+              "rate": {
+                "lo": 0.2705160944740645,
+                "hi": 0.49683020922086524,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 31.308309630231612,
+                "hi": 54.30052047259905,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.4183972537878788,
+                "hi": 0.6381582217222979,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -11.141364114497005,
+                "hi": -4.651069618366131,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 335,
+            "rate": 0.5045180722891566,
+            "absoluteGainPP": 30.120481927710845,
+            "relativeReduction": 0.37383177570093457,
+            "gapToReferencePP": 5.421686746987952,
+            "ci": {
+              "rate": {
+                "lo": 0.3820076271186441,
+                "hi": 0.6379024956142832,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 20.05372426307743,
+                "hi": 40.23023549201009,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.26489943282407713,
+                "hi": 0.4788732394366197,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 2.713145447378794,
+                "hi": 8.474700168500346,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 299,
+            "rate": 0.4503012048192771,
+            "absoluteGainPP": 35.54216867469879,
+            "relativeReduction": 0.4411214953271028,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.33543185947910353,
+                "hi": 0.5813019152425798,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 24.637379729436446,
+                "hi": 45.917358402870065,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.3256335616438356,
+                "hi": 0.5444841039164812,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 299,
+            "rate": 0.4503012048192771,
+            "absoluteGainPP": 35.54216867469879,
+            "relativeReduction": 0.4411214953271028,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.33543185947910353,
+                "hi": 0.5813019152425798,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 24.637379729436446,
+                "hi": 45.917358402870065,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.3256335616438356,
+                "hi": 0.5444841039164812,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "includingDeletion": {
+    "n": 1989,
+    "owners": 67,
+    "metrics": {
+      "stale": {
+        "denominator": 720,
+        "owners": 38,
+        "baselineErrorOwners": 8,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 1.5277777777777777,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0.578850288180822,
+                "hi": 3.0556561996779372,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 11,
+            "rate": 0.015277777777777777,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 1.5277777777777777,
+            "ci": {
+              "rate": {
+                "lo": 0.005788502881808219,
+                "hi": 0.030556561996779374,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0.578850288180822,
+                "hi": 3.0556561996779372,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 11,
+            "rate": 0.015277777777777777,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 1.5277777777777777,
+            "ci": {
+              "rate": {
+                "lo": 0.005788502881808219,
+                "hi": 0.030556561996779374,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0.578850288180822,
+                "hi": 3.0556561996779372,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 1.5277777777777777,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0.578850288180822,
+                "hi": 3.0556561996779372,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 1.5277777777777777,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0.578850288180822,
+                "hi": 3.0556561996779372,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 1.5277777777777777,
+            "relativeReduction": 1,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0.578850288180822,
+                "hi": 3.0556561996779372,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 1,
+                "hi": 1,
+                "valid": 9999
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      },
+      "extra": {
+        "denominator": 1269,
+        "owners": 54,
+        "baselineErrorOwners": 46,
+        "arms": {
+          "file": {
+            "errors": 1034,
+            "rate": 0.8148148148148148,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 31.28447596532703,
+            "ci": {
+              "rate": {
+                "lo": 0.6619201339072215,
+                "hi": 0.9382836354070446,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 21.128881317923064,
+                "hi": 41.14387890442403,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 519,
+            "rate": 0.408983451536643,
+            "absoluteGainPP": 40.58313632781718,
+            "relativeReduction": 0.49806576402321084,
+            "gapToReferencePP": -9.29866036249015,
+            "ci": {
+              "rate": {
+                "lo": 0.2957445787320382,
+                "hi": 0.536779652714384,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 28.661732676104776,
+                "hi": 51.20756732705109,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.3763825111577983,
+                "hi": 0.6053124305343299,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -13.189466831442822,
+                "hi": -5.598278013955898,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 519,
+            "rate": 0.408983451536643,
+            "absoluteGainPP": 40.58313632781718,
+            "relativeReduction": 0.49806576402321084,
+            "gapToReferencePP": -9.29866036249015,
+            "ci": {
+              "rate": {
+                "lo": 0.2957445787320382,
+                "hi": 0.536779652714384,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 28.661732676104776,
+                "hi": 51.20756732705109,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.3763825111577983,
+                "hi": 0.6053124305343299,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": -13.189466831442822,
+                "hi": -5.598278013955898,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 708,
+            "rate": 0.557919621749409,
+            "absoluteGainPP": 25.689519306540582,
+            "relativeReduction": 0.3152804642166344,
+            "gapToReferencePP": 5.594956658786446,
+            "ci": {
+              "rate": {
+                "lo": 0.42751394597768644,
+                "hi": 0.6887284993781213,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 16.853611862431716,
+                "hi": 34.63135634508038,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.2154153423526091,
+                "hi": 0.41954736185108454,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 2.787108209342318,
+                "hi": 8.400432559082613,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 637,
+            "rate": 0.5019700551615445,
+            "absoluteGainPP": 31.28447596532703,
+            "relativeReduction": 0.3839458413926499,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.3758848938966086,
+                "hi": 0.6326165582982944,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 21.128881317923064,
+                "hi": 41.14387890442403,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.27423029672673555,
+                "hi": 0.4916919331603872,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 637,
+            "rate": 0.5019700551615445,
+            "absoluteGainPP": 31.28447596532703,
+            "relativeReduction": 0.3839458413926499,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.3758848938966086,
+                "hi": 0.6326165582982944,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 21.128881317923064,
+                "hi": 41.14387890442403,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.27423029672673555,
+                "hi": 0.4916919331603872,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "byType": {
+    "member": {
+      "n": 666,
+      "owners": 54,
+      "metrics": {
+        "stale": {
+          "denominator": 41,
+          "owners": 18,
+          "baselineErrorOwners": 6,
+          "arms": {
+            "file": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 17.073170731707318,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 5.714285714285714,
+                  "hi": 32.432432432432435,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9981
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "symbol": {
+              "errors": 7,
+              "rate": 0.17073170731707318,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 17.073170731707318,
+              "ci": {
+                "rate": {
+                  "lo": 0.05714285714285714,
+                  "hi": 0.32432432432432434,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9981
+                },
+                "gapToReferencePP": {
+                  "lo": 5.714285714285714,
+                  "hi": 32.432432432432435,
+                  "valid": 10000
+                }
+              }
+            },
+            "builtin": {
+              "errors": 7,
+              "rate": 0.17073170731707318,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 17.073170731707318,
+              "ci": {
+                "rate": {
+                  "lo": 0.05714285714285714,
+                  "hi": 0.32432432432432434,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9981
+                },
+                "gapToReferencePP": {
+                  "lo": 5.714285714285714,
+                  "hi": 32.432432432432435,
+                  "valid": 10000
+                }
+              }
+            },
+            "compiler": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 17.073170731707318,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 5.714285714285714,
+                  "hi": 32.432432432432435,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9981
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "reference": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 17.073170731707318,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 5.714285714285714,
+                  "hi": 32.432432432432435,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9981
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "directed": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 17.073170731707318,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 5.714285714285714,
+                  "hi": 32.432432432432435,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9981
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            }
+          }
+        },
+        "extra": {
+          "denominator": 625,
+          "owners": 52,
+          "baselineErrorOwners": 44,
+          "arms": {
+            "file": {
+              "errors": 519,
+              "rate": 0.8304,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 33.28,
+              "ci": {
+                "rate": {
+                  "lo": 0.696720340299899,
+                  "hi": 0.9403751044107678,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 23.75869740359615,
+                  "hi": 42.46336989293625,
+                  "valid": 10000
+                }
+              }
+            },
+            "symbol": {
+              "errors": 258,
+              "rate": 0.4128,
+              "absoluteGainPP": 41.76,
+              "relativeReduction": 0.5028901734104047,
+              "gapToReferencePP": -8.48,
+              "ci": {
+                "rate": {
+                  "lo": 0.2971301247771836,
+                  "hi": 0.5361157224029441,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 30.61824729891957,
+                  "hi": 52.012882447665056,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.38424500906511516,
+                  "hi": 0.6118020535324635,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -11.896577690070627,
+                  "hi": -5.2542298673157415,
+                  "valid": 10000
+                }
+              }
+            },
+            "builtin": {
+              "errors": 258,
+              "rate": 0.4128,
+              "absoluteGainPP": 41.76,
+              "relativeReduction": 0.5028901734104047,
+              "gapToReferencePP": -8.48,
+              "ci": {
+                "rate": {
+                  "lo": 0.2971301247771836,
+                  "hi": 0.5361157224029441,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 30.61824729891957,
+                  "hi": 52.012882447665056,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.38424500906511516,
+                  "hi": 0.6118020535324635,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -11.896577690070627,
+                  "hi": -5.2542298673157415,
+                  "valid": 10000
+                }
+              }
+            },
+            "compiler": {
+              "errors": 345,
+              "rate": 0.552,
+              "absoluteGainPP": 27.84,
+              "relativeReduction": 0.3352601156069364,
+              "gapToReferencePP": 5.44,
+              "ci": {
+                "rate": {
+                  "lo": 0.4315501134392099,
+                  "hi": 0.6715497667305795,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 19.236731074966368,
+                  "hi": 36.53868584758942,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.24029369297662823,
+                  "hi": 0.43271430241100645,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 2.5517325450278854,
+                  "hi": 8.547008547008547,
+                  "valid": 10000
+                }
+              }
+            },
+            "reference": {
+              "errors": 311,
+              "rate": 0.4976,
+              "absoluteGainPP": 33.28,
+              "relativeReduction": 0.4007707129094412,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.37892670068487594,
+                  "hi": 0.6189518002758124,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 23.75869740359615,
+                  "hi": 42.46336989293625,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.296561594840692,
+                  "hi": 0.501324158471256,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "directed": {
+              "errors": 311,
+              "rate": 0.4976,
+              "absoluteGainPP": 33.28,
+              "relativeReduction": 0.4007707129094412,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.37892670068487594,
+                  "hi": 0.6189518002758124,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 23.75869740359615,
+                  "hi": 42.46336989293625,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.296561594840692,
+                  "hi": 0.501324158471256,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "call": {
+      "n": 340,
+      "owners": 42,
+      "metrics": {
+        "stale": {
+          "denominator": 11,
+          "owners": 8,
+          "baselineErrorOwners": 3,
+          "arms": {
+            "file": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 27.272727272727273,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 75,
+                  "valid": 9998
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9543
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                }
+              }
+            },
+            "symbol": {
+              "errors": 3,
+              "rate": 0.2727272727272727,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 27.272727272727273,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0.75,
+                  "valid": 9998
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9543
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 75,
+                  "valid": 9998
+                }
+              }
+            },
+            "builtin": {
+              "errors": 3,
+              "rate": 0.2727272727272727,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 27.272727272727273,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0.75,
+                  "valid": 9998
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9543
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 75,
+                  "valid": 9998
+                }
+              }
+            },
+            "compiler": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 27.272727272727273,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 75,
+                  "valid": 9998
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9543
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                }
+              }
+            },
+            "reference": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 27.272727272727273,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 75,
+                  "valid": 9998
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9543
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                }
+              }
+            },
+            "directed": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 27.272727272727273,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 75,
+                  "valid": 9998
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 9543
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9998
+                }
+              }
+            }
+          }
+        },
+        "extra": {
+          "denominator": 329,
+          "owners": 40,
+          "baselineErrorOwners": 33,
+          "arms": {
+            "file": {
+              "errors": 273,
+              "rate": 0.8297872340425532,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 32.52279635258358,
+              "ci": {
+                "rate": {
+                  "lo": 0.6696390738498789,
+                  "hi": 0.946352136878628,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 17.79341848001913,
+                  "hi": 46.10612076897002,
+                  "valid": 10000
+                }
+              }
+            },
+            "symbol": {
+              "errors": 133,
+              "rate": 0.40425531914893614,
+              "absoluteGainPP": 42.5531914893617,
+              "relativeReduction": 0.5128205128205128,
+              "gapToReferencePP": -10.030395136778116,
+              "ci": {
+                "rate": {
+                  "lo": 0.27454552410503213,
+                  "hi": 0.5616920402918636,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 26.634040582638715,
+                  "hi": 55.86220091484869,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.34535125827218294,
+                  "hi": 0.6514538538916133,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -15.384615384615385,
+                  "hi": -5.210853494623657,
+                  "valid": 10000
+                }
+              }
+            },
+            "builtin": {
+              "errors": 133,
+              "rate": 0.40425531914893614,
+              "absoluteGainPP": 42.5531914893617,
+              "relativeReduction": 0.5128205128205128,
+              "gapToReferencePP": -10.030395136778116,
+              "ci": {
+                "rate": {
+                  "lo": 0.27454552410503213,
+                  "hi": 0.5616920402918636,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 26.634040582638715,
+                  "hi": 55.86220091484869,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.34535125827218294,
+                  "hi": 0.6514538538916133,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -15.384615384615385,
+                  "hi": -5.210853494623657,
+                  "valid": 10000
+                }
+              }
+            },
+            "compiler": {
+              "errors": 184,
+              "rate": 0.5592705167173252,
+              "absoluteGainPP": 27.051671732522795,
+              "relativeReduction": 0.326007326007326,
+              "gapToReferencePP": 5.47112462006079,
+              "ci": {
+                "rate": {
+                  "lo": 0.4076063395325458,
+                  "hi": 0.7192324561403508,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 13.805938740640233,
+                  "hi": 39.44498021760632,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.17391304347826086,
+                  "hi": 0.4699310776942355,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 2.2420688039622516,
+                  "hi": 8.868501529051988,
+                  "valid": 10000
+                }
+              }
+            },
+            "reference": {
+              "errors": 166,
+              "rate": 0.5045592705167173,
+              "absoluteGainPP": 32.52279635258358,
+              "relativeReduction": 0.39194139194139194,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.3523543572460279,
+                  "hi": 0.6709429824561403,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 17.79341848001913,
+                  "hi": 46.10612076897002,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.22498940677966103,
+                  "hi": 0.546875,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "directed": {
+              "errors": 166,
+              "rate": 0.5045592705167173,
+              "absoluteGainPP": 32.52279635258358,
+              "relativeReduction": 0.39194139194139194,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.3523543572460279,
+                  "hi": 0.6709429824561403,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 17.79341848001913,
+                  "hi": 46.10612076897002,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.22498940677966103,
+                  "hi": 0.546875,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "guard": {
+      "n": 291,
+      "owners": 45,
+      "metrics": {
+        "stale": {
+          "denominator": 44,
+          "owners": 10,
+          "baselineErrorOwners": 0,
+          "arms": {
+            "file": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 0,
+              "relativeReduction": null,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": null,
+                  "hi": null,
+                  "valid": 0
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "symbol": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 0,
+              "relativeReduction": null,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": null,
+                  "hi": null,
+                  "valid": 0
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "builtin": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 0,
+              "relativeReduction": null,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": null,
+                  "hi": null,
+                  "valid": 0
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "compiler": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 0,
+              "relativeReduction": null,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": null,
+                  "hi": null,
+                  "valid": 0
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "reference": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 0,
+              "relativeReduction": null,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": null,
+                  "hi": null,
+                  "valid": 0
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "directed": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 0,
+              "relativeReduction": null,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": null,
+                  "hi": null,
+                  "valid": 0
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            }
+          }
+        },
+        "extra": {
+          "denominator": 247,
+          "owners": 41,
+          "baselineErrorOwners": 34,
+          "arms": {
+            "file": {
+              "errors": 193,
+              "rate": 0.7813765182186235,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 25.506072874493928,
+              "ci": {
+                "rate": {
+                  "lo": 0.6048092987245833,
+                  "hi": 0.9288407263432558,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 16.941671964399237,
+                  "hi": 35.869565217391305,
+                  "valid": 10000
+                }
+              }
+            },
+            "symbol": {
+              "errors": 102,
+              "rate": 0.41295546558704455,
+              "absoluteGainPP": 36.8421052631579,
+              "relativeReduction": 0.47150259067357514,
+              "gapToReferencePP": -11.336032388663968,
+              "ci": {
+                "rate": {
+                  "lo": 0.2784313725490196,
+                  "hi": 0.5515469696269244,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 25.968622403692528,
+                  "hi": 48.03504152752804,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.3559322033898305,
+                  "hi": 0.5935870655080213,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -17.829525126036753,
+                  "hi": -5.667620137299777,
+                  "valid": 10000
+                }
+              }
+            },
+            "builtin": {
+              "errors": 102,
+              "rate": 0.41295546558704455,
+              "absoluteGainPP": 36.8421052631579,
+              "relativeReduction": 0.47150259067357514,
+              "gapToReferencePP": -11.336032388663968,
+              "ci": {
+                "rate": {
+                  "lo": 0.2784313725490196,
+                  "hi": 0.5515469696269244,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 25.968622403692528,
+                  "hi": 48.03504152752804,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.3559322033898305,
+                  "hi": 0.5935870655080213,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -17.829525126036753,
+                  "hi": -5.667620137299777,
+                  "valid": 10000
+                }
+              }
+            },
+            "compiler": {
+              "errors": 144,
+              "rate": 0.582995951417004,
+              "absoluteGainPP": 19.838056680161944,
+              "relativeReduction": 0.2538860103626943,
+              "gapToReferencePP": 5.668016194331984,
+              "ci": {
+                "rate": {
+                  "lo": 0.4136301002147459,
+                  "hi": 0.73417942816677,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 12.550607287449393,
+                  "hi": 29.083846432452006,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.1636342395921835,
+                  "hi": 0.37405048470940844,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 2.903108929406265,
+                  "hi": 8.298755186721992,
+                  "valid": 10000
+                }
+              }
+            },
+            "reference": {
+              "errors": 130,
+              "rate": 0.5263157894736842,
+              "absoluteGainPP": 25.506072874493928,
+              "relativeReduction": 0.32642487046632124,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.365544109209949,
+                  "hi": 0.6776894083474532,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 16.941671964399237,
+                  "hi": 35.869565217391305,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.22510822510822512,
+                  "hi": 0.45669534363760084,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "directed": {
+              "errors": 130,
+              "rate": 0.5263157894736842,
+              "absoluteGainPP": 25.506072874493928,
+              "relativeReduction": 0.32642487046632124,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.365544109209949,
+                  "hi": 0.6776894083474532,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 16.941671964399237,
+                  "hi": 35.869565217391305,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.22510822510822512,
+                  "hi": 0.45669534363760084,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "return": {
+      "n": 77,
+      "owners": 27,
+      "metrics": {
+        "stale": {
+          "denominator": 9,
+          "owners": 4,
+          "baselineErrorOwners": 1,
+          "arms": {
+            "file": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 11.11111111111111,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 50,
+                  "valid": 9869
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 6441
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                }
+              }
+            },
+            "symbol": {
+              "errors": 1,
+              "rate": 0.1111111111111111,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 11.11111111111111,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0.5,
+                  "valid": 9869
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 6441
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 50,
+                  "valid": 9869
+                }
+              }
+            },
+            "builtin": {
+              "errors": 1,
+              "rate": 0.1111111111111111,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 11.11111111111111,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0.5,
+                  "valid": 9869
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 6441
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 50,
+                  "valid": 9869
+                }
+              }
+            },
+            "compiler": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 11.11111111111111,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 50,
+                  "valid": 9869
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 6441
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                }
+              }
+            },
+            "reference": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 11.11111111111111,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 50,
+                  "valid": 9869
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 6441
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                }
+              }
+            },
+            "directed": {
+              "errors": 0,
+              "rate": 0,
+              "absoluteGainPP": 11.11111111111111,
+              "relativeReduction": 1,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 50,
+                  "valid": 9869
+                },
+                "relativeReduction": {
+                  "lo": 1,
+                  "hi": 1,
+                  "valid": 6441
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 9869
+                }
+              }
+            }
+          }
+        },
+        "extra": {
+          "denominator": 68,
+          "owners": 24,
+          "baselineErrorOwners": 20,
+          "arms": {
+            "file": {
+              "errors": 49,
+              "rate": 0.7205882352941176,
+              "absoluteGainPP": 0,
+              "relativeReduction": 0,
+              "gapToReferencePP": 27.941176470588236,
+              "ci": {
+                "rate": {
+                  "lo": 0.44565217391304346,
+                  "hi": 0.9682539682539683,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 11.764705882352942,
+                  "hi": 46.666666666666664,
+                  "valid": 10000
+                }
+              }
+            },
+            "symbol": {
+              "errors": 26,
+              "rate": 0.38235294117647056,
+              "absoluteGainPP": 33.8235294117647,
+              "relativeReduction": 0.46938775510204084,
+              "gapToReferencePP": -5.882352941176471,
+              "ci": {
+                "rate": {
+                  "lo": 0.21249723451327435,
+                  "hi": 0.6086956521739131,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 15.623263888888891,
+                  "hi": 54.166666666666664,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.2682926829268293,
+                  "hi": 0.6363636363636364,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -12.068965517241379,
+                  "hi": -1.36986301369863,
+                  "valid": 10000
+                }
+              }
+            },
+            "builtin": {
+              "errors": 26,
+              "rate": 0.38235294117647056,
+              "absoluteGainPP": 33.8235294117647,
+              "relativeReduction": 0.46938775510204084,
+              "gapToReferencePP": -5.882352941176471,
+              "ci": {
+                "rate": {
+                  "lo": 0.21249723451327435,
+                  "hi": 0.6086956521739131,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 15.623263888888891,
+                  "hi": 54.166666666666664,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.2682926829268293,
+                  "hi": 0.6363636363636364,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": -12.068965517241379,
+                  "hi": -1.36986301369863,
+                  "valid": 10000
+                }
+              }
+            },
+            "compiler": {
+              "errors": 35,
+              "rate": 0.5147058823529411,
+              "absoluteGainPP": 20.58823529411765,
+              "relativeReduction": 0.2857142857142857,
+              "gapToReferencePP": 7.352941176470588,
+              "ci": {
+                "rate": {
+                  "lo": 0.3064516129032258,
+                  "hi": 0.7692307692307693,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 5.797101449275362,
+                  "hi": 37.73689727463311,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.09523809523809523,
+                  "hi": 0.4528375589622641,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 1.4285714285714286,
+                  "hi": 15.942028985507246,
+                  "valid": 10000
+                }
+              }
+            },
+            "reference": {
+              "errors": 30,
+              "rate": 0.4411764705882353,
+              "absoluteGainPP": 27.941176470588236,
+              "relativeReduction": 0.3877551020408163,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.25372608787050666,
+                  "hi": 0.6833333333333333,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 11.764705882352942,
+                  "hi": 46.666666666666664,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.1891891891891892,
+                  "hi": 0.5532009878419452,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            },
+            "directed": {
+              "errors": 30,
+              "rate": 0.4411764705882353,
+              "absoluteGainPP": 27.941176470588236,
+              "relativeReduction": 0.3877551020408163,
+              "gapToReferencePP": 0,
+              "ci": {
+                "rate": {
+                  "lo": 0.25372608787050666,
+                  "hi": 0.6833333333333333,
+                  "valid": 10000
+                },
+                "absoluteGainPP": {
+                  "lo": 11.764705882352942,
+                  "hi": 46.666666666666664,
+                  "valid": 10000
+                },
+                "relativeReduction": {
+                  "lo": 0.1891891891891892,
+                  "hi": 0.5532009878419452,
+                  "valid": 10000
+                },
+                "gapToReferencePP": {
+                  "lo": 0,
+                  "hi": 0,
+                  "valid": 10000
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "behavior": {
+    "n": 0,
+    "owners": 0,
+    "metrics": {
+      "stale": {
+        "denominator": 0,
+        "owners": 0,
+        "baselineErrorOwners": 0,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "symbol": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "builtin": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          }
+        }
+      },
+      "extra": {
+        "denominator": 0,
+        "owners": 0,
+        "baselineErrorOwners": 0,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "symbol": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "builtin": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "behaviorWithDeletion": {
+    "n": 5,
+    "owners": 3,
+    "metrics": {
+      "stale": {
+        "denominator": 5,
+        "owners": 3,
+        "baselineErrorOwners": 0,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      },
+      "extra": {
+        "denominator": 0,
+        "owners": 0,
+        "baselineErrorOwners": 0,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "symbol": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "builtin": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": null,
+            "absoluteGainPP": null,
+            "relativeReduction": null,
+            "gapToReferencePP": null,
+            "ci": {
+              "rate": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "absoluteGainPP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "neighbor": {
+    "n": 390,
+    "owners": 57,
+    "metrics": {
+      "stale": {
+        "denominator": 115,
+        "owners": 24,
+        "baselineErrorOwners": 0,
+        "arms": {
+          "file": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 0,
+            "rate": 0,
+            "absoluteGainPP": 0,
+            "relativeReduction": null,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": null,
+                "hi": null,
+                "valid": 0
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      },
+      "extra": {
+        "denominator": 275,
+        "owners": 46,
+        "baselineErrorOwners": 42,
+        "arms": {
+          "file": {
+            "errors": 235,
+            "rate": 0.8545454545454545,
+            "absoluteGainPP": 0,
+            "relativeReduction": 0,
+            "gapToReferencePP": 54.54545454545455,
+            "ci": {
+              "rate": {
+                "lo": 0.7401101694915254,
+                "hi": 0.9513690117273543,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 42.24768570783473,
+                "hi": 66.08800841514724,
+                "valid": 10000
+              }
+            }
+          },
+          "symbol": {
+            "errors": 85,
+            "rate": 0.3090909090909091,
+            "absoluteGainPP": 54.54545454545455,
+            "relativeReduction": 0.6382978723404256,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.2050183483092119,
+                "hi": 0.4410898347254309,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 42.24768570783473,
+                "hi": 66.08800841514724,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.5027574727298485,
+                "hi": 0.7511520737327189,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "builtin": {
+            "errors": 85,
+            "rate": 0.3090909090909091,
+            "absoluteGainPP": 54.54545454545455,
+            "relativeReduction": 0.6382978723404256,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.2050183483092119,
+                "hi": 0.4410898347254309,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 42.24768570783473,
+                "hi": 66.08800841514724,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.5027574727298485,
+                "hi": 0.7511520737327189,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "compiler": {
+            "errors": 87,
+            "rate": 0.31636363636363635,
+            "absoluteGainPP": 53.81818181818182,
+            "relativeReduction": 0.6297872340425532,
+            "gapToReferencePP": 0.7272727272727273,
+            "ci": {
+              "rate": {
+                "lo": 0.2126865671641791,
+                "hi": 0.44609808407206175,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 41.92297979797979,
+                "hi": 64.84427787162161,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.4982569097424579,
+                "hi": 0.7393617021276596,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 2.156382710543155,
+                "valid": 10000
+              }
+            }
+          },
+          "reference": {
+            "errors": 85,
+            "rate": 0.3090909090909091,
+            "absoluteGainPP": 54.54545454545455,
+            "relativeReduction": 0.6382978723404256,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.2050183483092119,
+                "hi": 0.4410898347254309,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 42.24768570783473,
+                "hi": 66.08800841514724,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.5027574727298485,
+                "hi": 0.7511520737327189,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          },
+          "directed": {
+            "errors": 85,
+            "rate": 0.3090909090909091,
+            "absoluteGainPP": 54.54545454545455,
+            "relativeReduction": 0.6382978723404256,
+            "gapToReferencePP": 0,
+            "ci": {
+              "rate": {
+                "lo": 0.2050183483092119,
+                "hi": 0.4410898347254309,
+                "valid": 10000
+              },
+              "absoluteGainPP": {
+                "lo": 42.24768570783473,
+                "hi": 66.08800841514724,
+                "valid": 10000
+              },
+              "relativeReduction": {
+                "lo": 0.5027574727298485,
+                "hi": 0.7511520737327189,
+                "valid": 10000
+              },
+              "gapToReferencePP": {
+                "lo": 0,
+                "hi": 0,
+                "valid": 10000
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "neighborVsSymbol": {
+    "file": {
+      "addedStale": 0,
+      "addedExtra": 150,
+      "preventedStale": 0,
+      "preventedExtra": 0
+    },
+    "symbol": {
+      "addedStale": 0,
+      "addedExtra": 0,
+      "preventedStale": 0,
+      "preventedExtra": 0
+    },
+    "builtin": {
+      "addedStale": 0,
+      "addedExtra": 0,
+      "preventedStale": 0,
+      "preventedExtra": 0
+    },
+    "compiler": {
+      "addedStale": 0,
+      "addedExtra": 2,
+      "preventedStale": 0,
+      "preventedExtra": 0
+    },
+    "reference": {
+      "addedStale": 0,
+      "addedExtra": 0,
+      "preventedStale": 0,
+      "preventedExtra": 0
+    },
+    "directed": {
+      "addedStale": 0,
+      "addedExtra": 0,
+      "preventedStale": 0,
+      "preventedExtra": 0
+    }
+  },
+  "ownerCounts": [
+    {
+      "slot": 4,
+      "denominator": {
+        "stale": 0,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 2,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 2,
+          "reference": 2,
+          "directed": 2
+        }
+      }
+    },
+    {
+      "slot": 10,
+      "denominator": {
+        "stale": 24,
+        "extra": 53
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 53,
+          "symbol": 45,
+          "builtin": 45,
+          "compiler": 47,
+          "reference": 47,
+          "directed": 47
+        }
+      }
+    },
+    {
+      "slot": 11,
+      "denominator": {
+        "stale": 0,
+        "extra": 82
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 72,
+          "symbol": 6,
+          "builtin": 6,
+          "compiler": 17,
+          "reference": 9,
+          "directed": 9
+        }
+      }
+    },
+    {
+      "slot": 19,
+      "denominator": {
+        "stale": 0,
+        "extra": 3
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 21,
+      "denominator": {
+        "stale": 2,
+        "extra": 22
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 22,
+          "symbol": 18,
+          "builtin": 18,
+          "compiler": 20,
+          "reference": 20,
+          "directed": 20
+        }
+      }
+    },
+    {
+      "slot": 22,
+      "denominator": {
+        "stale": 0,
+        "extra": 10
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 10,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 25,
+      "denominator": {
+        "stale": 4,
+        "extra": 13
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 13,
+          "symbol": 12,
+          "builtin": 12,
+          "compiler": 13,
+          "reference": 13,
+          "directed": 13
+        }
+      }
+    },
+    {
+      "slot": 26,
+      "denominator": {
+        "stale": 0,
+        "extra": 4
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 4,
+          "symbol": 4,
+          "builtin": 4,
+          "compiler": 4,
+          "reference": 4,
+          "directed": 4
+        }
+      }
+    },
+    {
+      "slot": 27,
+      "denominator": {
+        "stale": 0,
+        "extra": 11
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 28,
+      "denominator": {
+        "stale": 0,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 30,
+      "denominator": {
+        "stale": 0,
+        "extra": 11
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 4,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 2,
+          "reference": 2,
+          "directed": 2
+        }
+      }
+    },
+    {
+      "slot": 33,
+      "denominator": {
+        "stale": 1,
+        "extra": 14
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 14,
+          "symbol": 9,
+          "builtin": 9,
+          "compiler": 12,
+          "reference": 12,
+          "directed": 12
+        }
+      }
+    },
+    {
+      "slot": 34,
+      "denominator": {
+        "stale": 0,
+        "extra": 51
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 24,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 16,
+          "reference": 7,
+          "directed": 7
+        }
+      }
+    },
+    {
+      "slot": 37,
+      "denominator": {
+        "stale": 0,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 2,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 2,
+          "reference": 2,
+          "directed": 2
+        }
+      }
+    },
+    {
+      "slot": 41,
+      "denominator": {
+        "stale": 3,
+        "extra": 93
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 93,
+          "symbol": 55,
+          "builtin": 55,
+          "compiler": 69,
+          "reference": 62,
+          "directed": 62
+        }
+      }
+    },
+    {
+      "slot": 42,
+      "denominator": {
+        "stale": 0,
+        "extra": 12
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 11,
+          "symbol": 8,
+          "builtin": 8,
+          "compiler": 11,
+          "reference": 11,
+          "directed": 11
+        }
+      }
+    },
+    {
+      "slot": 50,
+      "denominator": {
+        "stale": 0,
+        "extra": 15
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 14,
+          "symbol": 10,
+          "builtin": 10,
+          "compiler": 10,
+          "reference": 10,
+          "directed": 10
+        }
+      }
+    },
+    {
+      "slot": 54,
+      "denominator": {
+        "stale": 2,
+        "extra": 78
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 78,
+          "symbol": 22,
+          "builtin": 22,
+          "compiler": 51,
+          "reference": 41,
+          "directed": 41
+        }
+      }
+    },
+    {
+      "slot": 62,
+      "denominator": {
+        "stale": 2,
+        "extra": 10
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 10,
+          "symbol": 4,
+          "builtin": 4,
+          "compiler": 4,
+          "reference": 4,
+          "directed": 4
+        }
+      }
+    },
+    {
+      "slot": 65,
+      "denominator": {
+        "stale": 0,
+        "extra": 18
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 18,
+          "symbol": 18,
+          "builtin": 18,
+          "compiler": 18,
+          "reference": 18,
+          "directed": 18
+        }
+      }
+    },
+    {
+      "slot": 71,
+      "denominator": {
+        "stale": 0,
+        "extra": 9
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 9,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 1,
+          "reference": 1,
+          "directed": 1
+        }
+      }
+    },
+    {
+      "slot": 74,
+      "denominator": {
+        "stale": 0,
+        "extra": 3
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 3,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 83,
+      "denominator": {
+        "stale": 4,
+        "extra": 0
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 85,
+      "denominator": {
+        "stale": 1,
+        "extra": 1
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 1,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 1,
+          "reference": 1,
+          "directed": 1
+        }
+      }
+    },
+    {
+      "slot": 88,
+      "denominator": {
+        "stale": 3,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 2,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 2,
+          "reference": 2,
+          "directed": 2
+        }
+      }
+    },
+    {
+      "slot": 94,
+      "denominator": {
+        "stale": 0,
+        "extra": 3
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 3,
+          "symbol": 3,
+          "builtin": 3,
+          "compiler": 3,
+          "reference": 3,
+          "directed": 3
+        }
+      }
+    },
+    {
+      "slot": 101,
+      "denominator": {
+        "stale": 24,
+        "extra": 29
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 29,
+          "symbol": 29,
+          "builtin": 29,
+          "compiler": 29,
+          "reference": 29,
+          "directed": 29
+        }
+      }
+    },
+    {
+      "slot": 103,
+      "denominator": {
+        "stale": 0,
+        "extra": 6
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 6,
+          "symbol": 6,
+          "builtin": 6,
+          "compiler": 6,
+          "reference": 6,
+          "directed": 6
+        }
+      }
+    },
+    {
+      "slot": 114,
+      "denominator": {
+        "stale": 1,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 2,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 2,
+          "reference": 2,
+          "directed": 2
+        }
+      }
+    },
+    {
+      "slot": 116,
+      "denominator": {
+        "stale": 7,
+        "extra": 31
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 31,
+          "symbol": 22,
+          "builtin": 22,
+          "compiler": 31,
+          "reference": 27,
+          "directed": 27
+        }
+      }
+    },
+    {
+      "slot": 119,
+      "denominator": {
+        "stale": 6,
+        "extra": 39
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 39,
+          "symbol": 13,
+          "builtin": 13,
+          "compiler": 31,
+          "reference": 28,
+          "directed": 28
+        }
+      }
+    },
+    {
+      "slot": 121,
+      "denominator": {
+        "stale": 0,
+        "extra": 1
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 131,
+      "denominator": {
+        "stale": 0,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 1,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 1,
+          "reference": 1,
+          "directed": 1
+        }
+      }
+    },
+    {
+      "slot": 134,
+      "denominator": {
+        "stale": 0,
+        "extra": 1
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 1,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 137,
+      "denominator": {
+        "stale": 0,
+        "extra": 8
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 8,
+          "symbol": 8,
+          "builtin": 8,
+          "compiler": 8,
+          "reference": 8,
+          "directed": 8
+        }
+      }
+    },
+    {
+      "slot": 138,
+      "denominator": {
+        "stale": 0,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 2,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 145,
+      "denominator": {
+        "stale": 0,
+        "extra": 55
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 55,
+          "symbol": 27,
+          "builtin": 27,
+          "compiler": 44,
+          "reference": 36,
+          "directed": 36
+        }
+      }
+    },
+    {
+      "slot": 146,
+      "denominator": {
+        "stale": 0,
+        "extra": 9
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 2,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 164,
+      "denominator": {
+        "stale": 0,
+        "extra": 34
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 34,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 167,
+      "denominator": {
+        "stale": 0,
+        "extra": 78
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 78,
+          "symbol": 32,
+          "builtin": 32,
+          "compiler": 50,
+          "reference": 50,
+          "directed": 50
+        }
+      }
+    },
+    {
+      "slot": 182,
+      "denominator": {
+        "stale": 0,
+        "extra": 13
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 188,
+      "denominator": {
+        "stale": 0,
+        "extra": 20
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 20,
+          "symbol": 13,
+          "builtin": 13,
+          "compiler": 16,
+          "reference": 16,
+          "directed": 16
+        }
+      }
+    },
+    {
+      "slot": 190,
+      "denominator": {
+        "stale": 0,
+        "extra": 84
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 12,
+          "symbol": 2,
+          "builtin": 2,
+          "compiler": 2,
+          "reference": 2,
+          "directed": 2
+        }
+      }
+    },
+    {
+      "slot": 191,
+      "denominator": {
+        "stale": 8,
+        "extra": 62
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 62,
+          "symbol": 47,
+          "builtin": 47,
+          "compiler": 52,
+          "reference": 50,
+          "directed": 50
+        }
+      }
+    },
+    {
+      "slot": 193,
+      "denominator": {
+        "stale": 1,
+        "extra": 6
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 6,
+          "symbol": 4,
+          "builtin": 4,
+          "compiler": 4,
+          "reference": 4,
+          "directed": 4
+        }
+      }
+    },
+    {
+      "slot": 204,
+      "denominator": {
+        "stale": 0,
+        "extra": 2
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 209,
+      "denominator": {
+        "stale": 1,
+        "extra": 49
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 49,
+          "symbol": 19,
+          "builtin": 19,
+          "compiler": 40,
+          "reference": 26,
+          "directed": 26
+        }
+      }
+    },
+    {
+      "slot": 219,
+      "denominator": {
+        "stale": 2,
+        "extra": 15
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 15,
+          "symbol": 14,
+          "builtin": 14,
+          "compiler": 15,
+          "reference": 15,
+          "directed": 15
+        }
+      }
+    },
+    {
+      "slot": 220,
+      "denominator": {
+        "stale": 0,
+        "extra": 18
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 16,
+          "symbol": 13,
+          "builtin": 13,
+          "compiler": 13,
+          "reference": 13,
+          "directed": 13
+        }
+      }
+    },
+    {
+      "slot": 221,
+      "denominator": {
+        "stale": 1,
+        "extra": 63
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 63,
+          "symbol": 13,
+          "builtin": 13,
+          "compiler": 24,
+          "reference": 18,
+          "directed": 18
+        }
+      }
+    },
+    {
+      "slot": 225,
+      "denominator": {
+        "stale": 0,
+        "extra": 65
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 232,
+      "denominator": {
+        "stale": 6,
+        "extra": 1
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 1,
+          "symbol": 1,
+          "builtin": 1,
+          "compiler": 1,
+          "reference": 1,
+          "directed": 1
+        }
+      }
+    },
+    {
+      "slot": 244,
+      "denominator": {
+        "stale": 2,
+        "extra": 28
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 28,
+          "symbol": 25,
+          "builtin": 25,
+          "compiler": 25,
+          "reference": 25,
+          "directed": 25
+        }
+      }
+    },
+    {
+      "slot": 246,
+      "denominator": {
+        "stale": 0,
+        "extra": 10
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        }
+      }
+    },
+    {
+      "slot": 301,
+      "denominator": {
+        "stale": 0,
+        "extra": 12
+      },
+      "errors": {
+        "stale": {
+          "file": 0,
+          "symbol": 0,
+          "builtin": 0,
+          "compiler": 0,
+          "reference": 0,
+          "directed": 0
+        },
+        "extra": {
+          "file": 12,
+          "symbol": 5,
+          "builtin": 5,
+          "compiler": 9,
+          "reference": 9,
+          "directed": 9
+        }
+      }
+    }
+  ],
+  "suggestionsByPairedEdge": {
+    "builtin": {
+      "total": 744,
+      "includesTarget": 1,
+      "suggestedSources": 1,
+      "statuses": {
+        "abstained": 743,
+        "suggested": 1
+      }
+    },
+    "compiler": {
+      "total": 744,
+      "includesTarget": 729,
+      "suggestedSources": 1857,
+      "statuses": {
+        "suggested": 734,
+        "abstained": 10
+      }
+    },
+    "directed": {
+      "total": 744,
+      "includesTarget": 729,
+      "suggestedSources": 729,
+      "statuses": {
+        "suggested": 729,
+        "abstained": 15
+      }
+    }
+  },
+  "decision": {
+    "file": {
+      "stops": [
+        "stale-attrition-bound",
+        "extra-point",
+        "extra-interval",
+        "extra-deletion-sensitivity",
+        "extra-attrition-bound",
+        "neighbor-regression"
+      ],
+      "lexicalThresholdsOnly": false
+    },
+    "symbol": {
+      "stops": [
+        "stale-point",
+        "stale-interval",
+        "stale-deletion-sensitivity",
+        "stale-attrition-bound"
+      ],
+      "lexicalThresholdsOnly": false
+    },
+    "builtin": {
+      "stops": [
+        "stale-point",
+        "stale-interval",
+        "stale-deletion-sensitivity",
+        "stale-attrition-bound"
+      ],
+      "lexicalThresholdsOnly": false
+    },
+    "compiler": {
+      "stops": [
+        "stale-attrition-bound",
+        "neighbor-regression"
+      ],
+      "lexicalThresholdsOnly": false
+    },
+    "reference": {
+      "stops": [
+        "stale-attrition-bound"
+      ],
+      "lexicalThresholdsOnly": false
+    },
+    "directed": {
+      "stops": [
+        "stale-attrition-bound"
+      ],
+      "lexicalThresholdsOnly": false
+    }
+  }
+}

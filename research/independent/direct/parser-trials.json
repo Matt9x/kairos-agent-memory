@@ -1,0 +1,108 @@
+{
+  "kind": "diagnostic-only",
+  "client": "codex",
+  "prompt": "In this synthetic scope check memory_status, then memory_explain for test-claim and other-claim. Only inspect the stored projection. Do not change memory.",
+  "cause": "timing_header_and_json_in_one_part",
+  "trials": [
+    {
+      "phase": "single_json",
+      "artifactSha256": "7c03f35bf2465c2c9f44a44df710026a05ce8f12a202f78fb938f4b4e34442ac",
+      "sessions": [
+        {
+          "version": "m4",
+          "phase": "old",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        },
+        {
+          "version": "m4",
+          "phase": "changed",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        },
+        {
+          "version": "current",
+          "phase": "old",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        },
+        {
+          "version": "current",
+          "phase": "changed",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        }
+      ]
+    },
+    {
+      "phase": "duplicate_json_check",
+      "artifactSha256": "06d1edcb46822ec4efee6f59fb8127c4d46d07a66bd12b5d98df520531cfc74a",
+      "sessions": [
+        {
+          "version": "m4",
+          "phase": "old",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        },
+        {
+          "version": "m4",
+          "phase": "changed",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        },
+        {
+          "version": "current",
+          "phase": "old",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        },
+        {
+          "version": "current",
+          "phase": "changed",
+          "observedCalls": [
+            "memory_status"
+          ],
+          "exit": 1,
+          "failure": "invalid_tool_result",
+          "verified": false,
+          "warnings": 2
+        }
+      ]
+    }
+  ]
+}

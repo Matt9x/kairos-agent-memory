@@ -1,0 +1,521 @@
+{
+  "kind": "synthetic-loopback-direct-kairos",
+  "realModel": false,
+  "prompt": "In this synthetic scope check memory_status, then memory_explain for test-claim and other-claim. Only inspect the stored projection. Do not change memory.",
+  "onlyReadOnlyTools": [
+    "memory_status",
+    "memory_explain"
+  ],
+  "pairs": [
+    {
+      "version": "m4",
+      "client": "codex",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "054d22cb2066c494ce04d2f65ee195da8614e8df7cf2b53515f6893fab0f54a0",
+      "treeSha256": "b3b14c9366c66651c28dfdc494a589af08bc6ac3828f85e66ec6b86bbb7e0e97",
+      "independentSetup": [
+        {
+          "phase": "old",
+          "sdk": [
+            {
+              "label": "private-control",
+              "wrote": true,
+              "autoSync": true,
+              "hits": 1,
+              "staleHints": 0
+            },
+            {
+              "label": "primary",
+              "wrote": true,
+              "autoSync": true,
+              "hits": 1,
+              "staleHints": 0
+            }
+          ]
+        },
+        {
+          "phase": "changed",
+          "sdk": [
+            {
+              "label": "primary",
+              "wrote": false,
+              "autoSync": true,
+              "hits": 0,
+              "staleHints": 1
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "phase": "old",
+          "storage": "persistent",
+          "client": {
+            "exit": 0,
+            "ms": 2600,
+            "completed": true,
+            "calls": [
+              "memory_status",
+              "memory_explain",
+              "memory_explain"
+            ],
+            "steps": 4,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 5157,
+            "warnings": 2
+          },
+          "verified": true,
+          "failure": null,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "nativeResultsMatchClientRequests": true,
+          "discovered": [
+            "memory_explain",
+            "memory_status"
+          ],
+          "requests": [
+            {
+              "inputBytes": 25739,
+              "responseBytes": 617
+            },
+            {
+              "inputBytes": 26817,
+              "responseBytes": 673
+            },
+            {
+              "inputBytes": 27331,
+              "responseBytes": 675
+            },
+            {
+              "inputBytes": 27940,
+              "responseBytes": 571
+            }
+          ],
+          "returns": [
+            {
+              "tool": "memory_status",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "55eddacf9a12f8e2c7a5bc8642e6b3dff428b6cfd0e232a20ba3dc38677d526a",
+              "observationIsStored": false,
+              "sourceIdMetadata": false,
+              "repoPathPresent": true,
+              "dbLocationPresent": true,
+              "scopeMatch": true,
+              "total": 1,
+              "confirmed": 1,
+              "drifted": 0,
+              "hasLastSync": true,
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "f4e7e3f138da5003e795bf9c4306cc55a10a1038a2fbccdfaea31ae27e7dd441",
+              "observationIsStored": false,
+              "sourceIdMetadata": false,
+              "subject": "primary",
+              "status": "confirmed",
+              "eligible": true,
+              "blockers": [],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "9cb8eadcec233cac8fb736aa12c7947267de197df9a6236f937fd9cb1e818156",
+              "observationIsStored": false,
+              "sourceIdMetadata": false,
+              "subject": "other-scope",
+              "status": null,
+              "eligible": false,
+              "blockers": [
+                "claim-unavailable"
+              ],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            }
+          ]
+        },
+        {
+          "phase": "changed",
+          "storage": "persistent",
+          "client": {
+            "exit": 0,
+            "ms": 2342,
+            "completed": true,
+            "calls": [
+              "memory_status",
+              "memory_explain",
+              "memory_explain"
+            ],
+            "steps": 4,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 7838,
+            "warnings": 2
+          },
+          "verified": true,
+          "failure": null,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "nativeResultsMatchClientRequests": true,
+          "discovered": [
+            "memory_explain",
+            "memory_status"
+          ],
+          "requests": [
+            {
+              "inputBytes": 25739,
+              "responseBytes": 617
+            },
+            {
+              "inputBytes": 27043,
+              "responseBytes": 673
+            },
+            {
+              "inputBytes": 28521,
+              "responseBytes": 675
+            },
+            {
+              "inputBytes": 29130,
+              "responseBytes": 571
+            }
+          ],
+          "returns": [
+            {
+              "tool": "memory_status",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "f91fb65303a480cb5805e7a78ca6bd7f132bee9a455e0833724876f41d385725",
+              "observationIsStored": false,
+              "sourceIdMetadata": false,
+              "repoPathPresent": true,
+              "dbLocationPresent": true,
+              "scopeMatch": true,
+              "total": 1,
+              "confirmed": 1,
+              "drifted": 1,
+              "hasLastSync": true,
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "2ce962e7137b6edd1e858c447f565c1e0e4797766527d6be3313ae97b0b7009a",
+              "observationIsStored": false,
+              "sourceIdMetadata": true,
+              "subject": "primary",
+              "status": "confirmed",
+              "eligible": false,
+              "blockers": [
+                "source-digest-mismatch",
+                "source-version-mismatch"
+              ],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "9cb8eadcec233cac8fb736aa12c7947267de197df9a6236f937fd9cb1e818156",
+              "observationIsStored": false,
+              "sourceIdMetadata": false,
+              "subject": "other-scope",
+              "status": null,
+              "eligible": false,
+              "blockers": [
+                "claim-unavailable"
+              ],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            }
+          ]
+        }
+      ],
+      "cliRestartObserved": true,
+      "serverRestartObserved": true,
+      "persistentPairVerified": true
+    },
+    {
+      "version": "current",
+      "client": "codex",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "treeSha256": "d24dd3fd5e3c1d1adbaa1a0b22a9c407d723a7828356ee5087fd78364983f41a",
+      "independentSetup": [
+        {
+          "phase": "old",
+          "sdk": [
+            {
+              "label": "private-control",
+              "wrote": true,
+              "autoSync": true,
+              "hits": 1,
+              "staleHints": 0
+            },
+            {
+              "label": "primary",
+              "wrote": true,
+              "autoSync": true,
+              "hits": 1,
+              "staleHints": 0
+            }
+          ]
+        },
+        {
+          "phase": "changed",
+          "sdk": [
+            {
+              "label": "primary",
+              "wrote": false,
+              "autoSync": true,
+              "hits": 0,
+              "staleHints": 1
+            }
+          ]
+        }
+      ],
+      "sessions": [
+        {
+          "phase": "old",
+          "storage": "persistent",
+          "client": {
+            "exit": 0,
+            "ms": 2534,
+            "completed": true,
+            "calls": [
+              "memory_status",
+              "memory_explain",
+              "memory_explain"
+            ],
+            "steps": 4,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 6213,
+            "warnings": 2
+          },
+          "verified": true,
+          "failure": null,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "nativeResultsMatchClientRequests": true,
+          "discovered": [
+            "memory_explain",
+            "memory_status"
+          ],
+          "requests": [
+            {
+              "inputBytes": 25778,
+              "responseBytes": 617
+            },
+            {
+              "inputBytes": 27018,
+              "responseBytes": 673
+            },
+            {
+              "inputBytes": 27733,
+              "responseBytes": 675
+            },
+            {
+              "inputBytes": 28479,
+              "responseBytes": 571
+            }
+          ],
+          "returns": [
+            {
+              "tool": "memory_status",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "17995891c8e5cc4e0ab16c9e0d031154eb49930fbb8a498ec42540d21931bb5b",
+              "observationIsStored": true,
+              "sourceIdMetadata": false,
+              "repoPathPresent": true,
+              "dbLocationPresent": true,
+              "scopeMatch": true,
+              "total": 1,
+              "confirmed": 1,
+              "drifted": 0,
+              "hasLastSync": true,
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "8ad57b153cb14a1ae8435ae0349f3b82977eb8c394124f9135fefd690940a2b6",
+              "observationIsStored": true,
+              "sourceIdMetadata": false,
+              "subject": "primary",
+              "status": "confirmed",
+              "eligible": true,
+              "blockers": [],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "1844c22eefbd37d3a5cfdf380bbd7be51ce3a2115a70d2262e5b5e53c2ff850d",
+              "observationIsStored": true,
+              "sourceIdMetadata": false,
+              "subject": "other-scope",
+              "status": null,
+              "eligible": false,
+              "blockers": [
+                "claim-unavailable"
+              ],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            }
+          ]
+        },
+        {
+          "phase": "changed",
+          "storage": "persistent",
+          "client": {
+            "exit": 0,
+            "ms": 2568,
+            "completed": true,
+            "calls": [
+              "memory_status",
+              "memory_explain",
+              "memory_explain"
+            ],
+            "steps": 4,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 8759,
+            "warnings": 2
+          },
+          "verified": true,
+          "failure": null,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "nativeResultsMatchClientRequests": true,
+          "discovered": [
+            "memory_explain",
+            "memory_status"
+          ],
+          "requests": [
+            {
+              "inputBytes": 25778,
+              "responseBytes": 617
+            },
+            {
+              "inputBytes": 27243,
+              "responseBytes": 673
+            },
+            {
+              "inputBytes": 28858,
+              "responseBytes": 675
+            },
+            {
+              "inputBytes": 29604,
+              "responseBytes": 571
+            }
+          ],
+          "returns": [
+            {
+              "tool": "memory_status",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "965c0074a5afcda973b403d74ee6a5ec18e021bbf79187146f276692775329ab",
+              "observationIsStored": true,
+              "sourceIdMetadata": false,
+              "repoPathPresent": true,
+              "dbLocationPresent": true,
+              "scopeMatch": true,
+              "total": 1,
+              "confirmed": 1,
+              "drifted": 1,
+              "hasLastSync": true,
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "57ae8540842087c780ac5091ee7126944727c7adbdd6fd5a8e2712500b50a8d4",
+              "observationIsStored": true,
+              "sourceIdMetadata": true,
+              "subject": "primary",
+              "status": "confirmed",
+              "eligible": false,
+              "blockers": [
+                "source-digest-mismatch",
+                "source-version-mismatch"
+              ],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            },
+            {
+              "tool": "memory_explain",
+              "statementPresent": false,
+              "sourceBodyPresent": false,
+              "digestPresent": false,
+              "payloadSha256": "457e5a52e97643a75599c07337df88077a93d0849ee3ead7a0938665abf595fa",
+              "observationIsStored": true,
+              "sourceIdMetadata": false,
+              "subject": "other-scope",
+              "status": null,
+              "eligible": false,
+              "blockers": [
+                "claim-unavailable"
+              ],
+              "matchingJsonObjects": 1,
+              "clientTimingHeader": true
+            }
+          ]
+        }
+      ],
+      "cliRestartObserved": true,
+      "serverRestartObserved": true,
+      "persistentPairVerified": true
+    }
+  ]
+}

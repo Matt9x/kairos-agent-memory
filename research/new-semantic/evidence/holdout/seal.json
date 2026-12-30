@@ -1,0 +1,35 @@
+{
+  "candidate": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+  "normalization": "kairos-lexical-v2",
+  "node": "v24.18.0",
+  "ts": "5.9.3",
+  "pins": {
+    "design.json": "dc6483a11b743e8120427a3500def97bc218cb3719e16905f700ca65a08e3fbe",
+    "PROTOCOL.zh-CN.md": "3a4ea9f6da152020d6e31cab676bbc75851d3d1c13636ea8a51815c675197702"
+  },
+  "releaseHash": "095166ffa9ef58e593766ef54fc3c5a744c27621d39f508675ada4388254ab84",
+  "oldHash": "87f4d04dad8b4325b9c9d0a3077fe9c5e4bdc14d6558237a2fcfe4dc613f673c",
+  "engineHash": "d91e544b1ee3eb09b82bac3d950eb38773ce6d37b221dbc090e4bdd15fb8882c",
+  "scripts": {
+    "stage.py": "d6cc0a03911b5d08eca41b7c89f0ef3610fc3a895b253dbe48d7312fe528ddfd",
+    "engine.mjs": "950e1174f4861cdaa63c3374ea6c8cd447f78f49e96575a3995f7740ca07e44e",
+    "common.mjs": "03cb609ea1be70f1099df10ea9bfd13bcbb7fe23c4bc7432c88e35f1e78bfe65",
+    "facts.mjs": "c28ad1bf7b52721971e90528010c93af01206ba3127bb8c10e6b2da4443726aa",
+    "pure.mjs": "fb5eaac3ebbfeb1a707a3b669ca18f4faa3c80718f3fc4dfa2e38c0fbe7d80e3",
+    "arms.mjs": "803cf8997a3ced35b5c2ed4fda9522e07138b919c747f2047d43408e8cad7dca",
+    "evaluate.mjs": "f505d54296902ac9b8f501da6e98a40edd4847d7eeea3d1a3b13f83c0d8c6fa9"
+  },
+  "shared": {
+    "registry.py": "c4a7d21613b16909cdfb25526abdca0324aaedc2d69c4043c45bf83a5ff97fb6",
+    "snapshots.py": "8b34d2fcd9e6954a09c7953ac21ad7c6db6768b90fc081a68efd1fb223b3e852",
+    "contract.mjs": "c75241c5b50481c93feaa58365e3b0bca86456261745c098b05265fb1d951562",
+    "gate.mjs": "d77fb6e4730060440fff01d9c35817a52cefba21e4f4a13858ead90951db9b3a"
+  },
+  "blindHash": "a21edaf032e285544a31dc4fbaa10a7f219590f59cd0a1fe60d40bad65a6384d",
+  "planHash": "d419c5a2290f441a6efcacc87d720969ab2a58de0a25ff3a0eb2c84ec02274fd",
+  "nextHash": "0909fdcd43cfc34532e2a4d1d424d2e1cdd8cf8cfe538397fd716e30be785193",
+  "additional": {
+    "tests.mjs": "338e2580b2847120cd1d71f41014ac11a31f5b7140c50684a450b2616b1c727f",
+    "statistics.mjs": "b6133e6bbea24398308a52520e45ac96d7cf4eabc46323f622bb2b493f0f0a8e"
+  }
+}
