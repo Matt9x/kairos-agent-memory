@@ -154,7 +154,9 @@ def evaluate(home,block,entry,initial,record,historical,overhead,cold):
         check(accepted[0]['argumentDigest']==sha(compact(['lab_finish',prop['action'],prop['code'],None])),
               'actual_submission_changed')
     steps=actor['turns']
-    check(0<len(steps)<=provider.LIMIT and all(0<t['inputTokens'] and 0<=t['outputTokens']<=180 and
+    metered=actor.get('modelStarts',len(steps))==len(steps)
+    check(item.get('metered',True)==metered and (metered or not item['actualCommand']),'incomplete_usage')
+    check((len(steps)>0 or not item['actualCommand']) and len(steps)<=provider.LIMIT and all(0<t['inputTokens'] and 0<=t['outputTokens']<=180 and
         t['inputTokens']+t['outputTokens']<t['contextLimit'] and len(t['requestDigest'])==64 for t in steps),'costs')
     folder=home/'fixture'/key
     check({p.name for p in folder.iterdir()}=={'adapter.py','policy.py'} and
@@ -207,7 +209,8 @@ def evaluate(home,block,entry,initial,record,historical,overhead,cold):
         initialExample=item['priorAvailable'],initialSignature=item['signatureAvailable'],
         deliveryMs=record['deliveryMs'],activationMs=record['activationMs'],lens=record['lens'],
         elapsedMs=round(initial['elapsedMs']+record['elapsedMs']+overhead,3),taskMs=record['elapsedMs'],
-        initialMs=initial['elapsedMs'],clientMs=run['ms'],startupMs=steps[0]['clientDelayMs'],registrationMs=reg,
+        initialMs=initial['elapsedMs'],clientMs=run['ms'],startupMs=steps[0]['clientDelayMs'] if steps else run['ms'],registrationMs=reg,
+        metered=metered,modelRequests=actor.get('modelStarts',len(steps)),startupObserved=bool(steps),
         coldAttempts=item['modelSetup']['attempts'] if cold else 0,reuseSaved=bool(reused and applied),
         retrievalMs=round(item['retrievalMs']+(record['deliveryMs'] or 0),3),
         reviewMs=round(record['validationAndSaveMs']+item['verifyMs'],3),

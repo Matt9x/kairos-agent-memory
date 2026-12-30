@@ -68,6 +68,7 @@ def read_jsonl(path: Path):
 
 def _validate_row(row):
     _check(type(row) is dict and EXPECTED <= row.keys(), "missing_or_invalid_fields")
+    _check(row.get('metered',True) is True, 'missing_token_measurement')
     for k in ("id", "repo"):
         _check(type(row[k]) is str and row[k].strip() == row[k] and row[k] and row[k].isprintable(),
                "bad_identity")

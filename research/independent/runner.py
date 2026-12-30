@@ -158,12 +158,22 @@ def run_pair(a,c,engine):
         # Model refusals/invalidities and unsuccessful invocations stay in the denominator.
         ok=cli['completed'] and data['error'] is None and data['stepNames']==cli['calls'] and len(data['events'])==len(cli['calls'])
         if not ok:code=None;reason='client_failure'
-        if data['error'] in ('wrong_handoff','changed_receipt','changed_tool_arguments','wrong_read','stale_editor','unexpected_auth'):
+        if data['error'] in ('wrong_handoff','changed_receipt','changed_tool_arguments','wrong_read',
+                'stale_editor','unexpected_auth','wrong_receipt','foreign_tool_receipt','duplicate_tool_receipt',
+                'truncated_tool_receipt','wrong_route','wrong_model','tool_roster','wrong_namespace',
+                'unexpected_opencode_tool','unexpected_codex_tool'):
             raise RuntimeError('integrity_failure')
-        if not data['turns'] or data['error'] not in (None,'missing_tool_receipt'):
-            raise RuntimeError('infrastructure_failure')
+        # A failed generation may already have consumed tokens. Never replace it
+        # with a second model call or report unmetered consumption as a zero cost.
+        metered=data['modelStarts']==len(data['turns'])
+        failure=not data['turns'] or not metered or not ok
+        if failure:
+            ok=False
+            code=None
+            reason='unknown_usage' if not metered else 'client_failure'
         if arm=='m4':recall.pop('example',None)
         result=dict(key=key,arm=arm,client=client,seed=c['seed'],hint=c['hint'],write=seed[key],modelSetup=prep,
+           metered=metered,clientFailure=failure,
            recall=recall,retrievalMs=retrieval,inspectionMs=current_ms,verifyMs=ensure_ms,cacheResetMs=reset,
            bootPayloadDigest=sha(compact(view)),session=marker,priorAvailable=bool(view.get('prior')),
            signatureAvailable=bool(view.get('signature')),lens=ob['lens'],currentResolved=bool(signature),

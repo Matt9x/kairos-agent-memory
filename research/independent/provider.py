@@ -46,7 +46,11 @@ def trace_item(outputs,marker):
     for item in texts(outputs):
         try:q=json.loads(item)
         except (json.JSONDecodeError,TypeError):continue
-        if type(q) is dict and q.get('session')==marker:values.append(q)
+        if type(q) is dict and set(q).intersection(('session','step','name','argumentDigest')):
+            ensure(q.get('session')==marker,'foreign_tool_receipt')
+            ensure({'step','name','value','serverUs','argumentDigest'}<=set(q),'truncated_tool_receipt')
+            values.append(q)
+    ensure(len(values)<=1,'duplicate_tool_receipt')
     ensure(len(values)==1,'missing_tool_receipt')
     return values[0]
 
@@ -119,11 +123,14 @@ def response(client,n,name,args,text,model,cost):
     return (''.join('data: '+json.dumps(obj)+'\n\n' for obj in [chunk(delta),last])+'data: [DONE]\n\n').encode()
 
 class Loopback(ThreadingHTTPServer):
+    daemon_threads=False
+    block_on_close=True
     def server_bind(self):
         TCPServer.server_bind(self)
         self.server_name,self.server_port=self.server_address
 
 class Handler(BaseHTTPRequestHandler):
+    timeout=15
     def log_message(self,*args):pass
     def do_POST(self):
         run=self.server.run
@@ -143,16 +150,37 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as err:
             safe=str(err) if isinstance(err,WireFailure) else type(err).__name__
             if re.fullmatch(r'Local HTTP status \d+',str(err)):safe='local_http_'+str(err)[-3:]
-            run.failure=safe
+            with run.lock:
+                if not run.failure:run.failure=safe
             self.send_error(400)
+
+def action(call):
+    """Malformed model actions are measured failures. Do not forward them to an MCP client."""
+    if type(call) is not list or not call:return 'invalid_arguments'
+    if len(call)!=1:return 'parallel_actions'
+    if type(call[0]) is not dict or type(call[0].get('function')) is not dict:return 'invalid_arguments'
+    fn=call[0]['function']
+    name=fn.get('name')
+    if name not in ALLOWED:return 'unknown_tool'
+    a=fn.get('arguments')
+    if type(a) is not dict:return 'invalid_arguments'
+    if name=='lab_begin':return None if a=={} else 'invalid_arguments'
+    if name=='lab_read':
+        return None if set(a)=={'view'} and a['view'] in ('signature','source') else 'invalid_arguments'
+    if set(a)!={'action','code'} or a['action'] not in ('write','reuse','abstain'):return 'invalid_arguments'
+    if type(a['code']) is not str or len(a['code'])>2048:return 'invalid_arguments'
+    if any(0xd800<=ord(c)<=0xdfff for c in a['code']):return 'invalid_arguments'
+    return None
 
 class Request:
     def __init__(self,client,engine,seed,ticket,prompt):
         self.client=client;self.engine=engine;self.seed=seed;self.ticket=ticket;self.prompt=prompt
         self.steps=[];self.sent=[];self.receipts=[];self.failure=None
+        self.modelStarts=0;self.closed=False
         self.lock=threading.Lock();self.proposal=None;self.stop=None;self.started=time.perf_counter()
 
     def turn(self,body,raw):
+        ensure(not self.closed and not self.failure,'after_stop')
         n=len(self.steps)
         ensure(n<LIMIT,'too_many_requests')
         tools=functions(body,self.client)
@@ -174,21 +202,25 @@ class Request:
                 self.proposal=args
             self.receipts.append(q)
         now=time.perf_counter()
-        val,cost=self.engine.request(messages,self.seed+n,tools=tools)
+        self.modelStarts+=1
+        try:val,cost=self.engine.request(messages,self.seed+n,tools=tools)
+        except BaseException:
+            self.closed=True
+            raise
         item=dict(round=n+1,httpIn=len(raw),clientDelayMs=round((now-self.started)*1000,2),**cost)
         self.steps.append(item)
-        calls=val.get('tool_calls') or []
-        plain=val.get('content') or ''
+        calls=val.get('tool_calls') if type(val) is dict else 'invalid'
+        plain=val.get('content') if type(val) is dict else ''
+        if type(plain) is not str:plain=''
         name=None;args={}
-        if calls:
-            f=calls[0].get('function',{})
+        if calls is not None and calls!=[]:
+            issue=action(calls)
             if n+1==LIMIT:self.stop='budget'
-            elif len(calls)!=1:self.stop='parallel_actions'
-            elif f.get('name') not in ALLOWED:self.stop='unknown_tool'
-            elif type(f.get('arguments')) is not dict:self.stop='invalid_arguments'
+            elif issue:self.stop=issue
             elif self.proposal is not None:self.stop='after_finish'
             elif cost['done']!='stop':self.stop='length'
             else:
+                f=calls[0]['function']
                 name=f['name'];args=f['arguments']
                 self.sent.append((name,args))
             if not name:plain='Stopped.'
@@ -196,6 +228,7 @@ class Request:
         # No untrusted free prose needs to cross into a UI. The endpoint preserves
         # the model's terminal text in memory only and excludes it from receipts.
         item['selected']=name if name else 'text'
+        if not name:self.closed=True
         if name=='lab_read' and args.get('view') in ('source','signature'):item['view']=args['view']
         data=response(self.client,n,name,args,plain,self.engine.name,cost)
         item.update(httpOut=len(data),promptBytes=len(compact(messages)),toolSchemaDigest=sha(compact(tools)))
@@ -213,6 +246,7 @@ class Request:
                            self.engine.name,command,self.prompt,timeout)
         finally:
             http.shutdown();http.server_close();runner.join(3)
+            ensure(not runner.is_alive(),'server_still_running')
         return result
 
 def episode(client,engine,seed,ticket,repo,where,hint=False):
@@ -231,6 +265,6 @@ def episode(client,engine,seed,ticket,repo,where,hint=False):
             prior=bool(item.get('prior')),signature=bool(item.get('signature')),
             excerpt=bool(item.get('excerpt')),decision=item.get('blocked')))
     data=dict(client=client,run=result,turns=req.steps,events=ack,proposal=req.proposal,stop=req.stop,error=req.failure,
-        stepNames=[s[0] for s in req.sent])
+        stepNames=[s[0] for s in req.sent],modelStarts=req.modelStarts)
     put(where/'result.json',data)
     return data
