@@ -1,0 +1,112 @@
+{
+  "arms": [
+    "none",
+    "date",
+    "m4",
+    "current",
+    "candidate",
+    "guarded"
+  ],
+  "assignments": 1536,
+  "candidate": "a14308aa64773e2916539a7cd749622e033488df1c330cc1e8d546c9d1c43d75",
+  "clients": [
+    "codex",
+    "opencode"
+  ],
+  "files": {
+    "../ide/cases.py": "e39c6f77c4e38726d8f33f8abfb272f0e1369c89376bf042c0ee0e40779c1540",
+    "../ide/recheck.py": "7bef778eb06b1a1783772626dde8f1b3f82e1c8752a99735594caa539a7d40bc",
+    "../independent/../../host-assets/inspect_call.py": "be1c99ec241283e8425b1c1e8641ebdbe31d130dc473862fe8f74b41736ac2b1",
+    "../independent/../ide/vscode_lab.py": "dcd950e5cd43327b2b6c494f6811b6d828540bd45365d709f2c6866a3013f053",
+    "../independent/acquire.py": "67a8c7009e6cf237ca55a9025627d721ba7ec2325f2080bc7d00fc87d6137029",
+    "../independent/active-server.mjs": "be0091fd1b072833c29ccfbe917e58f251870e1718ff12b1c248839bd559bb8f",
+    "../independent/clients/codex_client.py": "e56b1fd9504ce046db20341eb7e9864ebcaf94fa02d361178a1d9a73fc4828fb",
+    "../independent/clients/opencode_client.py": "c991e6a3e7439c0ce69ad406b5c0972d44ab6c480293572880e43862af3e2acc",
+    "../independent/clients/windows_job.py": "cfbde5c376fffe3642ea4008c873f959fd7202bdadaa2c318340e1fb4fe9d4bf",
+    "../independent/desktop.cjs": "3e9e1ba0a27886e9ccc6161f3c9233aff29635834114c189c9f63fe123b04a35",
+    "../independent/desktop.py": "13a11e79f1fb67443a02fe7aff817de7bf64d24b5256e22e7c2b91169fb89b04",
+    "../independent/m4.py": "3d89a485020acccdeda84e7a9df6b308c6c9d3a8b072e84fb719d5d9db01f8b3",
+    "../independent/model_io.py": "24ff174647b1fd156bfaabc007fc1be43fc5f9845cd23248e3c6d11fc5122927",
+    "../independent/provider.py": "08dc57d19c866f505a9edce7df23a2a9d5703956cad38e3ea6a4fae4d3b1038f",
+    "../independent/roster.json": "2b36daf8630b6d99a3213a4fc4282a55b581f2a8ba5f123d4811c08c84c5cbfd",
+    "../independent/runner.py": "d36d9baa02a8a8c72752f188a3801bb39d6ef018a440c1c8cf94f98f1b995e89",
+    "../independent/seal.json": "73461600ea599da47095d7ba2059676bcf477284fac3421e5d16b0197af33f4b",
+    "../independent/source-plan.json": "0309293fbc34e47dd0b17fafec3ca4394478c31e3467b7a703420f09ee8830e6",
+    "../independent/statistics_core.py": "cfc4a802af9dfe0f940f71e4f159629a9e2009e61a7481f8370250e5ed6ab35d",
+    "../new-probes/evidence/releases.json": "e7dfe25bcbde4acdde44d54a55554bc8ecd4c1b25866c4c0c49bfd885eb26055",
+    "../new-semantic/evidence/releases.json": "095166ffa9ef58e593766ef54fc3c5a744c27621d39f508675ada4388254ab84",
+    "../utility/utility_oracle.py": "17b839b9fa4ed3af5877028800a0ca1a61ebb9bc502689742d90f1b23f6a4628",
+    "DECISION.zh-CN.md": "06c6ff6f488aae4c51420f6d10a6ebc5c08b6f897cb7b1f0fda7ee146e05ccf6",
+    "PROTOCOL.zh-CN.md": "0f0b074e6837e2f847b24a0df5a164c3bcc85a37ed0a646b550714d4f884b4bf",
+    "SELECTION.md": "1fde2a9c6e1d305746923341024eb5e61d846195dd9c3ccf0925ff118df269ea",
+    "acquire.py": "6f82d88fcc2d374c54e62df6238688e99c071acccf09685bf774924bbb86aecf",
+    "acquisition.json": "4ead60d9d4774267ada1efdadce4461d6af8edee2414a92d5cbb5f16205dec51",
+    "calibrate_guard.py": "b6d5c1ab6703b99e6a0d057a7db31d0e33e77661e31987ffe5752ec924554f82",
+    "commit-bytes.json": "322b9466f75a1a9db9799d252b8d105f1415716c068fe99c6dbd80d608ca9618",
+    "cues.json": "f601b27a91faf7158e8b5a85d1fde6f3a83fad9f76125e9850df8f0121ed834a",
+    "dates.json": "cb897137a52d6a57fd9f9f1cab81cd06fcdcc15fdf451f25fed65e59f1b9f498",
+    "guarded.cjs": "91a638c017899e557e2397fd8e51458c5d52766963ca195b21b67ef093483b65",
+    "inventory.py": "cbd39b388c7aa364419ecc487c8e54ccaec324607752b50188459a79ae88009e",
+    "material-index.json": "88c3b8cde6549d4207a48ffa06a1d116d112329cc3bed019e71cb9dd805a8454",
+    "materials.py": "d284ce5e4fa03d2cbcf62956c7f1571bd344927bc3aff9ad3afd3b9a396d15e9",
+    "old-inventory.json": "1e24b60d35c269c35864b47f724e726312d0ebedeeb8955c6647f115cb72f423",
+    "order.json": "e26272617af8dce5eaff97af179e01c71329f43950a399bbcffd19da98ca27ff",
+    "preflight_desktop.py": "b5bd11fedd5682a8f8c79f1f660b3c01446dc150bea89a77415179cfea6491d6",
+    "rep_desktop.py": "48a73ba6a8ff81a8e57509945a33b6f3ec127633ec2589311fd234ad254eb907",
+    "rep_runner.py": "b36c1006ae41098b2a1ddd03cc83a7685cc6ba4a34439ad5d619847113a94732",
+    "rep_schedule.py": "22619e4a3be8bfd18520557350c19921869b42cee6c87c14467d59e55f24b7ff",
+    "replication.py": "89f398898900549eff35bbfe4f3a54976902f3c064e131514db61bc9882d72bf",
+    "restore_inputs.py": "41dd3f98dac5e69b7f445b3aee6df2df000c47203ca5f1b98e738799aae1d42e",
+    "review.json": "c49841d6c0fc70ce46160c6c060145397ffea45a50be341e078967a40bcce90f",
+    "roster.json": "d20f702230fd54ec4a2c05dd048f5f81744f1d2e76be8ffcb8351fe865d35d34",
+    "roster.py": "2f021ab6384f8f314cc6f1ff8831078e909aa34eafa0591f79c3c2a2fb857d2c",
+    "score_rep.py": "3833c1f2d61620dd50f1aa9f0258e35a03863a352612e7152a5c33175a3edb57",
+    "sensitivity.py": "badfb59b13fcd723d219da61222d1f5d4d07882e69602b1b01d5844add8cdca6",
+    "source-plan.json": "731387740ed0611fc7ea9c6f0f8c4b2a97403434f462790921dfe9bca051dd8f",
+    "statistics_rep.py": "9ce6c9651b05f01f9b81a10cfb0a8c6251c01dc3c6b231ee74a881d808f2c149",
+    "test_statistics_rep.py": "20bb0182cd0e2bc98bc6bba19d809e435ceab0e504d3383a1b343c55ab81f0df",
+    "verify_inputs.py": "a273c689ff45af91d756b72bfcd909bde15e56e3afb553fb2954d15eee6fd4e6",
+    "wording.json": "084a05dfc7dbe2ce88252c25212cfcd31e3f43273ac69ef55ae43fcc71aa200b"
+  },
+  "guarded": "3692aaed7418adefb3458297790cc2054d3e5ef2ab24f4dda410a1115f222408",
+  "hints": [
+    false,
+    true
+  ],
+  "m4": "d0f44e056bb1820eb2be623e4bd8ef6d55fe1e28",
+  "m4Dist": "b3b14c9366c66651c28dfdc494a589af08bc6ac3828f85e66ec6b86bbb7e0e97",
+  "model": "qwen3:4b-instruct-2507-q8_0",
+  "orders": "e26272617af8dce5eaff97af179e01c71329f43950a399bbcffd19da98ca27ff",
+  "pairs": 288,
+  "schema": "native-ide-mcp/confirmation-1",
+  "seeds": [
+    92001,
+    92002
+  ],
+  "sources": {
+    "candidates": 124,
+    "classes": {
+      "migration": 10,
+      "repeat": 12,
+      "transfer": 10
+    },
+    "knownExcluded": 558,
+    "knownJS": {
+      "new-probes": 104,
+      "new-semantic": 302
+    },
+    "selected": 32,
+    "shared": 0
+  },
+  "tools": {
+    "codex": {
+      "sha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "version": "0.177.3"
+    },
+    "opencode": {
+      "sha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "version": "1.3.14"
+    }
+  },
+  "weights": "aa7252f68dda4d25dfffa65b3760af6d2c3231a140c0060c78d444686d98a374"
+}
