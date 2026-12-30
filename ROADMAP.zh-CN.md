@@ -8,6 +8,8 @@
 
 本地 M6–M7 进展和决策另见 [IDE 跨会话实测](research/ide/README.zh-CN.md) 与 [试用指南](docs/ide.zh-CN.md)。选择性补证进入可关闭的预览，里程碑验收标准不变。
 
+新一轮材料包括[两个原生客户端与独立项目](research/independent/README.zh-CN.md)、[声明形状](research/new-probes/README.zh-CN.md)、[直接依赖的具体事实](research/new-semantic/README.zh-CN.md)及[定向复核向导](docs/direct-review.zh-CN.md)。[同名绑定修复](research/v6-migration/README.zh-CN.md)与[两款客户端复验](research/independent/native-write/DISPLACEMENT.zh-CN.md)均单列为回归。已见样本中的[同一输入复查](research/helper-check/README.zh-CN.md)没有产生可核验的同边返回值翻转。真人选源和时间收益仍缺证。
+
 Kairos 为编码 Agent 提供本地记忆校验和复核能力。第一位用户是隔天回到同一仓库的开发者。他应当能看出上次的结论哪些可以继续用、哪些要重读、最少需要核对什么，以及修正后能否再次使用。
 
 最值得优化的是**每次任务中误用旧事实的次数，以及阻止一次误用所付出的重读、复核与等待成本**。先验证单仓库工作流，再决定是否扩展宿主、语言或检索方式。保持核心离线可运行、确定性、无需模型密钥，保留 TypeScript、MCP 和 CLI 三个入口。

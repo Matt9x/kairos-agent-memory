@@ -6,6 +6,12 @@ Kairos links each claim to files, Markdown sections or code symbols. A synchroni
 
 **Local development build 0.3.0-dev.0** · [中文路线图](ROADMAP.zh-CN.md) · [Protocol](SPEC.md) · [Recovery](docs/worktree-isolation.md)
 
+### Independent handoff study
+
+The [new-owner study](research/independent/README.zh-CN.md) distinguishes automatic editor delivery, a hard binding check, evidence reaching the client, explicit reuse, and success on a saved file. The [native CLI controls](research/independent/native-write/README.zh-CN.md) preserve an important counterexample. A synchronized query can still return a stale claim if its only source is the caller and an untracked helper changed.
+
+For JS/TS, use the [direct review guide](docs/direct-review.md) to inspect the caller and explicitly choose a helper. Run `npm run demo:review` to exercise four review outcomes in generated temporary repositories. See the [first](research/new-probes/README.zh-CN.md) and [second](research/new-semantic/README.zh-CN.md) release cohorts for the cost of adding too many sources. No human selection or time-saving estimate is available. Review the [JS/TS extraction policy](docs/symbol-policy.md) before switching an existing store to this build.
+
 ### Try cross-session Python call evidence
 
 The opt-in [VS Code](integrations/vscode/README.md) and [PyCharm](integrations/jetbrains/README.md) previews recheck a selected call when the user returns to its task. If the explicit arguments no longer bind as recorded, the editor can show the current declaration without exposing the old example. Missing or ambiguous source yields no usable context. The local [host protocol](docs/host-python.md) needs Git, a supported Node runtime and Python 3.10+. The viewer works without a model. VS Code also offers an optional, individually approved local draft. CLI and MCP clients retain their normal retrieval policy.
