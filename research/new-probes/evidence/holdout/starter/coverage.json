@@ -1,0 +1,17 @@
+{
+  "scope": "starter",
+  "population": 736,
+  "assigned": 37,
+  "unassigned": 699,
+  "unreviewed": 37,
+  "oldTrue": 0,
+  "oldFalse": 0,
+  "oldUnknown": 0,
+  "anchors": 0,
+  "file": 0,
+  "abstain": 0,
+  "unassessedNewTruth": 736,
+  "rateGapToHuman": null,
+  "missingOldVerdicts": 736,
+  "unresolvedOldTruth": 736
+}

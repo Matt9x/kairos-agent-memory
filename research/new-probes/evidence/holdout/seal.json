@@ -1,0 +1,54 @@
+{
+  "schema": "kairos/m6-js-release-seal-v1",
+  "split": "holdout",
+  "candidate": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+  "runtime": "v24.18.0",
+  "compilerVersion": "5.9.3",
+  "normalization": "kairos-lexical-v2",
+  "product": {
+    "package-lock.json": "e0c356d8f300877f99f240fe8eaac49fec2045fba47b06102b6f16e1055815f0",
+    "src/core/memoryCore.ts": "123264b5aee9aa7f269bef97006b22d64cf8b5b5e6a83b1c5027e6e360b4e76d",
+    "src/core/lifecycle.ts": "a13d65d32656dc0697f1f0662254ab85507f375deb1b85ce451d430e2b5d2df8",
+    "src/core/provenance.ts": "7439045a713522185f1439142a4813162086fbaeacc4e9ae0f8b185775381724",
+    "src/code-provenance/resolver.ts": "434cc1f8785cb811d72783718b25a547e6975e90bc3bd42f05b5ebb413ce656b",
+    "src/code-provenance/fileResolver.ts": "43fb9212b25417b034157a8af0ae5b9b359dc5bcbdc063a7afb43999f3b6117f",
+    "src/code-provenance/markdownResolver.ts": "097d03523079a8a1204ad081be163f652aa26281f73b97e15de77cd8697d7929",
+    "src/code-provenance/sourceSuggestions.ts": "81acea9afb1bad3522231f01cfc2311eb04f43fa3ae104398755e5d4fcccf43e",
+    "src/code-provenance/symbolResolver.ts": "fa86f5e2821725eeaa51be481455fe97cd27f233810e26ae2bd64cf42cdac6a4",
+    "src/code-provenance/sourceUri.ts": "91b6c8e3075f94f81219cce50fc6d79be682556fc65015e2971cc7e99d758d78",
+    "examples/compiler-suggestions.ts": "9866a4a9399b646de68807c3d8d58599869590ddba71e60fe3307d7364953c69",
+    "dist-test/src/core/memoryCore.js": "9cd58ca25af81926ceebda7c4bbcbe8213acc0a5783663b36f2efd262fddc25f",
+    "dist-test/src/core/lifecycle.js": "ef4faf974e833a570d3915ce871c8fce202eb4e6bbc2ee51d54f029595c0b50e",
+    "dist-test/src/core/provenance.js": "60f38875b3123651a1e7b7a135caf97cee3c78c289c640ee5fdfc75925f60f06",
+    "dist-test/src/code-provenance/resolver.js": "57f6612348f8d3ad54f98d84b328c82e900f76795732a4b1f6b261104f2a8b07",
+    "dist-test/src/code-provenance/fileResolver.js": "c0b0583104fdfaf0f92d4b826c9639721b85af09a24116aaf8f8992e6ee46cd8",
+    "dist-test/src/code-provenance/markdownResolver.js": "ca53850d1480a8d27764ffd86b7754d97fd57f23d3a6e5284c148e079f4ec7a3",
+    "dist-test/src/code-provenance/sourceSuggestions.js": "3ff05e17c10acbd2db7891bd1e6a4d0512dc17404697ec9bb9a9e91ad5b3fb12",
+    "dist-test/src/code-provenance/symbolResolver.js": "0b3a8eb9e7b5314d3ede52cd840a13b82cf97ca7b5cb409656b79aa1c0e04830",
+    "dist-test/src/code-provenance/sourceUri.js": "33683b49e8f9a1ad3d668de75ffe382c997babf7536751a5b892edf5f71ee483",
+    "dist-test/examples/compiler-suggestions.js": "0d16e5488eef96f706e0d6e1cbcbd6ba0f33d9590358a4739e97c49c162ee6d6",
+    "node_modules/typescript/lib/typescript.js": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+  },
+  "scripts": {
+    "PROTOCOL.md": "6a934942ceb518e745658c25ed69ea1878ae8f028eab8f322ff46d9021a33c6f",
+    "design.json": "165656c7c5d2e377206e7ea1867159c5d5756bd539624747e6350be6ffb7f271",
+    "registry.py": "c4a7d21613b16909cdfb25526abdca0324aaedc2d69c4043c45bf83a5ff97fb6",
+    "snapshots.py": "8b34d2fcd9e6954a09c7953ac21ad7c6db6768b90fc081a68efd1fb223b3e852",
+    "contract.mjs": "c75241c5b50481c93feaa58365e3b0bca86456261745c098b05265fb1d951562",
+    "gate.mjs": "d77fb6e4730060440fff01d9c35817a52cefba21e4f4a13858ead90951db9b3a",
+    "probe.mjs": "2af4457663b6f6bcdaae4880f9e82760eccaa4508de0c2f604027bef1be71316"
+  },
+  "releaseLockSha256": "e7dfe25bcbde4acdde44d54a55554bc8ecd4c1b25866c4c0c49bfd885eb26055",
+  "oldSnapshotSha256": "cf4a7bb0f1704bd980ef22bcd09fcba1dd8673664119a52ba210f0d1d46368a9",
+  "additionalScripts": {
+    "statistics.mjs": "bd507a33d0541a5e31031d38c8931cdd6cd5acb033ff65a722fda907c16d9642",
+    "review.mjs": "0b76bf1299f2e9d19e47e5072ddbb965794209be023ad116a11fc5d47dbc6f92",
+    "tests.mjs": "aaa67246ecddd4bd003a56ed7d74dc1369d44a4c1212475154aa8de6af4e353a"
+  },
+  "inputs": {
+    "old.json": "cf4a7bb0f1704bd980ef22bcd09fcba1dd8673664119a52ba210f0d1d46368a9",
+    "blind.json": "dadf03f66e30181298420bb1fb75dcea831168eb5f4fcacc164f6c932a15e86b",
+    "plans.json": "62ebee659540b9499685e7ad4fad58bddd033f5be8d243ace59af13dbb49b9c2",
+    "next.json": "c8703bee0de56f19f35b450386fbeee032e4383a0620cb23c6a3f06bea1a8e4b"
+  }
+}

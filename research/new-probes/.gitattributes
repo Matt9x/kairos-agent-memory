@@ -1,0 +1,3 @@
+# Preserve the original registration digests (one final CRLF).
+/design.json -text
+/PROTOCOL.md -text

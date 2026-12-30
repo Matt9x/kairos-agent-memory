@@ -1,0 +1,3 @@
+# The sealed protocol includes an original CRLF at EOF. Preserve its bytes.
+new-probes/PROTOCOL.md whitespace=cr-at-eol
+new-probes/design.json whitespace=cr-at-eol

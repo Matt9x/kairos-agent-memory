@@ -1,0 +1,256 @@
+{
+  "schema": "kairos/m6-js-old-questions-v1",
+  "split": "development",
+  "scope": "starter",
+  "seed": "kairos-m6-js-release-1",
+  "population": 89,
+  "ownerCount": 6,
+  "units": [
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2277dd223abdf9466dafdb73",
+      "declaration": {
+        "line": 1316,
+        "column": 1
+      },
+      "call": {
+        "line": 1321,
+        "column": 7
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/terminal-highlight.js",
+      "sha256": "8ecc9d1279013735cd0c045260a553bf05a4647bc3423ef7c15e5f1bd65c4d41",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "array",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "bc0898f3f73c11d7c83131c2",
+      "declaration": {
+        "line": 50,
+        "column": 1
+      },
+      "call": {
+        "line": 55,
+        "column": 33
+      },
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/index.js",
+      "sha256": "eb3a97f4ac791d57bc31411cda48d24ecd45dbf61939ce8044366447221fe787",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "62670e79dc66fff7ab973580",
+      "declaration": {
+        "line": 9,
+        "column": 1
+      },
+      "call": {
+        "line": 11,
+        "column": 19
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/is.js",
+      "sha256": "d162a1d74505e4aaa5f5cd71b13aec9dd08ed0fa926a633dc2d64cdc7c19ca98",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b9a2b4ef6f393a053164ad9c",
+      "declaration": {
+        "line": 27,
+        "column": 1
+      },
+      "call": {
+        "line": 28,
+        "column": 18
+      },
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8feb185c42d2820af9259b29",
+      "declaration": {
+        "line": 24,
+        "column": 1
+      },
+      "call": {
+        "line": 27,
+        "column": 3
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0f3345bb37058590969c4d73",
+      "declaration": {
+        "line": 121,
+        "column": 1
+      },
+      "call": {
+        "line": 136,
+        "column": 12
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    }
+  ]
+}

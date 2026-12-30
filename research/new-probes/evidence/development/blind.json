@@ -1,0 +1,6927 @@
+{
+  "schema": "kairos/m6-js-old-only-v1",
+  "split": "development",
+  "units": [
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "054f02ebbaa94b7d5f9db600",
+      "declaration": {
+        "line": 738,
+        "column": 1
+      },
+      "call": {
+        "line": 739,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "512963fdc4b761548c3c32af",
+      "declaration": {
+        "line": 286,
+        "column": 1
+      },
+      "call": {
+        "line": 294,
+        "column": 20
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "c995bc95e049a386b9f5f74c",
+      "declaration": {
+        "line": 621,
+        "column": 1
+      },
+      "call": {
+        "line": 622,
+        "column": 8
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e951253ec847fee0c1d1f36f",
+      "declaration": {
+        "line": 728,
+        "column": 1
+      },
+      "call": {
+        "line": 731,
+        "column": 50
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a6fc5e7d3e4818dfa202d81f",
+      "declaration": {
+        "line": 1393,
+        "column": 1
+      },
+      "call": {
+        "line": 1395,
+        "column": 36
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "41bcac682e21517ba9369ff9",
+      "declaration": {
+        "line": 752,
+        "column": 1
+      },
+      "call": {
+        "line": 759,
+        "column": 27
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "29f92d56957afbccf77b9d71",
+      "declaration": {
+        "line": 254,
+        "column": 1
+      },
+      "call": {
+        "line": 255,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "f9f7be26e87afa6148bdb1d7",
+      "declaration": {
+        "line": 1543,
+        "column": 1
+      },
+      "call": {
+        "line": 1544,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e310d5495e16d847cea3c4b4",
+      "declaration": {
+        "line": 1333,
+        "column": 1
+      },
+      "call": {
+        "line": 1340,
+        "column": 22
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "6ad3757a3d295b8fbffa5aaf",
+      "declaration": {
+        "line": 1458,
+        "column": 1
+      },
+      "call": {
+        "line": 1462,
+        "column": 36
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "7ad079f132042de2f5591748",
+      "declaration": {
+        "line": 1834,
+        "column": 1
+      },
+      "call": {
+        "line": 1835,
+        "column": 3
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5b13c8739ef1e20ee2766795",
+      "declaration": {
+        "line": 1333,
+        "column": 1
+      },
+      "call": {
+        "line": 1335,
+        "column": 36
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "065228548f7f948b320f28a2",
+      "declaration": {
+        "line": 1483,
+        "column": 1
+      },
+      "call": {
+        "line": 1496,
+        "column": 5
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "f6acfbb80d2de341242bb6ac",
+      "declaration": {
+        "line": 1453,
+        "column": 1
+      },
+      "call": {
+        "line": 1454,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5bbb307a7b2a6be79844b8a6",
+      "declaration": {
+        "line": 1607,
+        "column": 1
+      },
+      "call": {
+        "line": 1609,
+        "column": 42
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "eff7059c605dde13acdc2bd5",
+      "declaration": {
+        "line": 776,
+        "column": 1
+      },
+      "call": {
+        "line": 779,
+        "column": 42
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "aa3f6cebef4fa554c9cc10b8",
+      "declaration": {
+        "line": 1316,
+        "column": 1
+      },
+      "call": {
+        "line": 1324,
+        "column": 17
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "dab47c2aefb4cfe4b30228af",
+      "declaration": {
+        "line": 728,
+        "column": 1
+      },
+      "call": {
+        "line": 732,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2aa7eede1b62d4e91656ba5d",
+      "declaration": {
+        "line": 976,
+        "column": 1
+      },
+      "call": {
+        "line": 978,
+        "column": 14
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5e01fb8ada9865e468220492",
+      "declaration": {
+        "line": 347,
+        "column": 1
+      },
+      "call": {
+        "line": 358,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "9b1f89e1f568cdb6369304e4",
+      "declaration": {
+        "line": 1447,
+        "column": 1
+      },
+      "call": {
+        "line": 1448,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "c5ce1bedf9f01e66f766897c",
+      "declaration": {
+        "line": 1388,
+        "column": 1
+      },
+      "call": {
+        "line": 1389,
+        "column": 29
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "fe826a98696a970aed96b04b",
+      "declaration": {
+        "line": 745,
+        "column": 1
+      },
+      "call": {
+        "line": 747,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ee55fcd6e0c588d86d548e92",
+      "declaration": {
+        "line": 1333,
+        "column": 1
+      },
+      "call": {
+        "line": 1334,
+        "column": 14
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2277dd223abdf9466dafdb73",
+      "declaration": {
+        "line": 1316,
+        "column": 1
+      },
+      "call": {
+        "line": 1321,
+        "column": 7
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "6f57550c4368a99412d73eea",
+      "declaration": {
+        "line": 661,
+        "column": 1
+      },
+      "call": {
+        "line": 662,
+        "column": 31
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cdc30b34dd50509f9b552934",
+      "declaration": {
+        "line": 1135,
+        "column": 1
+      },
+      "call": {
+        "line": 1150,
+        "column": 19
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [],
+        "async": false,
+        "generator": false
+      },
+      "id": "9a2d8a382154af27f93da42f",
+      "declaration": {
+        "line": 601,
+        "column": 1
+      },
+      "call": {
+        "line": 604,
+        "column": 14
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "9ceb2d8c82ee50a76270cdb7",
+      "declaration": {
+        "line": 752,
+        "column": 1
+      },
+      "call": {
+        "line": 753,
+        "column": 14
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8088587e950b64e1542e1d7a",
+      "declaration": {
+        "line": 1453,
+        "column": 1
+      },
+      "call": {
+        "line": 1454,
+        "column": 22
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5f9b095bcfc9ae2897a3ad26",
+      "declaration": {
+        "line": 1713,
+        "column": 1
+      },
+      "call": {
+        "line": 1729,
+        "column": 12
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "75ad7fdad16efd31d88e1c69",
+      "declaration": {
+        "line": 976,
+        "column": 1
+      },
+      "call": {
+        "line": 980,
+        "column": 7
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "7faefa816eafdffa9823a27a",
+      "declaration": {
+        "line": 1548,
+        "column": 1
+      },
+      "call": {
+        "line": 1550,
+        "column": 14
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4c45196698285fc1ec718bce",
+      "declaration": {
+        "line": 274,
+        "column": 1
+      },
+      "call": {
+        "line": 278,
+        "column": 28
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "d2c8a60033487f3812d887fc",
+      "declaration": {
+        "line": 362,
+        "column": 1
+      },
+      "call": {
+        "line": 450,
+        "column": 17
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "1c96eec92ecfe98579dd9efe",
+      "declaration": {
+        "line": 669,
+        "column": 1
+      },
+      "call": {
+        "line": 670,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "493adf7fe5e5785594413f29",
+      "declaration": {
+        "line": 1483,
+        "column": 1
+      },
+      "call": {
+        "line": 1487,
+        "column": 36
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2dc54a59d5906d64d7316481",
+      "declaration": {
+        "line": 1829,
+        "column": 1
+      },
+      "call": {
+        "line": 1830,
+        "column": 28
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4bcd6bd585a8feaeb25c4a8b",
+      "declaration": {
+        "line": 738,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "1163c80e51bbb2793ee23b2a",
+      "declaration": {
+        "line": 286,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "d31fdd0934eba51bd5547ceb",
+      "declaration": {
+        "line": 621,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e149a9996465232e04d5ac70",
+      "declaration": {
+        "line": 728,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "3c63df789a379f75bfff09c7",
+      "declaration": {
+        "line": 1393,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a8bf6d33298527fa915b3f46",
+      "declaration": {
+        "line": 752,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a562deb15bc6d573edcadf78",
+      "declaration": {
+        "line": 254,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "7e9d81396b9f03f89ad47b83",
+      "declaration": {
+        "line": 1543,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4e6477f5429b5b733e68141e",
+      "declaration": {
+        "line": 1333,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ef9c7f9e0564c975fa4ee290",
+      "declaration": {
+        "line": 1458,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cefbc31b6b761f60d7c4e3b8",
+      "declaration": {
+        "line": 1834,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5a947dd386e42a5c2bccdb99",
+      "declaration": {
+        "line": 1483,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "f57f7760676543590de5af57",
+      "declaration": {
+        "line": 1453,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "55afcee1f6904121e8148717",
+      "declaration": {
+        "line": 1607,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a5ba5b113b19260b71a25bb0",
+      "declaration": {
+        "line": 776,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "79551cbbbf2d72a681abb36d",
+      "declaration": {
+        "line": 1316,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "28680eebf400d4972d7a9621",
+      "declaration": {
+        "line": 976,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2ff8d136e795b272d79c5c3d",
+      "declaration": {
+        "line": 347,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b7773430aee774017cb7a298",
+      "declaration": {
+        "line": 1447,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "86b8b5178df0513541587082",
+      "declaration": {
+        "line": 1388,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "802115b264e473fe6f331ad3",
+      "declaration": {
+        "line": 745,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "d66dfe4e2fe87f710531761f",
+      "declaration": {
+        "line": 661,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8afa2e0a320a0d0dfceaecfc",
+      "declaration": {
+        "line": 1135,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "422172a36b1bb9929d0244fc",
+      "declaration": {
+        "line": 601,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "58722f4944ef3f75b28cdc05",
+      "declaration": {
+        "line": 1713,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0d816e9858c704979a98d861",
+      "declaration": {
+        "line": 1548,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "3efd3d52248d2b77b14d79b0",
+      "declaration": {
+        "line": 274,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0b0f7d048884f02f939bed52",
+      "declaration": {
+        "line": 362,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b67f4f97abab38958de3c60d",
+      "declaration": {
+        "line": 669,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0bfb8bd0682dcd29fda2a3d8",
+      "declaration": {
+        "line": 1829,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "fecfacf3e68e3211bb101811",
+      "declaration": {
+        "line": 1265,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cbe27186fc37bd6da0b40287",
+      "declaration": {
+        "line": 1614,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0964ef28770af3cbf9edf024",
+      "declaration": {
+        "line": 1684,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "underscore-esm.js",
+      "sha256": "c6bbe6cfd4715e69b36db60168624e15b3cda5443b43e6441245e382be7dea5c",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "57e436bd883de38b10b3fb40",
+      "declaration": {
+        "line": 1569,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "cjs/isEqual.js",
+      "sha256": "289be42e6ab9f22a412d356476ee4c7b8a6c311b12ed06f7d426b0bfae0cb895",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a1c4d426341b9a5f3c79a9d2",
+      "declaration": {
+        "line": 136,
+        "column": 1
+      },
+      "call": {
+        "line": 137,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "cjs/isEqual.js",
+      "sha256": "289be42e6ab9f22a412d356476ee4c7b8a6c311b12ed06f7d426b0bfae0cb895",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "49821ce987b6de3d18ff4fec",
+      "declaration": {
+        "line": 136,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "cjs/isEqual.js",
+      "sha256": "289be42e6ab9f22a412d356476ee4c7b8a6c311b12ed06f7d426b0bfae0cb895",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "3032c33300e08276c378240e",
+      "declaration": {
+        "line": 31,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "cjs/_collectNonEnumProps.js",
+      "sha256": "e5352faff75a81164a39ed24aab8ac646f68e53b13e877085826f664361b871c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "bfbd548dff59065911d25c9e",
+      "declaration": {
+        "line": 24,
+        "column": 1
+      },
+      "call": {
+        "line": 25,
+        "column": 10
+      },
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 1,
+      "path": "cjs/_collectNonEnumProps.js",
+      "sha256": "e5352faff75a81164a39ed24aab8ac646f68e53b13e877085826f664361b871c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2a63500b3716ecd7c004a1f0",
+      "declaration": {
+        "line": 24,
+        "column": 1
+      },
+      "call": null,
+      "package": "underscore",
+      "oldVersion": "1.13.6",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/terminal-highlight.js",
+      "sha256": "8ecc9d1279013735cd0c045260a553bf05a4647bc3423ef7c15e5f1bd65c4d41",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "array",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "bc0898f3f73c11d7c83131c2",
+      "declaration": {
+        "line": 50,
+        "column": 1
+      },
+      "call": {
+        "line": 55,
+        "column": 33
+      },
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/terminal-highlight.js",
+      "sha256": "8ecc9d1279013735cd0c045260a553bf05a4647bc3423ef7c15e5f1bd65c4d41",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "39d507ba976bdd1ef5164047",
+      "declaration": {
+        "line": 50,
+        "column": 1
+      },
+      "call": null,
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/terminal-highlight.js",
+      "sha256": "8ecc9d1279013735cd0c045260a553bf05a4647bc3423ef7c15e5f1bd65c4d41",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4ab460ae6656337a9cc151d6",
+      "declaration": {
+        "line": 9,
+        "column": 1
+      },
+      "call": null,
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/lazy-result.js",
+      "sha256": "d93a7855b01996993fa0f041bee1b912fea3c00ea75e30c8b082e1d5043d103a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5eccdd1754bf8f05db366866",
+      "declaration": {
+        "line": 79,
+        "column": 1
+      },
+      "call": {
+        "line": 86,
+        "column": 14
+      },
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/lazy-result.js",
+      "sha256": "d93a7855b01996993fa0f041bee1b912fea3c00ea75e30c8b082e1d5043d103a",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "19b3e84f2d9f745476eaa9e7",
+      "declaration": {
+        "line": 79,
+        "column": 1
+      },
+      "call": null,
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/lazy-result.js",
+      "sha256": "d93a7855b01996993fa0f041bee1b912fea3c00ea75e30c8b082e1d5043d103a",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "12e5f360fac29c7bb74a5a14",
+      "declaration": {
+        "line": 99,
+        "column": 1
+      },
+      "call": null,
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 2,
+      "path": "lib/lazy-result.js",
+      "sha256": "d93a7855b01996993fa0f041bee1b912fea3c00ea75e30c8b082e1d5043d103a",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "897673394620acc49f3d1db9",
+      "declaration": {
+        "line": 49,
+        "column": 1
+      },
+      "call": null,
+      "package": "postcss",
+      "oldVersion": "8.4.20",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cf9f85c0027153c4bf9c599d",
+      "declaration": {
+        "line": 5,
+        "column": 1
+      },
+      "call": {
+        "line": 7,
+        "column": 30
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "f1ba786ae26c413fae6d3f58",
+      "declaration": {
+        "line": 21,
+        "column": 1
+      },
+      "call": {
+        "line": 27,
+        "column": 19
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cc147d7a6e8f54962879576d",
+      "declaration": {
+        "line": 21,
+        "column": 1
+      },
+      "call": {
+        "line": 33,
+        "column": 20
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "1915093b419e7dd92838d53f",
+      "declaration": {
+        "line": 5,
+        "column": 1
+      },
+      "call": {
+        "line": 10,
+        "column": 25
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "29df943b20ae6edab95d1407",
+      "declaration": {
+        "line": 5,
+        "column": 1
+      },
+      "call": {
+        "line": 6,
+        "column": 30
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "fb90dc288ce82b569d472ea0",
+      "declaration": {
+        "line": 21,
+        "column": 1
+      },
+      "call": {
+        "line": 25,
+        "column": 42
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "7f0a59f0571260afbbd22616",
+      "declaration": {
+        "line": 5,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/managers/tasks.js",
+      "sha256": "fd654b6fd231a75896cc9b47af2141e0cc5e3f9d47d9cd675d6ded9da1bbdeed",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "94dc3cb9ee64b62bf80e7232",
+      "declaration": {
+        "line": 21,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "9983e9cd7bb999dfa2e3a788",
+      "declaration": {
+        "line": 120,
+        "column": 1
+      },
+      "call": {
+        "line": 122,
+        "column": 12
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cedfde13f09699e2d64bdd4d",
+      "declaration": {
+        "line": 14,
+        "column": 1
+      },
+      "call": {
+        "line": 15,
+        "column": 13
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "d7d26bb58603245f7cd8f85b",
+      "declaration": {
+        "line": 70,
+        "column": 1
+      },
+      "call": {
+        "line": 71,
+        "column": 13
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8d15a2ca5168654184daa040",
+      "declaration": {
+        "line": 58,
+        "column": 1
+      },
+      "call": {
+        "line": 59,
+        "column": 12
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0292c1ab75a53b7be55e1f7f",
+      "declaration": {
+        "line": 18,
+        "column": 1
+      },
+      "call": {
+        "line": 40,
+        "column": 45
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e79455a20481d4d621d550e3",
+      "declaration": {
+        "line": 120,
+        "column": 1
+      },
+      "call": {
+        "line": 122,
+        "column": 46
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0240867500c43589a8f1d3cd",
+      "declaration": {
+        "line": 120,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "d274502a9c91450cc27efd22",
+      "declaration": {
+        "line": 14,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5d4c090d99948c4459a8e6d3",
+      "declaration": {
+        "line": 70,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "1edab44dc4f68f1b6d62513a",
+      "declaration": {
+        "line": 58,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "bf0fc3a5919f0380898f7285",
+      "declaration": {
+        "line": 18,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "3accb675736f7d7ab1775d61",
+      "declaration": {
+        "line": 108,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "58b52fa367a82e0e7273bad3",
+      "declaration": {
+        "line": 74,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b60c36bba345ff9a49959079",
+      "declaration": {
+        "line": 166,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/utils/pattern.js",
+      "sha256": "fe092594f73f0c3070edfda6bca80a711719a6149da046c97e408faf94b68301",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "91266c99745a6a1eb0110c16",
+      "declaration": {
+        "line": 78,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/index.js",
+      "sha256": "eb3a97f4ac791d57bc31411cda48d24ecd45dbf61939ce8044366447221fe787",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0c92fdee2df8a3ed96efa0c4",
+      "declaration": {
+        "line": 9,
+        "column": 1
+      },
+      "call": {
+        "line": 10,
+        "column": 5
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/index.js",
+      "sha256": "eb3a97f4ac791d57bc31411cda48d24ecd45dbf61939ce8044366447221fe787",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "62670e79dc66fff7ab973580",
+      "declaration": {
+        "line": 9,
+        "column": 1
+      },
+      "call": {
+        "line": 11,
+        "column": 19
+      },
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 4,
+      "path": "out/index.js",
+      "sha256": "eb3a97f4ac791d57bc31411cda48d24ecd45dbf61939ce8044366447221fe787",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": true,
+        "generator": false
+      },
+      "id": "0e536d6e61aea442334395d1",
+      "declaration": {
+        "line": 9,
+        "column": 1
+      },
+      "call": null,
+      "package": "fast-glob",
+      "oldVersion": "3.2.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/uk.js",
+      "sha256": "18c24a7efd1f412add277b04b77d87f7153c5969b2957002d5f119e781b1cdc4",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8d6fe704209e525bfa5705f9",
+      "declaration": {
+        "line": 12,
+        "column": 1
+      },
+      "call": {
+        "line": 28,
+        "column": 25
+      },
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/uk.js",
+      "sha256": "18c24a7efd1f412add277b04b77d87f7153c5969b2957002d5f119e781b1cdc4",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "87433be637d3060d4d5262f9",
+      "declaration": {
+        "line": 12,
+        "column": 1
+      },
+      "call": null,
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/is.js",
+      "sha256": "d162a1d74505e4aaa5f5cd71b13aec9dd08ed0fa926a633dc2d64cdc7c19ca98",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b9a2b4ef6f393a053164ad9c",
+      "declaration": {
+        "line": 27,
+        "column": 1
+      },
+      "call": {
+        "line": 28,
+        "column": 18
+      },
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/is.js",
+      "sha256": "d162a1d74505e4aaa5f5cd71b13aec9dd08ed0fa926a633dc2d64cdc7c19ca98",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "03aed7dca4e24701afe40378",
+      "declaration": {
+        "line": 27,
+        "column": 1
+      },
+      "call": null,
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/cs.js",
+      "sha256": "6419dab2f60ada6e0fc5ec01116668aa4ed5a1241c14ffc303a9cf553681555d",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a1d6bd7d4856c9aca3731081",
+      "declaration": {
+        "line": 10,
+        "column": 1
+      },
+      "call": {
+        "line": 25,
+        "column": 26
+      },
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/cs.js",
+      "sha256": "6419dab2f60ada6e0fc5ec01116668aa4ed5a1241c14ffc303a9cf553681555d",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cd9f9cb97f332f893751e94f",
+      "declaration": {
+        "line": 10,
+        "column": 1
+      },
+      "call": null,
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/ru.js",
+      "sha256": "9682cff0787d0a43516828a3225ff54e123c676bc049a75ebb857d23d722d609",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "f12f9fa3d868eaae058478b5",
+      "declaration": {
+        "line": 14,
+        "column": 1
+      },
+      "call": {
+        "line": 27,
+        "column": 25
+      },
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 5,
+      "path": "esm/locale/ru.js",
+      "sha256": "9682cff0787d0a43516828a3225ff54e123c676bc049a75ebb857d23d722d609",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8997d15ee6533f19288b8a33",
+      "declaration": {
+        "line": 14,
+        "column": 1
+      },
+      "call": null,
+      "package": "dayjs",
+      "oldVersion": "1.11.7",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b0155832f4993afc439ddc24",
+      "declaration": {
+        "line": 131,
+        "column": 1
+      },
+      "call": {
+        "line": 132,
+        "column": 12
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8feb185c42d2820af9259b29",
+      "declaration": {
+        "line": 24,
+        "column": 1
+      },
+      "call": {
+        "line": 27,
+        "column": 3
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "05d0e777a057496cdc6d59b5",
+      "declaration": {
+        "line": 118,
+        "column": 1
+      },
+      "call": {
+        "line": 119,
+        "column": 9
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "c5d6c6abc15bdcaede924ba1",
+      "declaration": {
+        "line": 101,
+        "column": 1
+      },
+      "call": {
+        "line": 110,
+        "column": 5
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "9b2b92f0f0ec375e85e7bff5",
+      "declaration": {
+        "line": 101,
+        "column": 1
+      },
+      "call": {
+        "line": 112,
+        "column": 5
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "47c331a6be1c41bf2c0f2b38",
+      "declaration": {
+        "line": 125,
+        "column": 1
+      },
+      "call": {
+        "line": 127,
+        "column": 9
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2777ab298de749348fa91ac3",
+      "declaration": {
+        "line": 24,
+        "column": 1
+      },
+      "call": {
+        "line": 31,
+        "column": 3
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "eb5b71029731f08039bd8905",
+      "declaration": {
+        "line": 24,
+        "column": 1
+      },
+      "call": {
+        "line": 32,
+        "column": 3
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "014c9cda2e961834ba364142",
+      "declaration": {
+        "line": 131,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a796611bb09e5caa2335a9af",
+      "declaration": {
+        "line": 24,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4391605cb2bd542a450644a1",
+      "declaration": {
+        "line": 118,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0d173c6e77fba6d45085f0bb",
+      "declaration": {
+        "line": 101,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "6ee3e5e2f72ee9711fab9266",
+      "declaration": {
+        "line": 125,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "3f2315d896d07110b13827e3",
+      "declaration": {
+        "line": 165,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [],
+        "async": false,
+        "generator": false
+      },
+      "id": "dd9d586b51c85b7adf3c1d4f",
+      "declaration": {
+        "line": 209,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0a054ab2f64155c6687f4450",
+      "declaration": {
+        "line": 141,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/utils/common.ts",
+      "sha256": "b4db630a25cb3d1d8ef8c54a5448904eb363b273a33ea384c149b2f2c1192a7b",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "dde74b3ad632285051c52668",
+      "declaration": {
+        "line": 160,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "59af4d5933926046343b6e05",
+      "declaration": {
+        "line": 57,
+        "column": 1
+      },
+      "call": {
+        "line": 76,
+        "column": 3
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4f0bde052ca031eb0ad10cc4",
+      "declaration": {
+        "line": 22,
+        "column": 1
+      },
+      "call": {
+        "line": 36,
+        "column": 24
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            true,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8f1e9706b2b138f519b015de",
+      "declaration": {
+        "line": 22,
+        "column": 1
+      },
+      "call": {
+        "line": 35,
+        "column": 13
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "c02a12185548cdfb50cb5143",
+      "declaration": {
+        "line": 112,
+        "column": 1
+      },
+      "call": {
+        "line": 151,
+        "column": 4
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            true,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "79065245761716c709eab0dd",
+      "declaration": {
+        "line": 112,
+        "column": 1
+      },
+      "call": {
+        "line": 130,
+        "column": 15
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            true,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e7e5f6dedcb1c84bf4559f96",
+      "declaration": {
+        "line": 57,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0a096aa928e185de9cc64ebc",
+      "declaration": {
+        "line": 22,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/finalize.ts",
+      "sha256": "40787ccb11a6499e09bb2e31c05a18d2f157b783f0fab0f05b810b63b70f0339",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            true,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "97a3592581d3e094d4ad4c07",
+      "declaration": {
+        "line": 112,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/scope.ts",
+      "sha256": "4c785d1e2c0e044c8ae4a31342c258085c846279685224cf33056d516145590c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ef0c30e31437274e82f715b3",
+      "declaration": {
+        "line": 73,
+        "column": 1
+      },
+      "call": {
+        "line": 74,
+        "column": 25
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/scope.ts",
+      "sha256": "4c785d1e2c0e044c8ae4a31342c258085c846279685224cf33056d516145590c",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "832cefbece81536de41a652c",
+      "declaration": {
+        "line": 60,
+        "column": 1
+      },
+      "call": {
+        "line": 61,
+        "column": 2
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/scope.ts",
+      "sha256": "4c785d1e2c0e044c8ae4a31342c258085c846279685224cf33056d516145590c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "99c98bd5962f7737a579a906",
+      "declaration": {
+        "line": 73,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/scope.ts",
+      "sha256": "4c785d1e2c0e044c8ae4a31342c258085c846279685224cf33056d516145590c",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "852675127d2ffd03c44e2940",
+      "declaration": {
+        "line": 60,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/scope.ts",
+      "sha256": "4c785d1e2c0e044c8ae4a31342c258085c846279685224cf33056d516145590c",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            true,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0493e24be4f68f6068cc82c0",
+      "declaration": {
+        "line": 48,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/scope.ts",
+      "sha256": "4c785d1e2c0e044c8ae4a31342c258085c846279685224cf33056d516145590c",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [],
+        "async": false,
+        "generator": false
+      },
+      "id": "202bd0838fe056579318fac9",
+      "declaration": {
+        "line": 28,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/scope.ts",
+      "sha256": "4c785d1e2c0e044c8ae4a31342c258085c846279685224cf33056d516145590c",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "7d746c551f3250275ea7eb42",
+      "declaration": {
+        "line": 77,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/proxy.ts",
+      "sha256": "489a7f22089eed843ffda3a1888e5a9a1bbc6f8e49d4fb20ec4474aaaec44f23",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "61473276d8a31e31d5ad6c25",
+      "declaration": {
+        "line": 241,
+        "column": 1
+      },
+      "call": {
+        "line": 242,
+        "column": 15
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/proxy.ts",
+      "sha256": "489a7f22089eed843ffda3a1888e5a9a1bbc6f8e49d4fb20ec4474aaaec44f23",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "290dccf9190b8eb4da35e4a8",
+      "declaration": {
+        "line": 241,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/proxy.ts",
+      "sha256": "489a7f22089eed843ffda3a1888e5a9a1bbc6f8e49d4fb20ec4474aaaec44f23",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "54c69496925def6c2197de0a",
+      "declaration": {
+        "line": 267,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/proxy.ts",
+      "sha256": "489a7f22089eed843ffda3a1888e5a9a1bbc6f8e49d4fb20ec4474aaaec44f23",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "17abf3f7dcee2ed530593aa6",
+      "declaration": {
+        "line": 276,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/proxy.ts",
+      "sha256": "489a7f22089eed843ffda3a1888e5a9a1bbc6f8e49d4fb20ec4474aaaec44f23",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            true,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "9634bf583abd03a9a20dabf9",
+      "declaration": {
+        "line": 50,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/proxy.ts",
+      "sha256": "489a7f22089eed843ffda3a1888e5a9a1bbc6f8e49d4fb20ec4474aaaec44f23",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ff42ffd4edc0ecb8d9409707",
+      "declaration": {
+        "line": 235,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/current.ts",
+      "sha256": "694a584c9054a20cb2c44f1d58f5a2cfec6c12627e50df601397b5643283c0ce",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "90b820f3b5215b2370e947a6",
+      "declaration": {
+        "line": 23,
+        "column": 1
+      },
+      "call": {
+        "line": 36,
+        "column": 10
+      },
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 8,
+      "path": "src/core/current.ts",
+      "sha256": "694a584c9054a20cb2c44f1d58f5a2cfec6c12627e50df601397b5643283c0ce",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ba87a830f5c4ae3b70b63631",
+      "declaration": {
+        "line": 23,
+        "column": 1
+      },
+      "call": null,
+      "package": "immer",
+      "oldVersion": "9.0.16",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "990dd295794c26fcf984014f",
+      "declaration": {
+        "line": 319,
+        "column": 1
+      },
+      "call": {
+        "line": 321,
+        "column": 30
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8ba15d48b25fcb925ebc461c",
+      "declaration": {
+        "line": 2484,
+        "column": 1
+      },
+      "call": {
+        "line": 2499,
+        "column": 9
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "a6d06a24dae9b8f397ded2b5",
+      "declaration": {
+        "line": 155,
+        "column": 1
+      },
+      "call": {
+        "line": 163,
+        "column": 30
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0f3345bb37058590969c4d73",
+      "declaration": {
+        "line": 121,
+        "column": 1
+      },
+      "call": {
+        "line": 136,
+        "column": 12
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "978bd3d80d4e2597fdb98ab7",
+      "declaration": {
+        "line": 2484,
+        "column": 1
+      },
+      "call": {
+        "line": 2500,
+        "column": 3
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b03c9eabc4cf5827edfac110",
+      "declaration": {
+        "line": 121,
+        "column": 1
+      },
+      "call": {
+        "line": 125,
+        "column": 33
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e306768449a3d6f13234fa9f",
+      "declaration": {
+        "line": 319,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4f5ca02128374c79c5232c8e",
+      "declaration": {
+        "line": 2484,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "671f5013db3d5c4ee49e27ff",
+      "declaration": {
+        "line": 155,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "696386a0a21c273e94bee6d4",
+      "declaration": {
+        "line": 121,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "7384f053831974f7ed37fe4d",
+      "declaration": {
+        "line": 1410,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "c1497882dd5c704134cda191",
+      "declaration": {
+        "line": 271,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "53e9839176114b2ddcdd7996",
+      "declaration": {
+        "line": 96,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "lib/marked.esm.js",
+      "sha256": "154e8c60ec6efac64e967cd0a48d5dae2dd158eeb6e808bd83776cb8f7edac82",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "83196e0244167fbf48a737af",
+      "declaration": {
+        "line": 38,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "bin/marked.js",
+      "sha256": "f3caf7658f30835405a308d6e7a71c414b31a824013eb116bf94b49f313d468f",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ada84500856d7ebac497e5ae",
+      "declaration": {
+        "line": 53,
+        "column": 1
+      },
+      "call": {
+        "line": 118,
+        "column": 17
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "bin/marked.js",
+      "sha256": "f3caf7658f30835405a308d6e7a71c414b31a824013eb116bf94b49f313d468f",
+      "kind": "primary",
+      "expected": {
+        "slots": [],
+        "async": true,
+        "generator": false
+      },
+      "id": "9a1d1d6db9b574a64e0d1136",
+      "declaration": {
+        "line": 53,
+        "column": 1
+      },
+      "call": {
+        "line": 115,
+        "column": 22
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "bin/marked.js",
+      "sha256": "f3caf7658f30835405a308d6e7a71c414b31a824013eb116bf94b49f313d468f",
+      "kind": "primary",
+      "expected": {
+        "slots": [],
+        "async": true,
+        "generator": false
+      },
+      "id": "13e04af832e82955592f388f",
+      "declaration": {
+        "line": 53,
+        "column": 1
+      },
+      "call": {
+        "line": 112,
+        "column": 22
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "bin/marked.js",
+      "sha256": "f3caf7658f30835405a308d6e7a71c414b31a824013eb116bf94b49f313d468f",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": true,
+        "generator": false
+      },
+      "id": "aacca01e652c3076114e0bfa",
+      "declaration": {
+        "line": 53,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "bin/marked.js",
+      "sha256": "f3caf7658f30835405a308d6e7a71c414b31a824013eb116bf94b49f313d468f",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [],
+        "async": false,
+        "generator": false
+      },
+      "id": "ffbe888f6053fb997edd735a",
+      "declaration": {
+        "line": 168,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "bin/marked.js",
+      "sha256": "f3caf7658f30835405a308d6e7a71c414b31a824013eb116bf94b49f313d468f",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "279d2bfeefd1e9ff9cbe9eae",
+      "declaration": {
+        "line": 200,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "32ad987f20b3a6e23f3478bc",
+      "declaration": {
+        "line": 80,
+        "column": 1
+      },
+      "call": {
+        "line": 95,
+        "column": 12
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ac28d2742656feb6875533fa",
+      "declaration": {
+        "line": 80,
+        "column": 1
+      },
+      "call": {
+        "line": 84,
+        "column": 33
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "58fa3cd209fe51950d90f7fe",
+      "declaration": {
+        "line": 114,
+        "column": 1
+      },
+      "call": {
+        "line": 122,
+        "column": 30
+      },
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "334d498c5932e5ab9cb0cb68",
+      "declaration": {
+        "line": 80,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "caller",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "07aac2dd419611f47b3d3b84",
+      "declaration": {
+        "line": 114,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "1a9a978653e53b06c0e27032",
+      "declaration": {
+        "line": 145,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "016232f140a9d32cc4cc3b11",
+      "declaration": {
+        "line": 230,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "77a01e28ad0f6eead304871e",
+      "declaration": {
+        "line": 55,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    },
+    {
+      "slot": 11,
+      "path": "src/helpers.js",
+      "sha256": "694d459a009665fc43f9f8e60332bddf66a558237fe89e303f047c603500489a",
+      "kind": "neighbor",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "bf68ccdb8ea0246944e44f58",
+      "declaration": {
+        "line": 162,
+        "column": 1
+      },
+      "call": null,
+      "package": "marked",
+      "oldVersion": "4.2.5",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      }
+    }
+  ]
+}

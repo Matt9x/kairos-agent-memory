@@ -1,0 +1,283 @@
+{
+  "releaseLockSha256": "e7dfe25bcbde4acdde44d54a55554bc8ecd4c1b25866c4c0c49bfd885eb26055",
+  "rows": [
+    {
+      "archiveSha256": "e46eae89bd9761f16d1d25563b837b55b4b78f3ece06ee0b9789cb2644f523b3",
+      "candidatePaths": 0,
+      "files": [],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+      },
+      "package": "acorn",
+      "packageJsonSha256": "9e422c8225c9cc4c774e9a9392d0ecac7f766b46122ef2db99db0fc4bbedc247",
+      "receivedSha256": "e46eae89bd9761f16d1d25563b837b55b4b78f3ece06ee0b9789cb2644f523b3",
+      "screenedOut": {},
+      "slot": 0
+    },
+    {
+      "archiveSha256": "a252090ea284c52edc7c8a90e05cf97fb56e2d151a1e70c203e8ec27eb50cd66",
+      "candidatePaths": 3,
+      "files": [
+        {
+          "path": "cjs/_collectNonEnumProps.js",
+          "sha256": "e5352faff75a81164a39ed24aab8ac646f68e53b13e877085826f664361b871c"
+        },
+        {
+          "path": "cjs/isEqual.js",
+          "sha256": "37e9f704e9411a37f4a5a47859ff482019ff507c0c32637106cef857562b3278"
+        },
+        {
+          "path": "underscore-esm.js",
+          "sha256": "7af39e94c822027baf944033213e7e5e0f88c1a3cbd4cd7a75e35bc00f58905b"
+        }
+      ],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "92905fb54f5d168a27e6d5dc7c2197020add11842be4c70689d084bae3bfe37a"
+      },
+      "package": "underscore",
+      "packageJsonSha256": "6edc7bcd48c734af78d9d5bf891021eb4a32fcc4d0f5aa31d874e4acbb516384",
+      "receivedSha256": "a252090ea284c52edc7c8a90e05cf97fb56e2d151a1e70c203e8ec27eb50cd66",
+      "screenedOut": {},
+      "slot": 1
+    },
+    {
+      "archiveSha256": "21595b4d4c069b22358bf7eb861b6807e0c55645ebf7605c673ae27650a0f94d",
+      "candidatePaths": 2,
+      "files": [
+        {
+          "path": "lib/lazy-result.js",
+          "sha256": "299821a7481d314dafccf1a19919130a6c9592f560fa16911b4a8d024c06dfa3"
+        },
+        {
+          "path": "lib/terminal-highlight.js",
+          "sha256": "27f1eb6cc633f3947e053c96f16b1754bcffcda2742ecc9a1e11cc2a75d70d9b"
+        }
+      ],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c4630ac8b89cb317ac5bdd60ac5e4e185eab9bd5151a0c7b3afa41aa83d7ec9b"
+      },
+      "package": "postcss",
+      "packageJsonSha256": "eeb96305ed610520a7397bd782814f4fe19c5c26a6c15043b4c938191d62ff1a",
+      "receivedSha256": "21595b4d4c069b22358bf7eb861b6807e0c55645ebf7605c673ae27650a0f94d",
+      "screenedOut": {},
+      "slot": 2
+    },
+    {
+      "archiveSha256": "94957715a483aa3b9db60c8f22d5498227d8025c407f982eef81e34f37574ffd",
+      "candidatePaths": 0,
+      "files": [],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "license",
+        "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+      },
+      "package": "chalk",
+      "packageJsonSha256": "ef029c254479723c952a24c0d8d758378bd8ddf031f5bd6f027f65e1a3d030f3",
+      "receivedSha256": "94957715a483aa3b9db60c8f22d5498227d8025c407f982eef81e34f37574ffd",
+      "screenedOut": {},
+      "slot": 3
+    },
+    {
+      "archiveSha256": "5571ed1750bd1e77a0e4b5fea6e9afb3f2eb390a9576358c9aaacd04d3f60de8",
+      "candidatePaths": 3,
+      "files": [
+        {
+          "path": "out/index.js",
+          "sha256": "007e6052c85f7ed2ca2eaed4ae0ca5fb14226cd7585a5f096abcf78e28146f96"
+        },
+        {
+          "path": "out/managers/tasks.js",
+          "sha256": "2ace07a1b05722a3e6998e0c29002c1fb1db59e73208f2bb60693c1721e2cb7b"
+        },
+        {
+          "path": "out/utils/pattern.js",
+          "sha256": "ada4ff0cfdfa804247dd1a8dc9fc00ec537b591c7ef7ded1ff602d2e3d0cd571"
+        }
+      ],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "9363d160bf41d46d83901a5d24fc3fe2094c2afc17b4a2378914b273977ee2de"
+      },
+      "package": "fast-glob",
+      "packageJsonSha256": "be3e54394e824554b06a85529804f11c59b9f2fa7ca6d579fefe71a5d5cf78ee",
+      "receivedSha256": "5571ed1750bd1e77a0e4b5fea6e9afb3f2eb390a9576358c9aaacd04d3f60de8",
+      "screenedOut": {},
+      "slot": 4
+    },
+    {
+      "archiveSha256": "635b80d4cc3c28c5aee8806aa44a9d58789370ccf8afb521de900daaace2efca",
+      "candidatePaths": 4,
+      "files": [
+        {
+          "path": "esm/locale/cs.js",
+          "sha256": "6419dab2f60ada6e0fc5ec01116668aa4ed5a1241c14ffc303a9cf553681555d"
+        },
+        {
+          "path": "esm/locale/is.js",
+          "sha256": "d162a1d74505e4aaa5f5cd71b13aec9dd08ed0fa926a633dc2d64cdc7c19ca98"
+        },
+        {
+          "path": "esm/locale/ru.js",
+          "sha256": "9682cff0787d0a43516828a3225ff54e123c676bc049a75ebb857d23d722d609"
+        },
+        {
+          "path": "esm/locale/uk.js",
+          "sha256": "18c24a7efd1f412add277b04b77d87f7153c5969b2957002d5f119e781b1cdc4"
+        }
+      ],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5faab7526d055651be3aab769d58897be6bd91f3d39d137f25f12dba1b31d5dc"
+      },
+      "package": "dayjs",
+      "packageJsonSha256": "983585b55d124f08e825bcb36acfca8bbdd8974bb01fc18d4160fe6b66f09121",
+      "receivedSha256": "635b80d4cc3c28c5aee8806aa44a9d58789370ccf8afb521de900daaace2efca",
+      "screenedOut": {},
+      "slot": 5
+    },
+    {
+      "archiveSha256": "70d82c907d1881b3cc55caac4c0fe2f3e5e6f71cb77b417f085b41093e7f3f91",
+      "candidatePaths": 0,
+      "files": [],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99aa68e4b42758b09828a46515f70369e5463458ab7a990189f641af2b8d9b4e"
+      },
+      "package": "papaparse",
+      "packageJsonSha256": "33ffa1b7b9c33ceda14e25fb7d7080098fd258f80b6dea4b37e3de34029b75fd",
+      "receivedSha256": "70d82c907d1881b3cc55caac4c0fe2f3e5e6f71cb77b417f085b41093e7f3f91",
+      "screenedOut": {},
+      "slot": 6
+    },
+    {
+      "archiveSha256": "09106ecd2c62a34c8bc466d5b46096e383e474af120a6295dcd0473e45b6c2f1",
+      "candidatePaths": 0,
+      "files": [],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "04512a63dce4d2d506ad612dc0bd7681ccf6e3655f7b6eaef7dfac8323d1ec0b"
+      },
+      "package": "commander",
+      "packageJsonSha256": "8fa8db8a9189c73acdfdebeff7662bcd75d8961142aba9035697418e96ec3b20",
+      "receivedSha256": "09106ecd2c62a34c8bc466d5b46096e383e474af120a6295dcd0473e45b6c2f1",
+      "screenedOut": {},
+      "slot": 7
+    },
+    {
+      "archiveSha256": "732a41d2b00a31397a6d689ec06df95e1a1dccfe58a34b17c7723cf8308349c7",
+      "candidatePaths": 5,
+      "files": [
+        {
+          "path": "src/core/current.ts",
+          "sha256": "c42952a414f662fcb5e218fbefa379ba95249e91b9c8eada5eed74f6590e3d82"
+        },
+        {
+          "path": "src/core/finalize.ts",
+          "sha256": "f5c76275dc374fb22367e21ab9348ca663dd681588b0becfb9564754d4fb913b"
+        },
+        {
+          "path": "src/core/proxy.ts",
+          "sha256": "98452e88eb905bf7a8fd1c86eec77f54ddffd2f080b51c6b22c87bd14d8572b9"
+        },
+        {
+          "path": "src/core/scope.ts",
+          "sha256": "ccfd3cabb86ea9568b5ea18d36aeaec7426f8cbc0bc4107624ad4348ea146056"
+        },
+        {
+          "path": "src/utils/common.ts",
+          "sha256": "ee2bae69a375486cc31a4889a9c0ccc9f65d3cd9a075ab67d5061aaa85162219"
+        }
+      ],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99cf22f6960a6fe228ec84ea9aefb0d75b27999ece83a3a9801e1c2081fa270b"
+      },
+      "package": "immer",
+      "packageJsonSha256": "4b13f0f6a1b916439229c45cad213fc618b4ead10c0e816fe32e83ff1be5c648",
+      "receivedSha256": "732a41d2b00a31397a6d689ec06df95e1a1dccfe58a34b17c7723cf8308349c7",
+      "screenedOut": {},
+      "slot": 8
+    },
+    {
+      "archiveSha256": "2b817abaa4fcdfcfa3d9d029848ab368c04c0d9af3ac1781d938a6023f7281e1",
+      "candidatePaths": 0,
+      "files": [],
+      "license": "MIT",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "61c1e21d3a8ff20f9b69abe15104a75584688080febc22f60a4cbf3854becf4e"
+      },
+      "package": "cheerio",
+      "packageJsonSha256": "ff0b5a83f1728f43695a00b920c20d3a8998c61b791712c1e20dcd24ad0a96b4",
+      "receivedSha256": "2b817abaa4fcdfcfa3d9d029848ab368c04c0d9af3ac1781d938a6023f7281e1",
+      "screenedOut": {},
+      "slot": 9
+    },
+    {
+      "archiveSha256": "bf99551503fa80b353bab949227e18bd05f28b4f3117b593614f478e37c443b2",
+      "candidatePaths": 0,
+      "files": [],
+      "license": "ISC",
+      "missing": {},
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869"
+      },
+      "package": "yaml",
+      "packageJsonSha256": "1a541263c65ace454cc9ddaa9157c335855a4ce1617b0c562b67373049e395d7",
+      "receivedSha256": "bf99551503fa80b353bab949227e18bd05f28b4f3117b593614f478e37c443b2",
+      "screenedOut": {},
+      "slot": 10
+    },
+    {
+      "archiveSha256": "d09bc4067748b71af131a261550193cfefba014f67971f3890f2269293f5a60b",
+      "candidatePaths": 3,
+      "files": [
+        {
+          "path": "bin/marked.js",
+          "sha256": "dc015672ddc613210a6fae6ab123b9295a670a4e7044a8170b41ccf4d8f5af06"
+        }
+      ],
+      "license": "MIT",
+      "missing": {
+        "lib/marked.esm.js": "line-too-long",
+        "src/helpers.js": "absent-path"
+      },
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "8e3a3f82f59a60958f56ca08f445647c32a4733dc7ca6c2c46f6eb898471ab9c"
+      },
+      "package": "marked",
+      "packageJsonSha256": "be185aa58050a43e845ad87b4b0f8cbdf9f6d30720a6c97a9b1302ae1582309d",
+      "receivedSha256": "d09bc4067748b71af131a261550193cfefba014f67971f3890f2269293f5a60b",
+      "screenedOut": {
+        "absent-path": 1,
+        "line-too-long": 1
+      },
+      "slot": 11
+    }
+  ],
+  "split": "development",
+  "stage": "next"
+}
