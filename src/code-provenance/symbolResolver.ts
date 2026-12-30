@@ -30,7 +30,7 @@ const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 /** Identifies the policy, independent of the package or SQLite schema version. */
 export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
 /** Selection of JS / TS callable slices precedes normalization. */
-export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v5';
+export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v6';
 
 // Keep original offsets in descriptors. Count CRLF once, at LF.
 function jsLineBreak(source: string, index: number): boolean {
@@ -297,15 +297,27 @@ function matchBrackets(tokens: Token[]): Map<number, number> {
   return match;
 }
 
-function braceDepths(tokens: Token[]): number[] {
-  const depths: number[] = [];
-  let depth = 0;
-  for (const token of tokens) {
-    depths.push(depth);
-    if (token.value === '{') depth++;
-    else if (token.value === '}') depth = Math.max(0, depth - 1);
+type DeclarationScope = 'file' | 'block' | 'other';
+const CONTROL_GROUPS = new Set(['if', 'for', 'switch', 'while', 'catch']);
+const BLOCK_PREFIXES = new Set([';', '{', '}', 'else', 'do', 'try', 'catch', 'finally']);
+
+// var can overwrite an outer name even inside a control block. Only
+// recognize plain blocks here. Never publish inner declarations as anchors.
+function declarationScopes(tokens: Token[], match: Map<number, number>): DeclarationScope[] {
+  const scopes: DeclarationScope[] = [];
+  const stack: DeclarationScope[] = ['file'];
+  for (let i = 0; i < tokens.length; i++) {
+    const scope = stack[stack.length - 1]!;
+    scopes.push(scope);
+    if (tokens[i]!.value === '{') {
+      const prev = tokens[i - 1]?.value;
+      const head = prev === ')' ? match.get(i - 1) : undefined;
+      const block = !prev || BLOCK_PREFIXES.has(prev) ||
+        (head !== undefined && CONTROL_GROUPS.has(tokens[head - 1]?.value ?? ''));
+      stack.push(block && scope !== 'other' ? 'block' : 'other');
+    } else if (tokens[i]!.value === '}' && stack.length > 1) stack.pop();
   }
-  return depths;
+  return scopes;
 }
 
 function containsArrowOrFunction(tokens: Token[], from: number, to: number): boolean {
@@ -455,6 +467,61 @@ function initializerGenerics(tokens: Token[], match: Map<number, number>, from: 
 
 const TYPE_PREFIXES = new Set(['readonly', 'keyof', 'typeof', 'unique', 'abstract', 'new', 'infer', 'asserts']);
 
+// Destructuring supplies no callable anchor, but can replace a known one.
+// Visit binding positions only. Keys, computed expressions, defaults and
+// type annotations are not declarations. Use a stack for nested patterns.
+function noteBinding(tokens: Token[], match: Map<number, number>, start: number, note: (name: string) => void) {
+  const pending = [start];
+  while (pending.length) {
+    const from = pending.pop()!;
+    const first = tokens[from]!;
+    if (first.kind === 'ident') { note(first.value); continue; }
+    const end = match.get(from);
+    if (end === undefined || (first.value !== '{' && first.value !== '[')) continue;
+    for (let i = from + 1; i < end; i++) {
+      if (tokens[i]!.value === ',') continue;
+      if (tokens[i]!.value === '.') i += 3; // rest binding
+      if (first.value === '{') {
+        const key = tokens[i]?.value === '[' ? match.get(i) : i;
+        if (key !== undefined && tokens[key + 1]?.value === ':') i = key + 2;
+      }
+      if (i >= end) break;
+      const after = (match.get(i) ?? i) + 1;
+      if (after === end || tokens[after]?.value === '=' || tokens[after]?.value === ',') pending.push(i);
+      for (; i < end && tokens[i]!.value !== ','; i++) {
+        if (tokens[i]!.value === '=') i = Math.max(i, initializerGenerics(tokens, match, i + 1, end));
+        if (tokens[i]!.value === '<') {
+          // A generic default may contain f<T, U, V>(). Do not hide a
+          // second binding in "a < b, quota = c > (d)".
+          const last = typeArgumentEnd(tokens, match, i, end);
+          if (last > i && tokens[last + 1]?.value === '(' &&
+              !tokens.slice(i, last).some(t => t.value === '=')) i = last;
+        }
+        const close = match.get(i);
+        if (close !== undefined && close > i) i = close;
+      }
+    }
+  }
+}
+
+function startsMember(token: Token, afterInitializer = false): boolean {
+  return token.kind === 'ident' || token.kind === 'string' || token.kind === 'number' ||
+    token.value === '@' || token.value === '#' ||
+    (!afterInitializer && (token.value === '*' || token.value === '['));
+}
+
+// A semicolon-free field has no marker. Never borrow a later member's
+// parameter list or initializer. get/set can introduce a multiline accessor.
+function endsBareField(tokens: Token[], name: Token, afterName: number, i: number): boolean {
+  const previous = tokens[i - 1]!;
+  const current = tokens[i]!;
+  if (current.line <= previous.line || !startsMember(current)) return false;
+  if (i === afterName) return name.value !== 'get' && name.value !== 'set';
+  if (previous.value === '>') return tokens[i - 2]?.value !== '=';
+  return !CONTINUATION_END.has(previous.value) && !possibleContinuation(tokens, i) &&
+    !TYPE_PREFIXES.has(previous.value) && previous.value !== 'is' && current.value !== 'extends';
+}
+
 /** Closing body brace, signature semicolon, or -1 when the boundary is unclear. */
 function callableEnd(tokens: Token[], match: Map<number, number>, closeParen: number, limit: number): number {
   let i = closeParen + 1;
@@ -501,7 +568,7 @@ function callableEnd(tokens: Token[], match: Map<number, number>, closeParen: nu
 function extractJsSymbols(content: string): SymbolDescriptor[] {
   const tokens = lexJs(content);
   const match = matchBrackets(tokens);
-  const depths = braceDepths(tokens);
+  const scopes = declarationScopes(tokens, match);
   const symbols: SymbolDescriptor[] = [];
   const seen = new Set<string>();
   const declarations = new Set<string>();
@@ -535,8 +602,15 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
   };
 
   const parseClassMembers = (className: string, open: number, close: number): void => {
+    // A literal key can replace an ordinary member. Do not publish
+    // arbitrary computed expressions as independent anchors.
+    const noteLiteralKey = (pos: number) => {
+      if (match.get(pos) === pos + 2 && tokens[pos + 1]!.kind === 'string') {
+        noteDeclaration(className + '.' + tokens[pos + 1]!.value.slice(1, -1));
+      }
+    };
     let m = open + 1;
-    while (m < close) {
+    members: while (m < close) {
       if (tokens[m]!.value === ';') { m++; continue; }
       const memberStart = m;
 
@@ -552,6 +626,8 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       }
       // Modifiers
       while (m < close && tokens[m]!.kind === 'ident' && CLASS_MEMBER_MODIFIERS.has(tokens[m]!.value)) {
+        const next = tokens[m + 1]!;
+        if (tokens[m]!.value !== 'static' && next.line > tokens[m]!.line && startsMember(next)) break;
         m++;
       }
       if (m < close && tokens[m]!.value === '*') m++;
@@ -573,22 +649,37 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
           if (next.kind === 'ident' || next.kind === 'string' || next.kind === 'number') {
             const property = next.kind === 'string' ? next.value.slice(1, -1) : next.value;
             noteDeclaration(className + '.' + property);
-          }
+          } else if (next.value === '[') noteLiteralKey(m);
         }
+      } else if (nameToken.value === '#' && tokens[m + 1]?.kind === 'ident') {
+        // Private names are not public members with the same spelling.
+        m += 2;
       } else if (nameToken.value === '[') {
         const closed = match.get(m);
         if (closed === undefined) { m++; continue; }
+        noteLiteralKey(m);
         m = closed + 1;
       } else {
         m++;
         continue;
       }
+      if (name) noteDeclaration(className + '.' + name);
       while (m < close && (tokens[m]!.value === '?' || tokens[m]!.value === '!')) m++;
 
       // Scan forward to the member kind marker at this level (skipping generic params).
       let j = m;
       while (j < close) {
         const v = tokens[j]!.value;
+        if (endsBareField(tokens, nameToken, m, j)) {
+          m = j;
+          continue members;
+        }
+        if (v === '{' && tokens[m]?.value === ':') {
+          const end = match.get(j);
+          if (end === undefined || end >= close) return;
+          j = end + 1;
+          continue;
+        }
         if (v === '<') {
           const end = typeArgumentEnd(tokens, match, j, close);
           if (end < 0) return;
@@ -601,7 +692,6 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       if (j >= close) break;
 
       const marker = tokens[j]!.value;
-      if (name && (marker === '(' || marker === '=' || marker === ';')) noteDeclaration(className + '.' + name);
       if (marker === '(') {
         const closeParen = match.get(j);
         if (closeParen === undefined || closeParen >= close) return;
@@ -621,7 +711,7 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
           else if (v === ')' || v === ']' || v === '}') depth--;
           else if (depth === 0 && v === ';') { end = k; break; }
           else if (depth === 0 && k > j + 1 && tokens[k]!.line > tokens[k - 1]!.line
-            && (tokens[k]!.kind === 'ident' || tokens[k]!.value === '@')
+            && startsMember(tokens[k]!, true)
             && !CONTINUATION_END.has(tokens[k - 1]!.value)) {
             if (possibleContinuation(tokens, k)) {
               if (name) ambiguous.add(className + '.' + name);
@@ -650,7 +740,8 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
   let i = 0;
   while (i < tokens.length) {
     const token = tokens[i]!;
-    if (depths[i] !== 0 || token.kind !== 'ident') { i++; continue; }
+    const blockVar = scopes[i] === 'block' && token.value === 'var';
+    if ((scopes[i] !== 'file' && !blockVar) || token.kind !== 'ident') { i++; continue; }
 
     if (token.value === 'function') {
       const startTok = declarationPrefixStart(tokens, i);
@@ -746,34 +837,54 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
     if (token.value === 'const' || token.value === 'let' || token.value === 'var') {
       const startTok = declarationPrefixStart(tokens, i);
       const nameToken = tokens[i + 1];
-      if (!nameToken || nameToken.kind !== 'ident') { i++; continue; }
-      let eq = -1;
-      for (let k = i + 2; k < tokens.length; k++) {
-        const v = tokens[k]!.value;
-        if (v === ';') break;
-        if (v === '=' && tokens[k + 1]?.value !== '>') { eq = k; break; }
+      if (!nameToken || (nameToken.kind !== 'ident' && nameToken.value !== '{' && nameToken.value !== '[')) {
+        i++; continue;
       }
-      if (eq < 0) { i++; continue; }
-      noteDeclaration(nameToken.value);
-      const end = findStatementEnd(tokens, i, () => ambiguous.add(nameToken.value));
-      // A second initialized declarator belongs to the same statement.
-      // Do not register it under the first name or silently retain a previous
-      // declaration of its name. Ignore commas in calls and destructuring.
-      const generics = initializerGenerics(tokens, match, eq + 1, end);
-      for (let k = Math.max(eq, generics) + 1; k < end; k++) {
+      const loop = tokens[i - 1]?.value === '(' && (tokens[i - 2]?.value === 'for' ||
+        (tokens[i - 2]?.value === 'await' && tokens[i - 3]?.value === 'for'));
+      const separator = tokens[(match.get(i + 1) ?? i + 1) + 1]?.value;
+      if (loop && (token.value !== 'var' || separator === 'of' || separator === 'in')) {
+        // A var loop binding is assigned on each iteration. let/const
+        // belong to the loop scope and never replace a module binding.
+        if (token.value === 'var') noteBinding(tokens, match, i + 1, noteDeclaration);
+        i = (match.get(i - 1) ?? i) + 1;
+        continue;
+      }
+      let uncertain = false;
+      const end = findStatementEnd(tokens, i, () => { uncertain = true; });
+      // Locate each binding *before* looking for its initializer. In
+      // "var spare, quota = fn" the first assignment belongs to quota.
+      let binding = i + 1;
+      let eq = -1;
+      let initialized = false;
+      for (let k = binding; k <= end; k++) {
         const value = tokens[k]!.value;
         if (value === '(' || value === '[' || value === '{') {
           const after = match.get(k);
-          if (after === undefined || after > end) { ambiguous.add(nameToken.value); break; }
+          if (after === undefined || after > end) { uncertain = true; break; }
           k = after;
-        } else if (value === ',' && tokens[k + 1]?.kind === 'ident' &&
-            (tokens[k + 2]?.value === '=' || tokens[k + 2]?.value === ':')) {
-          ambiguous.add(nameToken.value);
-          ambiguous.add(tokens[k + 1]!.value);
+        } else if (!initialized && value === '<') {
+          const after = typeArgumentEnd(tokens, match, k, end + 1);
+          if (after < 0) { uncertain = true; break; }
+          k = after;
+        } else if (!initialized && value === '=' && tokens[k + 1]?.value !== '>') {
+          noteBinding(tokens, match, binding, noteDeclaration);
+          if (binding === i + 1) eq = k;
+          else uncertain = true;
+          initialized = true;
+          k = Math.max(k, initializerGenerics(tokens, match, k + 1, end));
+        } else if (value === ',' && k < end) {
+          // Commas in a generic call can also appear at this depth.
+          const next = tokens[k + 1]!;
+          const last = next.kind === 'ident' ? k + 1 : match.get(k + 1);
+          if (last === undefined || (initialized && tokens[last + 1]?.value !== '=' &&
+              tokens[last + 1]?.value !== ':')) continue;
+          binding = k + 1;
+          initialized = false;
         }
       }
-      if (containsArrowOrFunction(tokens, eq + 1, end)) {
-        if (uncertainInitializer(tokens, content, eq + 1, end)) ambiguous.add(nameToken.value);
+      if (!blockVar && nameToken.kind === 'ident' && eq >= 0 && containsArrowOrFunction(tokens, eq + 1, end)) {
+        if (uncertain || uncertainInitializer(tokens, content, eq + 1, end)) ambiguous.add(nameToken.value);
         add(nameToken.value, 'function', startTok, end);
       }
       i = end + 1;
