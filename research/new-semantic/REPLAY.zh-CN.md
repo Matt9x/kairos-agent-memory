@@ -16,7 +16,7 @@
 
     python -I -B -S stage.py inspect
     python -I -B -S stage.py old
-    node engine.mjs
+    node engine.mjs PATH_TO_F504D9F
     node tests.mjs
     node --max-old-space-size=4096 evaluate.mjs freeze
     python -I -B -S stage.py next
@@ -25,7 +25,7 @@
     node statistics.mjs
     python -I -B -S audit.py
 
-若向导尚在独立工作树，给 engine.mjs 提供该工作树根作为唯一参数。导入前核验向导 TypeScript 的 LF 规范化摘要及两份 JS 的字节摘要。脚本将项目自有源码编译到单独的 cache/runtime，并在那里复用第一组的运行接口。旧版与新版样本分别位于 cache/old 和 cache/next，均作数据处理，绝不加入 require 或 import 搜索目录。整个 cache 目录均不随结果分发。不要把该目录的源码、依赖副本或许可证正文加入 Git。
+将 PATH_TO_F504D9F 替换成固定提交 f504d9f 的本地工作树根。新向导还会检查参数默认值，不能代替此处原版。导入前核验向导 TypeScript 的 LF 规范化摘要及两份 JS 的字节摘要。脚本将项目自有源码编译到单独的 cache/runtime，并在那里复用第一组的运行接口。旧版与新版样本分别位于 cache/old 和 cache/next，均作数据处理，绝不加入 require 或 import 搜索目录。整个 cache 目录均不随结果分发。不要把该目录的源码、依赖副本或许可证正文加入 Git。
 
 ### 文件对应
 

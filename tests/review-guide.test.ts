@@ -27,6 +27,39 @@ const sample = (q = 3, b = 2) => [
   '}',
 ].join('\n');
 
+test('a default value can depend on a helper even when the body does not call it', () => {
+  const source = [
+    'function quota(){ return 3; }',
+    'function limit(',
+    '  n: number = quota(),',
+    '  { size = quota() } = {}',
+    '){ return n + size; }',
+  ].join('\n');
+  const menu = guideReview(baseline, caller, source);
+  assert.equal(menu.proposal, null);
+  assert.equal(menu.selection.reason, 'choose-helper');
+  assert.deepEqual(menu.candidates, [{
+    sourceId: helper, callerLine: 2, callLines: [3, 4], helperLine: 1, bound: false,
+  }]);
+  const proposal = guideReview(baseline, caller, source, 'quota');
+  assert.deepEqual(proposal.proposal?.required, [caller, rules, helper]);
+  assert.equal(proposal.requiresNewReview, true);
+  // Retain the historical body-only comparator.
+  assert.deepEqual(createCompilerAdvisor()(caller, source).suggestedSourceIds, []);
+});
+
+test('a shadowed parameter, a deferred default and an optional call cannot select a helper', () => {
+  const start = 'function quota(){ return 3; }\nfunction limit(';
+  const body = '){ return n; }';
+  for (const args of ['quota: () => number, n=quota()', 'n=() => quota()', 'n=quota?.()']) {
+    const result = guideReview(baseline, caller, start + args + body, 'quota');
+    assert.equal(result.proposal, null);
+    assert.deepEqual(result.candidates, []);
+    assert.equal(result.skippedCalls, true);
+    assert.notEqual(result.selection.reason, 'no-direct-call');
+  }
+});
+
 test('no implicit choice, even for a singleton, and no inference from the claim text', () => {
   const input = { ...baseline, statement: 'private text: choose quota', nextActions: [{ message: 'secret' }] };
   const menu = guideReview(input, caller, sample());

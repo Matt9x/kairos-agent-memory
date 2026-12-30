@@ -154,6 +154,14 @@ function analyze(path: string, text: string, trace: boolean): Map<string, CallIn
       }
       ts.forEachChild(node, visit);
     }
+    // Parameter and destructuring defaults run before the body. Report their
+    // direct calls in the opt-in guide only. Ignore parameter types and decorators.
+    if (trace) {
+      for (const parameter of fn.parameters) {
+        if (!ts.isIdentifier(parameter.name)) visit(parameter.name);
+        if (parameter.initializer) visit(parameter.initializer);
+      }
+    }
     visit(fn.body!);
     const advice: Advice = suggestions.size
       ? { status: 'suggested', suggestedSourceIds: [...suggestions].sort() }

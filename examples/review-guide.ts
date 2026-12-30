@@ -11,10 +11,10 @@ type Selection =
   | { status: 'suggested'; reason: 'direct-call'; suggestedSourceIds: [string]; evidence: DirectCall }
   | { status: 'abstained'; reason: string; suggestedSourceIds: [] };
 
-function select({ advice, calls = [] }: CallInspection, helper?: string): Selection {
+function select({ advice, calls = [], skipped }: CallInspection, helper?: string): Selection {
   const reject = (reason: string): Selection => ({ status: 'abstained', reason, suggestedSourceIds: [] });
   if (advice.status === 'abstained') return reject(advice.reason);
-  if (advice.status === 'none') return reject('no-direct-call');
+  if (advice.status === 'none') return reject(skipped ? 'no-supported-call' : 'no-direct-call');
   if (helper === undefined) return reject(calls.length ? 'choose-helper' : 'anchor-mismatch');
   if (!/^[A-Za-z_$\p{L}][\w$\p{L}\p{N}]*$/u.test(helper)) return reject('invalid-helper');
   const matches = (id: string) => id.endsWith('#' + helper);

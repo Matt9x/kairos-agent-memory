@@ -54,6 +54,8 @@ Read the code and compare the returned `required`, `added` and `removed` lists w
 
 The guide trusts only the shape of the supplied baseline. It cannot authenticate that snapshot, its workspace or its freshness. It does not reuse a review ID. A missing source or a baseline with additions or removals requires a new baseline or manual review. Check the file yourself if `proposal` is null.
 
+The guide now checks parameter and destructuring defaults as well as the body. A default such as `limit(n = quota())` need not run when the caller supplies `n`. The pinned study guide and the historical all-helper comparator only scan the body.
+
 The analysis is partial. It checks direct identifier calls between named top-level functions in one file, using the TypeScript checker and matching both declaration ranges to Kairos anchors. It skips nested functions and classes, aliases, optional calls, ambiguous bindings and unresolved imports. Another unresolved call may coexist with a resolved choice. A static call says nothing about whether a branch runs or a claim is true.
 
 For a local experiment, `createDirectReviewAdvisor()(callerId, oldText, helperName)` takes the question's explicit helper and returns at most one candidate. This measures conditional coverage with a known target. It does not measure human selection quality or adoption.
