@@ -7,11 +7,35 @@ and custom `SymbolExtractorPort` implementations keep their own policies.
 
 ## JS / TS callable boundaries
 
-`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v3`. This
+`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v4`. This
 separately versions which bytes enter the JS / TS normalizer. The rule at
 `7c42fd3` had no exported boundary identifier. Normalization remains
 `kairos-lexical-v2`, with no new hash prefix, URI or database migration.
 The Python extractor is unchanged.
+
+### v4 · Decline partial and conflicting initializers
+
+When a class field initializer continues after an operator, the first line
+can be an incomplete expression. For example, changing the second line of
+`limit = () => typeof` followed by `value` can change the result. The
+scanner now abstains on doubtful edges at an operand boundary, including a
+contextual declaration keyword used as an operand. A matched method or
+function also loses its anchor on a conflicting initialized variable,
+ordinary field or second declaration. Multiple initialized declarators are
+not attributed to a single name. This conservative rule does not resolve
+dynamic assignment, arbitrary computed property names or aliasing.
+
+Keep an independent copy of the v3 database and matching sources before
+upgrade. Run synchronized recall after rebuilding. Missing sources block
+delivery; historical references do not change. Review the surrounding
+file or class and select unambiguous new anchors before preparing a new
+review. Never send an old review ID for that new proposal. Do not downgrade
+an in-use database or assume rolling back source code is approval.
+Verify rollback separately with the matching snapshots. The fixed v2 to v3
+diagnostic script checks its two historical readers, even in newer builds.
+
+Run `node --test dist-test/tests/js-ambiguous-callables.test.js` after
+`npm run build:test` to check the current policy on generated examples.
 
 ### v3 · Refuse uncertain accessor and variable anchors
 

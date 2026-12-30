@@ -30,7 +30,7 @@ const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 /** Identifies the policy, independent of the package or SQLite schema version. */
 export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
 /** Selection of JS / TS callable slices precedes normalization. */
-export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v3';
+export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v4';
 
 // Keep original offsets in descriptors. Count CRLF once, at LF.
 function jsLineBreak(source: string, index: number): boolean {
@@ -362,10 +362,7 @@ function findStatementEnd(tokens: Token[], startIdx: number, declineVariable?: (
     if (i > startIdx && token.line > tokens[i - 1]!.line && DECLARATION_STARTERS.has(value)) {
       const previous = tokens[i - 1]!.value;
       if (CONTINUATION_END.has(previous)) continue;
-      if (declineVariable && tokens[i - 2]?.value !== '.' &&
-          ((previous === 'as' && value === 'const') ||
-           (['function', 'class', 'async'].includes(value) &&
-            ['typeof', 'new', 'void', 'delete', 'await', 'in', 'instanceof'].includes(previous)))) {
+      if (declineVariable && possibleContinuation(tokens, i)) {
         // These may be expression continuations. Reject the partial prefix
         // and keep looking for the end without promoting a nested name.
         declineVariable();
@@ -381,6 +378,14 @@ const OPERAND_PREFIXES = new Set([
   'typeof', 'void', 'delete', 'new', 'await', 'in', 'instanceof', 'function', 'class',
   'as', 'satisfies', 'extends', 'keyof', 'readonly', 'infer',
 ]);
+const INFIX_WORDS = new Set(['in', 'instanceof']);
+
+/** A contextual keyword can also be an operand. Never accept the prefix as a declaration. */
+function possibleContinuation(tokens: Token[], i: number): boolean {
+  const previous = tokens[i - 1]!.value;
+  return INFIX_WORDS.has(tokens[i]!.value) || previous === '~' ||
+    (tokens[i - 2]?.value !== '.' && OPERAND_PREFIXES.has(previous));
+}
 
 // An initializer followed by a new statement can look like one long callable
 // declaration without a semicolon. Leave the URI unavailable rather than
@@ -476,12 +481,13 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
   const depths = braceDepths(tokens);
   const symbols: SymbolDescriptor[] = [];
   const seen = new Set<string>();
-  const callables = new Set<string>();
+  const declarations = new Set<string>();
   const ambiguous = new Set<string>();
-  // One URI cannot specify which overload or duplicate implementation to read.
-  const noteCallable = (name: string) => {
-    if (callables.has(name)) ambiguous.add(name);
-    callables.add(name);
+  // A data field or initialized var can replace a method without containing
+  // another function. Count the declaration, even when it has no own anchor.
+  const noteDeclaration = (name: string) => {
+    if (declarations.has(name)) ambiguous.add(name);
+    declarations.add(name);
   };
 
   const add = (
@@ -541,6 +547,10 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
             (next.kind === 'ident' || next.kind === 'number' || next.kind === 'string' ||
              next.value === '[' || next.value === '#')) {
           ambiguous.add(className + '.' + name);
+          if (next.kind === 'ident' || next.kind === 'string' || next.kind === 'number') {
+            const property = next.kind === 'string' ? next.value.slice(1, -1) : next.value;
+            noteDeclaration(className + '.' + property);
+          }
         }
       } else if (nameToken.value === '[') {
         const closed = match.get(m);
@@ -568,8 +578,8 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       if (j >= close) break;
 
       const marker = tokens[j]!.value;
+      if (name && (marker === '(' || marker === '=' || marker === ';')) noteDeclaration(className + '.' + name);
       if (marker === '(') {
-        if (name) noteCallable(`${className}.${name}`);
         const closeParen = match.get(j);
         if (closeParen === undefined || closeParen >= close) return;
         const end = callableEnd(tokens, match, closeParen, close);
@@ -590,6 +600,10 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
           else if (depth === 0 && k > j + 1 && tokens[k]!.line > tokens[k - 1]!.line
             && (tokens[k]!.kind === 'ident' || tokens[k]!.value === '@')
             && !CONTINUATION_END.has(tokens[k - 1]!.value)) {
+            if (possibleContinuation(tokens, k)) {
+              if (name) ambiguous.add(className + '.' + name);
+              continue;
+            }
             end = k - 1;
             break;
           }
@@ -621,7 +635,7 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       if (tokens[j]?.value === '*') j++;
       const nameToken = tokens[j];
       if (!nameToken || nameToken.kind !== 'ident') { i++; continue; }
-      noteCallable(nameToken.value);
+      noteDeclaration(nameToken.value);
       let p = j + 1;
       if (tokens[p]?.value === '<') {
         const end = typeArgumentEnd(tokens, match, p, tokens.length);
@@ -717,7 +731,23 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
         if (v === '=' && tokens[k + 1]?.value !== '>') { eq = k; break; }
       }
       if (eq < 0) { i++; continue; }
+      noteDeclaration(nameToken.value);
       const end = findStatementEnd(tokens, i, () => ambiguous.add(nameToken.value));
+      // A second initialized declarator belongs to the same statement.
+      // Do not register it under the first name or silently retain a previous
+      // declaration of its name. Ignore commas in calls and destructuring.
+      for (let k = eq + 1; k < end; k++) {
+        const value = tokens[k]!.value;
+        if (value === '(' || value === '[' || value === '{') {
+          const after = match.get(k);
+          if (after === undefined || after > end) { ambiguous.add(nameToken.value); break; }
+          k = after;
+        } else if (value === ',' && tokens[k + 1]?.kind === 'ident' &&
+            (tokens[k + 2]?.value === '=' || tokens[k + 2]?.value === ':')) {
+          ambiguous.add(nameToken.value);
+          ambiguous.add(tokens[k + 1]!.value);
+        }
+      }
       if (containsArrowOrFunction(tokens, eq + 1, end)) {
         if (uncertainInitializer(tokens, content, eq + 1, end)) ambiguous.add(nameToken.value);
         add(nameToken.value, 'function', startTok, end);

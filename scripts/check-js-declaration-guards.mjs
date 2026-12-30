@@ -8,7 +8,6 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import { resolveRepoPath } from '../dist-test/src/code-provenance/sourceUri.js';
-import * as revised from '../dist-test/src/code-provenance/symbolResolver.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const [snapshots, inputs] = process.argv.slice(2);
@@ -20,14 +19,15 @@ function read(base, name, sha) {
   return bytes;
 }
 
-async function previousReader() {
+async function previousReader(v3 = false) {
   // Identical Git objects at a482d76 and 5b905eb. Never load a module from a data directory.
   const blobs = [
     ['fileResolver', '231c20c0a55736809bdba618afcd4a3ec841c1ed', 'c0b0583104fdfaf0f92d4b826c9639721b85af09a24116aaf8f8992e6ee46cd8'],
     ['sourceUri', '69cd2801b59a9d50d0b239f8ddc91ca618c4d805', '33683b49e8f9a1ad3d668de75ffe382c997babf7536751a5b892edf5f71ee483'],
-    ['symbolResolver', '22461f0017c056c6d33562683c4872953b78ba00', '12f9fdeb2e9eac1d74afe083b6bb804d1158ba5f700b36d1079f0414d946b5aa'],
+    v3 ? ['symbolResolver', '671e026c142047ffa386e1df49fb4207c8c23d14', 'a60f22d6370608811d901c79374f4552bc255bca4c04734049eb5de0628b4764'] :
+      ['symbolResolver', '22461f0017c056c6d33562683c4872953b78ba00', '12f9fdeb2e9eac1d74afe083b6bb804d1158ba5f700b36d1079f0414d946b5aa'],
   ];
-  const dir = resolveRepoPath(root, 'cache/guard-v2');
+  const dir = resolveRepoPath(root, v3 ? 'cache/guard-v3' : 'cache/guard-v2');
   mkdirSync(dir, { recursive: true });
   for (const [name, blob, sha] of blobs) {
     const source = execFileSync('git', ['--no-optional-locks', '--no-replace-objects', '-C', root,
@@ -47,6 +47,7 @@ async function previousReader() {
 }
 
 const prior = await previousReader();
+const revised = await previousReader(true); // Keep the v2 → v3 audit fixed when the working copy evolves.
 assert.equal(ts.version, '5.9.3');
 assert.equal(prior.BUILTIN_JS_CALLABLE_BOUNDARY_VERSION, 'kairos-js-callable-v2');
 assert.equal(revised.BUILTIN_JS_CALLABLE_BOUNDARY_VERSION, 'kairos-js-callable-v3');

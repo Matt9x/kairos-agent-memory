@@ -95,7 +95,7 @@ test('incomplete annotations, signature-only declarations and conflicting defini
 });
 
 test('boundary correction preserves normalization, sibling slices and the Python policy', () => {
-  assert.equal(BUILTIN_JS_CALLABLE_BOUNDARY_VERSION, 'kairos-js-callable-v3');
+  assert.equal(BUILTIN_JS_CALLABLE_BOUNDARY_VERSION, 'kairos-js-callable-v4');
   assert.equal(BUILTIN_SYMBOL_NORMALIZATION_VERSION, 'kairos-lexical-v2');
   assert.equal(normalizeJsCode('function stable() { sink(); }'), 'function stable ( ) { sink ( ) ; }');
   assert.equal(slice(neighbor, 'beside'), neighbor);
