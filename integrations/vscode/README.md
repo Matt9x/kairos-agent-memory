@@ -19,6 +19,8 @@ An isolated local Python process checks the full selection against the saved edi
 
 Model-assisted drafting requires an already running local-only Ollama service, port 11434 by default, with one of the two verified Qwen builds (qwen2.5-coder:7b or qwen3:4b-instruct-2507-q8_0). Set OLLAMA_NO_CLOUD=1 in your service environment. No model downloads, cloud models or alternative network endpoints are supported. Only an explicitly approved request can use the local model. Without a supported model the evidence viewer still works.
 
+Drafts subscribe to invalidation until completion. Disabling, retiring a record or observing a context change cancels pending requests. The extension checks context after listing the local models and before sending the draft input. Cancellation cannot recall bytes already sent. Review and decline the preview if the task or intent has changed.
+
 ## Boundaries
 
 The first release supports one named registration per saved Python consumer file. A marker such as `# kairos: quota` only proposes a name during enrollment. It does not grant access. The API is local to a trusted extension host. A partner can subscribe to `onDidDeliver` or call `contextForActiveEditor()` immediately before an action to get a fresh decision. Do not interpret a previously delivered packet as ongoing permission. A registered source is checked on disk and should not be edited while an external client is acting.

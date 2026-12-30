@@ -60,7 +60,7 @@ async function run(){
       }});
     assert.ok(result && ['map','invalid','local_map'].includes(result.action));
     if(result.action==='local_map'){
-      assert.ok(local && result.applied && authorizations===0 && c.build==='0.2.1' && !result.requestHash &&
+      assert.ok(local && result.applied && authorizations===0 && c.build==='0.2.2' && !result.requestHash &&
         result.inputTokens===0 && result.outputTokens===0 && result.modelMs===0);
     }else{
       assert.ok(!local && authorizations===1 && result.requestHash?.length===64 && result.inputTokens>0);

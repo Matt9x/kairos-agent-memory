@@ -1,14 +1,14 @@
 """Pure, offline package-comparison statistics."""
 import statistics
 
-VERSIONS=['0.2.0','0.2.1']
+VERSIONS=['0.2.0','0.2.2']
 
 def check(value,reason):
     if not value:raise ValueError(reason)
 
-def block(rows):
+def block(rows,versions):
     report={}
-    for build in VERSIONS:
+    for build in versions:
         a=[r for r in rows if r['build']==build]
         n=len(a)
         passed=sum(r['passed'] for r in a)
@@ -24,14 +24,14 @@ def block(rows):
             medianElapsedMs=statistics.median(r['elapsedMs'] for r in a))
     return report
 
-def compare(rows):
+def compare(rows,versions=VERSIONS):
     groups={}
     for r in rows:
         pair=groups.setdefault((r['id'],r['model'],r['seed']),{})
-        check(r['build'] in VERSIONS and r['build'] not in pair,'duplicate')
+        check(r['build'] in versions and r['build'] not in pair,'duplicate')
         pair[r['build']]=r
     check(len(groups)==120 and len(rows)==240,'factorial')
-    pairs=[(p[VERSIONS[0]],p[VERSIONS[1]]) for p in groups.values()]
+    pairs=[(p[versions[0]],p[versions[1]]) for p in groups.values()]
     check(all(a['packetHash']==b['packetHash'] for a,b in pairs),'evidence_changed')
     check(all(b['local'] or a['requestHash']==b['requestHash'] for a,b in pairs),'different_requests')
     check(all((not a['local']) and b['local']==a['unique'] for a,b in pairs),'local_path')
@@ -46,8 +46,8 @@ def compare(rows):
         blocks.append(dict(model=pop[0][0]['model'],seed=pop[0][0]['seed'],beforeFirst=pop[0][0]['pair']<pop[0][1]['pair'],
           meanDeliveryDeltaMs=statistics.fmean(b['deliveryMs']-a['deliveryMs'] for a,b in pop),
           meanElapsedDeltaMs=statistics.fmean(b['elapsedMs']-a['elapsedMs'] for a,b in pop)))
-    return dict(schema='kairos-ide-iteration/1',arms=block(rows),unique=block([r for r in rows if r['unique']]),
-        model=block([r for r in rows if not r['unique']]),blocks=blocks,
+    return dict(schema='kairos-ide-iteration/1',arms=block(rows,versions),unique=block([r for r in rows if r['unique']],versions),
+        model=block([r for r in rows if not r['unique']],versions),blocks=blocks,
         wins=scores.count(1),losses=scores.count(-1),ties=scores.count(0),
         uniqueTasks=len({r['id'] for r in rows if r['unique']}),
         matchedModelRequests=sum(not b['local'] for a,b in pairs),

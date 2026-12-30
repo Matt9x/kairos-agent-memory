@@ -268,7 +268,8 @@ class Controller {
       // A swapped or deleted consumer no longer passes the identity check.
       // Withdraw its published packet even when the editor never lost focus.
       if (!b) {
-        if (this.last) this.refresh();
+        const active=win.activeTextEditor?.document.uri;
+        if (this.last || (active?.scheme==='file' && path.relative(active.fsPath,uri.fsPath)==='')) this.refresh();
         return;
       }
       const source=path.resolve(root(),b.sourceId.slice(7).split('#')[0]);
@@ -336,6 +337,7 @@ async function activate(ctx) {
   command('disable',()=>service.disable());
   command('show',()=>service.show());
   const checks={
+    onDidInvalidate:service.invalidations.event,
     validateSelection:(key,range)=>service.validSelection(key,range),
     validateCall:(key,example)=>service.validCall(key,example),
   };
@@ -399,7 +401,7 @@ async function activate(ctx) {
     await service.remember(ed,{key,sourceId,example});
   });
   service.install();
-  const api={version:1,...checks,onDidDeliver:service.bus.event,onDidInvalidate:service.invalidations.event,
+  const api={version:1,...checks,onDidDeliver:service.bus.event,
     contextForActiveEditor:()=>service.active()};
   // Official VS Code extension test host supplies the user choices in automated fixtures.
   // No test API or programmatic enrollment in a normal installed extension.

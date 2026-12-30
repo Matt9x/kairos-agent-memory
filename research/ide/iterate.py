@@ -6,16 +6,16 @@ sys.path.insert(0,str(HERE))
 import cases, effects, vscode_lab as lab
 from collect import load, sha, check
 
-VERSIONS=['0.2.0','0.2.1']
-DIGESTS={VERSIONS[0]:effects.PACKAGE,VERSIONS[1]:'622831ed84760e51434e1e0c1d8df185e01abf7ded3a238787c48241c9fb3114'}
+VERSIONS=['0.2.0','0.2.2']
+DIGESTS={VERSIONS[0]:effects.PACKAGE,VERSIONS[1]:'a14308aa64773e2916539a7cd749622e033488df1c330cc1e8d546c9d1c43d75'}
 FILES=['iteration-plan.md','iteration-runner.cjs','iterate.py','effects.py','extension-runner.cjs','vscode_lab.py']
 
 def order():
     result=[]
-    rng=random.Random(61405)
+    rng=random.Random(71405)
     ids=sorted(x['id'] for x in load(effects.PLAN)['cases'])
     check(len(set(ids))==len(ids)==30,'tasks')
-    for i,(model,seed) in enumerate([(0,61201),(1,61201),(1,61202),(0,61202)]):
+    for i,(model,seed) in enumerate([(0,71201),(1,71201),(1,71202),(0,71202)]):
         keys=ids[:]
         rng.shuffle(keys)
         for build in VERSIONS[::(-1 if i%2 else 1)]:

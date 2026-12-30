@@ -231,6 +231,43 @@ async function exercise({ root, control }, check) {
       ensure((await api.contextForActiveEditor()).status === 'changed');
       ensure(!editor.document.isDirty && editor.document.getText() === consumer);
     });
+    await check('withdrawal-during-local-model-listing-sends-no-payload', async () => {
+      const workflow = require(path.join(extension.extensionPath, 'workflow.cjs'));
+      const http = require('node:http');
+      const wire = [];
+      let disabled;
+      const server = http.createServer((request,response) => {
+        wire.push([request.method, request.url]);
+        if (request.method !== 'GET') { response.writeHead(400); response.end(); return; }
+        disabled = api.test.disable();
+        disabled.then(() => {
+          if (!response.destroyed) response.end(JSON.stringify({models:[{name:'qwen2.5-coder:7b',
+            digest:'dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364'}]}));
+        });
+      });
+      try {
+        await new Promise((resolve,reject) => {server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+        const packet=await api.contextForActiveEditor();
+        const before=editor.document.getText();
+        const at=before.indexOf(example);
+        const range=editor.selection=new vscode.Selection(editor.document.positionAt(at),
+          editor.document.positionAt(at+example.length));
+        const result=await workflow.draft(vscode,api,{editor,packet,range,model:'qwen2.5-coder:7b',
+          port:server.address().port,seed:1,format:'call',task:{key,symbol:'quota',intent:'adapt',
+          variables:['local_batch','legacy_count'],request:'Adjust the limit.'},authorize:async()=>true,
+          approve:async()=>{throw Error('UNEXPECTED_PREVIEW');}});
+        await disabled;
+        ensure(!result.applied && result.reason==='CANCELLED' && !result.requestHash);
+        ensure(editor.document.getText()===before && !editor.document.isDirty && !api.test.active());
+        ensure(wire.length===1 && wire[0][0]==='GET' && wire[0][1]==='/api/tags');
+      } finally {
+        server.closeAllConnections();
+        await new Promise(resolve=>server.close(resolve));
+      }
+      const start=events.length;
+      await api.test.configure(control.node,control.python);
+      ensure((await waitPacket(start,'changed')).evidence.signature==='api(items, *, cap)');
+    });
     await check('disable-disconnects-and-clears-delivery', async () => {
       const epoch = invalidated;
       await api.test.disable();
@@ -322,7 +359,7 @@ async function run() {
   let ok = false;
   try {
     await exercise(context, check);
-    ok = checks.length === 17 && checks.every(c => c.passed);
+    ok = checks.length === 18 && checks.every(c => c.passed);
   } catch { /* Keep only the failed check category. */ }
   try {
     fs.writeFileSync(context.out, JSON.stringify({ phase: 'guards', ok, checks }) + '\n', { flag: 'wx' });

@@ -58,6 +58,39 @@ function offline(t, plan) {
 }
 const mockChat = (t,answer) => offline(t,p=>p==='/api/tags'?tags:answer());
 
+test('withdrawal while listing models or while checking a write cancels the active draft',async t=>{
+  const {draft}=require('./workflow.cjs');
+  const bus=new EventEmitter();
+  let mode='disable',live=true,mutations=0,previews=0,checks=0;
+  const trace=offline(t,path=>{
+    if (path==='/api/tags') return {...tags,abort:()=>{
+      if (mode==='disable') bus.emit('revoke');
+      if (mode==='disk') live=false;
+    }};
+    return success(write);
+  });
+  const range={start:{line:0},end:{line:0},isEqual:r=>r===range};
+  const editor={selection:range,document:{version:1,getText:()=> '...'},edit:async()=>{mutations++;return true;}};
+  const api={validateSelection:async()=>true,contextForActiveEditor:async()=>live?current:undefined,
+    onDidInvalidate:f=>{bus.on('revoke',f);return {dispose:()=>bus.off('revoke',f)};},
+    validateCall:async()=>{if (++checks===2 && mode==='retire')bus.emit('revoke');return true;}};
+  const run=()=>draft({window:{activeTextEditor:editor}},api,{...options,editor,range,
+    authorize:async()=>true,approve:async()=>{previews++;return true;}});
+  for (const key of ['disable','disk']) {
+    mode=key;live=true;
+    const result=await run();
+    assert.ok(!result.applied && ['CONTEXT_CHANGED','CANCELLED'].includes(result.reason));
+    assert.equal(bus.listenerCount('revoke'),0);
+  }
+  assert.equal(previews,0);
+  assert.deepEqual(trace.map(r=>r.options.method),['GET','GET']);
+  mode='retire';live=true;checks=0;
+  assert.equal((await run()).reason,'CONTEXT_CHANGED');
+  assert.equal(bus.listenerCount('revoke'),0);
+  assert.equal(previews,1);
+  assert.equal(mutations,0);
+});
+
 test('a single required destination gives an offline preview, never an automatic edit',async t=>{
   const {draft}=require('./workflow.cjs');
   const trace=mockChat(t,()=>success(write));

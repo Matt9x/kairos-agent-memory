@@ -252,6 +252,9 @@ async function propose(options = {}) {
     requireThat(entries.length === 1 && !record.remote_model && !record.remote_host && typeof record.digest === 'string' &&
       record.digest.toLowerCase().replace(/^sha256:/, '') === weights.get(model), 'MODEL_NOT_VERIFIED');
     requireThat(!signal?.aborted, 'CANCELLED');
+    // The model listing can take seconds. Recheck after this await, before sending the payload.
+    if (options.beforeSend) requireThat(await options.beforeSend(), 'CONTEXT_CHANGED');
+    requireThat(!signal?.aborted, 'CANCELLED');
     outcome.requestHash = createHash('sha256').update(body).digest('hex');
     started = performance.now();
     const response = await exchange(port, body, signal);

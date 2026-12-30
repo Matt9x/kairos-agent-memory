@@ -4,7 +4,15 @@ const {isDeepStrictEqual}=require('node:util');
 
 // Shared by the interactive command and the independent VS Code integration consumer.
 // Only a user-selected expression (or the adapter placeholder) can be replaced.
-async function draft(vscode,api,{packet,task,editor,range,format,model,chooseModel,port,seed,authorize,approve,signal}) {
+async function draft(vscode,api,options) {
+  const controller=new AbortController();
+  const signal=options.signal ? AbortSignal.any([options.signal,controller.signal]) : controller.signal;
+  const subscription=api.onDidInvalidate?.(()=>controller.abort());
+  try { return await prepareDraft(vscode,api,{...options,signal}); }
+  finally { subscription?.dispose(); }
+}
+
+async function prepareDraft(vscode,api,{packet,task,editor,range,format,model,chooseModel,port,seed,authorize,approve,signal}) {
   const doc=editor.document;
   const version=doc.version;
   const original=doc.getText(range);
@@ -20,7 +28,7 @@ async function draft(vscode,api,{packet,task,editor,range,format,model,chooseMod
   }
   const latest=async()=>unchanged() && isDeepStrictEqual(await api.contextForActiveEditor(),packet) && unchanged();
   if (!await latest()) throw Error('CONTEXT_CHANGED');
-  const result=local ?? await propose({packet,task,format,model,port,seed,signal,authorized:true});
+  const result=local ?? await propose({packet,task,format,model,port,seed,signal,authorized:true,beforeSend:latest});
   const {code,...measure}=result;
   const no={...measure,applied:false};
   if (!code) return no;
