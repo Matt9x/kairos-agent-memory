@@ -18,6 +18,7 @@
     "replay:retrieval": "npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/retrieval-replay.js",
     "replay:history": "npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/historical-replay.js",
     "suggest:compiler": "npm run build:test && node dist-test/examples/compiler-suggestions.js",
+    "guide:compiler": "node dist-test/examples/review-guide.js",
     "replay": "npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/drift-replay.js",
     "replay:clients": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/client-replay.js",
     "test:review": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/bound-review.test.js",

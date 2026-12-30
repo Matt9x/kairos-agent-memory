@@ -71,6 +71,8 @@ node dist/cli/index.js inspect retries --repo /path/to/demo --history
 
 The ID binds a proposal to observed evidence. It cannot establish that a person read the files or that the statement is true. Keep history, trace files, and the default `.kairos/` database local. History can contain old statement text and reasons.
 
+For a JS/TS claim about one direct helper, the optional [review guide](docs/direct-review.md) · [中文说明](docs/direct-review.zh-CN.md) shows declaration and call lines. You choose which helper matters. The guide preserves existing bindings and leaves the review and confirmation to you.
+
 ## MCP setup
 
 `init --require-review` prints JSON and TOML configurations for the **current local build**. They point to the current Node executable, the adjacent compiled server and the selected database, scope and granularity. Copy the relevant snippet into the client you use. Regenerate it after moving the build or upgrading Node. The CLI flag applies per invocation. The printed MCP configuration enables the policy for that server. Default `grounded` proposals still auto-confirm on matching sources. Use `--policy strict` to start new claims as candidates.
