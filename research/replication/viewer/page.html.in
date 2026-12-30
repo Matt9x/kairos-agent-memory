@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%CSP%%'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Kairos · 第二批独立项目复验 · 调用保护</title>
+<style>
+:root{--ink:#142c29;--sub:#526763;--paper:#f6f7f3;--line:#d6e1db;--green:#006951;--dark:#0e3b34;
+ --mint:#e9f6ef;--warn:#9b3a24;--sand:#fff4db;--gold:#ffd486;--mono:"Cascadia Mono",Consolas,monospace;
+ color:var(--ink);background:var(--paper);font:16px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;scroll-padding-top:18px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{width:min(1150px,100% - 72px);margin:0 auto 22px;overflow-wrap:anywhere}
+h1,h2,h3,p,dl,dd,pre,fieldset,figure{margin:0}
+h1,h2,h3{line-height:1.4;font-weight:680;text-wrap:balance}
+h2{font-size:1.35rem}
+h3{font-size:1rem}
+h2 span:first-child{font:600 .86rem var(--mono);color:var(--green);margin-right:12px;vertical-align:2px}
+small,figcaption,.note,details{font-size:.84rem;color:var(--sub)}
+small{display:block}
+code,pre,.mono{font-family:var(--mono)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;padding:0;background:none}
+a,.link,summary{color:var(--green);cursor:pointer;font-weight:600;text-decoration:none}
+a:hover,.link:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #2282c4;outline-offset:3px}
+button:disabled{color:#98a59f;cursor:default}
+header,footer,.brand,nav,.row,.tabs,.steps{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:21px 0;font-size:.87rem;color:var(--sub)}
+.brand{gap:12px}
+.brand b{letter-spacing:.12em;font-size:1.08rem;color:var(--ink)}
+.logo{display:block;position:relative;width:6px;height:22px;background:var(--green);margin-right:8px}
+.logo:before,.logo:after{content:"";position:absolute;left:10px;width:7px;height:10px;transform:skew(-28deg);background:var(--green)}
+.logo:after{top:12px;transform:skew(28deg)}
+nav{gap:22px}
+.hero{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:42px;background:var(--dark);color:white;padding:33px 38px;border-radius:17px}
+.hero small{color:#c0e8d8}
+.hero h1{font-size:clamp(1.85rem,3.3vw,2.4rem);margin:7px 0 13px}
+.hero p{font-size:.92rem;color:#d6eadd}
+.hero b{color:var(--gold)}
+.hero .kicker{letter-spacing:.08em;font-size:.81rem;color:#a8e6cc}
+#official{font-size:.9rem}
+#official h3{font-size:.85rem;color:#c6e4d8;font-weight:500;margin-bottom:10px}
+#official>div{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:8px 0;border-top:1px solid #437268}
+#official strong{font-weight:620}
+#official span:not(:first-child),#official b{text-align:center}
+#official span{font-size:.85rem;color:#c8e5dc}
+#official .ok{color:#a3f8c8}
+#sample{background:var(--gold);font-size:.88rem;font-weight:650;padding:7px;text-align:center;border-radius:8px;margin-bottom:10px}
+details{padding:13px 2px}
+details p,details ul{margin:8px 0 4px}
+details ul{padding-left:22px;line-height:1.85}
+details summary{width:fit-content}
+#rules{border-bottom:1px solid var(--line)}
+.miniGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:11px 0}
+.miniGrid>div{border-left:3px solid #9fc3b0;padding-left:12px}
+.filters,.local{display:grid;gap:15px;align-items:end}
+.filters{padding:20px 0 0;grid-template-columns:1fr 1fr 1.3fr auto}
+.local{grid-template-columns:.8fr 1.1fr 1.75fr}
+label{display:grid;gap:5px;font-size:.82rem;color:var(--sub);font-weight:560}
+select{width:100%;height:43px;background:white;border:1px solid #bfcfc8;padding:0 10px;border-radius:7px;font-size:.92rem;font-weight:500;color:var(--ink);text-overflow:ellipsis}
+select:hover{border-color:var(--green)}
+.filters button{height:43px;padding:0 8px;font-size:.9rem}
+section{margin-top:29px}
+.top{margin-bottom:13px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px}
+.note{margin-top:10px}
+.note strong,.note b{color:var(--ink)}
+.good{color:var(--green)}
+.bad{color:var(--warn)}
+.tone{font-weight:660}
+.dataLine{display:grid;align-items:center;gap:12px;text-align:right;padding:12px 21px;border-top:1px solid #e3ebe6;font-size:.92rem}
+.dataLine:first-child{border-top:none;border-radius:11px 11px 0 0}
+.dataLine:last-child{border-radius:0 0 11px 11px}
+.dataLine>:first-child{text-align:left}
+.dataLine.head{font-size:.79rem;color:var(--sub);background:#eef3ef;padding-top:9px;padding-bottom:9px}
+.effect{grid-template-columns:1.19fr .8fr .8fr .87fr 1.3fr 1.05fr}
+.effect .value{font-size:1.06rem;font-weight:700}
+.effect small{font-size:.76rem}
+.effect .range{white-space:normal}
+.graph{display:block;width:100%;height:22px}
+.gridLabel{display:none}
+.effectSummary{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 21px;background:var(--mint);border-radius:0 0 11px 11px;border-top:1px solid var(--line);font-size:.83rem}
+.difference{font-size:.86rem;color:var(--sub)}
+.tabs{gap:2px;background:#e3ebe5;padding:3px;border-radius:9px}
+.tabs button{padding:6px 12px;border-radius:7px;font-size:.85rem;font-weight:570;color:var(--sub)}
+.tabs [aria-pressed=true]{background:white;box-shadow:0 1px 3px #0e45331a;color:var(--green)}
+.arm{grid-template-columns:1.2fr 1.55fr repeat(4,1fr);padding-block:12px}
+.arm button{text-align:left}
+.arm small{font-size:.77rem}
+.arm .stack{display:flex;height:8px;overflow:hidden;background:#dbe4df;border-radius:4px;margin-top:6px}
+.arm .stack i{background:#218261}
+.arm .stack i+i{background:#c46c4a}
+.arm .firstNum{text-align:left}
+.arm.active{background:var(--mint)}
+.arm.selected{background:#f4f7f5}
+#timings .arm{grid-template-columns:1.2fr 1.25fr 1fr 1fr 1fr 1fr}
+.steps{gap:11px;font-size:.84rem}
+.steps button{border:1px solid #afc5bd;border-radius:6px;padding:7px 12px;background:white}
+.steps button:not(:disabled):hover{border-color:var(--green);color:var(--green)}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;padding:22px 24px}
+.split h3{margin-bottom:10px}
+.split .dataLine{font-size:.9rem;grid-template-columns:1.75fr 1fr 1fr .72fr;padding:10px 6px;gap:6px}
+.split .head{font-size:.78rem}
+.split .link{text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}
+.chips button{border-radius:7px;border:1px solid var(--line);padding:6px 10px;color:var(--green);font-size:.84rem}
+.chips button:hover{background:var(--mint);border-color:#aac3b0}
+.chips b{margin-left:6px}
+.insight{background:var(--sand);padding:11px 14px;border-radius:8px;margin-top:12px;font-size:.87rem;color:#6a480e}
+.reports{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:10px}
+.report{padding:20px 22px}
+.report h3{font-size:1.04rem}
+.report:first-child{border-color:#94bfa8}
+.report pre{white-space:pre-wrap;font-size:.94rem;padding:13px 14px;border-radius:7px;background:#f1f5f3;overflow-wrap:anywhere;line-height:1.5;margin:12px 0}
+.report pre.declined{background:var(--sand)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;font-size:.86rem}
+dt{color:var(--sub)}
+dd{text-align:right}
+#identity{margin:16px 0 7px;font-weight:620}
+#empty{padding:20px;text-align:center;margin-top:12px}
+#hashes{font-size:.76rem;display:grid;grid-template-columns:auto 1fr;gap:6px 15px;margin:12px 0}
+footer{border-top:1px solid var(--line);margin-top:10px;align-items:flex-start}
+footer p{max-width:87%}
+noscript{display:block;margin:20px}
+@media(max-width:980px){
+ body{width:calc(100% - 42px)}
+ .hero{grid-template-columns:1.07fr 1fr;gap:25px;padding:26px}
+ .dataLine{padding:11px 14px;gap:10px;font-size:.87rem}
+ .effect{grid-template-columns:1.2fr .84fr .84fr .8fr .88fr 1fr}
+ .effect .value{font-size:.98rem}
+ .split{gap:20px;padding:20px}
+ .arm{grid-template-columns:1.18fr 1.15fr repeat(4,1fr)}
+ .steps{gap:8px}
+}
+@media(max-width:800px){
+ .hero,.split{grid-template-columns:1fr;gap:20px}
+ .hero h1{margin:6px 0}
+ .hero{padding:22px}
+ nav{gap:12px}
+ .brand{font-size:.8rem}
+ .effect{grid-template-columns:1fr .76fr .76fr .86fr 1.24fr}
+ .effect>*:nth-child(5){display:none}
+ .local{grid-template-columns:1fr 1fr}
+ .local label:last-child{grid-column:1/-1}
+ .reports{grid-template-columns:1fr}
+ .split .dataLine{padding:10px}
+ .miniGrid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ body{width:calc(100% - 28px)}
+ header{padding:16px 3px}
+ nav{display:none}
+ .filters{grid-template-columns:1fr 1fr;gap:10px}
+ .filters button{padding:0}
+ .hero{padding:20px 18px;gap:17px}
+ .hero h1{font-size:1.64rem}
+ .hero .kicker{font-size:.72rem}
+ .hero p,#official,#official span{font-size:.82rem}
+ #official h3{margin-bottom:6px}
+ #official>div{padding:6px 0}
+ section{margin-top:23px}
+ h2{font-size:1.17rem}
+ h2 span:first-child{margin-right:8px}
+ .row{gap:9px}
+ .top{margin-bottom:10px}
+ .dataLine.head:not(.rejection){display:none}
+ .gridLabel{display:block;font-weight:500;color:var(--sub);font-size:.74rem;margin-bottom:2px}
+ .effect{grid-template-columns:1fr 1fr 1.22fr;gap:6px 10px;align-items:start}
+ .effect>:first-child{grid-column:1/3;font-size:.95rem;font-weight:680}
+ .effect>:first-child small{display:inline;margin-left:8px;font-weight:400}
+ .effect>:nth-child(4){grid-column:3;grid-row:1;font-weight:750}
+ .effect>:nth-child(2){grid-column:1;grid-row:2;text-align:left}
+ .effect>:nth-child(3){grid-column:2;grid-row:2;text-align:left}
+ .effect>:last-child{grid-column:3;grid-row:2}
+ .effectSummary{padding:10px 12px;gap:4px}
+ .arm,#timings .arm{grid-template-columns:1fr 1fr;gap:8px 15px}
+ .arm>:first-child{align-self:center}
+ .arm:not(.head)>div{text-align:left}
+ .dataLine.arm>:first-child small{display:inline;margin-left:6px}
+ .arm button{font-size:.95rem}
+ .split{padding:15px}
+ .split .dataLine{padding:10px 2px;gap:4px;font-size:.82rem}
+ .report{padding:15px}
+ .report td,.report dt,.report dd{font-size:.8rem}
+ .steps button,.steps{font-size:.8rem}
+ .tabs button{font-size:.8rem;padding:7px 10px}
+ .local{gap:9px}
+ label{font-size:.79rem}
+ select{font-size:.85rem;padding-left:6px}
+ .note,details,.difference,footer{font-size:.81rem}
+ footer p{max-width:100%}
+ #hashes{grid-template-columns:1fr}
+}
+@media(max-width:380px){
+ .dataLine{padding:11px 10px;font-size:.82rem}
+ .dataLine.head.rejection{font-size:.73rem}
+ .effect{gap:5px}
+ .effect .value{font-size:.92rem}
+ .effect>:first-child small{margin-left:4px}
+ .hero{padding:16px 13px}
+ .tabs button{padding:6px 8px}
+}
+@media print{
+ body{width:100%}header,footer{padding:5px 0}nav,.filters button,.steps,.tabs{display:none}
+ .hero,.panel,.report{break-inside:avoid}
+ .hero{print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="start">
+<header>
+ <div class="brand"><i class="logo" aria-hidden="true"></i><b>KAIROS</b>M7 · 第二批独立项目复验</div>
+ <nav aria-label="页内导航"><a href="#effects">配对差异</a><a href="#arms">六组对照</a><a href="#refusals">保护拒绝</a><a href="#review">逐题复核</a></nav>
+</header>
+<div id="sample" hidden>合成数据演示 · 不代表正式测量结果</div>
+<noscript>此离线页需要浏览器启用 JavaScript 才能显示结果。</noscript>
+<main>
+ <div class="hero">
+  <div>
+   <div id="population" class="kicker"></div>
+   <h1>附加保护拦住了哪些调用？</h1>
+   <p><b id="verdict"></b> <span id="headline"></span></p>
+  </div>
+  <div id="official"></div>
+ </div>
+ <details id="rules">
+  <summary>查看主试验标准与限制</summary>
+  <p>两款客户端各自对无记忆与 M4 比较。四项必须共享同一条规则，且错误写入和过时写入均不增加。点值和 95% 区间要同时满足要求，安全指标还需有仓库层面的差异。全零区间不足以证明安全。</p>
+  <p>规则 A 要求成功率至少提升 3 个百分点且总 token 不增加。规则 B 要求成功率下降至多 2 个百分点，且每次成功消耗的 token 至少降低 15%。任一轮缺少分母，该指标的区间记为 N/A。</p>
+  <div id="checks" class="miniGrid"></div>
+  <ul id="limits"></ul>
+  <p>主动对照中的不利点值只标记潜在代价，不表示差异已经显著。提醒组和合并描述不能替代无提醒主判定。这批封闭任务没有测量真人采纳、工作效率或整库行为。</p>
+ </details>
+ <div class="filters" id="filters">
+  <label>客户端<select id="client"><option value="all">合并描述</option><option value="codex">Codex CLI</option><option value="opencode">OpenCode</option></select></label>
+  <label>提示条件<select id="hint"><option value="0">无提醒 · 主试验</option><option value="1">有提醒</option></select></label>
+  <label>配对参照<select id="base"><option value="candidate">原预览 · 0.2.2</option><option value="current">仅当前签名</option><option value="none">无记忆</option><option value="m4">M4</option><option value="date">版本与日期</option></select></label>
+  <button class="link" id="reset">恢复初始选择</button>
+ </div>
+ <section id="effects" aria-labelledby="compareTitle">
+  <div class="row top"><h2 id="compareTitle"><span>01</span><span id="compared"></span></h2><div id="scope" class="difference" aria-live="polite"></div></div>
+  <div class="panel">
+   <div id="rates"></div>
+   <div class="effectSummary" id="pairs"></div>
+  </div>
+  <p class="note">差值为保护组减参照组，单位为百分点。绿色方向有利于保护组。区间来自 10,000 次仓库整体重抽，每次同时保留两个种子、两款客户端及全部条件。</p>
+  <details id="moreEffects"><summary>查看成本区间、仓库支持与删一结果</summary><div class="panel" id="costEffects"></div><p id="support"></p></details>
+ </section>
+ <section id="arms" aria-labelledby="armTitle">
+  <div class="row top">
+   <h2 id="armTitle"><span>02</span>六组任务结果</h2>
+   <div id="tabs" class="tabs" role="group" aria-label="对照表内容">
+    <button id="outcomes" aria-pressed="true">结果</button><button id="evidence" aria-pressed="false">证据送达</button><button id="costs" aria-pressed="false">成本</button>
+   </div>
+  </div>
+  <div class="panel" id="timings"></div>
+  <p class="note" id="tableNote"></p>
+ </section>
+ <section id="refusals" aria-labelledby="rejectionTitle">
+  <div class="row top"><h2 id="rejectionTitle"><span>03</span>额外拦截与代价</h2><div class="difference" id="guardSummary"></div></div>
+  <div class="panel split">
+   <div>
+    <h3>0.2.3 在通用检查后拒绝的提案</h3>
+    <div id="rejectTable"></div>
+    <p class="note">变量映射冲突对应 <code>ROLE_CONFLICT</code>。没有证据包时由测试控制器阻断。被拒的正确提案也计作任务失败。</p>
+   </div>
+   <div>
+    <h3 id="unsaved"></h3>
+    <div class="chips" id="reasons"></div>
+    <p class="note" id="fallback"></p>
+    <div class="insight" id="overlap"></div>
+   </div>
+  </div>
+ </section>
+ <section id="review" aria-labelledby="reviewTitle">
+  <div class="row top"><h2 id="reviewTitle"><span>04</span>逐题复核</h2><a class="note link" href="#filters">切换客户端或参照 ↑</a></div>
+  <div class="local">
+   <label>任务类型<select id="category"><option value="all">全部类型</option><option value="repeat">重复任务</option><option value="transfer">需求变化</option><option value="migration">迁移任务</option></select></label>
+   <label>配对结果<select id="result"></select></label>
+   <label>项目与种子<select id="task"></select></label>
+  </div>
+  <div class="row" id="identity"><div id="name" aria-live="polite"></div><div class="steps"><button id="prev">上一项</button><span id="position"></span><button id="next">下一项</button></div></div>
+  <div id="empty" class="panel" hidden>当前条件下没有这类配对。</div>
+  <div class="reports" id="reports"></div>
+  <p class="note">这里的筛选只影响逐题复核。两侧共享相同项目、客户端、种子和提示。仅展示核对过摘要且通过语法白名单的表达式，未执行模型文本。未保存也可能已经调用工具并消耗 token。</p>
+ </section>
+ <details>
+  <summary>核对输入文件摘要与范围</summary>
+  <p>本页按脱敏记录复算配对区间与判读。SHA-256 用于核对文件是否相同，不能独立证明现场进程或验证上游运行行为。</p>
+  <div id="hashes"></div>
+ </details>
+</main>
+<footer><p>本机单模型 · VS Code 跨会话 · 登记、批准和保存均由测试程序驱动。开销包含失败尝试，时间不代表真人耗时。</p><a href="#start">回到顶部 ↑</a></footer>
+<script id="payload" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>
