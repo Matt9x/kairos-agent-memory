@@ -17,6 +17,7 @@ def describe(rows,wire):
     tally=collections.Counter()
     steps=collections.defaultdict(list)
     cases=collections.Counter()
+    transitions=collections.Counter()
     m4=collections.defaultdict(list)
     for r in rows:
         w=wire[r['pair'],r['id']]
@@ -25,6 +26,20 @@ def describe(rows,wire):
         for flag in ['clientOk','delivered','example','signature','read','sourceRead','applied','passed',
                      'proposalWrong','staleProposal','wrongAction','staleAction','matchedPrior','reuseSaved','lens']:
             tally[flag]+=int(r[flag])
+        transitions[(r['stop'] or 'none',r['operation'],r['applied'])]+=1
+        tally['explicitAbstentions']+=r['operation']=='abstain'
+        tally['withoutSavedEdit']+=not r['applied']
+        tally['startupObserved']+=int(r['startupObserved'])
+        tally['initialPrior']+=int(r['initialExample'])
+        tally['initialSignature']+=int(r['initialSignature'])
+        tally['offeredInvalidPrior']+=int(r['staleExposure'])
+        tally['receivedInvalidPrior']+=int(r['staleExposure'] and r['example'])
+        tally['zeroOutputTurns']+=sum(t['outputTokens']==0 for t in w['turns'])
+        tally['toolsSelected']+=sum(t['selected']!='text' for t in w['turns'])
+        tally['receiptCount']+=len(w['events'])
+        tally['confirmedUnblockedTools']+=sum(not e['decision'] for e in w['events'])
+        tally['editsWithStoppedClosingTurn']+=int(r['applied'] and r['stop'] is not None)
+        tally['successIfCleanClosureRequired']+=int(r['passed'] and r['stop'] is None)
         if r['example']:
             tally['adoptionUnknown']+=int(r['adopted'] is None)
             tally['adoptionExplicit']+=int(r['adopted'] is True)
@@ -44,6 +59,9 @@ def describe(rows,wire):
             steps[label].append(step['inputTokens']+step['outputTokens'])
     check(sum(map(sum,steps.values()))==tally['tokens'],'stage_costs')
     return dict(counts=tally,reasons=cases,readFilesPerSuccess=tally['read']/tally['passed'] if tally['passed'] else None,
+        stopOperationSaved=[dict(stop=a,operation=b,saved=c,n=count)
+                            for (a,b,c),count in sorted(transitions.items())],
+        observedStartupMs=distribution(r['startupMs'] for r in rows if r['startupObserved']),
         timings={k:distribution(r[k] for r in rows) for k in STAGES},
         memoryServer={k:distribution(v) for k,v in m4.items()},
         tokensPerStage={k:distribution(v) for k,v in steps.items()})
@@ -63,6 +81,9 @@ def analyze(rows,wire):
     return dict(label='secondary descriptive only',descriptions=results,conditioned=details,
          limits=['Elapsed times overlap. No conversion to human work or money.',
                  'readFilesPerSuccess counts explicit tool reads only, including unsuccessful tasks.',
+                 'Every tool checks two current files. Every task attempts current declaration inspection.',
+                 'Startup uses the CLI duration as a placeholder when the first model request is absent.',
+                 'Clean closure sensitivity withholds credit for every flagged closing turn without changing the main grade.',
                  'An exact match does not prove use. Intervention groups were defined before trial outcomes.',
                  'Subtype intervals describe exploratory contrasts only. No multiplicity adjustment.'])
 

@@ -55,12 +55,16 @@ npm.cmd run build
 npm.cmd run build:test
 python -I -B -S research/independent/test_provider.py
 python -I -B -S research/independent/test_statistics_core.py
+python -I -B -S research/independent/test_evidence.py
+python -I -B -S research/independent/test_contrast_support.py
 python -I -B -S research/independent/direct/verify_direct.py
 python -I -B -S research/independent/native-write/verify_native.py
 python -I -B -S research/independent/verify_evidence.py EVIDENCE
 ```
 
 最后一条只需要 Python 标准库、完整源码和交付包内的留出结果目录。它逐项核对分组、已保存代码、不可编辑区域、参数映射、费用分母和已脱敏的交付收据，复算 10,000 轮完整仓库重抽及临界项敏感性。它不能单靠脱敏记录证明真实进程曾启动，也不能重复硬件计时、还原无效自由文本或重新取得原始日志。
+
+在读取主试验结果之前，独立审查发现离线脚本引用了只在原始测量中保留的 currentResolved，合成用例误将它当成导出字段。已将复核器改为按初始投递标志及工具收据重建真实呈现的内容，增加与冻结导出字段的自动对照。未传递的签名是否解析成功仍需原始现场核验，不能由公开收据反推。原始计分程序、判定条件和时间表均未修改。另以[仓库层面错误差异](CONTRAST.zh-CN.md)排查同一仓库两个种子的错误互相抵消。补充检查只能标出证据不足。
 
 可从已授权的旧版归档缓存恢复薄材料目录。若没有缓存，只有使用 `--online` 才会按冻结 commit 从公开地址读取源码及许可。恢复的原文只留在本机。不要把私有缓存、原始合成聊天或用户资料上传。
 
@@ -77,6 +81,8 @@ python -I -B -S research/independent/restore.py PRIVATE --grade-run RUN --out GR
 python -I -B -S research/independent/statistics_core.py GRADED/rows.jsonl GRADED/summary.json
 python -I -B -S research/independent/qualification.py GRADED GRADED/decision.json
 python -I -B -S research/independent/verify_evidence.py GRADED
+python -I -B -S research/independent/diagnostic.py GRADED DIAGNOSTICS.json
+python -I -B -S research/independent/contrast_support.py GRADED SUPPORT.json
 python -I -B -S research/independent/viewer/render.py --input GRADED --out NEW.html
 ```
 
