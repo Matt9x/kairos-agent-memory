@@ -1,0 +1,1034 @@
+{
+  "schema": "kairos/js-old-remaining-v1",
+  "counts": {
+    "removals": {
+      "method-started-inside-property-initializer": 1,
+      "class-expression-getter-wrong-name": 10,
+      "class-expression-setter-wrong-name": 2
+    },
+    "retainedAccessors": {
+      "getter-wrong-name": 60,
+      "setter-wrong-name": 24
+    },
+    "variableEndDifferences": 55,
+    "earlier": 0,
+    "later": 55,
+    "directFunctionInitializers": 47,
+    "differentCanonicalText": 55
+  },
+  "extra": [
+    {
+      "anchorId": "7cbab7136e3e251f69481dd1c03f196fd9704ba1e976bc21628f79cb81049700",
+      "slot": 77,
+      "classification": "method-started-inside-property-initializer"
+    },
+    {
+      "anchorId": "38df0ae29c9ecbfbed1fc1f1bb78ecaa39fe168d5284be06e8c7cc5364745a7e",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "ba544f34a3dddff3bd449de32a5a7fedc51a35dd32b24e2865e7ecfd730a2435",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "c7b984b03ec3d884341f987bd58116d96949ad8b0669c73937fe699435f75551",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "131cccc5bd1ba42d7a5b412cb234f8fcfd7d47326c601c3f0286674c2690f963",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "df761fdd53739bb66185fe43aa2abfe990fc5f76e1d57d5b5826a8530526b40e",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "187712aaa74a84b483f6cf78ec997abbf23a3d395cc59d12c0c661d4c363d583",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "7c37ef50eb6cc6bf53849866e2a314de17304cf25afc398606e808c529beabb6",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "9097cb375bdc8143a8b1fd1333135fb00354702e8a1b25fd174de57855ad9461",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "db213dbe6af4d1af218f5bd1fb943c729351ed2618835620e319e3fcd8af41b8",
+      "slot": 84,
+      "classification": "class-expression-setter-wrong-name"
+    },
+    {
+      "anchorId": "c612e91ad385eb9dd08c8513def64c93d53afd4a5224224927e141930a10ec47",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "5fe6a367dd8900a61aecbe246d5e08ee5414c6d35e961db8b7726c837af5d966",
+      "slot": 84,
+      "classification": "class-expression-getter-wrong-name"
+    },
+    {
+      "anchorId": "7a71c3949157715c54c198663c3cf151347ca2fd98b910af8ff17ffdd207b946",
+      "slot": 84,
+      "classification": "class-expression-setter-wrong-name"
+    }
+  ],
+  "retainedAccessors": [
+    {
+      "slot": 22,
+      "anchorId": "9e17e6bba73b15d06ef4cb7a95f2801decf31c100df39cc7a79a0397c25e8be2",
+      "line": 490,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "cbb4099ad895ad8646a8f6a0f2c03134ccd6c14129014f54281f8cdc95784b0f",
+      "line": 554,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "2526c9527924d6a230f3eae879a3dae77cd66437cca5af07e32f755a0ddbc3f4",
+      "line": 1711,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "43762b847df9845283b8efbd0ce228d6830e7a4c067536b3b6e85017fd0593b0",
+      "line": 1909,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "6e41298f658877cfebf365cadc9f5150ad3b0a77cb57c65998511feffbd2edfc",
+      "line": 2175,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "e9839801ae9805e33ebcabb13825ad3c0a6cb8eab010236761c6339bb7d11c46",
+      "line": 2451,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "5ccfb81872b00142f77f9a8adcd9fe07a007142884913d339f2a458677dd3dac",
+      "line": 2793,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "23c6fad4565a181e5568651ebff160a033b360bc38844301ab171ac0c4c74f9c",
+      "line": 2821,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "d8d15cb2f6df3975e5cec50f5d182005cb3ca3d38102bb6a2ce6fdd7947f211f",
+      "line": 2914,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "a19b2f3efdadc3f52c5918133c8b45733f701091c96153d40d091207ec5e9abc",
+      "line": 17,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "1b8966c377547fbe161ed9c42ce3d1c9d18a15ed984ec282ab6b8969b496b47d",
+      "line": 81,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "5df12f79b0fb284caa2b69a505941fd6ad08bffe4633c60d9149ece2148a8787",
+      "line": 1253,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "8305584a7b0fbde7125b7205ebca8ed4a9c2e911e05158e6d24c522768db6f57",
+      "line": 1453,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "a7c3dbe00da9d7da3bc904424c60bfc38bd496a7bc0fcd53bc2ff0a94a2a6626",
+      "line": 1720,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "54398042c194edde2bec8be7cd752ee59d288b5ed33beaf2fadfa30fea103598",
+      "line": 1999,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "cace296c863acbe6610ac49a1841bdf0ec423a223aab85fdf10e2a8730bc5ce9",
+      "line": 2346,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "58e7d59e52d9820a5d1438b989281e98d5120b4c3a15c237dcf244751414cc01",
+      "line": 2375,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 22,
+      "anchorId": "57fec7047ac80682e43e6245839368f714f3c608656fe7e3ddb6e10f2a2a8529",
+      "line": 2470,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 23,
+      "anchorId": "22d4138b050d6075ee94df238c38b9144f9866ca0989409818be8b03666249a0",
+      "line": 56,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 23,
+      "anchorId": "73a507b311322cf61cb413fe99386c88b67c9504d4e252f4ebb1ef6d08e2ac1f",
+      "line": 10,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 23,
+      "anchorId": "7fa9bd3d785359a215c139d62efec291e007d963c2cdc9e95ea8de8ac6a9dc85",
+      "line": 45,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 23,
+      "anchorId": "4ad054edc6600126aac47f74079317bde9b0a3b98e06ac79e6085257c0330193",
+      "line": 63,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 23,
+      "anchorId": "f7c2643780057718d6dd1dadbe57e79710688960a2ac7ded27274ca8f9846316",
+      "line": 38,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 23,
+      "anchorId": "9a594331b0a34b4497fdf082c6b285b490bf67d518ef48d14975a6eb2df9ead3",
+      "line": 20,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 45,
+      "anchorId": "3389e6d724bcaa205518935f613c2ee1d681d099b97d39f64f888c37cd7e820c",
+      "line": 190,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 45,
+      "anchorId": "ca25c5a3e305c01e4d7ec884908ea2b96d6cc7771d58c278fecbf8eef434b88a",
+      "line": 464,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 45,
+      "anchorId": "879117eb5fb5fe3b438894eb4e14fa194a376a6dc933d886e0f55cc4a1323202",
+      "line": 640,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 45,
+      "anchorId": "a24009c43c2556929a5b74c48e666701a1e5f53d9dceffc697d50ed0ee042e91",
+      "line": 1280,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 51,
+      "anchorId": "0615a43edddcd178fbfa62d9b5632b34c727a3cf8c075965c8c3de687bd6e431",
+      "line": 292,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 55,
+      "anchorId": "7ec7556b15bb36fab7d8782fe6897cca302b70463e087a7d014209d30aacb982",
+      "line": 89,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 73,
+      "anchorId": "39880144cd0a0c2fe0d4ffdbd40a8dedfd8580b3df84e9f5bf3f03d74ff27eba",
+      "line": 497,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 73,
+      "anchorId": "becb3b3ce312b570ada191d98cfde71c3c3f8e5101167c727289d53e5c59177f",
+      "line": 500,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 77,
+      "anchorId": "6e229eb86c38b81210a401d28014875fb55275383e46ff2bc4833957119f1e85",
+      "line": 183,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 77,
+      "anchorId": "1464da4ce38a727498da795d2dda9325101f246decfd6a5c2180dcf4b97c93fc",
+      "line": 240,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 77,
+      "anchorId": "df31cf3a32a8f422976f7c42c559546d1dd2d7cbe3bad49876a93c1f7f49f7d1",
+      "line": 45,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 81,
+      "anchorId": "a1dfd90dc7cbe711311e2c9502c21fd177b5249e5822f906fafd1d2a549dc4d1",
+      "line": 5065,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 81,
+      "anchorId": "34f6d44813f78b01acbce68710863d4a1f6aa14b51219fd9228f332c0219453d",
+      "line": 84,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "52db909d9f08ff5eda003e51e2bf9587a8d1b1d8656d731a2c0b4e3e7b64356f",
+      "line": 56,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "06bdb6b07c2acf9b8f0bb986b6a7a6d91aca633511a13debf54549c619f5ef22",
+      "line": 6,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "735abc847ea6398b892b5516a5c6b8a61ce63fb65fc3b2946a40f3e3d3c97cd5",
+      "line": 15,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "00e04b587b86a37421537b5a828eff61e6098e4086409fb15179d23dac97670c",
+      "line": 11,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "2bd313e8e1ca0455facf61728c5daa832c82a5bf2764993b5d32d7cdacf11519",
+      "line": 161,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "3d2ba6047f3b95f591599d7ca4461c08ae63882377dde5b271d79f4692c6fcb9",
+      "line": 20,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "15ffcc75dcae2745d1070849ef7384812a11b54b199ebe64266b2a97fc307ef2",
+      "line": 36,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "995cf218a8130f4e0d209b4628d19b4b270037e2b75fabfdcbfc34f4f7228192",
+      "line": 44,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "10db5ec6c68f6b57dab3835546eec7e3aaa69bfacb485803ff42f157d851be5c",
+      "line": 168,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "4bcec1fb0578b4160cd09db56605d21d387e11a0b4a858e5f2bfdd479740717f",
+      "line": 20,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "57d549a5b1b62fa5697e7a669580bd252418ed6d6e547bba013490d14918fa39",
+      "line": 7,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "1b8fb1b1b5b319407c0a9891d20a729ab1eae01bf9b3afdd52831cd3590fce1d",
+      "line": 49,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "6e53cc2eef00f1f3805c086f38c63bf3f46b1f0c6a384097583ff692b9e8dc5e",
+      "line": 41,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "cfbcc7d5eab80edbf118cd0e3493ded9d179f34ba89b49be8010835ff6fdd256",
+      "line": 22,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "eed93bbe68f8c337e6433b2acddc33a389408b1f1ab6398a10a9a2ff99de0896",
+      "line": 26,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "75f14fd04535afcbdcbfa268bb0ca8e5830d1d9a88a7ac3a0126c3aefc66fc76",
+      "line": 7,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "4757f9673f253c2aa6399fa94b736ff95648dbd3ea260b28351b5b96dcfc00e7",
+      "line": 20,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "ef1200d72c92c946dcf90adbdbe1c6b400aa7aba444b04c941a55933366c135f",
+      "line": 7,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "5442717d0ca54d7b2c52a6f54032972e55a27b8007cf8014a569868cbc28f276",
+      "line": 4,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "b6c3ff2f70c3c2387459bb9e31b12f83066b863b928c7ce072078b0fdaa4f819",
+      "line": 25,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 84,
+      "anchorId": "cb4412fa3251af1d8dedede673c58ac9910fe5a3df2dd979523f655b98f8040c",
+      "line": 75,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "58a1d5ba4c974b497c7ef8ace5de17d9fdffdf17c81519f35dbc68e2209b5f8f",
+      "line": 152,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "985d877a085fabc83770aad6dc546b00e7a39c67a7f6c29845f56503bdf495b2",
+      "line": 24,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "bad313aa05e4504b96945046f1c45ccd2665a8b63d5885d609fea906e95cff54",
+      "line": 31,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "3828d7545313ea2447a5cf5a60167c5a26743f2fad90544a26a8d260ec67698d",
+      "line": 7,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "eb4ed57d14c27c14fa5230c34d270ab550d7dd5906a61e132752ec36a594dfe6",
+      "line": 8,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "cdfb336404b180304a6d33b9bbbcd8656b4b45e7d9808c6fb3fa8989580b3da1",
+      "line": 20,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "9fccf0ff4d274472b8a2c131509cdb0cbd06c8f8001caa4ebcef8d412dc0479e",
+      "line": 8,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "ab81f3529a8e9deaf032b7515a21b81df85ee9f9df22c41cccd1d7739db4736e",
+      "line": 9,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "dbd0bb4e62c05914712523e12174d61a2d52f572e5491728439f4c55393474d7",
+      "line": 15,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "656fc46b4024f154ba263c863953816320dbccd0cb7110cf3d95865b83ed90b8",
+      "line": 84,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "1d3173c679cb53f6eea85cbe9e53aae4afa155cdd499d062ef7d702d455d88cf",
+      "line": 25,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "65c2ccb41e81760ba925a540f6c741791dfba70ae21fb7bebbbdbc02b6729715",
+      "line": 32,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "a2fae8867823fedcfbf60cd2cd483da0e1031b073571c70e36da9e504fac335f",
+      "line": 152,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "4d5322a9cb9482cd08a95ec6beda3cf4e04438ca6d24cf361c59f558f37bef78",
+      "line": 27,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "abb05840a30637685e5ee592d3d6474b4463abbef379e2dfb1113d7abb906bce",
+      "line": 28,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "d93df85d4b767225c77d736aa9ac4bd139fa7b904ac586da5fa72f80208dd5d0",
+      "line": 19,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "5bd008ad077b85b55f2dbbb3bb81c8862f590a2f8bdff8acb358bd259f1289ec",
+      "line": 80,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "5aff03fbb9d03bf8eeafca458a395b3341c91967f2a77e745e5d51da83af2280",
+      "line": 16,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "c4886653bebe2ef526addff0000941caa9c6970403e6cecbe4daa5dcf3fa1112",
+      "line": 14,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "00ee474d4eb15e331b82fa6b8346c4a67704093cbed5a15af0a8dc3cda058d75",
+      "line": 17,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "3a91713acfe2a36bc6ef4b22b632ea382215f0745a52f7af8e1ecf1eb578a2b3",
+      "line": 26,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "33c756cd06166922e4b563bb90fe365098cea441ecec0d1580b5f7dde2477e37",
+      "line": 27,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "39b7b92f0a5f6c4d78e267d14ff62322b1755de64167a8434262068b33b37836",
+      "line": 15,
+      "type": "getter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "ed798f07013a8fd1a919895a295d6d76396efa92e9fee4f10fcbb43659cccada",
+      "line": 18,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "e33c44ac84f1e5c063582bedb50d5c7605b6638b81943abfa23197d03cb78a56",
+      "line": 79,
+      "type": "setter-wrong-name"
+    },
+    {
+      "slot": 85,
+      "anchorId": "190641689f0af229e21f8f233dd45a4674b3e9df6c5e8406e3266dc1e639b552",
+      "line": 85,
+      "type": "setter-wrong-name"
+    }
+  ],
+  "variables": [
+    {
+      "slot": 48,
+      "anchorId": "e34406937aa3eedd67cc79c85919f6fa21e98dbce9219ac53d71f6af48cc4118",
+      "line": 13,
+      "directFunctionInitializer": false,
+      "delta": 120,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 60,
+      "anchorId": "8303a2ceff27575b96b20e6d380e02f481f85bb4dbd0e6ffaa1dce75778289d3",
+      "line": 7,
+      "directFunctionInitializer": false,
+      "delta": 2828,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "20899dcb62ff95d9d7987b2c6c742f7b5dda4a47095809171315012521db5ea4",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 288,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "4cee458acc45708f4057703d44f507530d1a739cd981192eac3675ec07430e35",
+      "line": 41,
+      "directFunctionInitializer": true,
+      "delta": 55,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "bfd60a4fd8cc6683334d07d63eee618daac333f27ae3545069807ce64ab71490",
+      "line": 25,
+      "directFunctionInitializer": false,
+      "delta": 315,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "f4fff01252b0efd4175c7e1b3d5216d585be17611371558d57c457325e64e67a",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 44,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "01d4d2e183bcb13d4d4f6aed42261399343a2cc53f34ea019566308d54512016",
+      "line": 23,
+      "directFunctionInitializer": false,
+      "delta": 363,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "c1750ca743a101c36d1b75e4f3950e616918d11de546b09e6f5fc1161ff4be22",
+      "line": 41,
+      "directFunctionInitializer": true,
+      "delta": 130,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "8434167ce9e243f09064f73fbe3a17d8b2bfe312e422ee40be84f0d8b5c13925",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 495,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "6d6180a9c7425a3c7f99e49788fe2b9b0a867d9188fc59e5d5ad557dd57b78da",
+      "line": 52,
+      "directFunctionInitializer": true,
+      "delta": 73,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "8ece5414c26a052fc24dbaba672cb64a482d1fa7a1c0630501f7cd3386701eaa",
+      "line": 29,
+      "directFunctionInitializer": false,
+      "delta": 686,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "09f213fe16c05b099bf3307960b4b87039d4b9aef67b90e05107250ccec247b4",
+      "line": 30,
+      "directFunctionInitializer": false,
+      "delta": 649,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "5b3c92e08b28adee647faed193679f8dd2a23d94ed16594de9673931ed2e0d89",
+      "line": 548,
+      "directFunctionInitializer": false,
+      "delta": 1165,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "5cdf1b6079faeafe8bea1c8b2d701fd876228ccd0be5a6ce5e004740ac0ff0e1",
+      "line": 607,
+      "directFunctionInitializer": true,
+      "delta": 67,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "e896b12711a4162cec9bc1b1945d1e041ded9b2c01e6be681d55df40af72e82f",
+      "line": 30,
+      "directFunctionInitializer": true,
+      "delta": 333,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "6e32b604b6787e19de5887bbcfbfedfa2a629321d7f54957469e6f543254568a",
+      "line": 64,
+      "directFunctionInitializer": true,
+      "delta": 107,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "495a983372ac7b2b3dfeb35e745938b1196b7984f94de723143ea92adf3f56ac",
+      "line": 86,
+      "directFunctionInitializer": true,
+      "delta": 85,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "b67c9693b7a55623ee0f64b095a57ff789d41cc6ff6a4d83ec99a00c98346343",
+      "line": 102,
+      "directFunctionInitializer": true,
+      "delta": 100,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "64e0cc99f0a2f919f5546ee58aeb9526d97251bcfe2c80ea5f35a07d64499d58",
+      "line": 39,
+      "directFunctionInitializer": false,
+      "delta": 473,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "f738e0a8b7c1ca4f7b4b510b9d2e66d057f7489ce47fa749d160c81fbfedabc2",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "1357bda59c12cce91c9f7e523e94faa25dfbbe1112777c3ff12f3da79751c4f2",
+      "line": 69,
+      "directFunctionInitializer": true,
+      "delta": 4073,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "c1c997c9fe53edce230de9a970a8292cadf948fbc5da4a0c555283a7d6db1931",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 75,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "7f335ea8748dfb7791e87bff8315e05ce4d3daa5abbf4969f14055ed5fd7e685",
+      "line": 30,
+      "directFunctionInitializer": true,
+      "delta": 657,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "6f153fbb3ad2e708e0eae80b87a144b62ba0c970b7631d7a5f45f28d2f906cf7",
+      "line": 84,
+      "directFunctionInitializer": true,
+      "delta": 67,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "7520668c99e3e7d72a75002828d0dba1f3a1ac5c3e762fd424404e56d9d8c4bc",
+      "line": 27,
+      "directFunctionInitializer": true,
+      "delta": 135,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "3ab8dde1bfb0072868f68262b17829fcec5284ec66a76b5ece43df4b228b382c",
+      "line": 37,
+      "directFunctionInitializer": true,
+      "delta": 1493,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "5761ffb79ff6437d6c76cf4a1b526c4f7057d3706231ceb61eaafcf8c8a53de7",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "dc3064be04d3796fff652020057cb506a36494e492c00f991727780262150e07",
+      "line": 131,
+      "directFunctionInitializer": true,
+      "delta": 198,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "30808c84f9b97aafd422a55455dc592d38afc4696c8aa0adb0d087996daf130a",
+      "line": 42,
+      "directFunctionInitializer": true,
+      "delta": 1990,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "3d5b9f5c271fdfff7d751230753e69aaf5c371ebd9c9992d73bda41635db57c0",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "d819e61cc7eaada1e52d95417f52f45a67baf08e7f6cca0f3ed6a074d024d09b",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 47,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "e8d80350a744bf966edd8f967eb36939ad16fceb181bf5d395452e43511fcfb3",
+      "line": 23,
+      "directFunctionInitializer": true,
+      "delta": 997,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "a439e3a77da8ad64220bc493bc656c992864c1a15bd9e509f7120016af71926c",
+      "line": 61,
+      "directFunctionInitializer": true,
+      "delta": 1203,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "a7f5d5ef282d09bdc1949f8ef301c1de80908d9deef15ed35892b9f493dca5a4",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "8c00cdb236cba8c2fe9cc800d8e80358c51e5392fa74a63f408561e0370e32e2",
+      "line": 37,
+      "directFunctionInitializer": true,
+      "delta": 1334,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "c4eb64e5a41def27baf89d5e076d448155d1810fe836e742491093e6003950e7",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 323,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "58a0175f27c8e380b02ea81f835e5faaab7004b8437f2977706056a710072cce",
+      "line": 50,
+      "directFunctionInitializer": true,
+      "delta": 1171,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "441320bf0261757028f20ffde3ac2e2ec296b35a3d10befa81ebc8f168061080",
+      "line": 46,
+      "directFunctionInitializer": true,
+      "delta": 26,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "6d4ad9799f2c015a751287c86da99578bbb19dc6d1666e8743744406a1b46a30",
+      "line": 45,
+      "directFunctionInitializer": true,
+      "delta": 660,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "43c2f97f474cbe3a6f6d9a45fbd3191a88eb5bc5ab24fb2fa1e67227ddd4ba07",
+      "line": 47,
+      "directFunctionInitializer": true,
+      "delta": 3673,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "3a7335a16af0682dd31fe8d5a5a85a01e2067131fd8d3feaa51c04883208df2d",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "5bea9d2c489574c78759e070e47131f3947998ab1d88498cf7c38bab50477f58",
+      "line": 54,
+      "directFunctionInitializer": true,
+      "delta": 55,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "b8bff5a33e40c947b484884f4670da210ab4335f50f7a0a6145a0a3f56d58586",
+      "line": 25,
+      "directFunctionInitializer": true,
+      "delta": 875,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "f655677ecc7d9345f13e8d10c169eb58c0d0b7a5ac5d187583de8d14ec4be3e4",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "0514fff9a08fdba37d55fa7e87ef3ae1bb3ad8eccc592e0ae66993ffd2a0f6bd",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 185,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "da986f5c17cead19fc0c447069faa0c15edb9fd5cc7599dab946d496c63659cd",
+      "line": 63,
+      "directFunctionInitializer": true,
+      "delta": 55,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "82004dcc8b577cbbaa3dd505e00a5e4670425b6aad829c403d712c19b9be035e",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 75,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "4056e7174e3fe0df433873884cb932a021e03e7827b0d0b84584b086c1a64b42",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "cd687b295472e699df88d9caec92d6b6a87d37650c0042038030dd59b0bddc45",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "bb08b4049122587bad55d4b8755b67c6db1ba1c38aee0949359241505939b997",
+      "line": 29,
+      "directFunctionInitializer": true,
+      "delta": 57,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "59d532677bb808a502c274773d825c315cd2689f3b3003074181e2f474eed5e4",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "6ed972a402afc37a567465ad4bcb0939c1ef361e513d2f28ff4ed8f919dc7f35",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 46,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "416c964762df1ababd46ff81b68d47a75328c6c56a9e8ecd7ef877c59e1d18c0",
+      "line": 63,
+      "directFunctionInitializer": true,
+      "delta": 79,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "d113bc262cdb9a3d724bf9a2856b78352a3d4c30cb743dec072a0090e7167a03",
+      "line": 44,
+      "directFunctionInitializer": true,
+      "delta": 55,
+      "normalizedTextChanged": true
+    },
+    {
+      "slot": 100,
+      "anchorId": "9413cdbd4556faee17b9ee834c0552a382005ec8937c59658f146590ced7d359",
+      "line": 28,
+      "directFunctionInitializer": true,
+      "delta": 47,
+      "normalizedTextChanged": true
+    }
+  ]
+}

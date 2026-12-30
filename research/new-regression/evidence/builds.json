@@ -1,0 +1,72 @@
+{
+  "schema": "kairos/js-known-regression-build-v1",
+  "versions": {
+    "before": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+    "after": "5b905eb9baba67490e1890f080deed2c50ea70cc"
+  },
+  "typescript": "5.9.3",
+  "compilerSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "frozen": {
+    "evidence/holdout/seal.json": "1bffaba1099378cdff82b18fc56e2b5b351466544df021890f0801dea4df142e",
+    "evidence/holdout/observations.json": "58af62cb172307fcbaa559d5669266466d86517a33b6ea8414070b817ce4b3b2",
+    "evidence/holdout/summary.json": "43b7c27d355932cba8245035f389f09b13860b4674e87a048ba0816f02b1f365"
+  },
+  "builds": {
+    "before": {
+      "commit": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+      "normalization": "kairos-lexical-v2",
+      "boundary": "legacy",
+      "manifest": {
+        "src/core/memoryCore.ts": "123264b5aee9aa7f269bef97006b22d64cf8b5b5e6a83b1c5027e6e360b4e76d",
+        "dist-test/src/core/memoryCore.js": "9cd58ca25af81926ceebda7c4bbcbe8213acc0a5783663b36f2efd262fddc25f",
+        "src/core/lifecycle.ts": "a13d65d32656dc0697f1f0662254ab85507f375deb1b85ce451d430e2b5d2df8",
+        "dist-test/src/core/lifecycle.js": "ef4faf974e833a570d3915ce871c8fce202eb4e6bbc2ee51d54f029595c0b50e",
+        "src/core/provenance.ts": "7439045a713522185f1439142a4813162086fbaeacc4e9ae0f8b185775381724",
+        "dist-test/src/core/provenance.js": "60f38875b3123651a1e7b7a135caf97cee3c78c289c640ee5fdfc75925f60f06",
+        "src/code-provenance/resolver.ts": "434cc1f8785cb811d72783718b25a547e6975e90bc3bd42f05b5ebb413ce656b",
+        "dist-test/src/code-provenance/resolver.js": "57f6612348f8d3ad54f98d84b328c82e900f76795732a4b1f6b261104f2a8b07",
+        "src/code-provenance/fileResolver.ts": "43fb9212b25417b034157a8af0ae5b9b359dc5bcbdc063a7afb43999f3b6117f",
+        "dist-test/src/code-provenance/fileResolver.js": "c0b0583104fdfaf0f92d4b826c9639721b85af09a24116aaf8f8992e6ee46cd8",
+        "src/code-provenance/markdownResolver.ts": "097d03523079a8a1204ad081be163f652aa26281f73b97e15de77cd8697d7929",
+        "dist-test/src/code-provenance/markdownResolver.js": "ca53850d1480a8d27764ffd86b7754d97fd57f23d3a6e5284c148e079f4ec7a3",
+        "src/code-provenance/sourceSuggestions.ts": "81acea9afb1bad3522231f01cfc2311eb04f43fa3ae104398755e5d4fcccf43e",
+        "dist-test/src/code-provenance/sourceSuggestions.js": "3ff05e17c10acbd2db7891bd1e6a4d0512dc17404697ec9bb9a9e91ad5b3fb12",
+        "src/code-provenance/symbolResolver.ts": "fa86f5e2821725eeaa51be481455fe97cd27f233810e26ae2bd64cf42cdac6a4",
+        "dist-test/src/code-provenance/symbolResolver.js": "0b3a8eb9e7b5314d3ede52cd840a13b82cf97ca7b5cb409656b79aa1c0e04830",
+        "src/code-provenance/sourceUri.ts": "91b6c8e3075f94f81219cce50fc6d79be682556fc65015e2971cc7e99d758d78",
+        "dist-test/src/code-provenance/sourceUri.js": "33683b49e8f9a1ad3d668de75ffe382c997babf7536751a5b892edf5f71ee483",
+        "examples/compiler-suggestions.ts": "9866a4a9399b646de68807c3d8d58599869590ddba71e60fe3307d7364953c69",
+        "dist-test/examples/compiler-suggestions.js": "0d16e5488eef96f706e0d6e1cbcbd6ba0f33d9590358a4739e97c49c162ee6d6"
+      }
+    },
+    "after": {
+      "commit": "5b905eb9baba67490e1890f080deed2c50ea70cc",
+      "normalization": "kairos-lexical-v2",
+      "boundary": "kairos-js-callable-v2",
+      "manifest": {
+        "src/core/memoryCore.ts": "123264b5aee9aa7f269bef97006b22d64cf8b5b5e6a83b1c5027e6e360b4e76d",
+        "dist-test/src/core/memoryCore.js": "9cd58ca25af81926ceebda7c4bbcbe8213acc0a5783663b36f2efd262fddc25f",
+        "src/core/lifecycle.ts": "a13d65d32656dc0697f1f0662254ab85507f375deb1b85ce451d430e2b5d2df8",
+        "dist-test/src/core/lifecycle.js": "ef4faf974e833a570d3915ce871c8fce202eb4e6bbc2ee51d54f029595c0b50e",
+        "src/core/provenance.ts": "7439045a713522185f1439142a4813162086fbaeacc4e9ae0f8b185775381724",
+        "dist-test/src/core/provenance.js": "60f38875b3123651a1e7b7a135caf97cee3c78c289c640ee5fdfc75925f60f06",
+        "src/code-provenance/resolver.ts": "434cc1f8785cb811d72783718b25a547e6975e90bc3bd42f05b5ebb413ce656b",
+        "dist-test/src/code-provenance/resolver.js": "57f6612348f8d3ad54f98d84b328c82e900f76795732a4b1f6b261104f2a8b07",
+        "src/code-provenance/fileResolver.ts": "43fb9212b25417b034157a8af0ae5b9b359dc5bcbdc063a7afb43999f3b6117f",
+        "dist-test/src/code-provenance/fileResolver.js": "c0b0583104fdfaf0f92d4b826c9639721b85af09a24116aaf8f8992e6ee46cd8",
+        "src/code-provenance/markdownResolver.ts": "097d03523079a8a1204ad081be163f652aa26281f73b97e15de77cd8697d7929",
+        "dist-test/src/code-provenance/markdownResolver.js": "ca53850d1480a8d27764ffd86b7754d97fd57f23d3a6e5284c148e079f4ec7a3",
+        "src/code-provenance/sourceSuggestions.ts": "81acea9afb1bad3522231f01cfc2311eb04f43fa3ae104398755e5d4fcccf43e",
+        "dist-test/src/code-provenance/sourceSuggestions.js": "3ff05e17c10acbd2db7891bd1e6a4d0512dc17404697ec9bb9a9e91ad5b3fb12",
+        "src/code-provenance/symbolResolver.ts": "3564bbf759c4b5b595b9e1915c8e7b3d106377d83da101f1277ac2d8c3ed88d8",
+        "dist-test/src/code-provenance/symbolResolver.js": "12f9fdeb2e9eac1d74afe083b6bb804d1158ba5f700b36d1079f0414d946b5aa",
+        "src/code-provenance/sourceUri.ts": "91b6c8e3075f94f81219cce50fc6d79be682556fc65015e2971cc7e99d758d78",
+        "dist-test/src/code-provenance/sourceUri.js": "33683b49e8f9a1ad3d668de75ffe382c997babf7536751a5b892edf5f71ee483",
+        "examples/compiler-suggestions.ts": "bcab920911281a5ba8fa8a5dadef7b79f0dd6d5f1a5651a06dc631a512972c6b",
+        "dist-test/examples/compiler-suggestions.js": "99d3f0161a1ce742cc6439590b2368978d84aceecadb6ba805238b3233dfd760",
+        "examples/review-guide.ts": "090227491c72a23a10c02316c5a799a7056c011085e5626ce2185f0e6e890578",
+        "dist-test/examples/review-guide.js": "3fae02edf8a3a044e6cd2d56a7edd50fe3dc794247e1cb59005d4adab67e8418"
+      }
+    }
+  }
+}

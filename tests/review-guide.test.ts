@@ -105,8 +105,21 @@ test('a lexical anchor on a different declaration cannot justify a compiler edge
   const old = createCompilerAdvisor();
   for (const name of ['quota', 'limit']) {
     const source = '(function ' + name + '(){return 50;});\n' + sample();
+    // The integrated lexical boundary policy already rejects the duplicate.
+    assert.ok(!old(caller, source).suggestedSourceIds.some(id => id === helper));
+    assert.equal(select(caller, source, 'quota').status, 'abstained');
+    assert.equal(guideReview(baseline, caller, source, 'quota').proposal, null);
+  }
+  // A standalone async identifier on a preceding line is not part of the
+  // helper declaration. The compiler recognizes the edge, but its span and
+  // the lexical span disagree. Neither the caller nor the helper may drift.
+  for (const source of [
+    'const async = 1; async\nfunction quota(){return 3;}\nfunction limit(){return quota();}',
+    'function quota(){return 3;}\nconst async = 1; async\nfunction limit(){return quota();}',
+  ]) {
     assert.ok(old(caller, source).suggestedSourceIds.some(id => id === helper));
     assert.equal(select(caller, source, 'quota').reason, 'anchor-mismatch');
+    assert.equal(guideReview(baseline, caller, source, 'quota').proposal, null);
   }
 });
 
