@@ -5,6 +5,93 @@ the default lexical policy independently of the package and database versions.
 The original policy in `d0f44e0` is called v1 here. File and Markdown anchors
 and custom `SymbolExtractorPort` implementations keep their own policies.
 
+## JS / TS callable boundaries
+
+`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v2`. This
+separately versions which bytes enter the JS / TS normalizer. The rule at
+`7c42fd3` had no exported boundary identifier. Normalization remains
+`kairos-lexical-v2`, with no new hash prefix, URI or database migration.
+The Python extractor is unchanged.
+
+Here is an original reproduction of a formerly truncated anchor.
+
+```ts
+export function select(input = {}): {} {
+  const memo = {};
+  return { score: 1 };
+}
+```
+
+When skipping the object-shaped return type, the old top-level scanner
+advanced twice past the next opening brace. It could stop at the initializer
+in the second line, so editing the score did not alter its digest. The
+new scanner skips balanced generic constraints and parameter groups, then
+distinguishes object types from implementation bodies in functions and
+methods. It also skips type arguments and mixin arguments on class headers.
+A subsequent standalone block is outside a completed function. An unmatched
+group, signature without a body or repeated named callable can leave a URI
+unresolved. Choose a reviewed file source when a declaration or overload
+cannot be identified unambiguously. This remains a lexical approximation.
+
+An offline comparison used the same 28 TypeScript source files from
+`7c42fd3c2212ae55397fdfb1916e30d24aeed652` for both readers. Of 495 legacy
+anchors, 489 retained their spans, three changed and three overloaded names
+became unavailable. Three additional declarations became visible. Against
+TypeScript 5.9.3, 197 unique named top-level functions had bodies. The old
+reader missed three and truncated three. The revised reader matched all 197
+on these inputs. This check covers this project only.
+
+### Upgrade and rollback drill
+
+Back up the closed database and matching tree. Run one reader at a time in
+an isolated copy. Sync before relying on a hit, even if the Git revision
+is unchanged. A changed slice changes its SHA-256. An unavailable anchor
+invalidates the current source. Neither operation updates historical claim
+references. Read the complete implementation before a reviewed refresh.
+For a protected workflow set `requireReview: true`. Use the new review ID
+and the exact reviewed statement and sources. Recheck any intervening edit.
+
+A local drill used two real service builds, a synthetic file and isolated
+disk SQLite copies. After changing the score from 1 to 2, the legacy reader
+still returned one hit. The corrected reader returned zero on sync. It
+rejected both the legacy review ID and a refresh with no ID. After explicit
+review and confirmation of score 2, reopening returned one hit, preserving
+the prior evidence in review history. Rolling the source back to 1 blocked
+the revised claim. A legacy reader on a separate copy of the upgraded store
+also blocked that revised claim. Restore the matched old database, source
+tree and reader together for rollback. The restored copy returned the
+original score 1 claim only. Later reviews and retirements are absent from
+an older backup and require reconciliation. An older reader can still miss
+future edits beyond the truncated prefix.
+
+### Separate diagnosis of one excluded old input
+
+The historical release evaluation is frozen. After scoring it, we checked
+only the old declaration shared by the excluded primary unit
+`e7632b067f0ec582374f4e4d` and its caller control
+`a5bdf00947da40460db575c9`. The input is the byte-verified
+`chrono-node` 2.5.0 distribution, slot 25. The compiler span is lines
+168–178. This diagnosis changes no denominator, claim label or acceptance
+decision. It provides no new holdout evidence.
+
+| Reader | Lines | End offset minus compiler end, UTF-16 units | Normalized SHA-256 |
+| --- | --- | ---: | --- |
+| `7c42fd3` | 168–169 | −372 | `8c95dc592c0355fcbfd734764001bb08d390d175a73895eb64a6939329c00181` |
+| `kairos-js-callable-v2` | 168–178 | 0 | `7dd56a549990925c139c86d031dbb9bb6fb10ea231fa23dc200f223ef8b6206a` |
+
+Run the synthetic regression in the source checkout. The last optional
+command additionally needs a private authorized copy of the old package
+slot, including its notice. It checks both input hashes before parsing.
+It never imports the upstream module. To reproduce the first row separately,
+use a clean `7c42fd3` checkout, compile its own test build, and place the
+same diagnostic script under its `scripts/` directory.
+
+```sh
+npm run build:test
+node --test dist-test/tests/js-callable-boundaries.test.js
+node scripts/check-js-callable-boundary.mjs /private/cache/old/25
+```
+
 ## What changes
 
 - For JS and TS the scanner preserves significant token boundaries around

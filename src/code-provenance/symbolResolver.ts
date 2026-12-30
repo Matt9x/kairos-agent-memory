@@ -29,6 +29,8 @@ const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 
 /** Identifies the policy, independent of the package or SQLite schema version. */
 export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
+/** Selection of JS / TS callable slices precedes normalization. */
+export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v2';
 
 // Keep original offsets in descriptors. Count CRLF once, at LF.
 function jsLineBreak(source: string, index: number): boolean {
@@ -274,18 +276,21 @@ function lexJs(source: string): Token[] {
 }
 
 function matchBrackets(tokens: Token[]): Map<number, number> {
-  const stacks: Record<string, number[]> = { '(': [], '[': [], '{': [] };
+  const stack: number[] = [];
   const partner: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
   const match = new Map<number, number>();
   for (let i = 0; i < tokens.length; i++) {
     const value = tokens[i]!.value;
     if (value === '(' || value === '[' || value === '{') {
-      stacks[value]!.push(i);
+      stack.push(i);
     } else if (value === ')' || value === ']' || value === '}') {
-      const open = stacks[partner[value]!]!.pop();
-      if (open !== undefined) {
+      const open = stack.pop();
+      if (open !== undefined && tokens[open]!.value === partner[value]) {
         match.set(open, i);
         match.set(i, open);
+      } else {
+        // A crossing delimiter makes every still-open enclosing span unsafe.
+        stack.length = 0;
       }
     }
   }
@@ -361,12 +366,83 @@ function findStatementEnd(tokens: Token[], startIdx: number): number {
   return tokens.length - 1;
 }
 
+// The same parentheses and braces can appear in a generic constraint, a
+// parameter initializer, a return type and the body. Consume complete groups
+// in order; never resume a body search from inside one of them.
+function typeArgumentEnd(tokens: Token[], match: Map<number, number>, start: number, limit: number): number {
+  let depth = 1;
+  for (let i = start + 1; i < limit; i++) {
+    const v = tokens[i]!.value;
+    if (v === '(' || v === '[' || v === '{') {
+      const end = match.get(i);
+      if (end === undefined || end >= limit) return -1;
+      i = end;
+    } else if (v === '<') depth++;
+    else if (v === '>' && tokens[i - 1]!.value !== '=') {
+      if (--depth === 0) return i;
+    } else if (v === ';' || v === ')' || v === ']' || v === '}') return -1;
+  }
+  return -1;
+}
+
+const TYPE_PREFIXES = new Set(['readonly', 'keyof', 'typeof', 'unique', 'abstract', 'new', 'infer', 'asserts']);
+
+/** Closing body brace, signature semicolon, or -1 when the boundary is unclear. */
+function callableEnd(tokens: Token[], match: Map<number, number>, closeParen: number, limit: number): number {
+  let i = closeParen + 1;
+  const annotated = tokens[i]?.value === ':';
+  if (annotated) i++;
+  let needsType = annotated;
+  while (i < limit) {
+    const { kind, value: v } = tokens[i]!;
+    if (v === ';') return i;
+    if (v === '{' && !needsType) {
+      const end = match.get(i);
+      return end !== undefined && end < limit ? end : -1;
+    }
+    if (!annotated) return -1;
+    if (v === '<') {
+      const end = typeArgumentEnd(tokens, match, i, limit);
+      if (end < 0) return -1;
+      i = end + 1;
+      continue;
+    }
+    if (v === '(' || v === '[' || v === '{') {
+      if (v === '(' && !needsType && tokens[i - 1]?.value !== 'import') return -1;
+      const end = match.get(i);
+      if (end === undefined || end >= limit) return -1;
+      needsType = false;
+      i = end + 1;
+      continue;
+    }
+    if (v === '=' && tokens[i + 1]?.value === '>') {
+      needsType = true;
+      i += 2;
+      continue;
+    }
+    if (v === '|' || v === '&' || v === ':' || v === '?' || v === '.' || v === 'extends' || v === 'is') {
+      needsType = true;
+    } else if (needsType && (kind !== 'punct' || v === '-')) {
+      needsType = TYPE_PREFIXES.has(v) || v === '-';
+    } else return -1;
+    i++;
+  }
+  return -1;
+}
+
 function extractJsSymbols(content: string): SymbolDescriptor[] {
   const tokens = lexJs(content);
   const match = matchBrackets(tokens);
   const depths = braceDepths(tokens);
   const symbols: SymbolDescriptor[] = [];
   const seen = new Set<string>();
+  const callables = new Set<string>();
+  const ambiguous = new Set<string>();
+  // One URI cannot specify which overload or duplicate implementation to read.
+  const noteCallable = (name: string) => {
+    if (callables.has(name)) ambiguous.add(name);
+    callables.add(name);
+  };
 
   const add = (
     symbolPath: string,
@@ -429,15 +505,12 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
 
       // Scan forward to the member kind marker at this level (skipping generic params).
       let j = m;
-      let genericDepth = 0;
       while (j < close) {
         const v = tokens[j]!.value;
-        if (v === '<') { genericDepth += 1; j++; continue; }
-        if (genericDepth > 0) {
-          // `=>` is lexed as separate '=' and '>' tokens; an arrow token must
-          // not close a generic parameter list (e.g. `foo<T extends () => void>`).
-          if (v === '>' && tokens[j - 1]?.value !== '=') genericDepth -= 1;
-          j++;
+        if (v === '<') {
+          const end = typeArgumentEnd(tokens, match, j, close);
+          if (end < 0) return;
+          j = end + 1;
           continue;
         }
         if (v === '(' || v === '=' || v === ';' || v === '{' || v === '}') break;
@@ -447,40 +520,12 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
 
       const marker = tokens[j]!.value;
       if (marker === '(') {
+        if (name) noteCallable(`${className}.${name}`);
         const closeParen = match.get(j);
-        if (closeParen === undefined) { m = j + 1; continue; }
-        let k = closeParen + 1;
-        let bodyOpen = -1;
-        let semicolonAt = -1;
-        while (k < close) {
-          const v = tokens[k]!.value;
-          if (v === '{') {
-            const closedBody = match.get(k);
-            if (closedBody !== undefined && tokens[closedBody + 1]?.value === '{') {
-              k = closedBody + 1;
-              continue;
-            }
-            bodyOpen = k;
-            break;
-          }
-          if (v === ';') { semicolonAt = k; break; }
-          if (v === '=') break;
-          k++;
-        }
-        if (bodyOpen >= 0) {
-          const bodyClose = match.get(bodyOpen);
-          if (bodyClose !== undefined) {
-            if (name) add(`${className}.${name}`, 'method', memberStart, bodyClose);
-            m = bodyClose + 1;
-            continue;
-          }
-        }
-        if (semicolonAt >= 0) {
-          if (name) add(`${className}.${name}`, 'method', memberStart, semicolonAt);
-          m = semicolonAt + 1;
-          continue;
-        }
-        m = j + 1;
+        if (closeParen === undefined || closeParen >= close) return;
+        const end = callableEnd(tokens, match, closeParen, close);
+        if (end >= 0 && tokens[end]!.value === '}' && name) add(`${className}.${name}`, 'method', memberStart, end);
+        m = (end >= 0 ? end : closeParen) + 1;
         continue;
       }
 
@@ -527,30 +572,19 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       if (tokens[j]?.value === '*') j++;
       const nameToken = tokens[j];
       if (!nameToken || nameToken.kind !== 'ident') { i++; continue; }
+      noteCallable(nameToken.value);
       let p = j + 1;
-      while (p < tokens.length && tokens[p]!.value !== '(' && tokens[p]!.value !== '{') p++;
+      if (tokens[p]?.value === '<') {
+        const end = typeArgumentEnd(tokens, match, p, tokens.length);
+        if (end < 0) { i++; continue; }
+        p = end + 1;
+      }
       if (tokens[p]?.value !== '(') { i++; continue; }
       const closeParen = match.get(p);
       if (closeParen === undefined) { i++; continue; }
-      let bodyOpen = -1;
-      for (let k = closeParen + 1; k < tokens.length; k++) {
-        const v = tokens[k]!.value;
-        if (v === '{') {
-          const closed = match.get(k);
-          if (closed !== undefined && tokens[closed + 1]?.value === '{') {
-            k = closed + 1;
-            continue;
-          }
-          bodyOpen = k;
-          break;
-        }
-        if (v === ';') break;
-      }
-      if (bodyOpen < 0) { i = closeParen + 1; continue; }
-      const bodyClose = match.get(bodyOpen);
-      if (bodyClose === undefined) { i = bodyOpen + 1; continue; }
-      add(nameToken.value, 'function', startTok, bodyClose);
-      i = bodyClose + 1;
+      const end = callableEnd(tokens, match, closeParen, tokens.length);
+      if (end >= 0 && tokens[end]!.value === '}') add(nameToken.value, 'function', startTok, end);
+      i = (end >= 0 ? end : closeParen) + 1;
       continue;
     }
 
@@ -561,6 +595,13 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       let open = -1;
       for (let k = i + 2; k < tokens.length; k++) {
         const v = tokens[k]!.value;
+        if (v === '<' || v === '(' || v === '[') {
+          // Constraints and mixin arguments may contain their own object literals.
+          const end = v === '<' ? typeArgumentEnd(tokens, match, k, tokens.length) : match.get(k);
+          if (end === undefined || end < 0) break;
+          k = end;
+          continue;
+        }
         if (v === '{') { open = k; break; }
         if (v === ';') break;
       }
@@ -637,7 +678,7 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
 
     i++;
   }
-  return symbols.sort((a, b) => a.startIndex - b.startIndex);
+  return symbols.filter(symbol => !ambiguous.has(symbol.symbolPath)).sort((a, b) => a.startIndex - b.startIndex);
 }
 
 // V1 cannot tell which side of a restricted line break was reviewed. Prefix
