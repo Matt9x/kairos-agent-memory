@@ -52,7 +52,7 @@ def confirm_step(r,w,sub,contract,t,arm,dates):
     events=w['events']
     steps=w['turns']
     client=w['client']
-    check(r['rounds']==len(steps)<=5 and r['modelRequests']==len(steps) and
+    check(r['metered'] is True and r['rounds']==len(steps)<=5 and r['modelRequests']==len(steps) and
           all(s['round']==i+1 and 0<s['inputTokens'] and 0<=s['outputTokens']<=180 and
               s['contextLimit']==8192 and s['outputTokens']+s['inputTokens']<s['contextLimit'] and
               len(s['requestDigest'])==64 and len(s['responseDigest'])==64 for i,s in enumerate(steps)),'requests')
