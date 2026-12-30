@@ -1,0 +1,24 @@
+{
+  "scope": "post-hoc-local-only",
+  "id": "97eb06c2cc71ad5fae9bb656e7565160ed8faf0c6f5c1d450fc8a1e26a9f432d",
+  "originalEdge": "51a985a6d7cc9caaccb935a2",
+  "relation": "missing-caller",
+  "inputDomain": "unannotated",
+  "oldWholeBodyClosed": false,
+  "old": {
+    "readCount": 1,
+    "underTypeof": false,
+    "underCondition": false,
+    "containsMember": true,
+    "containsCall": false,
+    "returnType": "boolean"
+  },
+  "current": {
+    "readCount": 1,
+    "underTypeof": false,
+    "underCondition": false,
+    "containsMember": true,
+    "containsCall": true,
+    "returnType": "number"
+  }
+}

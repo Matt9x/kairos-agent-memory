@@ -1,0 +1,329 @@
+{
+  "schema": "seen-helper-check-tables/1",
+  "results": "03c4ac01e728e97b254b8a2de5db8e69c33fdae89b190e0ae352f3c49403f9f8",
+  "any": {
+    "frozen": 49,
+    "owners": 28,
+    "relation": {
+      "retained": 28,
+      "missing-path": 14,
+      "missing-helper": 2,
+      "missing-caller": 2,
+      "different-kind-helper": 2,
+      "ineligible-missing-or-ambiguous-license": 1
+    },
+    "caller": {
+      "unique": 30,
+      "not-observable": 15,
+      "missing-caller": 3,
+      "different-kind-caller": 1
+    },
+    "helper": {
+      "unique": 30,
+      "not-observable": 15,
+      "missing-helper": 2,
+      "different-kind-helper": 2
+    },
+    "signatureChanges": 1,
+    "callerSignatureChanges": 3,
+    "main": {
+      "valid": 25,
+      "owners": 18,
+      "changed": 0,
+      "same": 25,
+      "flipRate": 0,
+      "status": {
+        "same": 25,
+        "missing-path": 14,
+        "missing-helper": 2,
+        "missing-caller": 2,
+        "unsupported-path": 2,
+        "signature-changed": 1,
+        "different-kind-helper": 2,
+        "ineligible-missing-or-ambiguous-license": 1
+      }
+    },
+    "helperOnly": {
+      "valid": 27,
+      "owners": 19,
+      "changed": 1,
+      "same": 26,
+      "flipRate": 0.037037037037037035,
+      "status": {
+        "same": 26,
+        "missing-path": 14,
+        "missing-helper": 2,
+        "unsupported-path": 2,
+        "signature-changed": 1,
+        "different-kind-helper": 2,
+        "changed": 1,
+        "ineligible-missing-or-ambiguous-license": 1
+      }
+    },
+    "history": {
+      "paired": 24,
+      "owners": 17,
+      "unlinked": 1,
+      "originalFacts": 48,
+      "targetBound": 24,
+      "cells": {
+        "file": {
+          "same": 24,
+          "sameBlocked": 18,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "symbol": {
+          "same": 24,
+          "sameBlocked": 13,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "directed": {
+          "same": 24,
+          "sameBlocked": 13,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        }
+      }
+    },
+    "matchingAritySensitivity": {
+      "paired": 23,
+      "owners": 17,
+      "unlinked": 1,
+      "originalFacts": 45,
+      "targetBound": 23,
+      "cells": {
+        "file": {
+          "same": 23,
+          "sameBlocked": 17,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "symbol": {
+          "same": 23,
+          "sameBlocked": 12,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "directed": {
+          "same": 23,
+          "sameBlocked": 12,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        }
+      }
+    }
+  },
+  "oldClosed": {
+    "frozen": 12,
+    "owners": 8,
+    "relation": {
+      "missing-path": 4,
+      "different-kind-helper": 2,
+      "retained": 6
+    },
+    "caller": {
+      "not-observable": 4,
+      "different-kind-caller": 1,
+      "unique": 7
+    },
+    "helper": {
+      "not-observable": 4,
+      "different-kind-helper": 2,
+      "unique": 6
+    },
+    "signatureChanges": 0,
+    "callerSignatureChanges": 0,
+    "main": {
+      "valid": 6,
+      "owners": 5,
+      "changed": 0,
+      "same": 6,
+      "flipRate": 0,
+      "status": {
+        "missing-path": 4,
+        "different-kind-helper": 2,
+        "same": 6
+      }
+    },
+    "helperOnly": {
+      "valid": 6,
+      "owners": 5,
+      "changed": 0,
+      "same": 6,
+      "flipRate": 0,
+      "status": {
+        "missing-path": 4,
+        "different-kind-helper": 2,
+        "same": 6
+      }
+    },
+    "history": {
+      "paired": 5,
+      "owners": 4,
+      "unlinked": 1,
+      "originalFacts": 5,
+      "targetBound": 5,
+      "cells": {
+        "file": {
+          "same": 5,
+          "sameBlocked": 4,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "symbol": {
+          "same": 5,
+          "sameBlocked": 2,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "directed": {
+          "same": 5,
+          "sameBlocked": 2,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        }
+      }
+    },
+    "matchingAritySensitivity": {
+      "paired": 5,
+      "owners": 4,
+      "unlinked": 1,
+      "originalFacts": 5,
+      "targetBound": 5,
+      "cells": {
+        "file": {
+          "same": 5,
+          "sameBlocked": 4,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "symbol": {
+          "same": 5,
+          "sameBlocked": 2,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "directed": {
+          "same": 5,
+          "sameBlocked": 2,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        }
+      }
+    }
+  },
+  "contrast": {
+    "frozen": 4,
+    "owners": 3,
+    "relation": {
+      "missing-path": 3,
+      "retained": 1
+    },
+    "caller": {
+      "not-observable": 3,
+      "unique": 1
+    },
+    "helper": {
+      "not-observable": 3,
+      "unique": 1
+    },
+    "signatureChanges": 0,
+    "callerSignatureChanges": 0,
+    "main": {
+      "valid": 1,
+      "owners": 1,
+      "changed": 0,
+      "same": 1,
+      "flipRate": 0,
+      "status": {
+        "missing-path": 3,
+        "same": 1
+      }
+    },
+    "helperOnly": {
+      "valid": 1,
+      "owners": 1,
+      "changed": 0,
+      "same": 1,
+      "flipRate": 0,
+      "status": {
+        "missing-path": 3,
+        "same": 1
+      }
+    },
+    "history": {
+      "paired": 1,
+      "owners": 1,
+      "unlinked": 0,
+      "originalFacts": 1,
+      "targetBound": 1,
+      "cells": {
+        "file": {
+          "same": 1,
+          "sameBlocked": 0,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "symbol": {
+          "same": 1,
+          "sameBlocked": 0,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "directed": {
+          "same": 1,
+          "sameBlocked": 0,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        }
+      }
+    },
+    "matchingAritySensitivity": {
+      "paired": 1,
+      "owners": 1,
+      "unlinked": 0,
+      "originalFacts": 1,
+      "targetBound": 1,
+      "cells": {
+        "file": {
+          "same": 1,
+          "sameBlocked": 0,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "symbol": {
+          "same": 1,
+          "sameBlocked": 0,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        },
+        "directed": {
+          "same": 1,
+          "sameBlocked": 0,
+          "changed": 0,
+          "changedAllowed": 0,
+          "staleRate": null
+        }
+      }
+    }
+  }
+}
