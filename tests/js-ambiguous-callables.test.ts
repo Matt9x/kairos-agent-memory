@@ -85,6 +85,28 @@ test('retain complete unambiguous multiline functions and neighboring class fiel
   }
 });
 
+test('a generic default in an initializer is not a second variable declaration', () => {
+  for (const pick of [
+    'const pick = <T, U = string>(a:T, b?:U) => a;',
+    'const pick = async <T, U = string>(a:T, b?:U) => a;',
+    'const pick = <T, U extends string = "x">(a:T, b?:U) => a;',
+    'const pick = function <T, U = { value: T }>(a:T, b?:U) { return a; };',
+    'const pick = function choose<T, U = () => number>(a:T, b?:U) { return a; };',
+  ]) {
+    for (const beside of ['function U(){ return 2; }','const U = () => 2;']) {
+      for (const code of [[beside,pick],[pick,beside]]) {
+        const text=code.join('\n')+'\n'+neighbor;
+        assert.equal(span(text,'pick'),pick);
+        assert.equal(span(text,'U'),beside);
+        assert.equal(span(text,'neighbor'),neighbor);
+      }
+    }
+  }
+  // The brackets of comparisons straddling the comma cannot hide an assignment.
+  const multi='function U(){return 2;}\nvar left = a < b, U = c > (d);';
+  assert.equal(span(multi,'U'),undefined);
+});
+
 test('synchronized recall withdraws a previously unique callable if a second definition takes over', async () => {
   const repoRoot=mkdtempSync(join(tmpdir(),'kairos-callable-repeat-'));
   const file=join(repoRoot,'policy.js');

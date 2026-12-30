@@ -30,7 +30,7 @@ const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 /** Identifies the policy, independent of the package or SQLite schema version. */
 export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
 /** Selection of JS / TS callable slices precedes normalization. */
-export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v4';
+export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v5';
 
 // Keep original offsets in descriptors. Count CRLF once, at LF.
 function jsLineBreak(source: string, index: number): boolean {
@@ -430,6 +430,29 @@ function typeArgumentEnd(tokens: Token[], match: Map<number, number>, start: num
   return -1;
 }
 
+// Only skip the parameter list of a callable initializer. Treating every
+// angle-bracket pair as a type would hide a real comma in x < y, f = z > (a).
+function initializerGenerics(tokens: Token[], match: Map<number, number>, from: number, end: number): number {
+  let i = from;
+  if (tokens[i]?.value === 'async') i++;
+  const fn = tokens[i]?.value === 'function';
+  if (fn) {
+    i++;
+    if (tokens[i]?.value === '*') i++;
+    if (tokens[i]?.kind === 'ident') i++;
+  }
+  if (tokens[i]?.value !== '<') return -1;
+  const close = typeArgumentEnd(tokens, match, i, end + 1);
+  if (close < 0 || tokens[close + 1]?.value !== '(') return -1;
+  const params = match.get(close + 1);
+  if (params === undefined || params >= end) return -1;
+  const next = tokens[params + 1]?.value;
+  if (next === ':' || (fn ? next === '{' : next === '=' && tokens[params + 2]?.value === '>')) {
+    return close;
+  }
+  return -1;
+}
+
 const TYPE_PREFIXES = new Set(['readonly', 'keyof', 'typeof', 'unique', 'abstract', 'new', 'infer', 'asserts']);
 
 /** Closing body brace, signature semicolon, or -1 when the boundary is unclear. */
@@ -736,7 +759,8 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
       // A second initialized declarator belongs to the same statement.
       // Do not register it under the first name or silently retain a previous
       // declaration of its name. Ignore commas in calls and destructuring.
-      for (let k = eq + 1; k < end; k++) {
+      const generics = initializerGenerics(tokens, match, eq + 1, end);
+      for (let k = Math.max(eq, generics) + 1; k < end; k++) {
         const value = tokens[k]!.value;
         if (value === '(' || value === '[' || value === '{') {
           const after = match.get(k);

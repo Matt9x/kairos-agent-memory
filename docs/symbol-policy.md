@@ -7,11 +7,21 @@ and custom `SymbolExtractorPort` implementations keep their own policies.
 
 ## JS / TS callable boundaries
 
-`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v4`. This
+`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v5`. This
 separately versions which bytes enter the JS / TS normalizer. The rule at
 `7c42fd3` had no exported boundary identifier. Normalization remains
 `kairos-lexical-v2`, with no new hash prefix, URI or database migration.
 The Python extractor is unchanged.
+
+### v5 · Preserve separate declarations beside type parameter defaults
+
+In the short-lived v4 candidate, the comma in a generic initializer such as
+`const pick = <T, U = string>(a:T, b?:U) => a;` could suppress both the
+initializer and a separate declaration named `U`. The v5 reader skips the
+balanced generic head of a directly initialized function or arrow when
+checking for additional declarators. Comparisons with a genuine variable
+separator are still subject to the duplicate check. Previously recorded
+invalidations still require explicit review.
 
 ### v4 · Decline partial and conflicting initializers
 
