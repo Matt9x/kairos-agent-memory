@@ -8,6 +8,13 @@ import answer as trial
 from acquire import Skip,sha
 
 class Answers(unittest.TestCase):
+    def test_server_guidance_is_not_a_path(self):
+        advice=('No eligible memory matched. If this is durable project knowledge, '
+                'call memory_remember with an exact file:/section:/symbol: source.')
+        self.assertFalse(trial.path_detected(json.dumps({'message':advice})))
+        for path in ['C:/private/project', r'D:\Users\X', '/home/lab', r'\\share\file', 'X:/temp']:
+            self.assertTrue(trial.path_detected(json.dumps({'message':advice,'value':path})))
+
     def test_matrix(self):
         self.assertEqual(sorted(trial.allocation()),sorted(itertools.product(
             trial.SEEDS,trial.control.CASES,trial.d.CLIENTS,trial.MODES,trial.SERVERS)))

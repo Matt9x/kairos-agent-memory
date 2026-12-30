@@ -107,6 +107,13 @@ class Decision:
         check(self.info['payload'] is not None,'missing_payload')
         return self.info['answer'] or 'INVALID'
 
+def path_detected(serialized):
+    # Both servers use exactly this prose for a miss. "file:/section:/"
+    # contains the substrings e:/ and n:/ but is not a local drive.
+    instruction=('No eligible memory matched. If this is durable project knowledge, '
+                 'call memory_remember with an exact file:/section:/symbol: source.')
+    return bool(re.search(r'(?i)[a-z]:[\\/]|/(?:home|Users)/|\\\\\\\\',serialized.replace(instruction,'')))
+
 def private_driver():
     fingerprint()
     spec=importlib.util.spec_from_file_location('answer_native',HERE/'native_write.py')
@@ -128,7 +135,7 @@ def private_driver():
         result=inspect(ctx,value)
         if ctx.tool==d.TOOLS[1]:
             serialized=json.dumps(value)
-            scripted.guard(not re.search(r'(?i)[a-z]:[\\/]|/(?:home|Users)/',serialized),'unexpected_path')
+            scripted.guard(not path_detected(serialized),'unexpected_path')
             scripted.guard(bool(value['hits']) or not d.protected(ctx,serialized),'unexpected_body')
             ctx.decision.receipt=value
         return result
@@ -220,14 +227,14 @@ def outcome(case,status,terminal):
                 noEligibleNumber=int(status!='hit' and numeric),
                 staleHit=int(not valid and status=='hit'))
 
-def audit(data):
+def audit(data,*,split_after=None):
     fixed=fingerprint()
     check(set(data)==set(fixed)|{'rows'} and all(data[k]==v for k,v in fixed.items()),'wrong_design')
     by_group=collections.defaultdict(collections.Counter)
     by_case=collections.defaultdict(collections.Counter)
     prompts={}
     total=collections.Counter()
-    for record,block in zip(data['rows'],allocation(),strict=True):
+    for position,(record,block) in enumerate(zip(data['rows'],allocation(),strict=True),1):
         seed,case,client,mode,version=block
         p=record['pair']
         check((p['client'],p['case'],p['version'],p['repeat'])==(client,case,version,SEEDS.index(seed)+1)
@@ -245,7 +252,8 @@ def audit(data):
         for i,(s,q) in enumerate(zip(p['sessions'],record['phases'],strict=True)):
             check(q['phase']==s['phase']==('seed','recall')[i] and s['tool']==d.TOOLS[i]
                 and s['allowed']==[('kairos_' if client=='opencode' else '')+d.TOOLS[i]],'permission')
-            check(len(q['prompt'])==64 and prompts.setdefault((seed,case,i),q['prompt'])==q['prompt'],'unmatched_prompt')
+            segment=bool(split_after is not None and position>split_after)
+            check(len(q['prompt'])==64 and prompts.setdefault((segment,seed,case,i),q['prompt'])==q['prompt'],'unmatched_prompt')
             if i or mode=='proposed':
                 check(1<=q['prepared']<=3 and d.number(q['setupMs']),'cache')
                 count['preloadRetries']+=q['prepared']-1
