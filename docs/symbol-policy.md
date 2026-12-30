@@ -20,8 +20,12 @@ In the short-lived v4 candidate, the comma in a generic initializer such as
 initializer and a separate declaration named `U`. The v5 reader skips the
 balanced generic head of a directly initialized function or arrow when
 checking for additional declarators. Comparisons with a genuine variable
-separator are still subject to the duplicate check. Previously recorded
-invalidations still require explicit review.
+separator are still subject to the duplicate check. Reappearance of the
+same source digest can reactivate a missing source on ordinary sync. A
+still-confirmed claim can then be eligible again. A claim marked
+`needs_review` by `reconcile apply` stays blocked across reappearance
+and reopening until it is explicitly reviewed and refreshed. Use the
+protected review flow to bind the new observation before approval.
 
 ### v4 · Decline partial and conflicting initializers
 

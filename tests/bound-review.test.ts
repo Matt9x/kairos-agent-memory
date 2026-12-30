@@ -36,8 +36,38 @@ async function fixture(t: TestContext, requireReview = false) {
   const s = open();
   await s.remember(original);
   write(4);
-  return { s, open, write, traces };
+  return { s, open, write, traces, repoRoot };
 }
+
+test('a returned symbol can restore a source projection but cannot clear a claim sent to review', async t => {
+  const { s, open, repoRoot } = await fixture(t, true);
+  const file = join(repoRoot, 'limit.ts');
+  const show = () => writeFileSync(file, 'export function limit(){ return 10; }\n');
+  const hide = () => writeFileSync(file, 'export function other(){ return 10; }\n');
+  show();
+  const claimId = 'projected';
+  const statement = 'boundary evidence is ten';
+  await s.remember({ claimId, statement, sources: ['symbol:limit.ts#limit'] });
+  const available = async (service: WorkspaceMemoryService) =>
+    (await service.recall({ query: 'boundary' })).hits.some(h => h.claimId === claimId);
+  assert.equal(await available(s), true);
+  hide();
+  assert.equal(await available(s), false);
+  assert.equal(s.inspect(claimId).claim?.status, 'confirmed');
+  show();
+  assert.equal(await available(s), true);
+  hide();
+  await s.reconcile({ mode: 'apply' });
+  assert.equal(s.inspect(claimId).claim?.status, 'needs_review');
+  s.close();
+  show();
+  const again = open();
+  assert.equal(await available(again), false);
+  assert.ok(again.inspect(claimId).claim?.invalidatedAt);
+  const { reviewId } = await again.reconcile({ mode: 'review', claimId, statement });
+  await again.reconcile({ mode: 'refresh', reviewId, claimId, statement });
+  assert.equal(await available(again), true);
+});
 
 test('review is read-only; diagnostics label cached eligibility, default recall rechecks the workspace', async t => {
   const { s, traces } = await fixture(t);
