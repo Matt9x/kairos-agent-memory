@@ -92,4 +92,7 @@ PACK 由固定版本的 `integrations/vscode/package.py` 生成，必须同时�
 
 ```powershell
 python -I -B research/independent/behavior/runtime.py --input GRADED --scratch EMPTY --out BEHAVIOR
+python -I -B -S research/independent/behavior/compare.py GRADED BEHAVIOR COMPARISON.json
 ```
+
+第二条命令只需标准库。它核对同一份保存文件在静态与行为检查中的摘要、分组和参考结果，重算每个项目及客户端的分子分母。17 个可评分项目中 6 个目标模块字节相同、1 个只差换行、10 个仅属兼容性检查。另 1 个部分覆盖项目不纳入效用分母。为避免把每个种子当成独立项目，按同一所有者的两个种子一起比较。附加的描述性区间通过对仓库净差计数卷积，得到全部等概率重抽的精确分布，取 2.5% 和 97.5% 分位。单仓库不推算区间。这是主试验结果揭晓前新增的辅助分析，无法消除项目选择偏差，也不改变冻结主判定。
