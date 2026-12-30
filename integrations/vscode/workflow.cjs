@@ -9,9 +9,9 @@ async function draft(vscode,api,{packet,task,editor,range,format,model,port,seed
   const version=doc.version;
   const original=doc.getText(range);
   const unchanged=()=>!doc.isClosed && !doc.isDirty && doc.version===version &&
-    vscode.window.activeTextEditor===editor && doc.getText(range)===original;
+    vscode.window.activeTextEditor===editor && editor.selection.isEqual(range) && doc.getText(range)===original;
   if (!unchanged() || range.isEmpty || range.start.line!==range.end.line ||
-      !(original==='...' || /^[A-Za-z_]\w*\([A-Za-z0-9_,= \t]*\)$/.test(original))) throw Error('SELECT_ONE_CALL');
+      !await api.validateSelection(task.key,range) || !unchanged()) throw Error('SELECT_ONE_CALL');
   if (!['eligible','changed','current'].includes(packet?.status)) throw Error('NO_CURRENT_EVIDENCE');
   if (!await authorize({packet,task,model,port})) return {cancelled:true};
   const latest=async()=>unchanged() && isDeepStrictEqual(await api.contextForActiveEditor(),packet) && unchanged();
@@ -21,8 +21,12 @@ async function draft(vscode,api,{packet,task,editor,range,format,model,port,seed
   const no={...measure,applied:false};
   if (!code) return no;
   const call=original==='...'?code:original.slice(0,original.indexOf('('))+code.slice(3);
-  if (!unchanged() || !await approve(call)) return no;
+  // Enforce the same live binding contract for free-written and mapped candidates.
+  // Even a rejected proposal consumed its input and output tokens.
   if (!await latest()) return {...no,reason:'CONTEXT_CHANGED'};
+  if (!await api.validateCall(task.key,call)) return {...no,reason:'UNBINDABLE_CALL'};
+  if (!unchanged() || !await approve(call)) return no;
+  if (!await latest() || !await api.validateCall(task.key,call) || !unchanged()) return {...no,reason:'CONTEXT_CHANGED'};
   const applied=await editor.edit(builder=>builder.replace(range,call));
   return {...measure,applied};
 }

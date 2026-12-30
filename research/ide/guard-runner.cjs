@@ -14,7 +14,7 @@ const example = 'quota(local_batch, limit=legacy_count)';
 const current = 'quota(local_batch, cap=legacy_count)';
 const oldSource = 'def quota(items, *, limit):\n    return items[:limit]\n';
 const newSource = 'def quota(items, *, cap):\n    return items[:cap]\n';
-const consumer = 'def adapt(local_batch, legacy_count):\n    return ' + example + '\n';
+const consumer = 'def adapt(local_batch, legacy_count):\n    other(local_batch)\n    return ' + example + '\n';
 const replacement = 'def another_task(data):\n    return len(data)\n';
 
 function ensure(value) {
@@ -185,6 +185,23 @@ async function exercise({ root, control }, check) {
       ensure(!doc.isDirty && doc.version === version && doc.getText() === text && editor.selection.isEqual(before));
       ensure(fs.readFileSync(mapper.fsPath, 'utf8') === consumer);
     });
+    await check('unrelated-call-partial-and-definition-never-reach-authorization', async () => {
+      const workflow = require(path.join(extension.extensionPath, 'workflow.cjs'));
+      const doc = editor.document, original = editor.selection;
+      let asked = 0;
+      for (const selected of ['other(local_batch)', 'adapt(local_batch, legacy_count)', 'uota(local_batch, limit=legacy_count)']) {
+        const at = doc.getText().indexOf(selected);
+        ensure(at >= 0);
+        const range = editor.selection = new vscode.Selection(doc.positionAt(at),doc.positionAt(at+selected.length));
+        try {
+          await workflow.draft(vscode,api,{editor, range, task:{key},packet:await api.contextForActiveEditor(),
+            authorize:async()=>{asked++;return false;}});
+          ensure(false);
+        } catch (error) { ensure(error.message === 'SELECT_ONE_CALL'); }
+      }
+      editor.selection = original;
+      ensure(asked === 0 && !doc.isDirty && doc.getText() === consumer);
+    });
     await check('dirty-source-pauses-delivery', async () => {
       policy = await ws.openTextDocument(source);
       const edit = new vscode.WorkspaceEdit();
@@ -206,6 +223,13 @@ async function exercise({ root, control }, check) {
         const lens = await title(editor.document);
         return lens?.includes('api(items, *, cap)') && !lens.includes('legacy_count');
       });
+    });
+    await check('unbound-candidate-rejected-without-registration', async () => {
+      ensure(!await api.validateCall(key, example));
+      ensure(!await api.validateCall('other_key',current));
+      ensure(await api.validateCall(key,current));
+      ensure((await api.contextForActiveEditor()).status === 'changed');
+      ensure(!editor.document.isDirty && editor.document.getText() === consumer);
     });
     await check('disable-disconnects-and-clears-delivery', async () => {
       const epoch = invalidated;
@@ -259,6 +283,22 @@ async function exercise({ root, control }, check) {
       await api.test.retire(key);
       await detached();
     });
+    await check('active-consumer-replacement-revokes-observers', async () => {
+      const start = events.length;
+      await api.test.remember({ key, sourceId, example: 'quota(values, cap=count)' });
+      await waitPacket(start, 'eligible');
+      const epoch = invalidated;
+      ensure(win.activeTextEditor === editor && !editor.document.isDirty);
+      // Keep focus in place while an external save swaps physical files.
+      const archived = path.join(demo, 'detached.py');
+      ensure(!fs.existsSync(archived) && fs.lstatSync(mapper.fsPath).isFile());
+      fs.renameSync(mapper.fsPath, archived);
+      create(mapper, replacement + '# new identity\n');
+      await until(() => invalidated > epoch);
+      ensure(win.activeTextEditor === editor);
+      await detached();
+      await api.test.retire(key);
+    });
     await check('no-stale-or-post-disable-publication', async () => {
       await api.test.disable();
       ensure(!api.test.active() && !api.test.pid() && !violation);
@@ -282,7 +322,7 @@ async function run() {
   let ok = false;
   try {
     await exercise(context, check);
-    ok = checks.length === 14 && checks.every(c => c.passed);
+    ok = checks.length === 17 && checks.every(c => c.passed);
   } catch { /* Keep only the failed check category. */ }
   try {
     fs.writeFileSync(context.out, JSON.stringify({ phase: 'guards', ok, checks }) + '\n', { flag: 'wx' });

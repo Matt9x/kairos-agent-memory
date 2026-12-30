@@ -10,6 +10,8 @@ import com.intellij.openapi.editor.event.CaretEvent;
 import com.intellij.openapi.editor.event.CaretListener;
 import com.intellij.openapi.editor.event.DocumentEvent;
 import com.intellij.openapi.editor.event.DocumentListener;
+import com.intellij.openapi.editor.event.SelectionEvent;
+import com.intellij.openapi.editor.event.SelectionListener;
 import com.intellij.openapi.fileEditor.FileDocumentManager;
 import com.intellij.openapi.fileEditor.FileDocumentManagerListener;
 import com.intellij.openapi.fileEditor.FileEditorManager;
@@ -60,6 +62,11 @@ public final class ProjectSession implements Disposable {
         var emitter = EditorFactory.getInstance().getEventMulticaster();
         emitter.addCaretListener(new CaretListener() {
             @Override public void caretPositionChanged(CaretEvent event) {
+                if (event.getEditor().getProject() == project) refresh();
+            }
+        }, this);
+        emitter.addSelectionListener(new SelectionListener() {
+            @Override public void selectionChanged(SelectionEvent event) {
                 if (event.getEditor().getProject() == project) refresh();
             }
         }, this);

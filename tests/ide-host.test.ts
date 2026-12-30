@@ -98,6 +98,23 @@ const recorded = { sources: 1, claims: 1, claims_fts: 1, commands: 2, receipts: 
 const lookup = { method: 'deliver', params: { key: record.key } };
 const insert = { method: 'remember', params: record };
 
+test('preview validates the current declaration without registering, refreshing or disclosing a call', async t => {
+  const { session, write, open } = fixture(t);
+  const host = open();
+  const check = (example: string) => ({ method: 'checkCall', params: { sourceId: record.sourceId, example } });
+  const tests = [record.example, 'api(x)', 'api(x, y, cap=z)', 'api(x, y, z)', 'api(x, max=y)'];
+  const results = session(...tests.map(check));
+  assert.deepEqual(results.map(r => r.result?.binds), [true, false, false, false, false]);
+  assert.doesNotMatch(JSON.stringify(results), noPayload);
+  assert.deepEqual(rows(dbOf(host)), empty);
+  write('def quota(items, max, /, *, scale): pass\n');
+  const next = session(check(record.example), check('api(items=x, max=y, scale=z)'),
+    check('api(x, y, scale=z)'), check('other(x, y, scale=z)'));
+  assert.deepEqual(next.slice(0,3).map(r => r.result.binds), [false, false, true]);
+  assert.equal(next[3].error.code, 'INVALID_EXAMPLE');
+  assert.deepEqual(rows(dbOf(host)), empty);
+});
+
 test('a real host process reopens a record and supplies a fresh declaration after same-size drift', t => {
   const { session, write, source } = fixture(t);
   const [a] = session(insert);

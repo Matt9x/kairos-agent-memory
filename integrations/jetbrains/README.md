@@ -20,7 +20,7 @@ Use a new output filename. The build script does not download dependencies. The 
 
 1. In the PyCharm plugin settings, choose **Install Plugin from Disk** and select the plugin ZIP. Restart when prompted. The plugin starts with **no opted-in roots**.
 2. Make a private database directory outside your worktrees. In the [IDE configuration directory](https://www.jetbrains.com/help/pycharm/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html) create a local file named `kairos-host.json`. Substitute actual absolute paths to trusted tools, the built Kairos host and the exact worktree roots. Do not put this file in a project or share it.
-3. Open a trusted project explicitly listed in `worktrees`. Open a Python file or use **Tools → Kairos Call Evidence → Check Current Call**. A caller can select a record by placing the caret on a simple call identifier or on the method name in `object.method(...)`. An optional first line such as `# kairos: quota` takes precedence. Keys are ASCII identifiers, up to 96 characters, and never grant file access or command execution by themselves.
+3. Open a trusted project explicitly listed in `worktrees`. Open a Python file or use **Tools → Kairos Call Evidence → Check Current Call**. An optional first line such as `# kairos: quota` takes precedence. Without a marker, select a complete simple call such as `quota(items, limit=amount)` in either direction to use `quota` as its key. Otherwise place the caret on a simple call identifier or the method name in `object.method(...)`. Keys are ASCII identifiers, up to 96 characters, and never grant file access or command execution by themselves.
 
 ```json
 {
@@ -46,7 +46,7 @@ def adapt(api, items, amount):
     return api(items, limit=amount)
 ```
 
-Select the call expression `api(items, limit=amount)` and use **Remember Selected Call**. Supply the precise evidence location `symbol:policy.py#quota` at the prompt. This is an explicit local write. The host accepts variable-only examples and validates the current declaration. An existing key cannot be overwritten silently.
+Select the call expression `api(items, limit=amount)` and use **Remember Selected Call**. The marker in this example chooses the key `quota`. Supply the precise evidence location `symbol:policy.py#quota` at the prompt. This is an explicit local write. The host accepts variable-only examples and validates the current declaration. An existing key cannot be overwritten silently. If you change the selection or edit the document while the dialog is open, start again with the intended selection.
 
 Now change the keyword in the declaration from `limit` to `capacity`, save and return to the adapter. The header should show `api(items, capacity)` while withholding the old example. Re-read the source before editing. Use **Retire Current Example** to retire an obsolete entry. Register a replacement only after checking it against the current declaration.
 
@@ -67,7 +67,7 @@ python -B integrations/jetbrains/test_platform.py @opts --work tmp/jb-guards
 python -B integrations/jetbrains/test_exchange.py @opts --work tmp/jb-exchange
 ```
 
-The built-in scenario exercises a real `ApplicationImpl`, `ProjectImpl`, local VFS file and selected `EditorImpl`. The first application selects a synthetic call and invokes the registered remember action. The second receives evidence automatically on open, with no explicit delivery command. Additional checks use unsaved source and adapter edits, re-delivery after save, rapid caret changes, a missing target after rename and explicit retirement. The isolated exchange smoke test checks one valid document save plus abstention, malformed output, wrong response identity and a source edit while awaiting a response. These are scripted controls, not measured model performance.
+The built-in scenario exercises a real `ApplicationImpl`, `ProjectImpl`, local VFS file and selected `EditorImpl`. The first application selects a synthetic call and invokes the registered remember action. The second receives evidence automatically on open, with no explicit delivery command. Additional checks use unsaved source and adapter edits, re-delivery after save, rapid caret changes, a missing target after rename and explicit retirement. The synthetic checks also exercise leftward and rightward call selections without markers, clear and restore an exact selection, and change the selection or document inside the confirmation dialog. The isolated exchange smoke test checks one valid document save plus abstention, malformed output, wrong response identity and a source edit while awaiting a response. These are scripted controls, not measured model performance.
 
 The frozen public cases are optional. Prepare the files with the parent study's versioned fixture builder. Use a new run directory on every invocation.
 

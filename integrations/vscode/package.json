@@ -4,7 +4,7 @@
   "description": "Bring verified previous Python calls and current declarations to the active editor.",
   "publisher": "kairos-local",
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "engines": { "vscode": "^1.95.0" },
   "categories": ["Programming Languages", "Other"],
   "main": "./extension.cjs",
@@ -30,6 +30,7 @@
     "configuration": {
       "title": "Kairos",
       "properties": {
+        "kairos.automaticDelivery": { "type": "boolean", "scope": "machine", "default": true, "description": "After explicit workspace enrollment, display evidence on focus and on source change. Disable to request evidence only on demand. User setting only." },
         "kairos.ollamaPort": { "type": "integer", "scope": "machine", "minimum": 1, "maximum": 65535, "default": 11434, "description": "Optional local-only Ollama port. Every draft requires explicit approval." },
         "kairos.nodePath": { "type": "string", "scope": "machine", "description": "Optional absolute path to a trusted Node.js 22.16+ or 24+ executable with FTS5. User settings only." },
         "kairos.pythonPath": { "type": "string", "scope": "machine", "description": "Optional absolute path to a trusted Python 3.10+ executable. User settings only." }

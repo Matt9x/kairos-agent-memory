@@ -165,7 +165,7 @@ def check(opts):
         if 'response' in after:
             results[-1].update(response=after['response'],exchangeMs=after['exchangeMs'])
         if 'guardChecks' in after:
-            assert len(after['guardChecks'])==7
+            assert len(after['guardChecks'])==12
             results[-1].update(guardChecks=after['guardChecks'])
     brief=dict(ide=info['name'],build=info['buildNumber'],version=info['version'],
                plugin=reports[0]['pluginId'],pluginVersion=reports[0]['pluginVersion'],

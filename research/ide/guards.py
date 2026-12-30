@@ -15,7 +15,7 @@ def guards(home,pack):
           '--extensionTestsPath='+str(HERE/'guard-runner.cjs'),str(home/'fixture')]
     run_process(home,args,'state-checks.log',180)
     result=load(home/'session-guards.json')
-    assert result['ok'] and len(result['checks'])==14
+    assert result['ok'] and len(result['checks'])==17
     print('editor guard checks passed',len(result['checks']))
 
 if __name__=='__main__':

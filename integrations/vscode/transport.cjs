@@ -1,5 +1,5 @@
 'use strict';
-const { spawn } = require('node:child_process');
+const { spawn, execFile } = require('node:child_process');
 const { createInterface } = require('node:readline');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -16,6 +16,27 @@ function checkExecutable(root, file) {
     throw Error('Choose an installed interpreter outside this workspace.');
   }
   return actual;
+}
+
+// A local, short-lived AST check. The editor buffer never goes to the model.
+function selectionMatches(root, python, editor, range, symbol, allowPlaceholder) {
+  const doc = editor.document;
+  if (range.isEmpty || range.start.line !== range.end.line || doc.isClosed || doc.isDirty) return false;
+  const text = doc.getText();
+  if (Buffer.byteLength(text) > 2 * 1024 * 1024) return false;
+  const selected = doc.getText(range);
+  const startByte = Buffer.byteLength(doc.lineAt(range.start.line).text.slice(0, range.start.character));
+  const request = {text, symbol, selected, line: range.start.line + 1, startByte, allowPlaceholder};
+  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) =>
+    /^(SYSTEMROOT|WINDIR|SYSTEMDRIVE|TEMP|TMP|LANG|LC_ALL)$/i.test(key)));
+  return new Promise(resolve => {
+    const child = execFile(checkExecutable(root, python),
+      ['-I','-B','-S','-X','utf8',path.join(__dirname, 'selection.py')],
+      {cwd: __dirname, env, windowsHide: true, timeout: 8000, maxBuffer: 256, encoding:'utf8'},
+      (err, stdout) => resolve(!err && stdout.trim() === '{"ok":true}'));
+    child.stdin.on('error', () => resolve(false));
+    child.stdin.end(JSON.stringify(request) + '\n');
+  });
 }
 
 class Transport {
@@ -70,4 +91,4 @@ class Transport {
     child.once('close',()=>clearTimeout(timer));
   }
 }
-module.exports={Transport,inside,checkExecutable};
+module.exports={Transport,inside,checkExecutable,selectionMatches};

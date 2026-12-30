@@ -6,17 +6,24 @@ import com.intellij.openapi.editor.Editor;
 import com.intellij.openapi.util.TextRange;
 import java.util.regex.Pattern;
 
-/** Only the first-line marker or an identifier under the caret may select a stored key. */
+/** A marker wins over a full selected call, then an identifier under the caret. */
 final class Evidence {
     private static final Pattern MARKER = Pattern.compile("^\\s*#\\s*kairos:\\s*([A-Za-z_]\\w{0,95})\\s*$");
     private static final Pattern CALL = Pattern.compile("(?<![\\w])([A-Za-z_]\\w{0,95})\\s*\\(");
-    private static final Pattern EXAMPLE = Pattern.compile("[A-Za-z_]\\w* *\\([A-Za-z_0-9,= \\t]*\\)");
+    private static final Pattern EXAMPLE = Pattern.compile("([A-Za-z_]\\w*)[ \\t]*\\([A-Za-z_0-9,= \\t]*\\)");
     static String key(Editor editor) {
         Document document = editor.getDocument();
         if (document.getTextLength() == 0) return null;
         String first = line(document, 0);
         var marker = MARKER.matcher(first);
         if (marker.matches()) return marker.group(1);
+        // A rightward selection leaves the caret *after* the closing parenthesis.
+        // Use the normalized selection range, irrespective of the drag direction.
+        String selection = selectedCall(editor);
+        if (selection != null) {
+            var match = EXAMPLE.matcher(selection);
+            if (match.matches() && match.group(1).length() <= 96) return match.group(1);
+        }
         int offset = editor.getCaretModel().getOffset();
         int row = document.getLineNumber(offset);
         int here = offset - document.getLineStartOffset(row);
@@ -35,6 +42,21 @@ final class Evidence {
 
     static boolean isExample(String text) {
         return text != null && text.length() <= 2048 && EXAMPLE.matcher(text).matches();
+    }
+
+    static String selectedCall(Editor editor) {
+        var selection = editor.getSelectionModel();
+        if (!selection.hasSelection() || editor.getCaretModel().getCaretCount() != 1) return null;
+        int start = selection.getSelectionStart();
+        int end = selection.getSelectionEnd();
+        if (end <= start || end - start > 2048) return null;
+        Document doc = editor.getDocument();
+        if (doc.getLineNumber(start) != doc.getLineNumber(end)) return null;
+        String raw = doc.getText(new TextRange(start, end));
+        if (start > 0 && !Character.isWhitespace(raw.charAt(0)) &&
+                Character.isUnicodeIdentifierPart(doc.getCharsSequence().charAt(start - 1))) return null;
+        String call = raw.trim();
+        return isExample(call) ? call : null;
     }
 
     private static String field(JsonObject json, String name) {

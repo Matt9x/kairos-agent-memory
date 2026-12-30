@@ -81,6 +81,86 @@ public final class PlatformCheck {
         } while (System.nanoTime()<end);
     }
 
+    private static void select(Editor editor, String call, boolean right) {
+        int start=editor.getDocument().getText().indexOf(call);
+        check(start>=0,"missing test call");
+        int end=start+call.length();
+        editor.getSelectionModel().removeSelection();
+        editor.getCaretModel().moveToOffset(right?end:start);
+        editor.getSelectionModel().setSelection(right?start:end,right?end:start);
+        check(call.equals(editor.getSelectionModel().getSelectedText()),"not an exact selection");
+        check(editor.getCaretModel().getOffset()==(right?end:start),"wrong selection direction");
+    }
+
+    private static void remember(Project project, Editor editor, String key, Runnable duringDialog) {
+        var opened=new AtomicReference<String>();
+        var input=TestDialogManager.setTestInputDialog(prompt->{
+            opened.set(prompt);
+            duringDialog.run();
+            return "symbol:selection.py#"+key;
+        });
+        var notice=TestDialogManager.setTestDialog(message->Messages.OK);
+        try { act(project,editor,"Kairos.Remember"); }
+        finally {
+            TestDialogManager.setTestInputDialog(input);
+            TestDialogManager.setTestDialog(notice);
+        }
+        check(opened.get()!=null && opened.get().contains("under "+key+"."),
+                "Remember must infer the selected call with no marker: "+key);
+    }
+
+    private static void selectionChecks(Project project,Editor editor,Path root,JsonArray passed) throws Exception {
+        Files.writeString(root.resolve("selection.py"),
+            "def forward(item): pass\ndef reverse(item): pass\ndef drift(item): pass\ndef touched(item): pass\n");
+        var files=FileDocumentManager.getInstance();
+        var doc=editor.getDocument();
+        ui(()->{
+            WriteCommandAction.runWriteCommandAction(project,(Runnable)()->doc.setText(
+                    "forward(value)\nreverse(value)\ndrift(one)\ndrift(two)\ntouched(value)\n"));
+            files.saveDocument(doc);
+            select(editor,"forward(value)",true);
+            remember(project,editor,"forward",()->{});
+            return null;
+        });
+        check(waitFor(editor,"Kairos · forward").contains("forward(value)"),"rightward selection not stored");
+        passed.add("remember-rightward-exact-selection");
+        ui(()->{editor.getSelectionModel().removeSelection();return null;});
+        hiddenFor(editor,500);
+        // Re-select without a caret event. The plugin must re-evaluate the selection.
+        ui(()->{editor.getSelectionModel().setSelection(0,"forward(value)".length());return null;});
+        waitFor(editor,"Kairos · forward");
+        passed.add("selection-only-clear-and-restore");
+        ui(()->{
+            select(editor,"reverse(value)",false);
+            remember(project,editor,"reverse",()->{});
+            return null;
+        });
+        check(waitFor(editor,"Kairos · reverse").contains("reverse(value)"),"leftward selection not stored");
+        passed.add("remember-leftward-exact-selection");
+        ui(()->{
+            select(editor,"drift(one)",true);
+            remember(project,editor,"drift",()->select(editor,"drift(two)",true));
+            return null;
+        });
+        hiddenFor(editor,650);
+        ui(()->{act(project,editor,"Kairos.Refresh");return null;});
+        hiddenFor(editor,500);
+        passed.add("same-key-selection-change-cancels-remember");
+        ui(()->{
+            select(editor,"touched(value)",true);
+            remember(project,editor,"touched",()->{
+                WriteCommandAction.runWriteCommandAction(project,
+                        (Runnable)()->doc.insertString(doc.getTextLength(),"# updated while dialog open\n"));
+                files.saveDocument(doc);
+            });
+            return null;
+        });
+        hiddenFor(editor,650);
+        ui(()->{act(project,editor,"Kairos.Refresh");return null;});
+        hiddenFor(editor,500);
+        passed.add("document-stamp-change-cancels-remember");
+    }
+
     /** Real document edits and VFS events on the synthetic workspace only. */
     private static JsonArray guards(Project project,Editor editor,Path root) throws Exception {
         var passed=new JsonArray();
@@ -149,6 +229,7 @@ public final class PlatformCheck {
         ui(()->{act(project,editor,"Kairos.Refresh");return null;});
         hiddenFor(editor,750);
         passed.add("retired-record-not-delivered");
+        selectionChecks(project,editor,root,passed);
         return passed;
     }
 

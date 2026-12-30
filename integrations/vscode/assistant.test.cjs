@@ -83,6 +83,39 @@ test('a proposal sends one pinned loopback tags check and one deterministic non-
   assert.equal(result.requestHash,createHash('sha256').update(trace[1].body).digest('hex'));
 });
 
+test('draft revalidates selection, freshness and binding before preview and after approval', async t=>{
+  const {draft}=require('./workflow.cjs');
+  const trace=mockChat(t,()=>success(write));
+  let selection=true, fresh=true, valid=true, authorized=0, approvals=0;
+  let edit, after=()=>{};
+  const range={start:{line:1},end:{line:1},isEqual:()=>selection};
+  const editor={document:{version:1,getText:()=> 'quota(items, maximum)'},selection:range,
+    edit:async change=>{change({replace:(_,call)=>{edit=call;}});return true;}};
+  const api={validateSelection:async()=>selection,validateCall:async()=>valid,
+    contextForActiveEditor:async()=>fresh?current:undefined};
+  const invoke=()=>draft({window:{activeTextEditor:editor}},api,{...options,editor,range,
+    authorize:async()=>{authorized++;return true;},approve:async()=>{approvals++;after();return true;}});
+  selection=false;
+  await assert.rejects(invoke(),/SELECT_ONE_CALL/);
+  assert.equal(authorized+trace.length,0);
+  selection=true;
+  valid=false;
+  const rejected=await invoke();
+  assert.equal(rejected.reason,'UNBINDABLE_CALL');
+  assert.equal(rejected.inputTokens+rejected.outputTokens,141);
+  assert.equal(approvals,0);
+  for (const change of [()=>{selection=false;},()=>{fresh=false;},()=>{valid=false;}]) {
+    selection=valid=fresh=true;
+    after=change;
+    assert.equal((await invoke()).reason,'CONTEXT_CHANGED');
+    assert.equal(edit,undefined);
+  }
+  after=()=>{};
+  valid=fresh=selection=true;
+  assert.equal((await invoke()).applied,true);
+  assert.equal(edit,'quota(items, limit=maximum)');
+});
+
 test('unavailable or untrusted inputs, stopped requests and URL-like ports cannot send any bytes',async t=>{
   const events=offline(t,()=>({}));
   const invalid=[

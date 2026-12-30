@@ -3,7 +3,7 @@ const vscode = require('vscode');
 const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const {Transport,checkExecutable,inside}=require('./transport.cjs');
+const {Transport,checkExecutable,inside,selectionMatches}=require('./transport.cjs');
 const {draft}=require('./workflow.cjs');
 
 const STATE='registration-v1.json';
@@ -205,7 +205,7 @@ class Controller {
     const editor=win.activeTextEditor;
     const b=this.binding(editor);
     void vscode.commands.executeCommand('setContext','kairos.bound',!!b);
-    if (!b) return;
+    if (!b || ws.getConfiguration('kairos').inspect('automaticDelivery')?.globalValue===false) return;
     if (!this.clean(editor,b)) return this.publish(editor,b,{status:'paused',flags:[]});
     this.timer=setTimeout(()=>{void this.fetch(editor,b);},delay);
   }
@@ -233,6 +233,24 @@ class Controller {
     if (!b) return;
     return this.fetch(editor,b,false,includeCurrent);
   }
+  async validSelection(key,range) {
+    const editor=win.activeTextEditor;
+    const b=this.binding(editor);
+    if (!b || b.key!==key || !this.clean(editor,b) || !editor.selection.isEqual(range)) return false;
+    const version=editor.document.version;
+    const valid=await selectionMatches(root(),this.config.pythonPath,editor,range,b.sourceId.split('#')[1],true);
+    return valid && win.activeTextEditor===editor && this.binding(editor)===b && this.clean(editor,b) &&
+      editor.document.version===version && editor.selection.isEqual(range);
+  }
+  async validCall(key,example) {
+    const editor=win.activeTextEditor;
+    const b=this.binding(editor);
+    if (!b || b.key!==key || !this.clean(editor,b)) return false;
+    const version=editor.document.version;
+    const result=await this.call('checkCall',{sourceId:b.sourceId,example});
+    return result.binds===true && win.activeTextEditor===editor && this.binding(editor)===b &&
+      this.clean(editor,b) && editor.document.version===version;
+  }
   async show() {
     const p=await this.active();
     if (!p) return;
@@ -246,12 +264,19 @@ class Controller {
     const listen=(event,action)=>this.subscriptions.push(event(action));
     const changed=uri=>{
       const b=this.binding();
-      if (!b || uri.scheme!=='file') return;
+      if (uri.scheme!=='file') return;
+      // A swapped or deleted consumer no longer passes the identity check.
+      // Withdraw its published packet even when the editor never lost focus.
+      if (!b) {
+        if (this.last) this.refresh();
+        return;
+      }
       const source=path.resolve(root(),b.sourceId.slice(7).split('#')[0]);
       const matches=p=>path.relative(p,uri.fsPath)==='';
       if (matches(source) || matches(path.resolve(root(),b.file))) this.refresh(100);
     };
     listen(win.onDidChangeActiveTextEditor,()=>this.refresh());
+    listen(ws.onDidChangeConfiguration,e=>{if (e.affectsConfiguration('kairos.automaticDelivery')) this.refresh();});
     listen(ws.onDidChangeWorkspaceFolders,()=>{this.disconnect();this.refresh();});
     listen(ws.onDidChangeTextDocument,e=>changed(e.document.uri));
     listen(ws.onDidSaveTextDocument,d=>changed(d.uri));
@@ -309,6 +334,10 @@ async function activate(ctx) {
   });
   command('disable',()=>service.disable());
   command('show',()=>service.show());
+  const checks={
+    validateSelection:(key,range)=>service.validSelection(key,range),
+    validateCall:(key,example)=>service.validCall(key,example),
+  };
   command('draft',async()=>{
     const editor=win.activeTextEditor;
     const binding=service.binding(editor);
@@ -330,7 +359,7 @@ async function activate(ctx) {
     if (editor!==win.activeTextEditor || editor.document.version!==version || epoch!==service.epoch) throw Error('CONTEXT_CHANGED');
     const packet=await service.active(format==='map');
     const task={key:binding.key,symbol,request,variables:variables.split(',').map(v=>v.trim()),intent:'adapt'};
-    const result=await draft(vscode,{contextForActiveEditor:()=>service.active(format==='map')},{
+    const result=await draft(vscode,{...checks,contextForActiveEditor:()=>service.active(format==='map')},{
       packet,task,editor,range,model,format,port,seed:30101,
       authorize:async()=>await win.showInformationMessage('Send the following context to the local model?',{
         modal:true,detail:['127.0.0.1:'+port+'  '+model,symbol,request,task.variables.join(', '),
@@ -354,18 +383,22 @@ async function activate(ctx) {
     const ed=win.activeTextEditor;
     if (!ed || !recordPath(root(),ed) || !service.allowed()) return win.showInformationMessage('Enable Kairos and select a Python call.');
     const version=ed.document.version;
-    const example=ed.document.getText(ed.selection).trim();
+    const range=ed.selection;
+    const example=ed.document.getText(range);
     if (!example || example.length>2048 || /[\r\n]/.test(example)) return win.showWarningMessage('Select one Python call with simple variables.');
     const key=await win.showInputBox({title:'Local name',value:marker(ed.document)||'call_'+hash(ed.document.fileName).slice(0,10),
       validateInput:t=>KEY.test(t)?undefined:'Use a short identifier.'});
     if (!key) return;
     const sourceId=await win.showInputBox({title:'Which declaration supports this example?',
       placeHolder:'symbol:src/policy.py#maxRetries',ignoreFocusOut:true});
-    if (!sourceId || ed.document.version!==version || win.activeTextEditor!==ed) return;
+    if (!sourceId || ed.document.version!==version || win.activeTextEditor!==ed || !service.allowed()) return;
+    if (!ed.selection.isEqual(range) ||
+        !await selectionMatches(root(),service.config.pythonPath,ed,range,sourceId.split('#')[1],false)) throw Error('SELECT_ONE_CALL');
+    if (ed.document.version!==version || !ed.selection.isEqual(range) || win.activeTextEditor!==ed) throw Error('CONTEXT_CHANGED');
     await service.remember(ed,{key,sourceId,example});
   });
   service.install();
-  const api={version:1,onDidDeliver:service.bus.event,onDidInvalidate:service.invalidations.event,
+  const api={version:1,...checks,onDidDeliver:service.bus.event,onDidInvalidate:service.invalidations.event,
     contextForActiveEditor:()=>service.active()};
   // Official VS Code extension test host supplies the user choices in automated fixtures.
   // No test API or programmatic enrollment in a normal installed extension.

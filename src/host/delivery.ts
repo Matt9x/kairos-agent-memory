@@ -203,6 +203,17 @@ export class DeliveryHost {
     });
   }
 
+  /** A preview must bind against live source. Do not persist the proposed call or look up an example. */
+  checkCall(sourceId:string, example:string) {
+    return this.serial(async()=>{
+      if (typeof example!=='string' || !example.trim() || example.length>2048) throw new HostError('INVALID_EXAMPLE');
+      const o=this.observe(sourceId);
+      const data=await this.inspector.inspect({text:o.text,symbol:o.symbol,example});
+      this.unchanged(sourceId,o);
+      return {binds:data.projection!==null};
+    });
+  }
+
   /** Explicit evidence-only control. This never reads a stored example. */
   current(sourceId:string) {
     return this.serial(async()=>{

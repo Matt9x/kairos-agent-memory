@@ -28,12 +28,25 @@ public final class EvidenceActions {
                     !TrustedProjects.isProjectTrusted(p) || !Files.isRegularFile(Settings.profile())) return;
             var key = Evidence.key(editor);
             if (key == null) {
-                Messages.showInfoMessage(p, "Place the caret on a call, or add # kairos: functionName on the first line.", "Kairos");
+                Messages.showInfoMessage(p, "Select a full call, place the caret on its name, or add # kairos: functionName on the first line.", "Kairos");
                 return;
             }
             perform(p, editor, key);
         }
         abstract void perform(Project p,Editor editor,String key);
+    }
+
+    // A modal dialog can run nested UI events. Never apply an earlier decision
+    // to another selection, even when both selections resolve to the same key.
+    private record DialogTarget(long stamp, int start, int end, int caret) {
+        static DialogTarget capture(Editor editor) {
+            var selection = editor.getSelectionModel();
+            return new DialogTarget(editor.getDocument().getModificationStamp(),
+                    selection.getSelectionStart(), selection.getSelectionEnd(), editor.getCaretModel().getOffset());
+        }
+        boolean unchanged(Project project, Editor editor) {
+            return !project.isDisposed() && !editor.isDisposed() && equals(capture(editor));
+        }
     }
 
     public static final class Refresh extends Base {
@@ -44,27 +57,30 @@ public final class EvidenceActions {
 
     public static final class Remember extends Base {
         @Override void perform(Project project, Editor editor, String key) {
-            String selected = editor.getSelectionModel().getSelectedText();
-            if (selected == null || !Evidence.isExample(selected.trim())) {
+            String selected = Evidence.selectedCall(editor);
+            if (selected == null) {
                 Messages.showInfoMessage(project, "Select a one-line variable-only Python call before remembering it.", "Kairos");
                 return;
             }
+            DialogTarget target = DialogTarget.capture(editor);
             String source = Messages.showInputDialog(project,
                     "Store the selected example locally under " + key +
                     ". Enter its exact source, e.g. symbol:policy.py#quota", "Remember Call", null);
-            if (source == null || source.isBlank()) return;
+            if (source == null || source.isBlank() || !target.unchanged(project,editor) ||
+                    !selected.equals(Evidence.selectedCall(editor))) return;
             var args = new JsonObject();
             args.addProperty("key",key);
             args.addProperty("sourceId",source.trim());
-            args.addProperty("example",selected.trim());
+            args.addProperty("example",selected);
             project.getService(ProjectSession.class).mutate(editor,"remember",args);
         }
     }
 
     public static final class Retire extends Base {
         @Override void perform(Project project, Editor editor, String key) {
+            DialogTarget target = DialogTarget.capture(editor);
             if (Messages.showYesNoDialog(project,"Retire the saved example for " + key + " in this workspace?",
-                    "Kairos",Messages.getQuestionIcon()) != Messages.YES) return;
+                    "Kairos",Messages.getQuestionIcon()) != Messages.YES || !target.unchanged(project,editor)) return;
             var args = new JsonObject();
             args.addProperty("key",key);
             project.getService(ProjectSession.class).mutate(editor,"retire",args);
