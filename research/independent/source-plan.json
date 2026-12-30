@@ -1,0 +1,574 @@
+{
+  "schema": "kairos-independence-1",
+  "origin": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+  "excluded": {
+    "inputSha256": {
+      "examples/historical-replay.holdout.json": "57b9877344ce8c4d015cd7bcd84b7a1a8ff29c18776a225b330612a6adbc1a62",
+      "examples/historical-replay.manifest.json": "8fddacffd7d0c4ea6c69a5ace6a98f5b859b82e1b6465d75db0ca6d9b0cea363",
+      "research/utility/data/selection/a-control.json": "76ca4e07daf2ed779708f5dc47ad1afa9b8df28bc2f13e5487ddb53bd6acd41e",
+      "research/utility/data/selection/a.json": "7bed96bf9889455f76979c5c418a3afbf7d2de8b2ac1d760ed51802ddb8a9709",
+      "research/utility/data/selection/b.json": "3ea921f9ce60813dff37f092f2c4ae4a17133c467cb51626f6fe2068de18c8b0",
+      "research/utility/data/selection/c-control.json": "1745f6acc66fe8b0e9cb1674fadef500c416d5db9d8e3747029653249da89057",
+      "research/utility/data/selection/c.json": "d87b84669df0696f84e52d9a122f7c04b18311dbbd00dc7ba3b1ec5f66320545",
+      "research/utility/data/tasks.json": "769a74ae75f30214674cff8dd4c0f5f6ce65fc1109c2dbb9e2c528f11ae00d46",
+      "research/utility/repairs/tasks.json": "dacf6fb5582ff92e5a4022adf6a3e2cff28b12a7bdd1f34b929aa7e950efc22b"
+    },
+    "owners": [
+      "agronholm",
+      "aio-libs",
+      "dateutil",
+      "delgan",
+      "django",
+      "encode",
+      "fastapi",
+      "hukkin",
+      "kludex",
+      "marshmallow-code",
+      "matplotlib",
+      "matt9x",
+      "microsoft",
+      "moment",
+      "mrdoob",
+      "mwaskom",
+      "networkx",
+      "numpy",
+      "pallets",
+      "pandas-dev",
+      "plotly",
+      "preactjs",
+      "psf",
+      "pydantic",
+      "pydata",
+      "pygments",
+      "pypa",
+      "pytest-dev",
+      "python-attrs",
+      "python-babel",
+      "python-markdown",
+      "python-pendulum",
+      "python-pillow",
+      "python-poetry",
+      "redis",
+      "scikit-image",
+      "scikit-learn",
+      "scipy",
+      "sdispater",
+      "sphinx-doc",
+      "sqlalchemy",
+      "statsmodels",
+      "sveltejs",
+      "tailwindlabs",
+      "textualize",
+      "tornadoweb",
+      "urllib3",
+      "vitejs",
+      "vuejs"
+    ],
+    "repositories": [
+      "agronholm/apscheduler",
+      "aio-libs/aiohttp",
+      "dateutil/dateutil",
+      "delgan/loguru",
+      "django/django",
+      "encode/httpx",
+      "encode/starlette",
+      "fastapi/fastapi",
+      "fastapi/typer",
+      "hukkin/tomli",
+      "kludex/starlette",
+      "marshmallow-code/marshmallow",
+      "matplotlib/matplotlib",
+      "matt9x/kairos-agent-memory",
+      "microsoft/vscode",
+      "moment/moment",
+      "mrdoob/three.js",
+      "mwaskom/seaborn",
+      "networkx/networkx",
+      "numpy/numpy",
+      "pallets/click",
+      "pallets/flask",
+      "pallets/jinja",
+      "pallets/werkzeug",
+      "pandas-dev/pandas",
+      "plotly/plotly.py",
+      "preactjs/preact",
+      "psf/black",
+      "psf/requests",
+      "pydantic/pydantic",
+      "pydata/xarray",
+      "pygments/pygments",
+      "pypa/packaging",
+      "pytest-dev/pytest",
+      "python-attrs/attrs",
+      "python-babel/babel",
+      "python-markdown/markdown",
+      "python-pendulum/pendulum",
+      "python-pillow/pillow",
+      "python-poetry/tomlkit",
+      "redis/redis-py",
+      "scikit-image/scikit-image",
+      "scikit-learn/scikit-learn",
+      "scipy/scipy",
+      "sdispater/pendulum",
+      "sphinx-doc/sphinx",
+      "sqlalchemy/sqlalchemy",
+      "statsmodels/statsmodels",
+      "sveltejs/svelte",
+      "tailwindlabs/tailwindcss",
+      "textualize/rich",
+      "tornadoweb/tornado",
+      "urllib3/urllib3",
+      "vitejs/vite",
+      "vuejs/core"
+    ]
+  },
+  "cutoffs": [
+    "2022-01-01",
+    "2026-01-01"
+  ],
+  "tagPatterns": [
+    "v{version}",
+    "{version}",
+    "release-{version}",
+    "v_{version}",
+    "V{version}",
+    "{version_}",
+    "RELEASE_{version_}"
+  ],
+  "maxZip": 25165824,
+  "maxSource": 655360,
+  "candidates": [
+    {
+      "distribution": "more-itertools",
+      "repo": "more-itertools/more-itertools"
+    },
+    {
+      "distribution": "toolz",
+      "repo": "pytoolz/toolz"
+    },
+    {
+      "distribution": "boltons",
+      "repo": "mahmoud/boltons"
+    },
+    {
+      "distribution": "arrow",
+      "repo": "arrow-py/arrow"
+    },
+    {
+      "distribution": "dateparser",
+      "repo": "scrapinghub/dateparser"
+    },
+    {
+      "distribution": "humanize",
+      "repo": "python-humanize/humanize"
+    },
+    {
+      "distribution": "prettytable",
+      "repo": "prettytable/prettytable"
+    },
+    {
+      "distribution": "tabulate",
+      "repo": "astanin/python-tabulate"
+    },
+    {
+      "distribution": "wcwidth",
+      "repo": "jquast/wcwidth"
+    },
+    {
+      "distribution": "termcolor",
+      "repo": "termcolor/termcolor"
+    },
+    {
+      "distribution": "colorama",
+      "repo": "tartley/colorama"
+    },
+    {
+      "distribution": "tqdm",
+      "repo": "tqdm/tqdm"
+    },
+    {
+      "distribution": "progressbar2",
+      "repo": "WoLpH/python-progressbar"
+    },
+    {
+      "distribution": "mistune",
+      "repo": "lepture/mistune"
+    },
+    {
+      "distribution": "markdown2",
+      "repo": "trentm/python-markdown2"
+    },
+    {
+      "distribution": "markdownify",
+      "repo": "matthewwithanm/python-markdownify"
+    },
+    {
+      "distribution": "markdown-it-py",
+      "repo": "executablebooks/markdown-it-py"
+    },
+    {
+      "distribution": "python-docx",
+      "repo": "python-openxml/python-docx"
+    },
+    {
+      "distribution": "python-pptx",
+      "repo": "scanny/python-pptx"
+    },
+    {
+      "distribution": "xlsxwriter",
+      "repo": "jmcnamara/XlsxWriter"
+    },
+    {
+      "distribution": "pdfminer.six",
+      "repo": "pdfminer/pdfminer.six"
+    },
+    {
+      "distribution": "pdfplumber",
+      "repo": "jsvine/pdfplumber"
+    },
+    {
+      "distribution": "fpdf2",
+      "repo": "py-pdf/fpdf2"
+    },
+    {
+      "distribution": "lxml",
+      "repo": "lxml/lxml"
+    },
+    {
+      "distribution": "cssselect",
+      "repo": "scrapy/cssselect"
+    },
+    {
+      "distribution": "soupsieve",
+      "repo": "facelessuser/soupsieve"
+    },
+    {
+      "distribution": "pyparsing",
+      "repo": "pyparsing/pyparsing"
+    },
+    {
+      "distribution": "lark",
+      "repo": "lark-parser/lark"
+    },
+    {
+      "distribution": "jsonschema",
+      "repo": "python-jsonschema/jsonschema"
+    },
+    {
+      "distribution": "cerberus",
+      "repo": "pyeve/cerberus"
+    },
+    {
+      "distribution": "schema",
+      "repo": "keleshev/schema"
+    },
+    {
+      "distribution": "voluptuous",
+      "repo": "alecthomas/voluptuous"
+    },
+    {
+      "distribution": "dynaconf",
+      "repo": "dynaconf/dynaconf"
+    },
+    {
+      "distribution": "platformdirs",
+      "repo": "tox-dev/platformdirs"
+    },
+    {
+      "distribution": "watchdog",
+      "repo": "gorakhargosh/watchdog"
+    },
+    {
+      "distribution": "pathspec",
+      "repo": "cpburnz/python-pathspec"
+    },
+    {
+      "distribution": "fsspec",
+      "repo": "fsspec/filesystem_spec"
+    },
+    {
+      "distribution": "isort",
+      "repo": "PyCQA/isort"
+    },
+    {
+      "distribution": "asttokens",
+      "repo": "gristlabs/asttokens"
+    },
+    {
+      "distribution": "libcst",
+      "repo": "Instagram/LibCST"
+    },
+    {
+      "distribution": "jedi",
+      "repo": "davidhalter/jedi"
+    },
+    {
+      "distribution": "astroid",
+      "repo": "pylint-dev/astroid"
+    },
+    {
+      "distribution": "jupytext",
+      "repo": "mwouts/jupytext"
+    },
+    {
+      "distribution": "ipython",
+      "repo": "ipython/ipython"
+    },
+    {
+      "distribution": "nbformat",
+      "repo": "jupyter/nbformat"
+    },
+    {
+      "distribution": "coverage",
+      "repo": "nedbat/coveragepy"
+    },
+    {
+      "distribution": "hypothesis",
+      "repo": "HypothesisWorks/hypothesis"
+    },
+    {
+      "distribution": "faker",
+      "repo": "joke2k/faker"
+    },
+    {
+      "distribution": "freezegun",
+      "repo": "spulec/freezegun"
+    },
+    {
+      "distribution": "factory-boy",
+      "repo": "FactoryBoy/factory_boy"
+    },
+    {
+      "distribution": "parameterized",
+      "repo": "wolever/parameterized"
+    },
+    {
+      "distribution": "pint",
+      "repo": "hgrecco/pint"
+    },
+    {
+      "distribution": "astropy",
+      "repo": "astropy/astropy"
+    },
+    {
+      "distribution": "sympy",
+      "repo": "sympy/sympy"
+    },
+    {
+      "distribution": "polars",
+      "repo": "pola-rs/polars"
+    },
+    {
+      "distribution": "dask",
+      "repo": "dask/dask"
+    },
+    {
+      "distribution": "zarr",
+      "repo": "zarr-developers/zarr-python"
+    },
+    {
+      "distribution": "altair",
+      "repo": "vega/altair"
+    },
+    {
+      "distribution": "bokeh",
+      "repo": "bokeh/bokeh"
+    },
+    {
+      "distribution": "holoviews",
+      "repo": "holoviz/holoviews"
+    },
+    {
+      "distribution": "imageio",
+      "repo": "imageio/imageio"
+    },
+    {
+      "distribution": "cairosvg",
+      "repo": "Kozea/CairoSVG"
+    },
+    {
+      "distribution": "palettable",
+      "repo": "jiffyclub/palettable"
+    },
+    {
+      "distribution": "shapely",
+      "repo": "shapely/shapely"
+    },
+    {
+      "distribution": "pyproj",
+      "repo": "pyproj4/pyproj"
+    },
+    {
+      "distribution": "rasterio",
+      "repo": "rasterio/rasterio"
+    },
+    {
+      "distribution": "geopandas",
+      "repo": "geopandas/geopandas"
+    },
+    {
+      "distribution": "geopy",
+      "repo": "geopy/geopy"
+    },
+    {
+      "distribution": "pyshp",
+      "repo": "GeospatialPython/pyshp"
+    },
+    {
+      "distribution": "sqlparse",
+      "repo": "andialbrecht/sqlparse"
+    },
+    {
+      "distribution": "sqlglot",
+      "repo": "tobymao/sqlglot"
+    },
+    {
+      "distribution": "peewee",
+      "repo": "coleifer/peewee"
+    },
+    {
+      "distribution": "pony",
+      "repo": "ponyorm/pony"
+    },
+    {
+      "distribution": "tinydb",
+      "repo": "msiemens/tinydb"
+    },
+    {
+      "distribution": "dataset",
+      "repo": "pudo/dataset"
+    },
+    {
+      "distribution": "tablib",
+      "repo": "jazzband/tablib"
+    },
+    {
+      "distribution": "petl",
+      "repo": "petl-developers/petl"
+    },
+    {
+      "distribution": "frictionless",
+      "repo": "frictionlessdata/frictionless-py"
+    },
+    {
+      "distribution": "fire",
+      "repo": "google/python-fire"
+    },
+    {
+      "distribution": "invoke",
+      "repo": "pyinvoke/invoke"
+    },
+    {
+      "distribution": "logbook",
+      "repo": "getlogbook/logbook"
+    },
+    {
+      "distribution": "structlog",
+      "repo": "hynek/structlog"
+    },
+    {
+      "distribution": "icecream",
+      "repo": "gruns/icecream"
+    },
+    {
+      "distribution": "aiofiles",
+      "repo": "Tinche/aiofiles"
+    },
+    {
+      "distribution": "whitenoise",
+      "repo": "evansd/whitenoise"
+    },
+    {
+      "distribution": "sanic",
+      "repo": "sanic-org/sanic"
+    },
+    {
+      "distribution": "falcon",
+      "repo": "falconry/falcon"
+    },
+    {
+      "distribution": "bottle",
+      "repo": "bottlepy/bottle"
+    },
+    {
+      "distribution": "hug",
+      "repo": "hugapi/hug"
+    },
+    {
+      "distribution": "websockets",
+      "repo": "python-websockets/websockets"
+    },
+    {
+      "distribution": "tenacity",
+      "repo": "jd/tenacity"
+    },
+    {
+      "distribution": "backoff",
+      "repo": "litl/backoff"
+    },
+    {
+      "distribution": "cachetools",
+      "repo": "tkem/cachetools"
+    },
+    {
+      "distribution": "diskcache",
+      "repo": "grantjenks/python-diskcache"
+    },
+    {
+      "distribution": "wrapt",
+      "repo": "GrahamDumpleton/wrapt"
+    },
+    {
+      "distribution": "funcy",
+      "repo": "Suor/funcy"
+    },
+    {
+      "distribution": "pipe",
+      "repo": "JulienPalard/Pipe"
+    },
+    {
+      "distribution": "pydash",
+      "repo": "dgilland/pydash"
+    },
+    {
+      "distribution": "rapidfuzz",
+      "repo": "rapidfuzz/RapidFuzz"
+    },
+    {
+      "distribution": "ftfy",
+      "repo": "rspeer/python-ftfy"
+    },
+    {
+      "distribution": "text-unidecode",
+      "repo": "kmike/text-unidecode"
+    },
+    {
+      "distribution": "python-slugify",
+      "repo": "un33k/python-slugify"
+    },
+    {
+      "distribution": "natsort",
+      "repo": "SethMMorton/natsort"
+    },
+    {
+      "distribution": "humanfriendly",
+      "repo": "xolox/python-humanfriendly"
+    },
+    {
+      "distribution": "pypandoc",
+      "repo": "JessicaTegner/pypandoc"
+    },
+    {
+      "distribution": "bibtexparser",
+      "repo": "sciunto-org/python-bibtexparser"
+    },
+    {
+      "distribution": "pydot",
+      "repo": "pydot/pydot"
+    },
+    {
+      "distribution": "graphviz",
+      "repo": "xflr6/graphviz"
+    }
+  ]
+}
