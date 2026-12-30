@@ -30,7 +30,7 @@ async function dispatch(host:DeliveryHost,method:string,p:any) {
     case 'deliver': only('key','intent');return host.deliver(p.key,p.intent);
     case 'current': only('sourceId');return host.current(p.sourceId);
     case 'retire': only('key');return host.retire(p.key);
-    case 'status': only();return {protocol:1, ready:true};
+    case 'status': only();return host.status();
     default:throw new HostError('UNKNOWN_METHOD');
   }
 }

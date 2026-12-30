@@ -1,0 +1,2082 @@
+[
+  {
+    "pair": 1,
+    "block": 0,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "symbol"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "binding"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "symbol"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "current"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "binding"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "binding"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "current"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "current"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "binding"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "binding"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "current"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "current"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped"
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "block": 0,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "k58e6619ff4",
+        "arm": "current"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "binding"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "current"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "current"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "binding"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "current"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "binding"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "symbol"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "binding"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "mapped"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "symbol"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "symbol"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "symbol"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "symbol"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "current"
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "block": 0,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "keeab48c2be",
+        "arm": "current"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "binding"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "binding"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "current"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "symbol"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "current"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "binding"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "current"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "symbol"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "binding"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "symbol"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "binding"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "symbol"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "current"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped"
+      }
+    ]
+  },
+  {
+    "pair": 4,
+    "block": 0,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "k3b17d54bb9",
+        "arm": "binding"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "current"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "current"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "symbol"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "current"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "symbol"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "binding"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "current"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "symbol"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "binding"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "symbol"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "symbol"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "current"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "binding"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "binding"
+      }
+    ]
+  },
+  {
+    "pair": 5,
+    "block": 0,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "kc835bd9e51",
+        "arm": "current"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "binding"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "binding"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "current"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "symbol"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "symbol"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "current"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "binding"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "symbol"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "binding"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "symbol"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "binding"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "current"
+      }
+    ]
+  },
+  {
+    "pair": 6,
+    "block": 1,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "binding"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "binding"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "current"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "current"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "binding"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "symbol"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "symbol"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "symbol"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "current"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "binding"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "current"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "symbol"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "binding"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped_plus"
+      }
+    ]
+  },
+  {
+    "pair": 7,
+    "block": 1,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "kc835bd9e51",
+        "arm": "binding"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "current"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "current"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "current"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "binding"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "current"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "symbol"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "symbol"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "binding"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "current"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "symbol"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "binding"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "binding"
+      }
+    ]
+  },
+  {
+    "pair": 8,
+    "block": 1,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "symbol"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "binding"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "binding"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "current"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "current"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "binding"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "symbol"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "current"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "current"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "binding"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "symbol"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "symbol"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "binding"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "current"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "symbol"
+      }
+    ]
+  },
+  {
+    "pair": 9,
+    "block": 1,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "current"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "binding"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "binding"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "current"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "symbol"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "binding"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "current"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "symbol"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "binding"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "current"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "current"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "binding"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped_plus"
+      }
+    ]
+  },
+  {
+    "pair": 10,
+    "block": 1,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30101,
+    "cases": [
+      {
+        "id": "keeab48c2be",
+        "arm": "binding"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "current"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "current"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "symbol"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "current"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "symbol"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "binding"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "binding"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "symbol"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "symbol"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "mapped"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "symbol"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "current"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "binding"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "current"
+      }
+    ]
+  },
+  {
+    "pair": 11,
+    "block": 2,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "kf4073efafa",
+        "arm": "current"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "current"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "symbol"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "current"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "symbol"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "binding"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "symbol"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "binding"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "binding"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "current"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "symbol"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "binding"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "binding"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "current"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "symbol"
+      }
+    ]
+  },
+  {
+    "pair": 12,
+    "block": 2,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "ka7ccd96756",
+        "arm": "symbol"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "binding"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "current"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "current"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "binding"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "binding"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "mapped"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "binding"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "symbol"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "symbol"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "current"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "current"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "binding"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "current"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped"
+      }
+    ]
+  },
+  {
+    "pair": 13,
+    "block": 2,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "k05714b4203",
+        "arm": "current"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "current"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "current"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "binding"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "symbol"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "binding"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "binding"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "current"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "symbol"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "binding"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "symbol"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "symbol"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "current"
+      }
+    ]
+  },
+  {
+    "pair": 14,
+    "block": 2,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "symbol"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "current"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "symbol"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "current"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "current"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "binding"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "current"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "current"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "binding"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "binding"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "binding"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "binding"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "symbol"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped_plus"
+      }
+    ]
+  },
+  {
+    "pair": 15,
+    "block": 2,
+    "model": "qwen3:4b-instruct-2507-q8_0",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "binding"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "binding"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "symbol"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "symbol"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "binding"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "binding"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "symbol"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "current"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "current"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "current"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "current"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "binding"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "symbol"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "symbol"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped_plus"
+      }
+    ]
+  },
+  {
+    "pair": 16,
+    "block": 3,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "k553554a14e",
+        "arm": "binding"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "current"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "symbol"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "current"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "binding"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "symbol"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "current"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "symbol"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "binding"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "binding"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "current"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "current"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "symbol"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "binding"
+      }
+    ]
+  },
+  {
+    "pair": 17,
+    "block": 3,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "keeab48c2be",
+        "arm": "binding"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "current"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "symbol"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "current"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "current"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "symbol"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "binding"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "current"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "symbol"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "symbol"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "binding"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "current"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "binding"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "symbol"
+      }
+    ]
+  },
+  {
+    "pair": 18,
+    "block": 3,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "ka7ccd96756",
+        "arm": "current"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "current"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "symbol"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "symbol"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "binding"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "mapped"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "symbol"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "current"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "binding"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "current"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "symbol"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "binding"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "symbol"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "binding"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "binding"
+      }
+    ]
+  },
+  {
+    "pair": 19,
+    "block": 3,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "k553554a14e",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "binding"
+      },
+      {
+        "id": "k66204dd48f",
+        "arm": "binding"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "binding"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "symbol"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "symbol"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "current"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "current"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "symbol"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "binding"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "symbol"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "current"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "current"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "symbol"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "binding"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "current"
+      }
+    ]
+  },
+  {
+    "pair": 20,
+    "block": 3,
+    "model": "qwen2.5-coder:7b",
+    "seed": 30102,
+    "cases": [
+      {
+        "id": "k66204dd48f",
+        "arm": "current"
+      },
+      {
+        "id": "k932deae864",
+        "arm": "binding"
+      },
+      {
+        "id": "k58e6619ff4",
+        "arm": "current"
+      },
+      {
+        "id": "ke1b6c5f6d1",
+        "arm": "current"
+      },
+      {
+        "id": "k4659673897",
+        "arm": "mapped"
+      },
+      {
+        "id": "k57923b2ba0",
+        "arm": "binding"
+      },
+      {
+        "id": "kc835bd9e51",
+        "arm": "mapped"
+      },
+      {
+        "id": "k88b2ba75f6",
+        "arm": "symbol"
+      },
+      {
+        "id": "k5fdd0e7ccb",
+        "arm": "mapped"
+      },
+      {
+        "id": "k553554a14e",
+        "arm": "symbol"
+      },
+      {
+        "id": "k05714b4203",
+        "arm": "binding"
+      },
+      {
+        "id": "k3b17d54bb9",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k1bc081ebc7",
+        "arm": "symbol"
+      },
+      {
+        "id": "k6a4a05a1b4",
+        "arm": "symbol"
+      },
+      {
+        "id": "k60e41deb4c",
+        "arm": "current"
+      },
+      {
+        "id": "kdf63549e6b",
+        "arm": "binding"
+      },
+      {
+        "id": "k23cb1b0768",
+        "arm": "symbol"
+      },
+      {
+        "id": "kf4073efafa",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "k7c3ad24b6d",
+        "arm": "current"
+      },
+      {
+        "id": "k0a71b8f91f",
+        "arm": "binding"
+      },
+      {
+        "id": "keeab48c2be",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "ka7ccd96756",
+        "arm": "mapped_plus"
+      },
+      {
+        "id": "kbb67a19b1f",
+        "arm": "mapped"
+      },
+      {
+        "id": "kcb90a1a0f4",
+        "arm": "mapped"
+      }
+    ]
+  }
+]

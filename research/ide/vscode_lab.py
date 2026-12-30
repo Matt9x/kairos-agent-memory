@@ -81,11 +81,12 @@ def install(home,pack):
             else:assert filename.read_bytes()==dest.read_bytes()
     return True
 
-def session(home,pack,phase,entries,bridge=None,observe=False,installed=False):
+def session(home,pack,phase,entries,bridge=None,observe=False,installed=False,inference=None):
     control={'phase':phase,'entries':entries,'observe':observe}
     if phase=='seed':
         control.update(node=shutil.which('node.exe'),python=sys.executable)
     if bridge:control['bridge']=str(bridge.resolve())
+    if inference:control['inference']=inference
     (home/'control.json').write_text(json.dumps(control),encoding='utf-8')
     ext=home/'driver' if installed else pack/'extension'
     args=[str(executable()),'--user-data-dir='+str(home/'profile'),'--extensions-dir='+str(home/'extensions'),
@@ -96,7 +97,7 @@ def session(home,pack,phase,entries,bridge=None,observe=False,installed=False):
     # Per-process test switch for these isolated, generated fixtures only. No persistent setting, no user session.
     if phase!='restricted':args.append('--disable-workspace-trust')
     started=time.time_ns()
-    pid,duration=run_process(home,args,'code-'+phase+'.log',1200 if bridge else 180)
+    pid,duration=run_process(home,args,'code-'+phase+'.log',1200 if bridge or inference else 180)
     exited=time.time_ns()
     result=load(home/('session-'+phase+'.json'))
     result.update(appPid=pid,appSessionMs=duration,installed=installed,startedNs=started,exitedNs=exited,exitCode=0)
@@ -122,7 +123,8 @@ def copy_stage(home,materials,config,phase):
             assert folder.is_dir() and not folder.is_symlink()
             for file in ('policy.py','adapter.py'):
                 assert (folder/file).read_bytes()==(base/'s1'/file).read_bytes()
-            entries.append({'id':key,'task':load(base/'s2.json')})
+            entries.append({'id':key,'task':load(base/'s2.json'),
+                'format':'map' if item['arm'] in ('mapped','mapped_plus') else 'call'})
         for file in ('policy.py','adapter.py'):
             src=base/phase/file
             dst=folder/file
@@ -132,14 +134,14 @@ def copy_stage(home,materials,config,phase):
                 dst.unlink()
     return entries
 
-def paired(home,pack,materials,config,bridge=None,observe=False,installed=False):
+def paired(home,pack,materials,config,bridge=None,observe=False,installed=False,inference=None):
     initialize(home,pack)
     start=copy_stage(home,materials,config,'s1')
     a=session(home,pack,'seed',start)
     # Only after the whole first VS Code process exits do we expose the second source version.
     current=copy_stage(home,materials,config,'s2')
     if installed:install(home,pack)
-    b=session(home,pack,'receive',current,bridge=bridge,observe=observe,installed=installed)
+    b=session(home,pack,'receive',current,bridge=bridge,observe=observe,installed=installed,inference=inference)
     # With telemetry off, env.sessionId coincided across physically distinct test processes.
     # Measure OS and extension-host processes, start timestamps and completed exit before new launch.
     assert a['pid']!=b['pid'] and a['appPid']!=b['appPid']

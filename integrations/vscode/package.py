@@ -1,5 +1,5 @@
 """Pack a self-contained local VSIX using only the reviewed build outputs."""
-import argparse, json, zipfile, hashlib
+import argparse, json, zipfile, hashlib, re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape
@@ -8,14 +8,21 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 
 def stage_files():
-    out={k:(HERE/k).read_bytes() for k in ['package.json','extension.cjs','transport.cjs','README.md']}
+    out={k:(HERE/k).read_bytes() for k in ['package.json','extension.cjs','transport.cjs','assistant.cjs','workflow.cjs','README.md']}
     out.update({'LICENSE':(ROOT/'LICENSE').read_bytes(),'runtime/package.json':b'{"private":true,"type":"module"}\n',
                 'runtime/host-assets/inspect_call.py':(ROOT/'host-assets/inspect_call.py').read_bytes()})
-    for part in ['host','workspace','storage','code-provenance','core']:
-        for file in sorted((ROOT/'dist'/part).glob('*.js')):
-            out['runtime/dist/'+part+'/'+file.name]=file.read_bytes()
-    if 'runtime/dist/host/bin.js' not in out:
-        raise SystemExit('Build the TypeScript package first')
+    dist=(ROOT/'dist').resolve()
+    pending=[dist/'host/bin.js']
+    while pending:
+        entry=pending.pop().resolve(strict=True)
+        if not entry.is_relative_to(dist) or entry.suffix!='.js': raise ValueError('invalid build input')
+        member='runtime/dist/'+entry.relative_to(dist).as_posix()
+        if member in out: continue
+        out[member]=entry.read_bytes()
+        for dep in re.findall(r"""(?m)^(?:import|export)\s+(?:[^;\n]+?\s+from\s+)?['"]([^'"]+)['"]""",out[member].decode()):
+            if dep.startswith('node:'): continue
+            if not dep.startswith('.'): raise ValueError('unexpected external runtime dependency')
+            pending.append(entry.parent/dep)
     return out
 
 def package(files,path):

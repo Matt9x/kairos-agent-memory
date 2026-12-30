@@ -16,18 +16,21 @@
       { "command": "kairos.enable", "category": "Kairos", "title": "Enable in This Workspace" },
       { "command": "kairos.remember", "category": "Kairos", "title": "Remember Selected Python Call" },
       { "command": "kairos.show", "category": "Kairos", "title": "Review Active Evidence" },
+      { "command": "kairos.draft", "category": "Kairos", "title": "Preview a Local Python Call" },
       { "command": "kairos.retire", "category": "Kairos", "title": "Retire This File's Example" },
       { "command": "kairos.disable", "category": "Kairos", "title": "Disable in This Workspace" }
     ],
     "menus": {
       "editor/context": [
         { "command": "kairos.remember", "when": "editorLangId == python && editorHasSelection && kairos.enabled", "group": "kairos@1" },
-        { "command": "kairos.show", "when": "editorLangId == python && kairos.bound && kairos.enabled", "group": "kairos@2" }
+        { "command": "kairos.show", "when": "editorLangId == python && kairos.bound && kairos.enabled", "group": "kairos@2" },
+        { "command": "kairos.draft", "when": "editorLangId == python && editorHasSelection && kairos.bound && kairos.enabled", "group": "kairos@3" }
       ]
     },
     "configuration": {
       "title": "Kairos",
       "properties": {
+        "kairos.ollamaPort": { "type": "integer", "scope": "machine", "minimum": 1, "maximum": 65535, "default": 11434, "description": "Optional local-only Ollama port. Every draft requires explicit approval." },
         "kairos.nodePath": { "type": "string", "scope": "machine", "description": "Optional absolute path to a trusted Node.js 22.16+ or 24+ executable with FTS5. User settings only." },
         "kairos.pythonPath": { "type": "string", "scope": "machine", "description": "Optional absolute path to a trusted Python 3.10+ executable. User settings only." }
       }

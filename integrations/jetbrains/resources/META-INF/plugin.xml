@@ -1,0 +1,24 @@
+<idea-plugin>
+  <id>io.kairos.callEvidence</id>
+  <name>Kairos Call Evidence</name>
+  <version>0.3.0-dev.0</version>
+  <vendor>Local Kairos research</vendor>
+  <idea-version since-build="252" until-build="252.*"/>
+  <description>Local Python call evidence for explicitly enabled, trusted worktrees. Displays checked examples and current signatures.</description>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <editorFactoryListener implementation="io.kairos.ide.EditorHook"/>
+    <projectService serviceImplementation="io.kairos.ide.ProjectSession"/>
+  </extensions>
+  <projectListeners>
+    <listener class="io.kairos.ide.EditorHook" topic="com.intellij.openapi.fileEditor.FileEditorManagerListener"/>
+  </projectListeners>
+  <actions>
+    <group id="Kairos.Evidence" text="Kairos Call Evidence" popup="true">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <action id="Kairos.Remember" class="io.kairos.ide.EvidenceActions$Remember" text="Remember Selected Call…"/>
+      <action id="Kairos.Refresh" class="io.kairos.ide.EvidenceActions$Refresh" text="Check Current Call"/>
+      <action id="Kairos.Retire" class="io.kairos.ide.EvidenceActions$Retire" text="Retire Current Example…"/>
+    </group>
+  </actions>
+</idea-plugin>

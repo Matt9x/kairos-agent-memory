@@ -91,6 +91,13 @@ export class DeliveryHost {
     this.inspector.close();
     this.service.close();
   }
+  status() {
+    return this.serial(async()=>{
+      const data=await this.inspector.inspect({text:'def check(value): pass\n',symbol:'check'});
+      if (data.signature!=='api(value)') throw new HostError('INSPECTOR_UNAVAILABLE');
+      return {protocol:1,ready:true};
+    });
+  }
   private serial<T>(task:()=>Promise<T>): Promise<T> {
     const result=this.queue.then(async()=>{
       if (this.closed) throw new HostError('HOST_CLOSED');

@@ -59,6 +59,7 @@ async function run(){
   const evidence={phase,editor:vscode.env.appName,version:vscode.version,trusted:vscode.workspace.isTrusted,
     node:process.version,pid:process.pid,hostStart:Date.now()-Math.round(process.uptime()*1000),events:[]};
   const out=path.join(home,'session-'+phase+'.json');
+  const firstSeen=new Set();
   const extension=vscode.extensions.getExtension('kairos-local.kairos-call-memory');
   if (phase==='restricted'){
     assert.ok(!vscode.workspace.isTrusted);
@@ -78,6 +79,7 @@ async function run(){
   await vscode.commands.executeCommand('workbench.action.closeAllEditors');
   for(const entry of control.entries) {
     const {id}=entry;
+    assert.ok(!firstSeen.has(id));firstSeen.add(id);
     assert.match(id,/^k[a-f0-9]{10}$/);
     const file=path.join(dir,id,'adapter.py');
     const doc=await vscode.workspace.openTextDocument(vscode.Uri.file(file));
@@ -106,6 +108,43 @@ async function run(){
       if (packet.status==='changed')assert.ok(packet.evidence?.signature);
       if (packet.status==='unavailable')assert.ok(!packet.evidence);
       if (control.observe) write(path.join(home,id+'.observation.json'),{title,packet});
+      if (control.inference) {
+        assert.equal(evidence.production,true);
+        const workflows=require(path.join(extension.extensionPath,'workflow.cjs'));
+        const {model,port,seed}=control.inference;
+        const format=entry.format;
+        assert.ok(['map','call'].includes(format));
+        const frozen=doc.getText();
+        const at=frozen.indexOf('...');
+        assert.ok(at>0 && at===frozen.lastIndexOf('...'));
+        const range=new vscode.Range(doc.positionAt(at),doc.positionAt(at+3));
+        editor.selection=new vscode.Selection(range.start,range.end);
+        const safeInput=entry.task;
+        assert.ok(!('oldCall' in safeInput)&&!('newCall' in safeInput)&&!('expected' in safeInput));
+        let preview;
+        const inferenceStart=performance.now();
+        const generated=await workflows.draft(vscode,api,{
+          editor,range,task:safeInput,packet,format,model,port,seed,
+          authorize:async()=>true,
+          approve:async code=>{preview=code;return true;},
+        });
+        if (!generated.requestHash || !generated.inputTokens ||
+            ['TIMEOUT','CANCELLED','LOCAL_SERVICE_ERROR','LOCAL_HTTP_ERROR','RESPONSE_LIMIT','MODEL_NOT_VERIFIED','MODEL_MISMATCH','BAD_USAGE','MALFORMED_RESPONSE','CONTEXT_CHANGED'].includes(generated.reason)) {
+          throw Error('Trial infrastructure: '+(generated.reason||'request missing')+' '+id);
+        }
+        if (generated.applied) {
+          assert.ok(preview && /^api\([a-zA-Z_0-9,= \t]*\)$/.test(preview));
+          assert.ok(await doc.save());
+          assert.equal(fs.readFileSync(file,'utf8'),frozen.slice(0,at)+preview+frozen.slice(at+3));
+        } else {
+          assert.equal(fs.readFileSync(file,'utf8'),frozen);
+        }
+        details.endToEndDraftMs=ms(inferenceStart);
+        details.fileDigest=sha(fs.readFileSync(file));
+        details.applied=generated.applied;
+        details.assistant=generated;
+        details.format=format;
+      }
       if (control.bridge) {
         const start=performance.now();
         const version=doc.version;

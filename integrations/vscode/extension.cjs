@@ -4,6 +4,7 @@ const {createHash} = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const {Transport,checkExecutable,inside}=require('./transport.cjs');
+const {draft}=require('./workflow.cjs');
 
 const STATE='registration-v1.json';
 const KEY=/^[a-zA-Z_]\w{0,95}$/;
@@ -74,11 +75,12 @@ class Controller {
     this.config=readConfig(ctx);
     this.epoch=0;
     this.bus=new vscode.EventEmitter();
+    this.invalidations=new vscode.EventEmitter();
     this.lenses=new vscode.EventEmitter();
     this.status=win.createStatusBarItem('kairos.delivery',vscode.StatusBarAlignment.Right,75);
     this.status.name='Kairos call evidence';
     this.status.command='kairos.show';
-    this.subscriptions=[this.bus,this.lenses,this.status];
+    this.subscriptions=[this.bus,this.invalidations,this.lenses,this.status];
   }
   allowed() {
     if (!root() || !this.config.enabled || this.disposed) return false;
@@ -122,7 +124,9 @@ class Controller {
     if (!this.allowed()) return;
     const file=recordPath(root(),editor);
     if (!file) return;
-    return this.config.files.find(b=>b.file===file);
+    const b=this.config.files.find(b=>b.file===file && !b.pending);
+    if (!b) return;
+    try {return b.fileIdentity===identity(editor.document.uri.fsPath)?b:undefined;}catch{return;}
   }
   clean(editor,binding) {
     if (editor?.document.isDirty || editor?.document.isClosed) return false;
@@ -139,23 +143,38 @@ class Controller {
     if (!KEY.test(key) || !['auto','adapt','repeat'].includes(intent) ||
         !['binding','symbol','current'].includes(mode) || typeof sourceId!=='string') throw Error('INVALID_REQUEST');
     if (this.config.files.some(b=>b.key===key)) throw Error('KEY_EXISTS');
-    const b={file,key,sourceId,header:shape(editor.document),mode,intent};
+    if (this.config.files.some(old=>old.file===file)) throw Error('RETIRE_PREVIOUS_BINDING');
+    const b={file,key,sourceId,header:shape(editor.document),mode,intent,fileIdentity:identity(editor.document.uri.fsPath)};
     if (!this.clean(editor,b)) throw Error('Save both the source and consumer before registering.');
-    if (mode==='current') await this.call('current',{sourceId});
-    else await this.call('remember',{key,sourceId,mode,example});
-    const updated={...this.config,files:[...this.config.files,b]};
+    // A durable intent leaves an explicit retirement path if either process exits mid-registration.
+    const pending={...this.config,files:[...this.config.files,{...b,pending:true}]};
+    writeConfig(this.ctx,pending);
+    this.config=pending;
+    try {
+      if (mode==='current') await this.call('current',{sourceId});
+      else await this.call('remember',{key,sourceId,mode,example});
+    } catch (error) {
+      if (['INVALID_EXAMPLE','INVALID_SOURCE','SOURCE_UNAVAILABLE','EXAMPLE_NOT_BINDABLE','INVALID_KEY'].includes(error.message)) {
+        this.removeBinding(key);
+      }
+      throw error;
+    }
+    if (this.config!==pending || !this.allowed()) throw Error('ENROLLMENT_INTERRUPTED');
+    const updated={...pending,files:pending.files.map(row=>row.key===key?b:row)};
     writeConfig(this.ctx,updated);
     this.config=updated;
     this.refresh();
   }
-  async retire(editor) {
-    const b=this.binding(editor);
-    if (!b) return;
-    this.clear();
-    if (b.mode!=='current') await this.call('retire',{key:b.key});
-    const updated={...this.config,files:this.config.files.filter(f=>f.file!==b.file)};
+  removeBinding(key) {
+    const updated={...this.config,files:this.config.files.filter(f=>f.key!==key)};
     writeConfig(this.ctx,updated);
     this.config=updated;
+  }
+  async retire(b) {
+    if (!this.allowed() || !b || !this.config.files.includes(b)) throw Error('NOT_REGISTERED');
+    this.clear();
+    if (b.mode!=='current') await this.call('retire',{key:b.key});
+    this.removeBinding(b.key);
     this.refresh();
   }
   clear() {
@@ -164,6 +183,7 @@ class Controller {
     this.last=undefined;
     this.status.hide();
     this.lenses.fire();
+    this.invalidations.fire();
   }
   disconnect() {
     this.clear();
@@ -189,12 +209,12 @@ class Controller {
     if (!this.clean(editor,b)) return this.publish(editor,b,{status:'paused',flags:[]});
     this.timer=setTimeout(()=>{void this.fetch(editor,b);},delay);
   }
-  async fetch(editor,b) {
-    this.clear();
+  async fetch(editor,b,push=true,includeCurrent=false) {
+    if (push) this.clear();
     const epoch=this.epoch;
     const version=editor.document.version;
-    if (!this.clean(editor,b)) return this.publish(editor,b,{status:'paused',flags:[]});
-    const intent=b.intent==='auto' ? (b.header && shape(editor.document)===b.header?'repeat':'adapt') : b.intent;
+    if (!this.clean(editor,b)) return push?this.publish(editor,b,{status:'paused',flags:[]}):undefined;
+    const intent=includeCurrent?'adapt':(b.intent==='auto' ? (b.header && shape(editor.document)===b.header?'repeat':'adapt') : b.intent);
     let packet;
     try {
       packet=b.mode==='current' ? await this.call('current',{sourceId:b.sourceId})
@@ -205,12 +225,13 @@ class Controller {
     if ((packet.sourceId && packet.sourceId!==b.sourceId) ||
         (packet.evidence && packet.evidence.sourceId!==b.sourceId) ||
         (packet.example && packet.status!=='eligible')) packet={status:'unavailable',flags:[]};
-    return this.publish(editor,b,packet);
+    return push?this.publish(editor,b,packet):freeze({...packet,key:b.key});
   }
-  async active() {
+  async active(includeCurrent=false) {
     const editor=win.activeTextEditor;
     const b=this.binding(editor);
-    return b ? this.fetch(editor,b) : undefined;
+    if (!b) return;
+    return this.fetch(editor,b,false,includeCurrent);
   }
   async show() {
     const p=await this.active();
@@ -283,16 +304,51 @@ async function activate(ctx) {
     const python=await executable('Python','pythonPath');
     if (!python) return;
     const ok=await win.showInformationMessage('Enable local call memory here?',{modal:true,
-      detail:'Only the selected examples and their authorized sources are checked. Saved evidence can be displayed and read by partner extensions in this workspace. This extension does not call a model or send data over the network.'},'Enable');
+      detail:'Selected examples stay in local workspace storage. Their evidence is available to partner extensions in this trusted workspace. Model drafts require a separate confirmation for each request.'},'Enable');
     if (ok==='Enable') await service.configure(node,python);
   });
   command('disable',()=>service.disable());
   command('show',()=>service.show());
+  command('draft',async()=>{
+    const editor=win.activeTextEditor;
+    const binding=service.binding(editor);
+    if (!binding || !editor || !service.clean(editor,binding)) throw Error('SAVE_OR_REGISTER_FIRST');
+    const version=editor.document.version;
+    const epoch=service.epoch;
+    const range=editor.selection;
+    if (range.isEmpty) throw Error('SELECT_ONE_CALL');
+    const symbol=binding.sourceId.split('#')[1];
+    const request=await win.showInputBox({title:'Describe the Python call. Do not include secrets.',ignoreFocusOut:true});
+    if (!request) return;
+    const variables=await win.showInputBox({title:'Input variables, separated by commas',ignoreFocusOut:true});
+    if (!variables) return;
+    const format=await win.showQuickPick(['map','call'],{title:'Map inputs to current parameters or generate a call'});
+    if (!format) return;
+    const model=await win.showQuickPick(['qwen2.5-coder:7b','qwen3:4b-instruct-2507-q8_0'],{title:'Choose an already installed local model'});
+    if (!model) return;
+    const port=ws.getConfiguration('kairos').inspect('ollamaPort')?.globalValue ?? 11434;
+    if (editor!==win.activeTextEditor || editor.document.version!==version || epoch!==service.epoch) throw Error('CONTEXT_CHANGED');
+    const packet=await service.active(format==='map');
+    const task={key:binding.key,symbol,request,variables:variables.split(',').map(v=>v.trim()),intent:'adapt'};
+    const result=await draft(vscode,{contextForActiveEditor:()=>service.active(format==='map')},{
+      packet,task,editor,range,model,format,port,seed:30101,
+      authorize:async()=>await win.showInformationMessage('Send the following context to the local model?',{
+        modal:true,detail:['127.0.0.1:'+port+'  '+model,symbol,request,task.variables.join(', '),
+          packet?.example,packet?.evidence?.signature,packet?.flags?.join(', ')].filter(Boolean).join('\n')},'Draft once')==='Draft once',
+      approve:async call=>await win.showInformationMessage('Replace the selected expression?',{
+        modal:true,detail:call+'\n\nVerify the names, defaults and behavior. An ellipsis becomes a call to api. The editor will not save it automatically.'},'Replace')==='Replace',
+    });
+    if (!result.applied && result.reason) throw Error(result.reason);
+  });
   command('retire',async()=>{
-    const ed=win.activeTextEditor;
-    if (!service.binding(ed)) return;
-    const ok=await win.showWarningMessage('Retire the active example?',{modal:true,detail:'It will no longer be delivered. This is not physical erasure.'},'Retire');
-    if (ok==='Retire') await service.retire(ed);
+    if (!service.allowed()) return;
+    const current=service.binding();
+    const items=service.config.files.map(row=>({label:row.key,description:row.file,
+      detail:row.pending?'Registration interrupted. Retire to clear.':row.sourceId,binding:row}));
+    const item=current|| (await win.showQuickPick(items,{title:'Retire a saved or detached example'}))?.binding;
+    if (!item) return;
+    const ok=await win.showWarningMessage('Retire '+item.key+' in '+item.file+'?',{modal:true,detail:'It will no longer be delivered. This is not physical erasure.'},'Retire');
+    if (ok==='Retire') await service.retire(item);
   });
   command('remember',async()=>{
     const ed=win.activeTextEditor;
@@ -309,13 +365,14 @@ async function activate(ctx) {
     await service.remember(ed,{key,sourceId,example});
   });
   service.install();
-  const api={version:1,onDidDeliver:service.bus.event,contextForActiveEditor:()=>service.active()};
+  const api={version:1,onDidDeliver:service.bus.event,onDidInvalidate:service.invalidations.event,
+    contextForActiveEditor:()=>service.active()};
   // Official VS Code extension test host supplies the user choices in automated fixtures.
   // No test API or programmatic enrollment in a normal installed extension.
   if (ctx.extensionMode===vscode.ExtensionMode.Test) api.test={
     configure:(node,python)=>service.configure(node,python),
     remember:form=>service.remember(win.activeTextEditor,form),
-    retire:()=>service.retire(win.activeTextEditor),disable:()=>service.disable(),
+    retire:key=>service.retire(key?service.config.files.find(f=>f.key===key):service.binding()),disable:()=>service.disable(),
     isBound:()=>!!service.binding(),active:()=>service.allowed(),
     pid:()=>service.bridge?.process.pid,
   };
