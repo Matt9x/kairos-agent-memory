@@ -66,4 +66,4 @@ python -I -B integrations/vscode/package.py --out ../local-vsix
 
 这里核对的是显式实参仍指向哪些形参。参数含义、默认表达式引用的外部值、装饰器行为、返回值、业务副作用和弃用迁移仍要另查。只有省略的默认表达式变化或可识别的弃用线索时，界面可能提示额外复核。形状合法的错误映射仍可能得到候选。外部程序修改文件与编辑器写入之间不存在全局原子锁。
 
-[宿主协议](host-python.md) · [VS Code 详细说明](../integrations/vscode/README.md) · [PyCharm 详细说明](../integrations/jetbrains/README.md) · [实验与复算](../research/ide/README.zh-CN.md)
+更多说明在完整源代码里。宿主协议见 `docs/host-python.md`，两种编辑器的配置见 `integrations/vscode/README.md` 和 `integrations/jetbrains/README.md`，实验与复算见 `research/ide/README.zh-CN.md`。若使用完整交付包，可先解压 `Source.zip` 查看这些文件。
