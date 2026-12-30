@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%HASH%%'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Kairos · 旧例失效后，自动补证%%LEAD%%%%HEADLINE%%</title>
+<style>
+:root {
+  --paper:#f6f7f3; --white:#fff; --ink:#122b28; --sub:#526763; --line:#d8e1db;
+  --green:#006d57; --green2:#0b8b73; --tint:#e1f3eb; --dark:#103b34;
+  --loss:#a63d29; --warm:#ffd481; --muted:#dfe7e4;
+  --mono:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px; line-height:1.65; font-variant-numeric:tabular-nums;
+  color:var(--ink); background:var(--paper);
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,p,figure,pre,ol,dl,dd { margin:0 }
+body { overflow-wrap:anywhere }
+h1,h2,h3 { font-weight:680; line-height:1.35; text-wrap:balance }
+button,select { font:inherit; color:inherit; cursor:pointer }
+button { border:0; padding:0; background:none }
+a { color:var(--green); text-decoration:underline; text-underline-offset:4px }
+a:hover,button:hover { color:#004437 }
+button:disabled { cursor:default; color:#91a39c }
+:focus-visible { outline:3px solid #208dff; outline-offset:3px }
+code,.mono { font-family:var(--mono) }
+small { font-size:.797rem }
+.sub { color:var(--sub); font-size:.86rem }
+.frame { margin:auto; width:min(1136px,100% - 80px) }
+header,.row,.title,.compare-top,.scope,.tabs,.chips,.step,.legend,.identity,.mode { display:flex; align-items:center }
+header,.title,.compare-top,.scope,.step,.row { justify-content:space-between }
+header { min-height:74px; gap:20px; font-size:.875rem }
+header a { font-weight:600; text-decoration:none }
+.identity { gap:14px; color:var(--sub) }
+.logo { display:flex; gap:9px; align-items:center; font-size:1.18rem; letter-spacing:.13em; font-weight:780; color:var(--ink) }
+.mark { display:block; position:relative; background:var(--green); width:7px; height:23px; border-radius:1px; margin-right:13px }
+.mark::before,.mark::after { content:""; display:block; position:absolute; left:10px; top:0; width:7px; height:11px; background:var(--green); transform:skew(-26deg) }
+.mark::after { transform:skew(26deg); top:12px }
+.kicker { font:600 .76rem/1.4 var(--mono); letter-spacing:.065em }
+.intro { border-radius:18px; padding:38px 42px; display:grid; grid-template-columns:1.09fr 1fr; gap:48px; align-items:center; color:white; background:var(--dark) }
+.intro .kicker { color:#a4d7c4; letter-spacing:.09em }
+.intro h1 { font-size:clamp(1.85rem,2.8vw,2.3rem); margin:14px 0; letter-spacing:-.02em }
+.intro h1 strong { color:var(--warm); font-weight:inherit; white-space:nowrap }
+.intro p { font-size:.92rem; color:#d4e8df; line-height:1.85 }
+.intro code { font-size:.93em; color:white }
+.intro-figure { display:grid; gap:15px }
+.scores { display:flex; justify-content:space-between; gap:16px; font-size:.82rem; color:#b8d8cd }
+.score { display:flex; align-items:baseline; gap:3px; color:#b8d8cd; font-size:1rem; line-height:1.2 }
+.score b { font-size:2.45rem; letter-spacing:-.045em; color:white; font-weight:650 }
+.scores>div:last-child { text-align:right }
+.scores>div:last-child .score { justify-content:flex-end }
+.scores>div:last-child b { color:var(--warm) }
+.arrow { flex:1; align-self:center; margin-top:15px; height:1px; background:#71a293; position:relative }
+.arrow::after { content:""; width:8px; height:8px; border-top:1px solid #71a293; border-right:1px solid #71a293; position:absolute; top:-4px; right:0; transform:rotate(45deg) }
+.matrix { display:grid; gap:5px; grid-template-columns:repeat(14,minmax(0,1fr)) }
+.matrix span { height:14px; background:#7bc5aa; border-radius:2px }
+.matrix .win,.legend .win { background:var(--warm) }
+.matrix .loss,.legend .loss { background:#fe8e7b }
+.matrix .miss,.legend .miss { background:transparent; border:1px solid #b1c8c1 }
+.legend { gap:10px 18px; flex-wrap:wrap; color:#e1f2eb; font-size:.78rem }
+.legend span { display:flex; align-items:center; gap:6px }
+.legend i { display:inline-block; width:10px; height:10px; border-radius:2px; background:#7bc5aa }
+.intro figcaption { font-size:.77rem; color:#b8d8cd; line-height:1.5 }
+.limit { padding:17px 2px 20px; font-size:.91rem; color:var(--sub); border-bottom:1px solid var(--line) }
+.limit b { color:var(--ink); margin-right:8px }
+.filters { display:grid; align-items:end; gap:18px; grid-template-columns:1.25fr 1fr .8fr auto; padding:22px 0 17px }
+label { display:grid; gap:5px; color:var(--sub); font-size:.81rem; font-weight:550 }
+select { width:100%; max-width:100%; min-width:0; height:43px; appearance:none; border-radius:7px; border:1px solid #bfcfc8; background-color:var(--white); padding:0 36px 0 12px; color:var(--ink); font-size:.9rem; font-weight:500; text-overflow:ellipsis }
+label:has(select) { min-width:0; position:relative }
+label:has(select)::after { content:""; position:absolute; right:15px; bottom:18px; width:7px; height:7px; border:solid var(--sub); border-width:0 1.5px 1.5px 0; transform:rotate(45deg); pointer-events:none }
+select:hover { border-color:var(--green) }
+.reset { color:var(--green); font-size:.88rem; font-weight:600; line-height:43px; padding:0 5px }
+.scope { color:var(--sub); font-size:.86rem; gap:15px; flex-wrap:wrap }
+.scope strong { color:var(--green); font-weight:650 }
+section { margin-top:33px; scroll-margin-top:18px }
+.title { gap:16px; flex-wrap:wrap; margin-bottom:14px }
+h2 { font-size:1.42rem; letter-spacing:-.01em }
+h2 span { vertical-align:3px; font:550 .9rem var(--mono); color:var(--green); margin-right:12px }
+.tabs { padding:3px; background:#e4ebe6; border-radius:9px; gap:3px }
+.tabs button { padding:6px 14px; font-size:.875rem; line-height:1.6; color:var(--sub); font-weight:550; border-radius:6px }
+.tabs button[aria-pressed=true] { background:var(--white); color:var(--green); box-shadow:0 1px 3px #0e453318 }
+.panel { background:var(--white); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+.arm { display:grid; grid-template-columns:1.5fr 1.8fr repeat(3,minmax(0,1fr)); align-items:center; gap:15px; padding:15px 23px; border-bottom:1px solid #e7ece7; text-align:right }
+.arm:last-child { border-bottom:none }
+.arm.active { background:#eef8f3 }
+.arm.reference { background:#f4f6f5 }
+.arm.head { background:#f0f3ef; font-size:.8rem; color:var(--sub); padding-top:11px; padding-bottom:11px }
+.arm>div:first-child,.arm>div:nth-child(2) { text-align:left }
+.arm h3 { font-size:.97rem; font-weight:620 }
+.arm code { display:block; font-size:.76rem; margin-top:3px; color:var(--sub) }
+.arm .value { font-weight:620; font-size:1rem }
+.arm .value small { font-size:.81rem; margin-left:5px; color:var(--sub); font-weight:450 }
+.metric-label { display:none }
+.bar-label { display:flex; justify-content:space-between; line-height:1.35; font-size:.87rem; margin-bottom:7px; color:var(--sub); gap:5px }
+.bar-label b { color:var(--ink); font-size:1rem }
+.track { height:8px; background:#e3eae6; border-radius:3px; overflow:hidden }
+.track i { display:block; height:100%; background:#698a81; border-radius:inherit }
+.active .track i { background:var(--green2) }
+.reference .track i { background:#385c52 }
+.note { font-size:.83rem; color:var(--sub); margin:12px 2px 0 }
+details { font-size:.89rem; padding:14px 0; color:var(--sub) }
+summary { color:var(--ink); cursor:pointer; font-weight:620 }
+summary:hover { color:var(--green) }
+details p,details dl { margin-top:10px }
+dl.pairs { display:grid; grid-template-columns:auto 1fr; gap:8px 20px; font-size:.85rem; line-height:1.7 }
+dt { color:var(--ink); font-weight:600 }
+.compare-top { gap:15px; flex-wrap:wrap; padding:20px 24px; border-bottom:1px solid var(--line); background:#fafbf9 }
+.compare-top label { width:min(420px,100%) }
+.compare { display:grid; grid-template-columns:1.04fr 1fr }
+.compare>div { padding:23px 25px }
+.compare>div+div { border-left:1px solid var(--line) }
+.compare h3,.case-head h3 { font-size:1rem }
+.effects { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px }
+.effect { font-size:.82rem; color:var(--sub) }
+.effect b { display:block; font-size:1.7rem; letter-spacing:-.025em; font-weight:620; color:var(--ink); line-height:1.45 }
+.effect b span { margin-left:4px; font-size:.82rem; font-weight:550; white-space:nowrap }
+.effect small { display:block; margin:2px 0; line-height:1.5; font-size:.78rem }
+.positive { color:var(--green)!important }
+.negative { color:var(--loss)!important }
+.bottombar { display:flex; margin:20px 0 12px; height:12px; border-radius:3px; overflow:hidden; background:#edf0ed }
+.bottombar i:nth-child(1) { background:var(--green2) }
+.bottombar i:nth-child(2) { background:#abcac0 }
+.bottombar i:nth-child(3) { background:#d8dfdc }
+.bottombar i:nth-child(4) { background:#c6533e }
+.paired-label { font-size:.84rem; color:var(--sub); display:flex; gap:5px 14px; flex-wrap:wrap }
+.paired-label b { margin-left:4px; color:var(--ink) }
+.strata { display:grid; gap:9px; margin-top:17px }
+.stratum { display:grid; grid-template-columns:1.4fr 1fr 1.55fr; align-items:center; gap:6px; border-bottom:1px solid #e9eee9; padding:6px 0 9px; font-size:.89rem }
+.stratum span,.stratum b { text-align:right }
+.stratum span { color:var(--sub); font-size:.805rem }
+.stratum>div:first-child { text-align:left }
+.product { border-left:3px solid #a3b5ae; padding:5px 15px; font-size:.855rem; line-height:1.7; color:var(--sub); margin:17px 0 2px; background:#eef2ee }
+.product b { color:var(--ink) }
+.compare-top>p { max-width:50% }
+#match-note { padding:13px 24px; background:#f2f6f2; border-top:1px solid var(--line); font-size:.86rem; color:var(--ink) }
+.snippet details { padding:0 }
+.snippet summary { font-weight:500; font-size:.78rem; color:var(--sub) }
+.snippet .digest { margin:7px 0 }
+.compare .sub { margin-top:12px; font-size:.83rem }
+.case-controls { display:grid; grid-template-columns:1fr 2.3fr auto; gap:15px; padding:19px 23px; align-items:end; background:#fafbf9; border-bottom:1px solid var(--line) }
+.step { gap:8px; height:43px; font-size:.83rem; color:var(--sub) }
+.step button { width:38px; height:40px; background:var(--white); border:1px solid var(--line); border-radius:6px; font-size:1.1rem }
+.step span { min-width:52px; text-align:center }
+.case-head { padding:21px 24px 0 }
+.case-head .sub { margin-top:5px }
+.snippets { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding:18px 23px }
+.snippet { min-width:0; display:flex; flex-direction:column; align-items:stretch; gap:9px }
+.snippet h3 { font-size:.9rem }
+.snippet .row { align-items:flex-start; gap:8px; flex-wrap:wrap }
+.badge { display:inline-block; border-radius:5px; padding:1px 8px; background:var(--tint); color:var(--green); font-size:.78rem; font-weight:600 }
+.badge.bad { background:#ffebe5; color:#9f331c }
+.snippet pre { flex:1; padding:16px; line-height:1.68; font-size:.81rem; border-radius:7px; white-space:pre-wrap; overflow-wrap:anywhere; background:#173933; color:#edfff4; tab-size:4 }
+.snippet .meta { color:var(--sub); font-size:.8rem; line-height:1.65 }
+.digest { font: .73rem/1.45 var(--mono); color:var(--sub) }
+.extra { border-top:1px solid var(--line); padding:13px 23px 15px }
+.extra .snippets { padding:15px 0 4px }
+#method { border-top:1px solid var(--line); margin-top:32px }
+#method details { border-bottom:1px solid var(--line); padding:17px 0 }
+.hashes { font-size:.8rem; grid-template-columns:minmax(90px,140px) 1fr!important }
+footer { padding:20px 0 44px; font-size:.79rem; color:var(--sub) }
+html { scroll-padding-top:12px }
+@media (max-width:980px) {
+  .frame { width:calc(100% - 46px) }
+  .intro { padding:30px; gap:30px }
+  .intro h1 { font-size:1.85rem }
+  .matrix { gap:4px }
+  .intro .legend { gap:8px }
+  .arm { padding:14px; gap:10px; grid-template-columns:1.4fr 1.7fr repeat(3,minmax(0,1fr)) }
+  .arm .value { font-size:.95rem }
+  .arm.head,.arm .value small { font-size:.755rem }
+  .compare { grid-template-columns:1fr }
+  .compare>div+div { border-left:none; border-top:1px solid var(--line) }
+  .compare-top label { width:100% }
+  .compare-top>p { max-width:none }
+  #match-note { padding:12px 16px }
+  .filters { gap:12px }
+  .case-controls { grid-template-columns:1fr auto }
+  .case-controls label:nth-child(2) { grid-column:1/-1; grid-row:2 }
+}
+@media (max-width:760px) {
+  .frame { width:calc(100% - 32px) }
+  .identity>span { display:none }
+  header { min-height:62px }
+  .intro { grid-template-columns:1fr; gap:22px; border-radius:12px; padding:24px }
+  .intro h1 { font-size:1.78rem; margin:10px 0 }
+  .intro p { font-size:.87rem }
+  .intro-figure { gap:10px }
+  .score b { font-size:2rem }
+  .matrix { gap:4px; max-width:490px }
+  .limit { font-size:.85rem }
+  .filters { grid-template-columns:1fr 1fr; padding:16px 0 12px }
+  .filters label:first-child { grid-column:1/-1; padding-right:0 }
+  .filters .reset { grid-column:1/-1; line-height:25px; justify-self:start; padding:0 }
+  .scope { gap:5px; font-size:.8rem }
+  .scope span { display:block; width:100% }
+  section { margin-top:26px }
+  h2 { font-size:1.22rem }
+  .title { gap:12px }
+  .tabs { width:100%; justify-content:stretch }
+  .tabs button { flex:1; padding:6px 2px; font-size:.8rem }
+  .arm.head { display:none }
+  .arm { grid-template-columns:repeat(3,1fr); gap:8px 10px; padding:15px 16px; text-align:left }
+  .arm>div:first-child,.arm>div:nth-child(2) { grid-column:1/-1 }
+  .arm>div:first-child { display:flex; align-items:center; justify-content:space-between; gap:6px }
+  .arm code { margin:0; font-size:.72rem }
+  .arm h3 { font-size:.94rem }
+  .arm .value { font-size:.9rem; line-height:1.5 }
+  .arm .value small { margin-left:3px }
+  .metric-label { display:block; color:var(--sub); font-weight:450; font-size:.715rem; margin-bottom:2px }
+  .bar-label { margin-bottom:5px }
+  .track { height:6px }
+  .compare-top,.compare>div,.case-controls,.case-head { padding:16px }
+  .case-head { padding-bottom:0 }
+  .effects { gap:12px }
+  .effect b { font-size:1.45rem }
+  .effect small { font-size:.75rem }
+  .snippets { grid-template-columns:1fr; padding:15px 16px 19px; gap:20px }
+  .extra { padding:13px 16px 15px }
+  .snippet pre { padding:13px; font-size:.755rem }
+  .stratum { font-size:.82rem }
+  .step { gap:5px }
+  .step button { width:32px }
+  dl.pairs,dl.hashes { grid-template-columns:1fr!important; gap:4px }
+  dd { margin-bottom:8px }
+  .note { font-size:.79rem }
+}
+@media (max-width:420px) {
+  .frame { width:calc(100% - 24px) }
+  .intro { padding:20px }
+  .intro h1 { font-size:1.55rem }
+  .matrix { gap:3px }
+  .legend,.intro figcaption { font-size:.72rem }
+  .arm { gap:8px; padding:14px 12px }
+  .arm .value small { font-size:.75rem }
+  .compare-top,.compare>div,.case-controls,.case-head { padding:13px }
+  .case-head { padding-bottom:0 }
+  .case-controls { gap:10px }
+  .step span { min-width:42px }
+  select { font-size:.84rem; padding-right:29px; padding-left:9px }
+  .stratum { grid-template-columns:1.1fr .9fr 1.25fr }
+  .stratum span { font-size:.72rem }
+}
+@media print {
+  :root { font-size:12px; background:white }
+  .frame { width:100% }
+  .reset,header a,.step button { display:none }
+  .intro,.panel,.snippet { break-inside:avoid }
+  * { print-color-adjust:exact }
+  .intro { grid-template-columns:1fr 1fr }
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+  <div class="identity"><div class="logo"><i class="mark" aria-hidden="true"></i>KAIROS</div><span>跨会话研究　/　M6–M7</span></div>
+  <a href="#cases">核查单题 ↓</a>
+</header>
+<main>
+<article class="intro">
+  <div>
+    <div class="kicker">VS CODE　/　补实验 · 旧调用失效</div>
+    <h1>旧例失效后，自动补证<br>%%LEAD%%<strong>%%HEADLINE%%</strong></h1>
+    <p>%%MESSAGE%%</p>
+  </div>
+  <figure class="intro-figure">
+    <div class="scores">
+      <div>只通知旧例被阻断<div class="score"><b>%%WITHHELD%%</b> / %%N%%</div></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div>自动补上当前签名<div class="score"><b>%%DIRECT%%</b> / %%N%%</div></div>
+    </div>
+    <div id="matrix" class="matrix" aria-hidden="true"></div>
+    <div id="legend" class="legend"></div>
+    <figcaption>每列对应一道迁移题，每行对应同一模型与种子的组合。结果按编辑器实际保存的文件判定。</figcaption>
+  </figure>
+</article>
+<p class="limit"><b>证据和交付方式分开看</b>与仅阻断比较，可以看出提供新签名的价值。与自由取证和固定取证比较，才能判断自动交付是否值得。试验由程序代为批准，未测真人采纳或节省的工时。</p>
+<noscript><p>请在支持 JavaScript 的浏览器中查看配对数据。页首为全体迁移题的固定摘要。</p></noscript>
+<div id="viewer" hidden>
+  <div class="filters">
+    <label>任务范围<select id="category">
+      <option value="migration">旧调用失效 · 迁移题</option>
+      <option value="reusable">旧例仍可用 · 两类合并</option>
+      <option value="body">旧例可用 · 实现变化</option>
+      <option value="transfer">旧例可用 · 需求变化</option>
+      <option value="all">全部任务</option>
+    </select></label>
+    <label>本地模型<select id="model"><option value="">全部模型</option>
+      <option value="qwen2.5-coder:7b">Qwen2.5-Coder 7B</option>
+      <option value="qwen3:4b-instruct-2507-q8_0">Qwen3 4B Instruct 2507 Q8_0</option>
+    </select></label>
+    <label>随机种子<select id="seed"><option value="">全部种子</option><option>40111</option><option>40112</option></select></label>
+    <button id="reset" class="reset">重置筛选</button>
+  </div>
+  <div class="scope"><strong id="scope" aria-live="polite"></strong><span>筛选只影响下方，页首保留全体迁移题。</span></div>
+  <section id="strategies" aria-labelledby="h-strategies">
+    <div class="title">
+      <h2 id="h-strategies"><span>01</span>四种证据获取方式</h2>
+      <div class="tabs" role="group" aria-label="指标视图">
+        <button aria-pressed="true" data-view="quality">通过与成本</button>
+        <button aria-pressed="false" data-view="host">取证与调用</button>
+        <button aria-pressed="false" data-view="save">提议与写入</button>
+      </div>
+    </div>
+    <div id="arms" class="panel"></div>
+    <p class="note" id="table-note"></p>
+    <aside class="product"><b>产品流程另计　</b><span id="product"></span>这一路使用不同提示、元数据和受约束参数映射，只作描述。</aside>
+    <details>
+      <summary>一次取证具体发生了什么？</summary>
+      <dl class="pairs">
+        <dt>仅阻断 / 不给证据</dt><dd>编辑器仍完成复核，但消费方不把签名或旧例交给模型。旧例失效时，仅告知模型已拦截。旧例可用时也不发送内容。</dd>
+        <dt>自由取证</dt><dd>关闭主动交付。模型可以直接写调用，或先选择读取一次，再通过一轮新请求写调用。选择取证时，两轮均计入用量和时间。</dd>
+        <dt>固定取证</dt><dd>关闭主动交付。集成程序在每次激活时主动读取，不让模型做取证决策。模型只需生成一次。</dd>
+        <dt>自动交付</dt><dd>编辑器激活触发交付，并要求看到对应的 CodeLens。旧例失效时自动补上当前签名。仍可用时发送旧例，在任务变化等情况下也附上签名。</dd>
+      </dl>
+      <p>四组使用相同的基础提示和直接写调用的方式。最终请求是否完全相同取决于交付内容和可选动作。所有策略写入前都重新检查当前文件，检查结果不回传给模型改答案。</p>
+    </details>
+  </section>
+  <section id="contrasts" aria-labelledby="h-contrasts">
+    <div class="title"><h2 id="h-contrasts"><span>02</span>自动交付与参照组逐题配对</h2></div>
+    <div class="panel">
+      <div class="compare-top">
+        <label>参照方式<select id="contrast">
+          <option id="withheld" value="no_context">仅阻断</option>
+          <option value="discretionary">自由取证</option>
+          <option value="forced">固定取证</option>
+        </select></label>
+        <p class="sub" id="contrast-guide"></p>
+      </div>
+      <div class="compare">
+        <div>
+          <h3 id="paired-size"></h3>
+          <div class="effects" id="effects"></div>
+          <div class="bottombar" id="paired-bar" aria-hidden="true"></div>
+          <div class="paired-label" id="paired-label"></div>
+          <p class="sub" id="cluster-note"></p>
+        </div>
+        <div>
+          <h3>成本与耗时　<small class="sub">估计值 / 95% 区间</small></h3>
+          <div id="costs" class="strata"></div>
+          <p id="cost-note" class="sub"></p>
+        </div>
+      </div>
+      <div id="match-note"></div>
+    </div>
+    <p id="interval-note" class="note"></p>
+  </section>
+  <section id="cases" aria-labelledby="h-cases">
+    <div class="title"><h2 id="h-cases"><span>03</span>核查保存结果和最终输入</h2><span id="case-note" class="sub"></span></div>
+    <div class="panel">
+      <div class="case-controls">
+        <label>配对结果<select id="outcome">
+          <option value="all">全部，差异优先</option>
+          <option value="win">仅自动交付通过</option>
+          <option value="loss">仅参照通过</option>
+          <option value="miss">都失败</option>
+          <option value="both">都通过</option>
+          <option value="varied">同输入，保存不同</option>
+        </select></label>
+        <label>仓库与运行条件<select id="case"></select></label>
+        <div class="step">
+          <button id="prev" aria-label="上一题">←</button>
+          <span id="position" aria-live="polite"></span>
+          <button id="next" aria-label="下一题">→</button>
+        </div>
+      </div>
+      <div class="case-head" id="case-head"></div>
+      <div id="files" class="snippets"></div>
+      <details id="other" class="extra"><summary>同一题的其他取证方式与产品记录</summary>
+        <div id="extra-files" class="snippets"></div>
+        <p class="note">产品记录使用另一套输出方式，不能用它与直接写调用的差距衡量主动交付。</p>
+        <div id="product-file" class="snippets"></div>
+      </details>
+    </div>
+    <p class="note">只展示保存的 <code>adapter.py</code> 文本。未写入时保留 <code>return ...</code>。输入哈希对应最终一轮模型请求。组号对应一次真实的 VS Code 重启，配对发生在相同任务、模型、种子之间。</p>
+  </section>
+  <section id="method" aria-label="研究设计与来源">
+    <details><summary>任务来源、计时与推断边界</summary>
+      <p id="sessions"></p>
+      <p>第一会话选中旧调用并登记。关闭应用后替换同路径的文件，第二会话从独立进程加载安装包。每组 30 题，其中 14 题旧调用失效，8 题实现变化，8 题需求变化。模型与种子交叉重复四次，每种策略共 120 次。部分仓库贡献多题。这批公开版本有此前研究经历，属于探索性补实验，不能和前轮合并计数。</p>
+      <p>独立检查保存内容、源码和邻近行，对照三组占位输入的显式参数绑定。不执行生成的代码或上游项目。即使写入成功也可能绑定错误。合法写入只是通过检查的必要条件。</p>
+      <p>逐题耗时从第二会话显示已载入的文档开始，包含主动交付或读取、模型生成、复核，以及写入保存或放弃。模型每轮最多生成 112 个 token，上下文上限 4096。计入所有尝试和取证轮次，不含安装、启动及真实用户等待。</p>
+      <p>仓库等权先计算各仓库内的成功率差，再求仓库平均。尝试等权给每次执行同样权重。按仓库整组配对重采样 10,000 次，种子 71031。总 token 差在重采样时按原尝试次数标准化。区间只作描述，未校正多重比较，零宽也不能证明等效。</p>
+    </details>
+    <details><summary>核对离线来源与 SHA-256</summary>
+      <p>摘要对应本轮收集文件、分析结果和冻结的实验配置。用重启组号和题号可定位逐次记录。</p>
+      <dl id="hashes" class="pairs hashes"></dl>
+    </details>
+  </section>
+</div>
+</main>
+<footer><div class="row"><span>Kairos · 补实验 · 本地研究版</span><a href="#">返回顶部 ↑</a></div></footer>
+</div>
+<template id="study">%%PAYLOAD%%</template>
+<script>%%SCRIPT%%</script>
+</body>
+</html>
