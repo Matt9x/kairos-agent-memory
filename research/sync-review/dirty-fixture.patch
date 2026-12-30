@@ -1,0 +1,20 @@
+diff --git a/scripts/handoff-timings.mjs b/scripts/handoff-timings.mjs
+index c6735f9..f6fb22a 100644
+--- a/scripts/handoff-timings.mjs
++++ b/scripts/handoff-timings.mjs
+@@ -19,0 +20 @@ const since=t=>Number((stamp()-t).toFixed(4));
++const dirty=process.argv.includes('--dirty');
+@@ -37,0 +39,3 @@ async function sample(){
++    // The comment changes the tracked file without changing either target symbol.
++    if (dirty) writeFileSync(file,policy+'// local edit\n');
++    record.workingTree=dirty?'modified':'clean';
+@@ -61,0 +66 @@ async function sample(){
++        assert.equal(found.syncSummary.workspaceDirty,dirty);
+@@ -79,0 +85 @@ async function sample(){
++        assert.equal(hit.syncSummary.workspaceDirty,dirty);
+@@ -94 +100 @@ async function sample(){
+-if (process.argv[2]==='--sample'){
++if (process.argv.includes('--sample')){
+@@ -98 +104 @@ if (process.argv[2]==='--sample'){
+-    fileURLToPath(import.meta.url),'--sample'],{encoding:'utf8',windowsHide:true,timeout:180000})));
++    fileURLToPath(import.meta.url),'--sample',...(dirty?['--dirty']:[])],{encoding:'utf8',windowsHide:true,timeout:180000})));

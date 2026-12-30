@@ -1,0 +1,38 @@
+diff --git a/src/code-provenance/gitSync.ts b/src/code-provenance/gitSync.ts
+index a52870f..7d3f4d9 100644
+--- a/src/code-provenance/gitSync.ts
++++ b/src/code-provenance/gitSync.ts
+@@ -233,0 +234 @@ export class GitWorkspaceSyncer {
++    let cleanStatus = false;
+@@ -235 +236,3 @@ export class GitWorkspaceSyncer {
+-      status = parsePorcelainZ(runGit(this.repoRoot, ['status', '--porcelain', '-z']));
++      const raw = runGit(this.repoRoot, ['status', '--porcelain', '-z']);
++      status = parsePorcelainZ(raw);
++      cleanStatus = raw.length === 0 && head !== 'UNBORN' && shortHead !== 'unborn';
+@@ -237 +240 @@ export class GitWorkspaceSyncer {
+-      status = [];
++      // A failed status is not a clean observation. Fall back to diff below.
+@@ -248,6 +251,10 @@ export class GitWorkspaceSyncer {
+-    // Also consult git diff (working+index relative HEAD) for completeness.
+-    try {
+-      for (const entry of parseNameStatusZ(runGit(this.repoRoot, ['diff', '--name-status', '-z', '-M', 'HEAD']))) {
+-        if (entry.status.startsWith('D')) continue;
+-        if (!entry.status.startsWith('R') && !entry.status.startsWith('C')) {
+-          dirtyPaths.add(entry.path);
++    // An empty porcelain report already covers the index and working tree.
++    // Changes between commits and the contents of tracked sources are independent.
++    if (!cleanStatus) {
++      try {
++        for (const entry of parseNameStatusZ(runGit(this.repoRoot, ['diff', '--name-status', '-z', '-M', 'HEAD']))) {
++          if (entry.status.startsWith('D')) continue;
++          if (!entry.status.startsWith('R') && !entry.status.startsWith('C')) {
++            dirtyPaths.add(entry.path);
++          }
++          changedPaths.add(entry.path);
+@@ -255 +262,2 @@ export class GitWorkspaceSyncer {
+-        changedPaths.add(entry.path);
++      } catch {
++        // Repository may have no HEAD yet; status already covers untracked changes.
+@@ -257,2 +264,0 @@ export class GitWorkspaceSyncer {
+-    } catch {
+-      // Repository may have no HEAD yet; status already covers untracked changes.
