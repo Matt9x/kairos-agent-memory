@@ -16,6 +16,8 @@ The first two [editor cohorts](research/replication/README.zh-CN.md) each favore
 
 The [0.2.4 intent study](research/intent/RESULTS.zh-CN.md) completed all 1,536 assignments across 16 additional owners. In 80 switched-role cases where explicit `auto` supplied a historical example, 53 edits saved the prior mapping and the guard rejected 27 correct changes. Use `repeat` only after the user confirms that each variable still has its former purpose. Otherwise omit the intent or request `adapt`. Two local model requests have unknown costs. The preregistered analysis stopped, and the [observed counts](research/intent/OBSERVED.zh-CN.md) do not establish human adoption or justify changing defaults.
 
+A separate [word-order diagnostic](research/order-study/README.zh-CN.md) completed 384 assignments on six previously studied projects. The two migration cases received the updated signature in every protected session. Asking for keyword arguments did not fix the 12 existing wrong saves in that comparison. Five model timeouts elsewhere in the diagnostic prevent a complete cost comparison.
+
 ### Try cross-session Python call evidence
 
 The opt-in [VS Code](integrations/vscode/README.md) and [PyCharm](integrations/jetbrains/README.md) previews recheck a selected call when the user returns to its task. If the explicit arguments no longer bind as recorded, the editor can show the current declaration without exposing the old example. Missing or ambiguous source yields no usable context. The local [host protocol](docs/host-python.md) needs Git, a supported Node runtime and Python 3.10+. The viewer works without a model. VS Code also offers an optional, individually approved local draft. CLI and MCP clients retain their normal retrieval policy.

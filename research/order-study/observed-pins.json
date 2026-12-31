@@ -1,0 +1,13 @@
+{
+  "classification": "post_run",
+  "decision": "hold",
+  "inputs": {
+    "contracts.json": "10f7b76b09d0d283afdc8bb306daf46b5dc82ea2c6989a1d04c9912d952a4236",
+    "rows.jsonl": "b51fc8c5684d2445a25f45a7a70ab75f204774b0cc4d5f92815b7497fd6c358a",
+    "sessions.json": "1d71e18c410631b47f458e7eaf0a091fcb09135e8ab846c50d06b7d9ada3acfc",
+    "submissions.jsonl": "c50208a492da9c27603ed03b8ec6a484c1271a3aad67a432d19d772a2476cf19",
+    "wire.jsonl": "91c80f4cf76467cad7581b85c29bf278a37678978e719504a0cdbef82cc150e8"
+  },
+  "officialSummary": false,
+  "schema": "kairos-order-receipts/1"
+}
