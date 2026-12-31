@@ -30,7 +30,7 @@ const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 /** Identifies the policy, independent of the package or SQLite schema version. */
 export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
 /** Selection of JS / TS callable slices precedes normalization. */
-export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v6';
+export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v7';
 
 // Keep original offsets in descriptors. Count CRLF once, at LF.
 function jsLineBreak(source: string, index: number): boolean {
@@ -372,8 +372,7 @@ function findStatementEnd(tokens: Token[], startIdx: number, declineVariable?: (
     if (depth !== 0) continue;
     if (value === ';') return i;
     if (i > startIdx && token.line > tokens[i - 1]!.line && DECLARATION_STARTERS.has(value)) {
-      const previous = tokens[i - 1]!.value;
-      if (CONTINUATION_END.has(previous)) continue;
+      if (continuesExpression(tokens, i)) continue;
       if (declineVariable && possibleContinuation(tokens, i)) {
         // These may be expression continuations. Reject the partial prefix
         // and keep looking for the end without promoting a nested name.
@@ -391,6 +390,33 @@ const OPERAND_PREFIXES = new Set([
   'as', 'satisfies', 'extends', 'keyof', 'readonly', 'infer',
 ]);
 const INFIX_WORDS = new Set(['in', 'instanceof']);
+
+const PREFIX_BEFORE_OPERAND = new Set([
+  'typeof', 'void', 'delete', 'new', 'await', 'yield', 'in', 'instanceof', 'return', 'throw', 'case',
+]);
+
+// Punctuation is tokenized one character at a time. Only adjacent
+// signs can form an update. Keep "n + +", "n++ +" and prefix "++"
+// open for the next operand. TS can assert a target with one or more !.
+function endsInPostfix(tokens: Token[], next: number): boolean {
+  const last = tokens[next - 1]!;
+  let at = next - 1;
+  if (last.value === '+' || last.value === '-') {
+    const first = tokens[at - 1];
+    if (!first || first.value !== last.value || first.end !== last.start) return false;
+    at -= 2;
+  } else if (last.value !== '!') return false;
+  while (tokens[at]?.value === '!' && tokens[at]!.line === last.line) at--;
+  const target = tokens[at];
+  if (!target || target.line !== last.line) return false;
+  if (target.value === ']' || target.value === ')') return true;
+  if (target.kind !== 'ident') return false;
+  return tokens[at - 1]?.value === '.' || !PREFIX_BEFORE_OPERAND.has(target.value);
+}
+
+function continuesExpression(tokens: Token[], next: number): boolean {
+  return CONTINUATION_END.has(tokens[next - 1]!.value) && !endsInPostfix(tokens, next);
+}
 
 /** A contextual keyword can also be an operand. Never accept the prefix as a declaration. */
 function possibleContinuation(tokens: Token[], i: number): boolean {
@@ -415,7 +441,7 @@ function uncertainInitializer(tokens: Token[], content: string, start: number, e
       const update = (v === '+' || v === '-') && tokens[i + 1]?.value === v && tokens[i + 1]?.start === token.end;
       const newTerm = token.kind === 'number' || token.kind === 'string' ||
         (token.kind === 'ident' && v !== 'in' && v !== 'instanceof');
-      if (operand && !prefix && (newTerm || update)) return true;
+      if ((operand || endsInPostfix(tokens, i)) && !prefix && (newTerm || update)) return true;
     }
     if (v === '(' || v === '[' || v === '{') depth++;
     if (v === ')' || v === ']' || v === '}') depth--;
@@ -712,7 +738,7 @@ function extractJsSymbols(content: string): SymbolDescriptor[] {
           else if (depth === 0 && v === ';') { end = k; break; }
           else if (depth === 0 && k > j + 1 && tokens[k]!.line > tokens[k - 1]!.line
             && startsMember(tokens[k]!, true)
-            && !CONTINUATION_END.has(tokens[k - 1]!.value)) {
+            && !continuesExpression(tokens, k)) {
             if (possibleContinuation(tokens, k)) {
               if (name) ambiguous.add(className + '.' + name);
               continue;
