@@ -18,7 +18,7 @@ def package_members():
     acquire.py inventory.py roster.py materials.py verify_inputs.py restore_inputs.py blind.py
     api_driver.py design.py intent_run.py role_oracle.py prepare.py intent_score.py intent_stats.py
     verify_intent.py sensitivity.py paired_tasks.py smoke.py test_direction.py test_verify_intent.py
-    test_inputs.py test_intent_stats.py test_paired.py
+    test_inputs.py test_intent_stats.py test_paired.py roadmap_table.py
     ../independent/qualification.py ../independent/schedule.py ../independent/trial.py
     ../replication/replication.py ../replication/rep_schedule.py
     ../independent/score.py ../independent/statistics_core.py ../independent/verify_evidence.py

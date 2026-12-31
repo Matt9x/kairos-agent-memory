@@ -14,6 +14,7 @@ python -I -B -S research/intent/verify_intent.py GRADED
 ```powershell
 python -I -B -S research/intent/paired_tasks.py GRADED NEW-PAIRS.json
 python -I -B -S research/intent/sensitivity.py GRADED NEW-SENSITIVITY.json
+python -I -B -S research/intent/roadmap_table.py GRADED NEW-MARGINS.md
 ```
 
 如只检查记录，可加 `--ledgers-only` 跳过统计复算。它仍要求整个 96N 分配和相同的封存文件。结果摘要及其统计限制见[原方案](STATISTICS.zh-CN.md)。

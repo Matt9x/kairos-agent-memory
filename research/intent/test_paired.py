@@ -8,7 +8,7 @@ sys.path.insert(0,str(HERE))
 import prepare, verify_intent, paired_tasks as p, sensitivity
 from acquire import read,Skip
 import test_intent_stats as fixture
-import intent_run
+import intent_run,roadmap_table as table
 stats=p.stats
 
 
@@ -16,9 +16,11 @@ def demo():
     slots,rows=fixture.fixture(16)
     # Use the real public subject indices only to exercise the predeclared exclusions.
     lookup={slot["id"]:row for slot,row in zip(slots,stats.roster(),strict=True)}
+    panel={name:i//8 for i,name in enumerate(lookup)}
     wire=[]
     for r in rows:
         item=lookup[r["id"]]
+        r["pair"]=2*r["pair"]-1+panel[r["id"]]
         r.update(id=item["id"],repo=item["repo"],actorDigest="0"*64,
                  fileDigest="old" if r["priorRolesSaved"] else "new",anchor=None,guardReason=None)
         packet="old" if r["example"] else "current" if r["signature"] else "other"
@@ -53,6 +55,29 @@ class Twin(unittest.TestCase):
                     verify_intent.verify_full_plan(mock|change,order,engine)
             with self.assertRaises(ValueError):
                 verify_intent.verify_full_plan(mock,list(reversed(order)),engine)
+
+    def test_roadmap_margins(self):
+        good=dict(point=3,interval95=[3,4],undefinedDraws=0)
+        zero=dict(point=0,interval95=[0,0],undefinedDraws=0)
+        metrics=dict(successDiffPp=good,wrongActionDiffPp=zero,totalTokenDiff=zero,
+                     perSuccessTokenRatio=dict(point=.8,interval95=[.5,.85],undefinedDraws=0))
+        self.assertEqual(table.limits(metrics),("无","无"))
+        metrics["successDiffPp"]=dict(good,interval95=[-2,4])
+        self.assertEqual(table.limits(metrics),("成功","无"))
+        metrics["wrongActionDiffPp"]=dict(zero,interval95=[-1,.00001])
+        self.assertEqual(table.limits(metrics),("错写、成功","错写"))
+        metrics["perSuccessTokenRatio"]=dict(point=None,interval95=None,undefinedDraws=1)
+        self.assertEqual(table.limits(metrics)[1],"错写、单耗缺值")
+
+    def test_whole_roadmap_table(self):
+        rows,_=demo()
+        summary=stats.analyze(rows)
+        raw=table.render(rows,summary)
+        self.assertEqual(raw.count(b"### "),8)
+        self.assertEqual(raw.count(b"| M4 |"),8)
+        self.assertNotIn(b"PRIVATE_SENTINEL",raw)
+        summary["decision"]="pass"
+        with self.assertRaises(verify_intent.Mismatch):table.render(rows,summary)
 
     def test_distinct_reasons(self):
         def row(reason,wrong=False):
