@@ -19,7 +19,7 @@ function checkExecutable(root, file) {
 }
 
 // A local, short-lived AST check. The editor buffer never goes to the model.
-function selectionMatches(root, python, editor, range, symbol, allowPlaceholder) {
+function selectionMatches(root, python, editor, range, symbol, allowPlaceholder, withOwner=false) {
   const doc = editor.document;
   if (range.isEmpty || range.start.line !== range.end.line || doc.isClosed || doc.isDirty) return false;
   const text = doc.getText();
@@ -31,9 +31,16 @@ function selectionMatches(root, python, editor, range, symbol, allowPlaceholder)
     /^(SYSTEMROOT|WINDIR|SYSTEMDRIVE|TEMP|TMP|LANG|LC_ALL)$/i.test(key)));
   return new Promise(resolve => {
     const child = execFile(checkExecutable(root, python),
-      ['-I','-B','-S','-X','utf8',path.join(__dirname, 'selection.py')],
+      ['-I','-B','-S','-X','utf8',path.join(__dirname, 'selection.py'),...(withOwner?['--owner']:[])],
       {cwd: __dirname, env, windowsHide: true, timeout: 8000, maxBuffer: 256, encoding:'utf8'},
-      (err, stdout) => resolve(!err && stdout.trim() === '{"ok":true}'));
+      (err, stdout) => {
+        if (err) return resolve(false);
+        if (!withOwner) return resolve(stdout.trim() === '{"ok":true}');
+        try {
+          const data=JSON.parse(stdout);
+          resolve(data.ok===true && (data.owner===null || /^[a-f0-9]{64}$/.test(data.owner))?data:false);
+        } catch {resolve(false);}
+      });
     child.stdin.on('error', () => resolve(false));
     child.stdin.end(JSON.stringify(request) + '\n');
   });

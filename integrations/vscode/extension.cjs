@@ -6,8 +6,8 @@ const path = require('node:path');
 const {Transport,checkExecutable,inside,selectionMatches}=require('./transport.cjs');
 const {draft}=require('./workflow.cjs');
 const {Guard,sameBuffer}=require('./guarded.cjs');
+const {Registration}=require('./registration.cjs');
 
-const STATE='registration-v1.json';
 const KEY=/^[a-zA-Z_]\w{0,95}$/;
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const win=vscode.window, ws=vscode.workspace;
@@ -21,31 +21,25 @@ function identity(dir) {
   const st=fs.statSync(real,{bigint:true});
   return hash(JSON.stringify([real,String(st.dev),String(st.ino)]));
 }
-function readConfig(ctx) {
+function readConfig(registry) {
   const empty={enabled:false,files:[]};
   const dir=root();
-  if (!dir || !ctx.storageUri) return empty;
+  if (registry.raw==null) return empty;
+  if (!dir) {registry.stale=true;return empty;}
   try {
-    const state=JSON.parse(fs.readFileSync(path.join(ctx.storageUri.fsPath,STATE),'utf8'));
+    const state=JSON.parse(registry.raw);
     if (state.format!==1 || state.rootId!==identity(dir) || typeof state.enabled!=='boolean' ||
         !Array.isArray(state.files) || !state.files.every(b=>typeof b.file==='string' && KEY.test(b.key) &&
           typeof b.sourceId==='string' && b.sourceId.startsWith('symbol:') &&
           ['binding','symbol','current'].includes(b.mode) &&
-          (b.guarded===undefined || typeof b.guarded==='boolean'))) return empty;
+          (b.guarded===undefined || typeof b.guarded==='boolean')))throw Error('INVALID_REGISTRATION');
     return state;
-  } catch { return empty; }
-}
-function writeConfig(ctx,value) {
-  const folder=ctx.storageUri.fsPath;
-  fs.mkdirSync(folder,{recursive:true});
-  const final=path.join(folder,STATE), temp=final+'.'+process.pid+'.tmp';
-  fs.writeFileSync(temp,JSON.stringify(value),{mode:0o600,flag:'wx',flush:true});
-  fs.renameSync(temp,final);
+  } catch { registry.stale=true;return empty; }
 }
 function marker(doc) {
   return doc.lineAt(0).text.match(/^\s*#\s*kairos:\s*([a-zA-Z_]\w{0,95})\s*$/)?.[1];
 }
-function shape(doc) {
+function legacyShape(doc) {
   const header=doc.getText(new vscode.Range(0,0,Math.min(120,doc.lineCount),0))
     .match(/^\s*(?:async\s+)?def\s+\w+\s*\([^()\n]*\)\s*:/gm);
   // Never treat a complex or multi-function file as a known identical request.
@@ -75,7 +69,8 @@ function lensText(p) {
 class Controller {
   constructor(ctx) {
     this.ctx=ctx;
-    this.config=readConfig(ctx);
+    this.registry=new Registration(ctx.storageUri?.fsPath);
+    this.config=readConfig(this.registry);
     this.epoch=0;
     this.bus=new vscode.EventEmitter();
     this.invalidations=new vscode.EventEmitter();
@@ -83,22 +78,37 @@ class Controller {
     this.status=win.createStatusBarItem('kairos.delivery',vscode.StatusBarAlignment.Right,75);
     this.status.name='Kairos call evidence';
     this.status.command='kairos.show';
-    this.subscriptions=[this.bus,this.invalidations,this.lenses,this.status];
+    this.subscriptions=[this.bus,this.invalidations,this.lenses,this.status,this.registry];
+    this.registry.watch(()=>this.authorizedSnapshot());
+  }
+  authorizedSnapshot() {
+    if(this.registry.current())return true;
+    if(!this.expired && !this.disposed) {
+      this.expired=true;
+      this.disconnect();
+      void vscode.commands.executeCommand('setContext','kairos.enabled',false);
+      void vscode.commands.executeCommand('setContext','kairos.bound',false);
+    }
+    return false;
   }
   allowed() {
-    if (!root() || !this.config.enabled || this.disposed) return false;
+    if (!root() || !this.config.enabled || this.disposed || !this.authorizedSnapshot()) return false;
     try { return this.config.rootId===identity(root()); } catch {return false;}
   }
-  async configure(node,python) {
+  configure(node,python) {
+    return this.registry.change(()=>this.configureLocked(node,python));
+  }
+  async configureLocked(node,python) {
     const dir=root();
     if (!dir || !this.ctx.storageUri) throw Error('Kairos requires a single trusted local project.');
+    if (this.config.rootId && this.config.rootId!==identity(dir))throw Error('REGISTRATION_CHANGED');
     const nodePath=checkExecutable(dir,node), pythonPath=checkExecutable(dir,python);
     this.disconnect();
     const files=this.config.rootId===identity(dir)?this.config.files:[];
     this.config={format:1,rootId:identity(dir),enabled:true,nodePath,pythonPath,files};
     try {
       await this.call('status');
-      writeConfig(this.ctx,this.config);
+      this.registry.write(this.config);
     } catch(error) {
       this.config={...this.config,enabled:false};
       this.disconnect();
@@ -108,10 +118,14 @@ class Controller {
     this.refresh();
   }
   async disable() {
-    this.config={...this.config,enabled:false};
+    const disabled=this.config={...this.config,enabled:false};
     this.disconnect();
-    writeConfig(this.ctx,this.config);
-    await vscode.commands.executeCommand('setContext','kairos.enabled',false);
+    try {
+      if(disabled.rootId)await this.registry.change(()=>this.registry.write(disabled));
+    } finally {
+      await vscode.commands.executeCommand('setContext','kairos.enabled',false);
+      await vscode.commands.executeCommand('setContext','kairos.bound',false);
+    }
   }
   call(method,params) {
     if (!this.allowed()) throw Error('Enable Kairos for a trusted local workspace first.');
@@ -138,7 +152,10 @@ class Controller {
     if (!inside(root(),anchor)) return false;
     return !ws.textDocuments.some(d=>d.uri.scheme==='file' && d.isDirty && canon(d.uri.fsPath)===canon(anchor));
   }
-  async remember(editor,form) {
+  remember(editor,form) {
+    return this.registry.change(()=>this.rememberLocked(editor,form));
+  }
+  async rememberLocked(editor,form) {
     this.refusal=undefined;
     const file=recordPath(root(),editor);
     if (!this.allowed() || !file || editor!==win.activeTextEditor) throw Error('Select a saved local Python file.');
@@ -149,22 +166,23 @@ class Controller {
         !['binding','symbol','current'].includes(mode) || typeof sourceId!=='string') throw Error('INVALID_REQUEST');
     if (this.config.files.some(b=>b.key===key)) throw Error('KEY_EXISTS');
     if (this.config.files.some(old=>old.file===file)) throw Error('RETIRE_PREVIOUS_BINDING');
-    const b={file,key,sourceId,header:shape(editor.document),mode,intent,fileIdentity:identity(editor.document.uri.fsPath)};
+    const b={file,key,sourceId,header:guarded?null:legacyShape(editor.document),mode,intent,fileIdentity:identity(editor.document.uri.fsPath)};
     const version=editor.document.version, range=editor.selection;
     if (guarded) {
       b.guarded=true;
-      if (editor.document.lineCount>120)b.header=null;
       const config=this.config;
-      if (editor.document.getText(range)!==example || !sameBuffer(editor.document) ||
-          !await selectionMatches(root(),config.pythonPath,editor,range,sourceId.split('#')[1],false) ||
+      if (editor.document.getText(range)!==example || !sameBuffer(editor.document))throw Error('SELECT_ONE_CALL');
+      const proof=await selectionMatches(root(),config.pythonPath,editor,range,sourceId.split('#')[1],false,true);
+      if (!proof ||
           !this.allowed() || config!==this.config || editor!==win.activeTextEditor ||
           editor.document.version!==version || !editor.selection.isEqual(range) ||
           identity(editor.document.uri.fsPath)!==b.fileIdentity || !sameBuffer(editor.document))throw Error('SELECT_ONE_CALL');
+      b.owner=proof.owner;
     }
     if (!this.clean(editor,b)) throw Error('Save both the source and consumer before registering.');
     // A durable intent leaves an explicit retirement path if either process exits mid-registration.
     const pending={...this.config,files:[...this.config.files,{...b,pending:true}]};
-    writeConfig(this.ctx,pending);
+    this.registry.write(pending);
     this.config=pending;
     try {
       if (mode==='current') await this.call('current',{sourceId});
@@ -181,29 +199,35 @@ class Controller {
     }
     if (this.config!==pending || !this.allowed()) throw Error('ENROLLMENT_INTERRUPTED');
     const updated={...pending,files:pending.files.map(row=>row.key===key?b:row)};
-    writeConfig(this.ctx,updated);
+    this.registry.write(updated);
     this.config=updated;
     this.refresh();
   }
-  authorizeCurrent({key,sourceId}) {
+  authorizeCurrent(form) {
+    return this.registry.change(()=>this.authorizeCurrentLocked(form));
+  }
+  authorizeCurrentLocked({key,sourceId}) {
     const r=this.refusal, editor=win.activeTextEditor, b=r?.binding;
     if (!r || !this.allowed() || !this.bridge || this.bridge.closed || this.config!==r.config || r.editor!==editor ||
         editor.document.version!==r.version || key!==b.key || sourceId!==b.sourceId ||
         !editor.selection.isEqual(r.range) || !sameBuffer(editor.document) ||
         recordPath(root(),editor)!==b.file || identity(editor.document.uri.fsPath)!==b.fileIdentity ||
         !this.clean(editor,b))throw Error('CURRENT_NOT_AUTHORIZED');
-    const config={...this.config,files:[...this.config.files,{...b,mode:'current'}]};
-    writeConfig(this.ctx,config);
+    const config={...this.config,files:[...this.config.files,{...b,owner:null,mode:'current'}]};
+    this.registry.write(config);
     this.config=config;
     this.refresh();
     return true;
   }
   removeBinding(key) {
     const updated={...this.config,files:this.config.files.filter(f=>f.key!==key)};
-    writeConfig(this.ctx,updated);
+    this.registry.write(updated);
     this.config=updated;
   }
-  async retire(b) {
+  retire(b) {
+    return this.registry.change(()=>this.retireLocked(b));
+  }
+  async retireLocked(b) {
     if (!this.allowed() || !b || !this.config.files.includes(b)) throw Error('NOT_REGISTERED');
     this.clear();
     if (b.mode!=='current') await this.call('retire',{key:b.key});
@@ -226,6 +250,7 @@ class Controller {
     this.bridge=undefined;
   }
   publish(editor,b,packet) {
+    if(this.binding(editor)!==b)return;
     const result=this.guard?.initial?.packet===packet?packet:freeze({...packet,key:b.key});
     this.last={doc:editor.document,version:editor.document.version,packet:result};
     this.status.text='$(history) Kairos · '+result.status;
@@ -250,7 +275,7 @@ class Controller {
     const epoch=this.epoch;
     const version=editor.document.version;
     if (!this.clean(editor,b)) return push?this.publish(editor,b,{status:'paused',flags:[]}):undefined;
-    const intent=includeCurrent?'adapt':(b.intent==='auto' ? (b.header && shape(editor.document)===b.header?'repeat':'adapt') : b.intent);
+    const intent=includeCurrent?'adapt':(b.intent==='auto' ? (b.header && legacyShape(editor.document)===b.header?'repeat':'adapt') : b.intent);
     let packet;
     try {
       packet=b.mode==='current' ? await this.call('current',{sourceId:b.sourceId})
@@ -275,24 +300,22 @@ class Controller {
     }
     return this.fetch(editor,b,false,includeCurrent);
   }
-  async guardedContext(key,variables,intent='auto') {
+  async guardedContext(key,variables,intent='adapt') {
     const editor=win.activeTextEditor;
     const b=this.binding(editor);
     if (!b?.guarded)return;
     this.clear();
     if(b.key!==key || !['auto','repeat','adapt'].includes(intent))return;
     try {
-      const repeat=intent!=='adapt' && ['auto','repeat'].includes(b.intent) &&
-        !!b.header && editor.document.lineCount<=120 &&
-        b.header===shape(editor.document);
+      const repeat=intent!=='adapt' && ['auto','repeat'].includes(b.intent);
       const guard=new Guard(this,win,b,variables,repeat);
       const packet=await guard.open();
       if (!packet || !guard.live())return;
       this.guard=guard;
       if (ws.getConfiguration('kairos').inspect('automaticDelivery')?.globalValue!==false) {
-        this.publish(editor,b,packet);
+        if(this.publish(editor,b,packet)!==packet)return;
       }
-      return packet;
+      return this.guard===guard && guard.live()?packet:undefined;
     } catch {return;}
   }
   async validateGuardedCall(packet,code) {
@@ -300,16 +323,16 @@ class Controller {
     if (!guard)return {ok:false,reason:'CONTEXT_CHANGED'};
     const result=await guard.validate(packet,code);
     if (guard===this.guard && guard.initial.packet===packet && result.reason==='CONTEXT_CHANGED')this.clear();
-    return this.guard===guard?result:{ok:false,reason:'CONTEXT_CHANGED'};
+    return this.guard===guard && this.allowed()?result:{ok:false,reason:'CONTEXT_CHANGED'};
   }
-  async validSelection(key,range) {
+  async validSelection(key,range,withOwner=false) {
     const editor=win.activeTextEditor;
     const b=this.binding(editor);
     if (!b || b.key!==key || !this.clean(editor,b) || !editor.selection.isEqual(range)) return false;
     const version=editor.document.version;
-    const valid=await selectionMatches(root(),this.config.pythonPath,editor,range,b.sourceId.split('#')[1],true);
-    return valid && win.activeTextEditor===editor && this.binding(editor)===b && this.clean(editor,b) &&
-      editor.document.version===version && editor.selection.isEqual(range);
+    const valid=await selectionMatches(root(),this.config.pythonPath,editor,range,b.sourceId.split('#')[1],true,withOwner);
+    return win.activeTextEditor===editor && this.binding(editor)===b && this.clean(editor,b) &&
+      editor.document.version===version && editor.selection.isEqual(range) && valid;
   }
   async validCall(key,example) {
     const editor=win.activeTextEditor;
@@ -393,9 +416,12 @@ async function activate(ctx) {
     catch(error) {
       const code=error?.message;
       const safe=typeof code==='string' && /^[A-Z0-9_]+$/.test(code)?code:'Check trust, saved files, registration and executable paths.';
-      await win.showErrorMessage(safe==='ROLE_CONFLICT' ?
-        'Kairos: A variable would go to a different parameter. Review the call and task manually.' :
-        'Kairos: '+safe);
+      const message=new Map([
+        ['ROLE_CONFLICT','A variable would go to a different parameter. Review the call and task manually.'],
+        ['REGISTRATION_CHANGED','The workspace registration changed or cannot be verified. Reload this window and review it.'],
+        ['REGISTRATION_BUSY','Another writer may be active. Retry after it finishes. See the extension guide for interrupted writes.'],
+      ]);
+      await win.showErrorMessage('Kairos: '+(message.get(safe)??safe));
     }
   }));
   command('enable',async()=>{
@@ -496,7 +522,7 @@ async function activate(ctx) {
         'The example was not registered. Authorize current declarations only?',
         {modal:true,detail:'Allow future local signature checks for this file and '+sourceId+
           '. No example will be stored or delivered.'},'Authorize current only');
-      if(confirm==='Authorize current only')service.authorizeCurrent({key,sourceId});
+      if(confirm==='Authorize current only')await service.authorizeCurrent({key,sourceId});
       else service.refusal=undefined;
     }
   };

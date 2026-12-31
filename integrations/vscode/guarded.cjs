@@ -60,7 +60,9 @@ class Guard {
   }
   async snapshot() {
     const {host,editor,binding:b}=this;
-    if(!this.live() || !await host.validSelection(b.key,this.range) || !this.live())return;
+    if(!this.live())return;
+    const selection=await host.validSelection(b.key,this.range,true);
+    if(!selection || !this.live())return;
     // A guarded "current" registration is a separate, explicit source grant.
     // A failed or retired ledger lookup must never turn into a current-only read.
     const currentOnly=b.mode==='current';
@@ -75,7 +77,8 @@ class Guard {
     const fields=declaration(current.evidence.signature);
     const flags=Object.freeze([...(prior??current).flags]);
     const view={key:b.key,sourceId:b.sourceId,flags};
-    if(prior?.status==='eligible' && this.repeat && !flags.includes('defaults-changed') && !flags.includes('deprecated')) {
+    if(prior?.status==='eligible' && this.repeat && selection.owner && selection.owner===b.owner &&
+        !flags.includes('defaults-changed') && !flags.includes('deprecated')) {
       const parsed=parseCall(prior.example,null,this.names);
       if(parsed.values.length===this.variables.length && this.variables.every(x=>parsed.values.includes(x))) {
         if(!await host.validCall(b.key,prior.example) || !this.live())return;

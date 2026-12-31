@@ -4,7 +4,7 @@
   "description": "Bring verified previous Python calls and current declarations to the active editor.",
   "publisher": "kairos-local",
   "license": "MIT",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "engines": { "vscode": "^1.95.0" },
   "categories": ["Programming Languages", "Other"],
   "main": "./extension.cjs",

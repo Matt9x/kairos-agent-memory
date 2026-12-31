@@ -9,27 +9,39 @@ Opt in to a local evidence CodeLens for a Python file. This extension starts onl
 
 After opt-in, the user setting `kairos.automaticDelivery` defaults to true. Set it to false for on-demand access only. Review Active Evidence and explicit draft requests still recheck disk. A stale, unsaved or replaced consumer cannot inherit a pending action. A physical replacement can require retirement and re-enrollment even when its bytes are identical.
 
-## Optional role protection (0.2.3)
+## Optional role protection (0.2.4)
 
 Use **Kairos: Remember a Guarded Python Call** on a saved, selected call to opt in for that file. Ordinary registrations keep their existing behavior. If the declaration cannot be uniquely resolved or the example cannot bind, you can separately authorize future current-declaration checks for that exact consumer, key, and source. Declining leaves the file unregistered. This limited grant stores no example. It can be retired with the same command as a normal registration.
 
 Select one call or the three dots in a direct Python return statement. Run **Kairos: Preview a Local Python Call**, supply the inputs and confirm whether their roles continue. A guarded file waits for this information before publishing a lens. Choose the current declaration when the request has changed, even if the same local names happen to appear.
 
-- A visible, eligible example can be shown alone when the saved simple function header and complete set of variable names match and the old call still binds. A changed default or direct deprecation warning requests fresh evidence instead.
+- A visible, eligible example can be shown alone after a continuation request when the selected return belongs to the same simple outer function, the complete set of variable names matches and the old call still binds. A changed default or direct deprecation warning requests fresh evidence instead.
 - A different task or a change in explicit argument binding gets the verified current signature without an example. An unavailable, retired, disabled or detached binding cannot silently switch to current-only access.
 - On a continued task, both reuse and new proposals must send each local variable to its prior formal destination. Equivalent keyword order is fine. Swapped destinations need manual review. The extension never corrects the mapping, applies a proposal without approval, or saves the file.
 
-For a trusted partner extension, call the following with the active editor and selection still in place. A supplied variable list must contain one to 64 distinct simple names. An explicit adaptation always suppresses the prior.
+For a trusted partner extension, call the following with the active editor and selection still in place. A supplied variable list must contain one to 64 distinct simple names. **Omitting the intent now means adapt.** This differs from 0.2.3, which inferred continuation on omission. The interactive command asks first.
 
 ~~~js
-const packet = await api.guardedContext(key, variables, 'auto')
+const packet = await api.guardedContext(key, variables, continuingSameRoles ? 'repeat' : 'adapt')
 if (!packet) return
 // Present only this packet. Obtain a proposal and explicit approval separately.
 const result = await api.validateGuardedCall(packet, proposedCall)
 if (!result.ok) return
 ~~~
 
-Use the exact packet object returned by the API, not a serialized copy. The optional intent is auto, repeat or adapt. When automatic delivery is enabled the extension publishes this same packet once with the lens. The validation result carries a fixed reason on refusal. ROLE_CONFLICT means the call is syntactically allowed and binds, but would change a protected mapping. Stop for review. Other refusals indicate invalid input, an unbindable call or a changed context. Recheck immediately before any edit, including after waiting for approval. The legacy validateCall API checks binding only. Neither validation method writes a file.
+Use the exact packet object returned by the API. An explicit auto or repeat request permits the same conservative checks. Neither overrides a prior adaptation, a failed ownership check or withdrawn authority. Adapt suppresses any prior. It can return the authorized current declaration or a changed-source notice with fresh evidence. If evidence cannot be verified, there is no packet. When automatic delivery is enabled the extension publishes the verified packet once with the lens.
+
+The validation result carries a fixed reason on refusal. ROLE_CONFLICT means the call is syntactically allowed and binds, but would change a protected mapping. Stop for review. Other refusals indicate invalid input, an unbindable call or a changed context. Recheck immediately before any edit, including after waiting for approval. The legacy validateCall API checks binding only. Neither validation method writes a file.
+
+The guarded owner proof is local. A file of at most 120 editor lines must have a single top-level synchronous function with a simple one-line header, ordinary parameters, and only the selected direct return. Comments and blank lines outside the declaration are allowed. Annotations, defaults, decorators, nested or multiple definitions and unrelated expressions cannot establish continuity. The AST check returns a digest of the header and line positions. Registration and receipt must match. A 0.2.3 guarded record lacks this proof and can at most supply otherwise authorized current evidence. Reading it never adds the proof. To opt into reuse, review the selection, retire the old record and explicitly register it again.
+
+## Shared workspace storage
+
+Each window checks its persisted registration before use. A cooperating 0.2.4 writer changes its revision even when re-enabling exactly the same setup. A stale window must reload and review the current registration. It cannot silently adopt a replacement binding. Display updates use a best-effort directory watcher. Revalidate at the point of use because updates to the editor, storage and external callers do not form a single transaction.
+
+Only one registration mutation at a time can hold the workspace storage lock. An interrupted operation may leave the lock or a pending registration. Unchanged, valid grants remain readable. Disable immediately stops delivery in the requesting window; if persistence fails, other windows remain subject to the last durable state. Do not assume workspace-wide withdrawal until disable succeeds.
+
+If a writer stays busy, first finish the operation or close every VS Code window and extension host sharing this workspace storage. Only after verifying that no writer remains, back up the extension storage and rename the abandoned registration-v1.lock file inside that storage directory. Reopen one window, review any pending entry, and retire it explicitly before trying again. Never replace the ledger or registration JSON with a stale copy. The extension never breaks a lock by age. Do not share storage concurrently with older versions or external writers. These checks assume cooperative local storage and do not detect arbitrary restoration of identical bytes.
 
 Protection covers explicit argument destinations only. It cannot verify business intent, a previously incorrect mapping, or behavior inside the callable. A matching header is a conservative heuristic. Keep all user approval and source freshness checks in the consuming workflow.
 

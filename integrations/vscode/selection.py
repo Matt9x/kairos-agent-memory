@@ -1,5 +1,6 @@
-"""Check a single VS Code selection. Only a boolean ever leaves this process."""
+"""Check one selection. Optionally return a digest of its unambiguous enclosing header."""
 import ast
+import hashlib
 import json
 import keyword
 import re
@@ -29,7 +30,33 @@ def simple_call(node, names):
             and len({arg.id for arg in args}) == len(args))
 
 
-def valid(data):
+def owner(tree, target, text):
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    if len(lines) > 120 or len(tree.body) != 1:
+        return None
+    fn = tree.body[0]
+    if (not isinstance(fn, ast.FunctionDef) or fn.col_offset != 0 or fn.decorator_list
+            or fn.returns or getattr(fn, "type_params", ()) or len(fn.body) != 1
+            or not isinstance(fn.body[0], ast.Return) or fn.body[0].value is not target):
+        return None
+    args = fn.args
+    names = [a.arg for a in args.args]
+    if (args.posonlyargs or args.kwonlyargs or args.defaults or args.kwarg or args.vararg
+            or any(a.annotation for a in args.args) or len(set(names)) != len(names)):
+        return None
+    header = lines[fn.lineno - 1]
+    if not re.fullmatch(r"def[ \t]+[a-zA-Z_]\w*[ \t]*\([\w, \t]*\)[ \t]*:[ \t]*", header, re.ASCII):
+        return None
+    if isinstance(target, ast.Call):
+        values = target.args + [kw.value for kw in target.keywords]
+        if any(v.id not in names for v in values):
+            return None
+    # Position, header and selection ownership only. Never include the expression or its arguments.
+    proof = ["selected-return/1", fn.lineno, fn.body[0].lineno, header]
+    return hashlib.sha256(json.dumps(proof, separators=(",", ":")).encode("ascii")).hexdigest()
+
+
+def valid(data, details=None):
     if type(data) is not dict or set(data) != FIELDS:
         return False
     text, symbol, selected = data["text"], data["symbol"], data["selected"]
@@ -52,7 +79,8 @@ def valid(data):
     # AST columns are UTF-8 byte offsets. Match the exact buffer slice as well
     # as the AST range so a second same-length call cannot stand in for it.
     end = col + len(selected)
-    stack = [(ast.parse(text), False)]
+    tree = ast.parse(text)
+    stack = [(tree, False)]
     while stack:
         node, in_function = stack.pop()
         if isinstance(node, STRINGS):
@@ -71,9 +99,14 @@ def valid(data):
                 expr = node.value
                 if (isinstance(expr, ast.Constant) and expr.value is Ellipsis and expr.col_offset == col
                         and re.fullmatch(r"return[ \t]+\.\.\.", ast.get_source_segment(text, node))):
+                    if details is not None:
+                        details["owner"] = owner(tree, expr, text)
                     return True
             if not placeholder and isinstance(node, ast.Call) and node.col_offset == col:
-                return ast.get_source_segment(text, node) == selected and simple_call(node, names)
+                accepted = ast.get_source_segment(text, node) == selected and simple_call(node, names)
+                if accepted and details is not None:
+                    details["owner"] = owner(tree, node, text)
+                return accepted
         stack.extend((child, in_function) for child in ast.iter_child_nodes(node))
     return False
 
@@ -86,12 +119,13 @@ def unique(pairs):
 
 
 if __name__ == "__main__":
+    details = {} if sys.argv[1:] == ["--owner"] else None
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             raw = sys.stdin.buffer.read(MAX_WIRE + 1)
             ok = (len(raw) <= MAX_WIRE and b"\n" not in raw.rstrip(b"\r\n")
-                  and valid(json.loads(raw.decode("utf-8"), object_pairs_hook=unique)))
+                  and valid(json.loads(raw.decode("utf-8"), object_pairs_hook=unique), details))
     except Exception:
         ok = False
-    print('{"ok":true}' if ok else '{"ok":false}')
+    print(json.dumps({"ok": bool(ok), **(details if ok and details else {})}, separators=(",", ":")))

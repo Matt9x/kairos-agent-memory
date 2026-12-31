@@ -8,7 +8,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 
 def stage_files():
-    out={k:(HERE/k).read_bytes() for k in ['package.json','extension.cjs','transport.cjs','assistant.cjs','workflow.cjs','guarded.cjs','selection.py','README.md']}
+    out={k:(HERE/k).read_bytes() for k in ['package.json','extension.cjs','transport.cjs','assistant.cjs','workflow.cjs','guarded.cjs','registration.cjs','selection.py','README.md']}
     out.update({'LICENSE':(ROOT/'LICENSE').read_bytes(),'runtime/package.json':b'{"private":true,"type":"module"}\n',
                 'runtime/host-assets/inspect_call.py':(ROOT/'host-assets/inspect_call.py').read_bytes()})
     dist=(ROOT/'dist').resolve()

@@ -15,6 +15,37 @@ def payload(text, selected="api(x)", symbol="quota", allow=False):
 
 
 class SelectionTest(unittest.TestCase):
+    def owner(self, text, choice):
+        data = payload(text, choice, allow=choice == "...")
+        p = subprocess.run(CHECK + ["--owner"], input=json.dumps(data).encode()+b"\n",
+                           capture_output=True, timeout=10, check=True)
+        self.assertEqual(p.stderr, b"")
+        result = json.loads(p.stdout)
+        self.assertEqual(set(result), {"ok", "owner"})
+        self.assertTrue(result["ok"])
+        if result["owner"] is not None:
+            self.assertRegex(result["owner"], "^[a-f0-9]{64}$")
+        return result["owner"]
+
+    def test_owner_is_the_single_top_level_return_not_a_textual_guess(self):
+        header = "# local\ndef run(api,x):\n    return "
+        old = self.owner(header+"api(x)\n", "api(x)")
+        self.assertIsNotNone(old)
+        self.assertEqual(old, self.owner((header+"...\n").replace("\n", "\r\n"), "..."))
+        self.assertNotEqual(old, self.owner(header.replace("run", "other")+"...\n", "..."))
+        for source in [
+            "def prior(): pass\nresult=api(x)",
+            "def f(api,x):\n    return api(x) if x else None",
+            "def f(api,x):\n    return api(x)\n    return x",
+            "def f(api):\n    return api(x)",
+            "def f(api,x=1):\n    return api(x)",
+            "def f(\n api,x\n):\n    return api(x)",
+            "def f(api,x):\n    return (lambda: api(x))()",
+            "async def f(api,x):\n    return api(x)",
+            "def f(api,x):\n    def inner(api,x):\n        return api(x)",
+        ]:
+            self.assertIsNone(self.owner(source,"api(x)"))
+
     def check(self, expected, data):
         raw = data if isinstance(data, bytes) else json.dumps(data, ensure_ascii=False).encode()
         proc = subprocess.run(CHECK, input=raw + b"\n", capture_output=True, timeout=10)
