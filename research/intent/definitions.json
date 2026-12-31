@@ -1,0 +1,18 @@
+{
+  "k13df2f1f56": "pos_x and pos_y are the numeric horizontal and vertical placement settings.",
+  "k21212d3900": "In the two-factor product the leading output component axis comes from u and the next comes from v.",
+  "k21a5f61b97": "paths contains the accumulated warping costs. row and col select the vertical and horizontal backtracking indices.",
+  "k3e951aec4c": "gdf contains the geographic records. from_crs specifies their incoming reference system. to_crs defines the result.",
+  "k3f49b65213": "The documented image fidelity convention uses x for the image being assessed and y for the reference.",
+  "k3f751ff85e": "src_index locates the moved item. dest_index denotes an insertion boundary before an existing item.",
+  "k4f23930d01": "src_crs describes the geometry on entry, dst_crs defines the requested coordinates, and geom is the geometry.",
+  "k90a3df74ff": "x is the horizontal pixel coordinate and y is the vertical pixel coordinate.",
+  "k919fc2d675": "n gives the number of colors. start and stop are the first and last positions sampled along a color map.",
+  "kb7c98d1e6b": "d_lon and d_lat are the longitude and latitude grid increments in degrees.",
+  "kd3e3062046": "start is the initial unit quaternion, end the final one, and t the interpolation fraction.",
+  "ke3457a65ee": "lr_scheduler is the schedule following the ramp. warmup_start_value and warmup_end_value are the first and last rates. warmup_duration counts ramp events.",
+  "ke63db9a36b": "src denotes the existing image grid. dst denotes the grid of the reprojected result.",
+  "ke8c41e3528": "The public wrapper documentation describes x as the set searched and y as the points for which neighbors are sought.",
+  "kecbaa1aba1": "latitude represents north-south angular position. longitude represents east-west angular position.",
+  "kfbc2e183ad": "source holds the measured data. target can be an array specifying the units of the converted result."
+}

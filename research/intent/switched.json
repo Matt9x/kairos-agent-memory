@@ -1,0 +1,121 @@
+{
+  "k13df2f1f56": {
+    "request": "Create a graphic label style. Apply berry_offset to vertical placement and olive_offset to horizontal placement. They are distinct positive pixel distances. Leave other options at their defaults.",
+    "roles": {
+      "pos_x": "olive_offset",
+      "pos_y": "berry_offset"
+    }
+  },
+  "k21212d3900": {
+    "request": "Form a tensor product of two nonparallel real vector fields on identical evaluation points. Use jade_field for the first tensor axis and amber_field for the second tensor axis. Both fields have the same number of components.",
+    "roles": {
+      "u": "jade_field",
+      "v": "amber_field"
+    }
+  },
+  "k21a5f61b97": {
+    "request": "Backtrack through cost_grid, a square accumulated warping-cost matrix with valid routes from every interior cell. For the initial cell, take silver_tick as the vertical index and gold_tick as the horizontal index. Both indices are distinct, positive and interior.",
+    "roles": {
+      "col": "gold_tick",
+      "paths": "cost_grid",
+      "row": "silver_tick"
+    }
+  },
+  "k3e951aec4c": {
+    "request": "Return a transformed copy of site_table, an in-memory table of points with no embedded projection. Use plum_frame for the requested coordinates and jade_frame for the incoming coordinates. Both describe self-contained local metric projections differing only in their false northings. All points are valid in both, with no grid lookup.",
+    "roles": {
+      "from_crs": "jade_frame",
+      "gdf": "site_table",
+      "to_crs": "plum_frame"
+    }
+  },
+  "k3f49b65213": {
+    "request": "Compute pixel-domain visual information fidelity with amber_frame as the reference image and violet_frame as the estimate under test. The two different textured grayscale image tensors are on the same device, identically shaped at 256 by 256, normalized to the unit range and differ in contrast.",
+    "roles": {
+      "x": "violet_frame",
+      "y": "amber_frame"
+    }
+  },
+  "k3f751ff85e": {
+    "request": "Reorder a detached flat list of distinct items with no listeners. The two indices are valid interior positions separated by at least three places. Use amber_slot for the insertion point just before the indexed item and violet_slot for the item to move.",
+    "roles": {
+      "dest_index": "amber_slot",
+      "src_index": "violet_slot"
+    }
+  },
+  "k4f23930d01": {
+    "request": "Transform site_point. Interpret cedar_frame as the frame wanted for the result and maple_frame as the frame of the supplied coordinates. They are self-contained local projected coordinate definitions in metres with different false eastings. The point is valid in both, with no external grid lookup.",
+    "roles": {
+      "dst_crs": "cedar_frame",
+      "geom": "site_point",
+      "src_crs": "maple_frame"
+    }
+  },
+  "k90a3df74ff": {
+    "request": "Read one color from a square image with pixel bytes already in memory. Use plum_index for the vertical coordinate and jade_index for the horizontal coordinate. Both are distinct valid integer coordinates, and the transposed locations have different colors.",
+    "roles": {
+      "x": "jade_index",
+      "y": "plum_index"
+    }
+  },
+  "k919fc2d675": {
+    "request": "Request swatch_count colors, at least three. Use gold_fraction as the initial palette position and plum_fraction as the final palette position. Both are in the unit interval and identify different colors in the default palette. Sampling in either direction is valid.",
+    "roles": {
+      "n": "swatch_count",
+      "start": "gold_fraction",
+      "stop": "plum_fraction"
+    }
+  },
+  "kb7c98d1e6b": {
+    "request": "Build a global grid in degrees. Use coarse_stride for north-south spacing and fine_stride for east-west spacing. Both are distinct positive increments below twenty degrees that divide 180 exactly.",
+    "roles": {
+      "d_lat": "coarse_stride",
+      "d_lon": "fine_stride"
+    }
+  },
+  "kd3e3062046": {
+    "request": "Interpolate between two distinct, non-antipodal unit quaternions. Use maple_pose as the departure orientation and cedar_pose as the destination orientation. Evaluate at progress_share, a fraction strictly between zero and one half.",
+    "roles": {
+      "end": "cedar_pose",
+      "start": "maple_pose",
+      "t": "progress_share"
+    }
+  },
+  "ke3457a65ee": {
+    "request": "Prepend a linear learning-rate ramp to main_schedule, a fresh in-memory scheduler for one optimizer group. Use copper_rate as the initial rate and silver_rate as the final rate. Both are positive, distinct and differ from the main rate. Run for ramp_count events, at least three. Either ramp direction is allowed.",
+    "roles": {
+      "lr_scheduler": "main_schedule",
+      "warmup_duration": "ramp_count",
+      "warmup_end_value": "silver_rate",
+      "warmup_start_value": "copper_rate"
+    }
+  },
+  "ke63db9a36b": {
+    "request": "Compute the overlap for a raster reprojection. Let birch_grid be the original image grid and willow_grid be the requested output grid. These are overlapping affine image grids with unequal resolutions in one local coordinate system.",
+    "roles": {
+      "dst": "willow_grid",
+      "src": "birch_grid"
+    }
+  },
+  "ke8c41e3528": {
+    "request": "Using the local nearest-neighbor operator, treat cobalt_cloud as the pool to search and amber_cloud as the queries. Return one nearest match index per query. The two nonempty point matrices share a feature dimension and have different sizes with no distance ties.",
+    "roles": {
+      "x": "cobalt_cloud",
+      "y": "amber_cloud"
+    }
+  },
+  "kecbaa1aba1": {
+    "request": "Convert a geographic point to UTM. Interpret violet_angle as degrees north of the equator and amber_angle as degrees east of Greenwich. Both angles are different and between two and sixty degrees.",
+    "roles": {
+      "latitude": "violet_angle",
+      "longitude": "amber_angle"
+    }
+  },
+  "kfbc2e183ad": {
+    "request": "Convert length measurements. Treat violet_series as the array defining the desired units and copper_series as the series whose values to convert. Both are same-shaped numeric data arrays, one with metre units and one with centimetre units, with explicit metadata and no special conversion rules.",
+    "roles": {
+      "source": "copper_series",
+      "target": "violet_series"
+    }
+  }
+}
