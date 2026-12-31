@@ -2,6 +2,24 @@
 
 单次运行只生成合成材料，进行一对真实 VS Code 会话。18 个控制各用一份独立文件。第一期选取并登记旧调用。应用、扩展宿主和本地辅助进程退出后，在同一物理工作区原位换版，安装指定的本地 VSIX。第二期只使用生产 API。全程没有模型请求、上游项目或真人评分。
 
+## 最终集成核验
+
+本地源码版本 `90a0122` 和独立重建的 0.2.4 SHA-256 均指向 `151580f80cc487e6296571f971203f560c4063c5698a22c0bb44a562db1f1b5e` 对应的包。真实 VS Code 的 18 项合成控制全部符合预期。16 次发布、12 次保存。3 次由 ROLE_CONFLICT 拦下，2 次无证据由控制器阻止，1 次通用调用无法绑定。其中包含有意换位被显式 auto 拦下和无意换位被 adapt 放行的限制。合成控制符合预期并不表示所有写入都符合任务意图。
+
+另用[相同历史动作](../guard-replay/AUTO024.zh-CN.md)在 7 对真实编辑器会话中重放 76 个不同调用，显式选择 auto。7 个原有误写被拒绝，13 个误写仍可通过，56 个原有正确调用都保留。按第一次试验的实际频次恢复后，可拒绝的是 62 个误写中的 28 个。不能当作新的模型答案或未见项目结果。
+
+## 模型和两款真实客户端的版本短测
+
+[真实客户端程序](clients.py)复用第二期的六个已见项目和未经改写的任务（4、5、13、25、49、101）。单种子 98011、无提醒，Codex 先省略意图再显式传 auto，OpenCode 顺序反转。4 对真实启动、24 次请求均收到任务。每组通过 4/6、错写 2/6，合计 16/24 和 8/24，消耗 184,422 个模型 token。两个项目新增必需参数后，角色错配仍然存在。省略意图的 12 次均仅有当前签名。显式 auto 的 12 次中 8 次可见旧例，4 次仅有当前证据。
+
+短测用于确认此包和两个客户端连通并核对交付内容。选题受已经观察到的坏例影响，只做集成检查，无独立效应量、无真人评审。INPUT 指向第二期核验过的 tasks 目录，CACHE 为对应项目归档，PACK 为本版安装包及展开目录，HOST 条件见[现场约束](../replication/REPRODUCE.zh-CN.md)，RUN 和 RESULT 均为新路径。
+
+```sh
+python -I -B -S research/release-smoke/clients.py --freeze --run RUN --materials INPUT --guarded PACK
+python -I -B -S research/release-smoke/clients.py --execute --run RUN --materials INPUT --guarded PACK --host HOST
+python -I -B -S research/release-smoke/clients.py --grade --run RUN --materials INPUT --guarded PACK --cache CACHE --out RESULT
+```
+
 ## 操作
 
 在工程根运行，先做离线检查。PACK 是含 kairos-call-memory.vsix 和已展开 extension 文件夹的路径，OUT 必须是新的独立工作目录，SHA256 是预先核实的集成包完整摘要。不要复用其他构建的摘要。
