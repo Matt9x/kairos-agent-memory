@@ -1,0 +1,22 @@
+{
+  "control": "a14308aa64773e2916539a7cd749622e033488df1c330cc1e8d546c9d1c43d75",
+  "counts": {
+    "assignments": 384,
+    "restarts": 64
+  },
+  "files": {
+    "ORDER-PLAN.zh-CN.md": "9d21908ca1cb87484bac5cefeaf82ac04fc75d4b170e2737b4533186dd983a4b",
+    "PROTOCOL.zh-CN.md": "e2ba04a0900ac77c34c7a194922144969da917b87d417432f99ec9a40a7f1e01",
+    "check_order.py": "bf6e4b215c52bc991c52124f3800fffde3c876850998299a137f9917053fa812",
+    "order-prompts.json": "3d4e341d52018c4beb6285c6025f2728650ea95dcc56536342a9bc6e03017c60",
+    "order.json": "0e5cac800c40be83319e556d7421935fb77217408bd68a8528519d0ddc517900",
+    "order_score.py": "cf49825f85fd45277091450a8bf1c5d1eda6b204f3fd0dd09d0204257f12cf92",
+    "order_trial.py": "26d278f984a7414cf99bf9a7596f68a63a714aa1eddcda8091e25033e4379602"
+  },
+  "fixtures": "0d1f19f2483ea603bee69758b919f931bf166abf7f306b407c3c12b0240e8d40",
+  "guarded": "3692aaed7418adefb3458297790cc2054d3e5ef2ab24f4dda410a1115f222408",
+  "model": "qwen3:4b-instruct-2507-q8_0",
+  "prior": "397dd1ab041e24b229dabf557b84a55013ca8eb0f31c23b8f21ffdec90c4dcd9",
+  "schema": "word-order-1",
+  "weights": "aa7252f68dda4d25dfffa65b3760af6d2c3231a140c0060c78d444686d98a374"
+}
