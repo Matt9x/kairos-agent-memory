@@ -7,11 +7,25 @@ and custom `SymbolExtractorPort` implementations keep their own policies.
 
 ## JS / TS callable boundaries
 
-`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v6`. This
+`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v7`. This
 separately versions which bytes enter the JS / TS normalizer. The rule at
 `7c42fd3` had no exported boundary identifier. Normalization remains
 `kairos-lexical-v2`, with no new hash prefix, URI or database migration.
 The Python extractor is unchanged.
+
+### v7 · End an initializer after a completed postfix expression
+
+A line ending in `count++` can finish a declaration without a semicolon.
+The next field or variable can replace a method recorded by an old claim.
+The extractor checks contiguous signs, the preceding target and its line,
+including TypeScript non-null assertions. Prefix updates and separate
+binary signs can still take their operand on a new line. This remains a
+conservative lexer, with no guarantee for arbitrary runtime assignment.
+
+See the [disk upgrade](../research/postfix/README.zh-CN.md). A previously
+accepted review can have relied on an incorrect range. Sync a separate,
+matched copy before use, inspect withdrawn sources and perform a new
+review. Do not trust an unsynchronized old projection.
 
 ### v6 · Track additional bindings and semicolon-free fields
 
