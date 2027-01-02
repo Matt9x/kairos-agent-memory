@@ -28,9 +28,9 @@ const UNICODE_ID_START = /[\p{L}\p{Nl}]/u;
 const UNICODE_ID_PART = /[\p{L}\p{N}\p{Mn}\p{Mc}\u200c\u200d]/u;
 
 /** Identifies the policy, independent of the package or SQLite schema version. */
-export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v2';
+export const BUILTIN_SYMBOL_NORMALIZATION_VERSION = 'kairos-lexical-v3';
 /** Selection of JS / TS callable slices precedes normalization. */
-export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v7';
+export const BUILTIN_JS_CALLABLE_BOUNDARY_VERSION = 'kairos-js-callable-v8';
 
 // Keep original offsets in descriptors. Count CRLF once, at LF.
 function jsLineBreak(source: string, index: number): boolean {
@@ -301,6 +301,16 @@ type DeclarationScope = 'file' | 'block' | 'other';
 const CONTROL_GROUPS = new Set(['if', 'for', 'switch', 'while', 'catch']);
 const BLOCK_PREFIXES = new Set([';', '{', '}', 'else', 'do', 'try', 'catch', 'finally']);
 
+// A bare block can follow a simple assignment without an explicit semicolon.
+// Restrict this cut to a complete single operand so a function body, class
+// body or object following an operator keeps its original enclosing scope.
+function blockAfterOperand(tokens: Token[], open: number): boolean {
+  if (tokens[open - 2]?.value !== '=') return false;
+  const operand = tokens[open - 1]!;
+  return operand.kind !== 'punct' && !OPERAND_PREFIXES.has(operand.value) &&
+    operand.value !== 'yield' && tokens[open]!.line > operand.line;
+}
+
 // var can overwrite an outer name even inside a control block. Only
 // recognize plain blocks here. Never publish inner declarations as anchors.
 function declarationScopes(tokens: Token[], match: Map<number, number>): DeclarationScope[] {
@@ -312,7 +322,7 @@ function declarationScopes(tokens: Token[], match: Map<number, number>): Declara
     if (tokens[i]!.value === '{') {
       const prev = tokens[i - 1]?.value;
       const head = prev === ')' ? match.get(i - 1) : undefined;
-      const block = !prev || BLOCK_PREFIXES.has(prev) ||
+      const block = !prev || BLOCK_PREFIXES.has(prev) || blockAfterOperand(tokens, i) ||
         (head !== undefined && CONTROL_GROUPS.has(tokens[head - 1]?.value ?? ''));
       stack.push(block && scope !== 'other' ? 'block' : 'other');
     } else if (tokens[i]!.value === '}' && stack.length > 1) stack.pop();
@@ -363,6 +373,7 @@ function findStatementEnd(tokens: Token[], startIdx: number, declineVariable?: (
   for (let i = startIdx; i < tokens.length; i++) {
     const token = tokens[i]!;
     const value = token.value;
+    if (depth === 0 && value === '{' && blockAfterOperand(tokens, i)) return i - 1;
     if (value === '(' || value === '[' || value === '{') { depth++; continue; }
     if (value === ')' || value === ']' || value === '}') {
       if (depth === 0) return Math.max(startIdx, i - 1);
@@ -371,7 +382,13 @@ function findStatementEnd(tokens: Token[], startIdx: number, declineVariable?: (
     }
     if (depth !== 0) continue;
     if (value === ';') return i;
-    if (i > startIdx && token.line > tokens[i - 1]!.line && DECLARATION_STARTERS.has(value)) {
+    if (i > startIdx && token.line > tokens[i - 1]!.line) {
+      // A control statement after an unterminated declaration owns its
+      // block. Let the outer scan visit any var bindings in that block.
+      // A property access such as obj.\nif() still belongs to the initializer.
+      if ((CONTROL_GROUPS.has(value) || value === 'try' || value === 'do') &&
+          tokens[i - 1]!.value !== '.') return i - 1;
+      if (!DECLARATION_STARTERS.has(value)) continue;
       if (continuesExpression(tokens, i)) continue;
       if (declineVariable && possibleContinuation(tokens, i)) {
         // These may be expression continuations. Reject the partial prefix
@@ -953,6 +970,7 @@ export function normalizeJsCode(raw: string): string {
   const tokens = lexJs(raw);
   const parts: string[] = [];
   let needsV2 = false;
+  let assertionEnd = -1;
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i]!;
     const next = tokens[i + 1];
@@ -962,7 +980,18 @@ export function normalizeJsCode(raw: string): string {
     // without changing the lexer consumed by the symbol boundary scanner.
     if (sameSigns) needsV2 = true;
     if (i > 0) {
-      const restricted = restrictedGap(tokens, i, update);
+      // In TS, x!++ followed by y updates x. A line break before the
+      // assertion or the update can make ++y a separate expression.
+      // Preserve each gap, including a break inside a chain of assertions.
+      const prev = tokens[i - 1]!;
+      if (token.value === '!' && (prev.kind === 'ident' || prev.value === ')' || prev.value === ']')) {
+        let j = i + 1;
+        while (tokens[j]?.value === '!') j++;
+        const sign = tokens[j];
+        if ((sign?.value === '+' || sign?.value === '-') &&
+            tokens[j + 1]?.value === sign.value && tokens[j + 1]!.start === sign.end) assertionEnd = j;
+      }
+      const restricted = i <= assertionEnd || restrictedGap(tokens, i, update);
       if (restricted) needsV2 = true;
       const lineBreak = restricted && /[\r\n\u2028\u2029]/.test(raw.slice(tokens[i - 1]!.end, token.start));
       parts.push(lineBreak ? '\n' : ' ');
@@ -970,7 +999,9 @@ export function normalizeJsCode(raw: string): string {
     parts.push(token.value);
     if (update) parts.push(tokens[++i]!.value);
   }
-  return canonicalSymbol(parts.join(''), needsV2);
+  // Both variants had the same v2 text. Invalidate either old observation
+  // using a second leading LF only on slices with these assertion gaps.
+  return assertionEnd >= 0 ? '\n\n' + parts.join('') : canonicalSymbol(parts.join(''), needsV2);
 }
 
 /* ---------------------------------------------------------------------------
@@ -980,7 +1011,6 @@ export function normalizeJsCode(raw: string): string {
 type PythonQuote = '"' | "'" | '"""' | "'''";
 
 interface PyLineInfo {
-  raw: string;
   indent: number;
   startsStatement: boolean;
   codeText: string; // no comments, literal bodies or leading whitespace
@@ -1049,7 +1079,7 @@ function analyzePythonLines(content: string): PyLineInfo[] {
     if (quote?.length === 1 && i <= raw.length) quote = null;
     continuedLine = !quote && codeText.endsWith('\\');
     result.push({
-      raw, indent, codeText, normalized, startsInLiteral,
+      indent, codeText, normalized, startsInLiteral,
       startsStatement: atBoundary && codeText.length > 0,
     });
   }
@@ -1085,19 +1115,13 @@ function extractPythonSymbols(content: string): SymbolDescriptor[] {
     const kind: 'def' | 'class' = classMatch ? 'class' : 'def';
     const name = classMatch ? classMatch[1]! : defMatch![2]!;
     let startLineIndex = i;
-    // Include directly preceding decorator lines at the same indentation.
-    let d = i - 1;
-    while (d >= 0) {
+    // A decorator is one logical statement. Walk past its continuations
+    // and interleaved comments, stopping at the first unrelated statement.
+    for (let d = i - 1; d >= 0; d--) {
       const prev = lines[d]!;
-      if (!prev.raw.trim()) break;
-      const trimmed = prev.raw.trim();
-      const prevIndent = prev.indent;
-      if (prev.startsStatement && trimmed.startsWith('@') && prevIndent === info.indent) {
-        startLineIndex = d;
-        d--;
-        continue;
-      }
-      break;
+      if (!prev.startsStatement) continue;
+      if (prev.indent !== info.indent || !prev.codeText.trimStart().startsWith('@')) break;
+      startLineIndex = d;
     }
     headers.push({
       kind,

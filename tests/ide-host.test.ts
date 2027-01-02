@@ -395,3 +395,32 @@ for (const table of ['commands', 'receipts']) {
     assert.equal(rows(db).receipts, 1);
   });
 }
+
+test('a pattern capture can take over the registered Python binding', async t => {
+  const { open, write } = fixture(t);
+  const host = open();
+  await host.remember(record);
+  assert.equal((await host.deliver(record.key, 'repeat')).status, 'eligible');
+  write(original + '\nmatch 42:\n    case quota: pass\n');
+  const delivered = await host.deliver(record.key, 'repeat');
+  const binds = await host.checkCall(record.sourceId, record.example)
+    .then(result => result.binds, (error: unknown) => {
+      if ((error as { code?: string }).code !== 'AMBIGUOUS_SYMBOL') throw error;
+      return false;
+    });
+  assert.deepEqual({ status: delivered.status, hasExample: !!delivered.example, binds },
+    { status: 'unavailable', hasExample: false, binds: false });
+});
+
+test('symbol mode observes changes inside a multiline decorator', async t => {
+  const { open, write } = fixture(t);
+  const decorated = (n: number) => 'from functools import lru_cache\n@lru_cache(\n    maxsize=' + n + ',\n)\n' + original;
+  write(decorated(0));
+  const host = open();
+  await host.remember({ ...record, mode: 'symbol' });
+  assert.equal((await host.deliver(record.key, 'repeat')).status, 'eligible');
+  write(decorated(10));
+  const result = await host.deliver(record.key, 'repeat');
+  assert.equal(result.example, undefined);
+  assert.notEqual(result.status, 'eligible');
+});

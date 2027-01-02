@@ -377,7 +377,7 @@ test('legacy adoption is explicit, init-only and produces a local MCP config wit
     const explicit = runCli(repo, ['init', '--adopt-unbound-scope', ...flags]);
     assert.equal(explicit.status, 0, explicit.stderr);
     const result = JSON.parse(explicit.stdout);
-    assert.equal(result.schemaVersion, 4);
+    assert.equal(result.schemaVersion, 5);
     const config = result.mcp.mcpServers.kairos;
     assert.equal(config.command, process.execPath);
     assert.ok(existsSync(config.args[0]));

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, realpathSync, statSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { basename, dirname, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { explainMemoryEligibilityBatch } from '../core/memoryCore.js';
 import type { MemorySnapshotLike, TraceSink } from '../core/types.js';
@@ -146,6 +146,7 @@ export class GitWorkspaceSyncer {
   readonly scopeId: string;
   readonly ignore: readonly string[];
   private readonly runtimePaths = new Set<string>();
+  private readonly pendingRuntimeLinks = new Set<string>();
   readonly onTrace?: TraceSink;
   readonly provenanceGranularity: ProvenanceGranularity;
   readonly extractor: SymbolExtractorPort;
@@ -174,8 +175,23 @@ export class GitWorkspaceSyncer {
     const paths = [...(options.runtimeFiles ?? [])];
     if (db !== ':memory:') paths.push(db, db + '-wal', db + '-shm', db + '-journal');
     for (const path of paths) {
-      this.runtimePaths.add(this.pathKey(resolve(path)));
-      try { this.runtimePaths.add(this.pathKey(realpathSync.native(path))); } catch { /* Not created yet. */ }
+      const absolute = resolve(path);
+      this.runtimePaths.add(this.pathKey(absolute));
+      // Trace files and SQLite sidecars may not exist when the syncer starts.
+      // Resolve the containing directory too, so an alias of the worktree
+      // cannot turn a later-created runtime file into a tracked source.
+      try {
+        const parent = realpathSync.native(dirname(absolute));
+        this.runtimePaths.add(this.pathKey(resolve(parent, basename(absolute))));
+      } catch { /* Keep the configured path if its directory is unavailable. */ }
+      try { this.runtimePaths.add(this.pathKey(realpathSync.native(absolute))); }
+      catch {
+        // A final symlink can exist before the first append creates its
+        // destination. Retry only those links, not absent SQLite sidecars.
+        try {
+          if (lstatSync(absolute, { throwIfNoEntry: false })?.isSymbolicLink()) this.pendingRuntimeLinks.add(absolute);
+        } catch { /* The configured name is already excluded. */ }
+      }
     }
     this.onTrace = options.onTrace;
     this.provenanceGranularity = normalizeGranularity(options.provenanceGranularity);
@@ -199,6 +215,12 @@ export class GitWorkspaceSyncer {
   private runtimeFile(relpath: string): boolean {
     if (!this.runtimePaths.size) return false;
     const path = resolve(this.repoRoot, relpath);
+    for (const link of this.pendingRuntimeLinks) {
+      try {
+        this.runtimePaths.add(this.pathKey(realpathSync.native(link)));
+        this.pendingRuntimeLinks.delete(link);
+      } catch { /* Recheck after the first write. */ }
+    }
     if (this.runtimePaths.has(this.pathKey(path))) return true;
     try {
       return this.runtimePaths.has(this.pathKey(realpathSync.native(path)));

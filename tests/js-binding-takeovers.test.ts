@@ -150,6 +150,56 @@ test('ordinary control blocks share var bindings but local declarations do not',
   }
 });
 
+test('a semicolon-free initializer leaves control statements visible to the binding scan', () => {
+  for (const statement of [
+    '{ var quota = () => 5; }',
+    'if (active) { var quota = () => 5; }',
+    'while (active) { var spare, quota = other; break; }',
+    'for (var quota of values) {}',
+    'switch (active) { case true: var {quota} = options; }',
+    'do { var quota = other; } while (false);',
+    'try { noop(); } catch { var quota = fallback; }',
+  ]) {
+    for (const gap of ['\n', '\r', '\r\n', '\u2028', '\u2029', '/*\n*/']) {
+      const found = slices([original, 'const active = true' + gap + statement, neighbor].join('\n'));
+      assert.equal(found.has('quota'), false, statement);
+      assert.equal(found.has('active'), false, statement);
+      assert.equal(found.get('beside'), neighbor);
+    }
+  }
+  for (const statement of [
+    '{ const quota = other; }',
+    'if (active) { let quota = other; }',
+    'if (active) { function local() { var quota = other; } }',
+    'for (const quota of values) {}',
+  ]) {
+    const found = slices([original, 'const active = true', statement, neighbor].join('\n'));
+    assert.equal(found.get('quota'), original);
+    assert.equal(found.get('beside'), neighbor);
+  }
+  const property = 'const read = () => obj.\nif();';
+  assert.equal(slices(property).get('read'), property);
+});
+
+test('a bare block after a simple assignment shares var, a callable body keeps its own scope', () => {
+  for (const declaration of ['const flag: boolean = true', 'let flag = selected', 'var flag = 42']) {
+    const found = slices([original, declaration, '{ var {quota} = options; }', neighbor].join('\n'));
+    assert.equal(found.has('quota'), false, declaration);
+    assert.equal(found.get('beside'), neighbor);
+  }
+  for (const local of [
+    'const f = () =>\n{ var quota = () => 5; };',
+    'const f = function(): true\n{ var quota = () => 5; return true; };',
+    'const f = class\n{ static { var quota = () => 5; } };',
+    'const f = typeof\n{ method() { var quota = () => 5; } };',
+  ]) {
+    const found = slices([original, local, neighbor].join('\n'));
+    assert.equal(found.get('quota'), original, local);
+    assert.equal(found.get('f'), local, local);
+    assert.equal(found.get('beside'), neighbor);
+  }
+});
+
 test('field continuations, declaration generics and initialized neighbors keep exact spans', () => {
   for (const next of ['quota\n() { return 3; }', 'quota\n= () => 3;', 'quota:\n number = () => 3;',
     'static\nquota() { return 3; }', 'quota<T,\n U = string>(a:T, b?:U) { return a; }']) {

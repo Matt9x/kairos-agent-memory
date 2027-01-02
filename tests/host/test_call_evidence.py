@@ -166,6 +166,38 @@ def load(
         for value in inspect(*[request(plan=p) for p in plans]):
             self.assertEqual(value, {"ok": False, "code": "INVALID_PLAN"})
 
+    def test_current_scope_captures_and_header_expressions_replace_names(self):
+        prefix = "def load(x): return x\n"
+        changes = [
+            "match 42:\n    case load: pass",
+            "match [1]:\n    case [*load]: pass",
+            "match {}:\n    case {**load}: pass",
+            "try: raise ValueError()\nexcept ValueError as load: pass",
+            "def configure(y=(load := 42)): pass",
+            "handler = lambda v=(load := 42): v",
+            "class Derived((load := object)): pass",
+            "@(load := identity)\ndef another(): pass",
+            "values = [v for v in [1] if (load := v)]",
+        ]
+        cases = [request(prefix + change, example="api(data)") for change in changes]
+        cases.append(request("class K:\n    def load(self, x): pass\n    match 1:\n        case load: pass",
+                             "K.load", example="api(data)"))
+        for result in inspect(*cases):
+            self.assertEqual(result, {"ok": False, "code": "AMBIGUOUS_SYMBOL"})
+
+    def test_unrelated_local_bindings_leave_the_declaration_unambiguous(self):
+        text = """def load(x): return x
+def nested(load):
+    match 42:
+        case load: pass
+class Other:
+    load = 5
+f = lambda load: load
+values = [load for load in range(2) if load]
+"""
+        result, = inspect(request(text, example="api(data)"))
+        self.assertTrue(result["projection"])
+
     def test_invalid_ambiguous_and_unsupported_definitions(self):
         cases = [
             (request("def load(x): pass\ndef load(x): pass"), "AMBIGUOUS_SYMBOL"),

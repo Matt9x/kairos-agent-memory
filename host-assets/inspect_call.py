@@ -60,9 +60,30 @@ def select(scope, name):
         if isinstance(node, DEFINITIONS):
             if node is not target and node.name == name:
                 raise Rejected("AMBIGUOUS_SYMBOL")
+            # Definition headers execute in the surrounding scope. A named
+            # expression in a default, decorator or base can replace a binding.
+            stack.extend(node.decorator_list)
+            if isinstance(node, ast.ClassDef):
+                stack.extend(node.bases)
+                stack.extend(node.keywords)
+            else:
+                stack.append(node.args)
+                if node.returns is not None:
+                    stack.append(node.returns)
             continue
-        if isinstance(node, (ast.Lambda, ast.comprehension)):
+        if isinstance(node, ast.Lambda):
+            stack.append(node.args)
             continue
+        if isinstance(node, ast.comprehension):
+            # Iteration targets are local, walrus targets in filters are not.
+            stack.append(node.iter)
+            stack.extend(node.ifs)
+            continue
+        # Pattern captures and exception targets store identifiers as strings.
+        if isinstance(node, (ast.MatchAs, ast.MatchStar, ast.ExceptHandler)) and node.name == name:
+            raise Rejected("AMBIGUOUS_SYMBOL")
+        if isinstance(node, ast.MatchMapping) and node.rest == name:
+            raise Rejected("AMBIGUOUS_SYMBOL")
         if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)) and node.id == name:
             raise Rejected("AMBIGUOUS_SYMBOL")
         if isinstance(node, ast.alias) and (node.asname or node.name.split(".")[0]) == name:

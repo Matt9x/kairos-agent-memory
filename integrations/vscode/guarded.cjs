@@ -23,11 +23,16 @@ function roles(fields,{values,keywords}) {
 }
 
 function sameBuffer(doc) {
-  const file=doc.uri.fsPath;
-  const st=fs.lstatSync(file);
-  if(!st.isFile() || st.nlink!==1 || st.size>2*1024*1024 ||
-     path.relative(fs.realpathSync.native(file),path.resolve(file))!=='')return false;
-  return new TextDecoder('utf-8',{fatal:true}).decode(fs.readFileSync(file))===doc.getText();
+  try {
+    const file=doc.uri.fsPath;
+    const st=fs.lstatSync(file);
+    if(!st.isFile() || st.nlink!==1 || st.size>2*1024*1024 ||
+       path.relative(fs.realpathSync.native(file),path.resolve(file))!=='')return false;
+    return new TextDecoder('utf-8',{fatal:true}).decode(fs.readFileSync(file))===doc.getText();
+  } catch {
+    // A disappearing, unreadable or non-UTF-8 file cannot prove freshness.
+    return false;
+  }
 }
 
 // Private to one controller and one active, verified selection. No draft, save, or model authority.
@@ -55,8 +60,7 @@ class Guard {
     return host.epoch===this.epoch && this.window.activeTextEditor===editor &&
       host.binding(editor)===binding && host.clean(editor,binding) &&
       !host.bridge?.closed && (!this.bridge || host.bridge===this.bridge) &&
-      this.version===editor.document.version && editor.selection.isEqual(this.range) &&
-      sameBuffer(editor.document);
+      this.version===editor.document.version && editor.selection.isEqual(this.range);
   }
   async snapshot() {
     const {host,editor,binding:b}=this;

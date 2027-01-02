@@ -336,3 +336,52 @@ test('metadata-only and command-only scopes require explicit adoption, and malfo
   assert.throws(() => open(main, { scopeId: 'malformed', dbPath, adoptUnboundScope: true }),
     { code: 'WORKSPACE_SCOPE_MISMATCH' });
 });
+
+test('a trace created through a worktree alias stays out of discovery and explicit tracking', async t => {
+  const { dir, main, open, git } = fixture(t);
+  git('init', '-q');
+  const alias = join(dir, 'alias');
+  try { symlinkSync(main, alias, process.platform === 'win32' ? 'junction' : 'dir'); }
+  catch (e) {
+    if (['EPERM', 'EACCES', 'ENOSYS', 'ENOTSUP'].includes((e as NodeJS.ErrnoException).code ?? '')) {
+      t.skip('This filesystem disallows directory links');
+      return;
+    }
+    throw e;
+  }
+  const traceFile = join(alias, 'events.jsonl');
+  assert.equal(existsSync(traceFile), false);
+  const service = open(alias, { traceFile });
+  service.trace({ type: 'synthetic-trace-marker' });
+  assert.ok(existsSync(join(main, 'events.jsonl')));
+  writeFileSync(join(main, 'other.jsonl'), '{}');
+  service.sync();
+  const id = 'file:events.jsonl';
+  const { sources } = service.store.readMemoryScope({ scopeId: service.scopeId });
+  assert.ok(sources.some(row => row.id === 'file:other.jsonl'));
+  assert.ok(!sources.some(row => row.id === id));
+  assert.deepEqual(service.syncer.observeSources([id]), [null]);
+  await assert.rejects(service.remember({ statement: 'internal event', sources: [id] }), { code: 'SOURCE_UNAVAILABLE' });
+});
+
+test('a dangling trace symlink excludes its destination once the first event creates it', async t => {
+  const { main, open, git } = fixture(t);
+  git('init', '-q');
+  const traceFile = join(main, 'current.jsonl');
+  try { symlinkSync('events.jsonl', traceFile, 'file'); }
+  catch (e) {
+    if (['EPERM', 'EACCES', 'ENOSYS', 'ENOTSUP'].includes((e as NodeJS.ErrnoException).code ?? '')) {
+      t.skip('This filesystem disallows file links');
+      return;
+    }
+    throw e;
+  }
+  const service = open(main, { traceFile });
+  service.trace({ type: 'synthetic-trace-marker' });
+  assert.ok(existsSync(join(main, 'events.jsonl')));
+  service.sync({ sources: ['file:events.jsonl'] });
+  const { sources } = service.store.readMemoryScope({ scopeId: service.scopeId });
+  assert.ok(!sources.some(row => row.id === 'file:events.jsonl' || row.id === 'file:current.jsonl'));
+  await assert.rejects(service.remember({ statement: 'internal event', sources: ['file:events.jsonl'] }),
+    { code: 'SOURCE_UNAVAILABLE' });
+});

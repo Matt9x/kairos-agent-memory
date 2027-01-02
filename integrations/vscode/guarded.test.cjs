@@ -601,3 +601,68 @@ test('omission means current only, while explicit auto and repeat check continui
     assert.deepEqual(current,adapt);
   }
 });
+
+for (const guarded of [false,true]) test('recheck consumer disk text after approval, guarded='+guarded, async t=>{
+  const f=await fixture(t,{policy:'def quota(data, limit=2):\n    pass\n'});
+  f.workspace.getConfiguration=()=>({inspect:k=>k==='automaticDelivery'?{globalValue:false}:undefined});
+  const answers=[key,sourceId,'Adapt the request','batch'];
+  let previews=0,attempts=0,failed;
+  f.win.showInputBox=async()=>answers.shift();
+  f.win.showQuickPick=async options=>options.includes('map')?'map':options.at(-1);
+  f.win.showInformationMessage=async(title,opts,yes)=>{
+    previews++;
+    // An external writer changes bytes in place before the editor receives a watcher event.
+    fs.writeFileSync(f.file,'def adapt(api, batch):\n    return api(batch)\n');
+    return yes;
+  };
+  f.win.showErrorMessage=async message=>{failed=message;};
+  await f.commands.get(guarded?'kairos.rememberGuarded':'kairos.remember')();
+  assert.equal(failed,undefined);
+  const {ed,seen}=await f.restart('def adapt(api, batch):\n    return ...\n');
+  ed.edit=async()=>{attempts++;return true;};
+  await f.commands.get('kairos.draft')();
+  assert.equal(seen.length,0);
+  assert.equal(previews,1);
+  assert.equal(failed,'Kairos: CONTEXT_CHANGED');
+  assert.equal(attempts,0,'do not edit the stale consumer buffer');
+});
+
+test('ordinary on-demand checks withhold a stale consumer before sending model input',async t=>{
+  const f=await fixture(t);
+  f.workspace.getConfiguration=()=>({inspect:k=>k==='automaticDelivery'?{globalValue:false}:undefined});
+  await f.seed.remember({...form,guarded:false});
+  const {ed,api,seen}=await f.restart();
+  assert.equal((await api.contextForActiveEditor()).example,example);
+  const answers=['Write the adapter','batch, cap'];
+  f.win.showInputBox=async()=>answers.shift();
+  f.win.showQuickPick=async options=>options.includes('call')?'call':options[0];
+  f.win.showInformationMessage=async(_,opts,yes)=>yes;
+  let failed;
+  f.win.showErrorMessage=async message=>{failed=message;};
+  const requests=[];
+  const {EventEmitter}=require('node:events');
+  t.mock.method(require('node:http'),'request',(options,reply)=>{
+    const req=new EventEmitter();
+    req.destroy=()=>{};
+    req.end=()=>{
+      requests.push(options.path);
+      // No watcher event. Keep both the inode and file size unchanged.
+      fs.writeFileSync(f.file,ed.document.getText().replace('batch','other'));
+      const response=Object.assign(new EventEmitter(),{statusCode:200,headers:{}});
+      reply(response);
+      response.emit('data',Buffer.from(JSON.stringify({models:[{name:'qwen2.5-coder:7b',
+        digest:'dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364'}]})));
+      response.emit('end');
+    };
+    return req;
+  });
+  await f.commands.get('kairos.draft')();
+  assert.deepEqual(requests,['/api/tags']);
+  assert.equal(failed,'Kairos: CONTEXT_CHANGED');
+  assert.equal(await api.contextForActiveEditor(),undefined);
+  assert.equal(await api.validateSelection(key,ed.selection),false);
+  assert.equal(await api.validateCall(key,example),false);
+  fs.writeFileSync(f.file,ed.document.getText());
+  assert.equal((await api.contextForActiveEditor()).example,example);
+  assert.equal(seen.length,0);
+});

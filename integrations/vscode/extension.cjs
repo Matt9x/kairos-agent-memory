@@ -150,7 +150,10 @@ class Controller {
     const anchor=path.resolve(root(),binding.sourceId.slice(7).split('#')[0]);
     const canon=s=>process.platform==='win32'?s.toLowerCase():s;
     if (!inside(root(),anchor)) return false;
-    return !ws.textDocuments.some(d=>d.uri.scheme==='file' && d.isDirty && canon(d.uri.fsPath)===canon(anchor));
+    // A watcher can lag an in-place write without changing the editor version
+    // or file identity. Both delivery and validation recheck this after awaits.
+    return !ws.textDocuments.some(d=>d.uri.scheme==='file' && d.isDirty && canon(d.uri.fsPath)===canon(anchor)) &&
+      sameBuffer(editor.document);
   }
   remember(editor,form) {
     return this.registry.change(()=>this.rememberLocked(editor,form));
@@ -210,7 +213,7 @@ class Controller {
     const r=this.refusal, editor=win.activeTextEditor, b=r?.binding;
     if (!r || !this.allowed() || !this.bridge || this.bridge.closed || this.config!==r.config || r.editor!==editor ||
         editor.document.version!==r.version || key!==b.key || sourceId!==b.sourceId ||
-        !editor.selection.isEqual(r.range) || !sameBuffer(editor.document) ||
+        !editor.selection.isEqual(r.range) ||
         recordPath(root(),editor)!==b.file || identity(editor.document.uri.fsPath)!==b.fileIdentity ||
         !this.clean(editor,b))throw Error('CURRENT_NOT_AUTHORIZED');
     const config={...this.config,files:[...this.config.files,{...b,owner:null,mode:'current'}]};

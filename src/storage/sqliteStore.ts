@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { isDeepStrictEqual } from 'node:util';
 import { evaluateCandidateClaims, explainMemoryEligibility as evaluateReviewEligibility } from '../core/memoryCore.js';
 import { executeVerifiedStep, MemoryPersistenceError } from '../core/persistenceAdapter.js';
-import { canonicalTables } from '../core/lifecycle.js';
+import { assertIsoUtcTimestamp, canonicalTables } from '../core/lifecycle.js';
 import { isNonEmptyText as text, validDigest, validRefs } from '../core/provenance.js';
 import { ftsQueryExpression, ftsTokensForText } from './tokenizer.js';
 import type {
@@ -27,6 +27,7 @@ import type {
   ReceiptTarget,
   RetrievalCandidate,
   SourceDigest,
+  SupersedeCommand,
   TraceSink,
   TrashMemoryRequest,
 } from '../core/types.js';
@@ -128,7 +129,7 @@ interface ClaimFtsSourceRow {
   source_refs_json: unknown;
 }
 
-const MIGRATIONS: ReadonlyArray<{ version: number; name: string; up: string }> = [
+const MIGRATIONS: ReadonlyArray<{ version: number; name: string; up: string | ((db: DatabaseSync) => void) }> = [
   {
     version: 1,
     name: 'v2_canonical_tables_and_fts5',
@@ -278,7 +279,60 @@ const MIGRATIONS: ReadonlyArray<{ version: number; name: string; up: string }> =
       CREATE INDEX claim_reviews_history ON claim_reviews(scope_id, claim_id, revision);
     `,
   },
+  { version: 5, name: 'recover_legacy_replacement_links', up: recoverLegacyReplacements },
 ];
+
+// Before v4 the only durable replacement ID was in the command receipt. A
+// separate data migration also covers v3 databases already upgraded to v4.
+function recoverLegacyReplacements(db: DatabaseSync): void {
+  const scopes = db.prepare(`
+    SELECT DISTINCT c.scope_id FROM claims c JOIN scopes s ON s.id = c.scope_id
+    WHERE s.state = 'active' AND c.status = 'superseded' AND c.superseded_by IS NULL
+  `).all();
+  const lifecycle = db.prepare("SELECT targets_json FROM receipts WHERE scope_id = ? AND status != 'restored'");
+  const commands = db.prepare('SELECT id, result FROM commands WHERE scope_id = ?');
+  const link = db.prepare(`
+    UPDATE claims SET superseded_by = ?
+    WHERE scope_id = ? AND id = ? AND status = 'superseded' AND superseded_by IS NULL AND updated_at = ?
+      AND EXISTS (SELECT 1 FROM claims WHERE scope_id = ? AND id = ?)
+  `);
+  for (const { scope_id: scopeId } of scopes) {
+    if (!text(scopeId)) continue;
+    const hidden = new Set<string>();
+    let skipScope = false;
+    for (const row of lifecycle.iterate(scopeId)) {
+      const targets = parseTargets(row.targets_json);
+      if (!targets?.length || targets.some(t => !t || !text(t.id) || !['claims', 'sources'].includes(t.table))) {
+        skipScope = true; // Hidden scope or unreadable tombstone.
+        break;
+      }
+      for (const t of targets) if (t.table === 'claims') hidden.add(t.id);
+    }
+    if (skipScope) continue;
+
+    // A claim can be superseded only once. Never resolve a conflict by row order.
+    const unique = new Map<string, SupersedeCommand | null>();
+    for (const { id, result } of commands.iterate(scopeId)) {
+      if (!text(result)) continue;
+      let receipt: MemoryCommandReceipt;
+      try { receipt = JSON.parse(result); } catch { continue; }
+      const cmd = receipt?.command;
+      if (cmd?.kind !== 'supersede' || !text(cmd.claimId)) continue;
+      const { claimId, replacementClaimId, now } = cmd;
+      const previous = unique.has(claimId);
+      unique.set(claimId, null);
+      if (previous || !text(id) || !text(replacementClaimId) || claimId === replacementClaimId ||
+          hidden.has(claimId) || hidden.has(replacementClaimId)) continue;
+      try { assertIsoUtcTimestamp(now); } catch { continue; }
+      if (isDeepStrictEqual(receipt, {
+        status: 'persisted', command: { kind: 'supersede', scopeId, commandId: id, claimId, replacementClaimId, now },
+      })) unique.set(claimId, cmd);
+    }
+    for (const cmd of unique.values()) {
+      if (cmd) link.run(cmd.replacementClaimId, scopeId, cmd.claimId, cmd.now, scopeId, cmd.replacementClaimId);
+    }
+  }
+}
 
 function parseTransitions(value: unknown): ClaimTransition[] {
   if (typeof value !== 'string' || !value) return [];
@@ -430,7 +484,8 @@ export class SqliteMemoryStore {
         const applied = this.db.prepare('SELECT 1 AS present FROM schema_migrations WHERE version = ?')
           .get(migration.version) as { present?: unknown } | undefined;
         if (applied) return;
-        this.db.exec(migration.up);
+        if (typeof migration.up === 'string') this.db.exec(migration.up);
+        else migration.up(this.db);
         this.db.prepare('INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)')
           .run(migration.version, migration.name, new Date().toISOString());
       });

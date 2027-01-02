@@ -1,17 +1,26 @@
 # Built-in symbol normalization
 
-`BUILTIN_SYMBOL_NORMALIZATION_VERSION` is `kairos-lexical-v2`. It identifies
+`BUILTIN_SYMBOL_NORMALIZATION_VERSION` is `kairos-lexical-v3`. It identifies
 the default lexical policy independently of the package and database versions.
 The original policy in `d0f44e0` is called v1 here. File and Markdown anchors
 and custom `SymbolExtractorPort` implementations keep their own policies.
 
 ## JS / TS callable boundaries
 
-`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v7`. This
+`BUILTIN_JS_CALLABLE_BOUNDARY_VERSION` is `kairos-js-callable-v8`. This
 separately versions which bytes enter the JS / TS normalizer. The rule at
-`7c42fd3` had no exported boundary identifier. Normalization remains
-`kairos-lexical-v2`, with no new hash prefix, URI or database migration.
-The Python extractor is unchanged.
+`7c42fd3` had no exported boundary identifier.
+
+### v8 · Keep control statements visible after a declaration
+
+With a line break instead of a semicolon, `const active = true` could absorb
+a following `if (active) { var quota = other; }`. The reader now visits
+the control statement separately. A conflicting `var` withdraws the
+earlier callable. A local `let` or `const` leaves that anchor intact.
+This also covers a bare block on the next line after a simple assignment
+such as `const active = true`.
+Member access such as `obj.` followed on the next line by `if()` remains
+part of the initializer.
 
 ### v7 · End an initializer after a completed postfix expression
 
@@ -270,10 +279,27 @@ old split return from silently matching a new inline return, and vice versa.
 It adds no search terms. Do not trim normalized text before hashing or storage.
 Other lexical fixes such as tab expansion can also change a digest.
 
+Lexical v3 preserves line breaks within TypeScript non-null assertions
+followed by an update. In `x!++` followed by a newline and `y`, the update
+targets `x`. Moving the newline just before `++` updates `y` instead.
+The same distinction applies to `--` and to line breaks in comments.
+Both forms had identical v2 text. Affected slices now start with two LFs
+to force fresh review on either side of the old ambiguity. Unaffected
+JS / TS slices retain their previous normalized bytes.
+
+## Python decorator boundaries
+
+Python anchors now start at the first decorator in the preceding group
+at the declaration's indentation. Continuation lines, comments and blank
+lines within that group no longer detach a decorator. A change to a multiline
+decorator argument can therefore require review of an existing symbol.
+The IDE host applies this check in symbol mode. Binding mode still checks
+the destinations of explicit arguments.
+
 ## Upgrade and rollback
 
 1. Keep a recoverable pre-upgrade database and matching workspace snapshot.
-   Try v2 in a separate copy with a single writer. Do not alternate policy
+   Try the new reader in a separate copy with a single writer. Do not alternate policy
    versions against a shared database.
 2. Run a normal workspace sync before relying on any stored eligibility.
    A read with sync disabled only sees the previous database projection.
@@ -283,10 +309,10 @@ Other lexical fixes such as tab expansion can also change a digest.
    Explicitly confirm, revise or retire each claim. Do not batch-refresh old
    statements solely to obtain current digests.
 4. If rollback is needed, restore the matched pre-upgrade snapshot and
-   re-evaluate intervening changes. A v1 reader cannot enforce v2 distinctions.
+   re-evaluate intervening changes. Older readers can miss these distinctions.
    Restoring an older snapshot also omits later writes, including retirements.
 
-Expect a one-time review cost even for unchanged code such as `return 1`.
+Upgrading from v1 can require a one-time review even for unchanged code such as `return 1`.
 In an offline comparison of the 23 TypeScript files under `src/` at
 `d0f44e0`, the two policies gave different canonical text for 214 of 403
 extracted symbols (157 functions, 52 methods, five classes). The other

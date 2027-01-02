@@ -311,6 +311,102 @@ for (const version of [1, 2, 3] as const) {
   });
 }
 
+test('migration preserves exact retry of a persisted v3 supersede', async t => {
+  const path = temporaryDatabase(t);
+  const scopeId = 'test';
+  const created = '2026-08-10T00:00:00.000Z';
+  const now = '2026-08-11T00:00:00.000Z';
+  seedLegacyDatabase(path, 3, {
+    kind: 'delete', claimId: 'gone', scopeId, commandId: 'unrelated', receiptId: 'retire', now: created,
+  });
+  const command = { commandId: 'replace', scopeId, kind: 'supersede', now,
+    claimId: 'old', replacementClaimId: 'survivor' } as const;
+  // v3 keeps the replacement ID in the receipt. The claim table has no such column.
+  const db = new DatabaseSync(path);
+  try {
+    db.prepare(`INSERT INTO claims (scope_id, id, statement, status, source_version, source_digest,
+      source_refs_json, created_at, updated_at, transitions_json)
+      SELECT scope_id, 'old', 'older assertion', 'superseded', source_version, source_digest,
+        source_refs_json, created_at, ?, ? FROM claims WHERE scope_id = ? AND id = 'survivor'`)
+      .run(now, JSON.stringify([{ from: 'confirmed', to: 'superseded', at: now }]), scopeId);
+    db.prepare('INSERT INTO commands VALUES (?, ?, ?)').run(scopeId, command.commandId,
+      JSON.stringify({ command, status: 'persisted' }));
+  } finally { db.close(); }
+  const store = new SqliteMemoryStore(path);
+  try {
+    const adapter = createMemoryPersistenceAdapter(store);
+    assert.equal((await adapter.explainMemoryEligibility({ scopeId, now, claimId: 'survivor' })).eligible, true);
+    assert.deepEqual(await adapter.execute(command), { command, status: 'persisted' });
+  } finally { store.close(); }
+});
+
+test('v4 recovery restores only unambiguous, visible and scope-local replacement links', async t => {
+  const path = temporaryDatabase(t);
+  const fixture = new SqliteMemoryStore(path);
+  const supersede = (claimId: string, replacementClaimId = 'same', scopeId = 'a') => ({
+    kind: 'supersede', commandId: 'replace-' + claimId, scopeId, claimId, replacementClaimId, now,
+  } as const);
+  const ids = ['valid', 'conflict', 'wrong-key', 'wrong-scope', 'wrong-time', 'broken', 'missing',
+    'foreign', 'hidden', 'existing', 'deleted-target'];
+  try {
+    await seed(fixture);
+    const adapter = createMemoryPersistenceAdapter(fixture);
+    const add = (claimId: string, scopeId = 'a') =>
+      adapter.execute({ ...proposal, scopeId, claimId, commandId: 'create-' + claimId });
+    await add('other');
+    await add('alternate');
+    await add('outside', 'b');
+    for (const id of ids) {
+      await add(id);
+      await adapter.execute(supersede(id, id === 'deleted-target' ? 'other' : 'same'));
+    }
+    await add('valid', 'b');
+    await adapter.execute(supersede('valid', 'outside', 'b'));
+    for (const claimId of ['hidden', 'other']) {
+      await adapter.execute({ ...deletion, claimId, commandId: 'del-' + claimId, receiptId: 'hide-' + claimId });
+    }
+
+    // v4 has the same columns. Recreate rows that arrived through the original v3-to-v4 upgrade.
+    const db = fixture.db;
+    db.exec(`
+      DELETE FROM schema_migrations WHERE version = 5;
+      UPDATE claims SET superseded_by = NULL WHERE id != 'existing';
+      DELETE FROM commands WHERE id = 'replace-valid' AND scope_id = 'b';
+      UPDATE commands SET result = '{' WHERE id = 'replace-broken';
+    `);
+    const receipt = (command: MemoryCommand) => JSON.stringify({ status: 'persisted', command });
+    const replace = db.prepare("UPDATE commands SET result = ? WHERE scope_id = 'a' AND id = ?");
+    replace.run(receipt({ ...supersede('wrong-key'), commandId: 'wrong' }), 'replace-wrong-key');
+    replace.run(receipt(supersede('wrong-scope', 'same', 'b')), 'replace-wrong-scope');
+    replace.run(receipt({ ...supersede('wrong-time'), now: edit.now }), 'replace-wrong-time');
+    replace.run(receipt(supersede('missing', 'absent')), 'replace-missing');
+    replace.run(receipt(supersede('foreign', 'outside')), 'replace-foreign');
+    replace.run(receipt(supersede('existing', 'alternate')), 'replace-existing');
+    db.prepare("INSERT INTO commands VALUES ('a', 'other-command', ?)")
+      .run(receipt({ ...supersede('conflict', 'alternate'), commandId: 'other-command' }));
+  } finally { fixture.close(); }
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const store = new SqliteMemoryStore(path);
+    try {
+      const links = store.db.prepare('SELECT scope_id, id, superseded_by FROM claims WHERE superseded_by IS NOT NULL ORDER BY id');
+      assert.deepEqual(links.all().map(r => [r.scope_id, r.id, r.superseded_by]),
+        [['a', 'existing', 'same'], ['a', 'valid', 'same']]);
+      assert.equal(store.readLocalSnapshot('a', ['valid']).claims[0]!.supersededBy, 'same');
+      const adapter = createMemoryPersistenceAdapter(store);
+      store.db.exec('PRAGMA query_only = ON');
+      assert.equal((await adapter.execute(supersede('valid'))).status, 'persisted');
+      await assert.rejects(adapter.execute(supersede('conflict')), { code: 'COMMAND_NOT_APPLIED' });
+      if (attempt === 1) {
+        store.db.exec('PRAGMA query_only = OFF');
+        store.applySourceSync('a', [], [source.id], now);
+        await assert.rejects(adapter.execute(supersede('valid')), { code: 'COMMAND_NOT_APPLIED' });
+      }
+      assertIntegrity(store.db);
+    } finally { store.close(); }
+  }
+});
+
 for (const direction of ['future', 'gap']) {
   test(`refuse a ${direction} migration history before changing the file's journal mode`, (t) => {
     const path = temporaryDatabase(t);

@@ -12,6 +12,39 @@ import {
 } from '../src/code-provenance/symbolResolver.js';
 import { createWorkspaceMemory } from '../src/code-provenance/workspaceMemory.js';
 
+test('Python anchors include full decorator statements without absorbing neighboring definitions', () => {
+  for (const eol of ['\n', '\r\n']) {
+    const code = [
+      'class Loader:',
+      '    def before(self): pass',
+      '    @staticmethod',
+      '    # separate decorators',
+      '    @cache(',
+      '        key=")",  # embedded delimiters',
+      '        options={"maxsize": 10},',
+      '    )',
+      '',
+      '    async def load(x): return x',
+      '    def after(self): pass',
+    ].join(eol);
+    const slice = (input: string, name: string) => {
+      const descriptor = builtinSymbolExtractor.extractSymbols('app.py', input).find(s => s.symbolPath === name);
+      assert.ok(descriptor);
+      return input.slice(descriptor.startIndex, descriptor.endIndex);
+    };
+    const method = slice(code, 'Loader.load');
+    const withBom = '\uFEFF@cache(maxsize=10)' + eol + 'def load(x): return x';
+    assert.equal(slice(withBom, 'load'), withBom);
+    assert.equal(method, code.slice(code.indexOf('    @staticmethod'), code.indexOf('    def after')));
+    const changed = code.replace('10', '20');
+    assert.notEqual(normalizePythonCode(method), normalizePythonCode(slice(changed, 'Loader.load')));
+    for (const neighbor of ['Loader.before', 'Loader.after']) {
+      assert.equal(slice(code, neighbor), slice(changed, neighbor));
+    }
+    assert.equal(normalizePythonCode(method), normalizePythonCode(slice(code.replace('embedded', 'other'), 'Loader.load')));
+  }
+});
+
 test('JS keeps restricted line terminators, including those hidden in comments', () => {
   const normalize = (body: string) => normalizeJsCode('function quota() { ' + body + ' }');
   const inline = normalize('return 1;');
@@ -50,6 +83,26 @@ test('JS distinguishes labels, yield, async declarations and prefix vs postfix u
   assert.equal(normalizeJsCode('let x = 1 +\n2;'), normalizeJsCode('let x=1+2;'));
 });
 
+test('TS preserves both sides of an asserted update and withdraws ambiguous v2 text', () => {
+  for (const sign of ['++', '--']) {
+    for (const target of ['x', 'array[i]', '(obj.x)']) {
+      const inline = normalizeJsCode(target + '!!' + sign + '\ny;');
+      const split = normalizeJsCode(target + '!!\n' + sign + 'y;');
+      assert.notEqual(inline, split);
+      for (const gap of ['\n', '\r', '\r\n', '\u2028', '\u2029', '/*\n*/']) {
+        assert.equal(normalizeJsCode(target + '!!' + gap + sign + 'y;'), split);
+        assert.notEqual(normalizeJsCode(target + gap + '!!' + sign + 'y;'), inline);
+        assert.notEqual(normalizeJsCode(target + '!' + gap + '!' + sign + 'y;'), inline);
+      }
+      assert.equal(normalizeJsCode(target + '!! /* inline */ ' + sign + '\ny;'), inline);
+    }
+    const legacy = '\nx ! ' + sign + ' y ;';
+    assert.notEqual(normalizeJsCode('x!' + sign + '\ny;'), legacy);
+    assert.notEqual(normalizeJsCode('x!\n' + sign + 'y;'), legacy);
+    assert.equal(normalizeJsCode('x' + sign + '\ny;'), '\nx ' + sign + ' y ;');
+  }
+});
+
 test('JS line continuations and template contents keep descriptor offsets in the original input', () => {
   for (const eol of ['\n', '\r', '\r\n', '\u2028', '\u2029']) {
     for (const literal of ['"start\\' + eol + 'end"', '`start' + eol + 'end`']) {
@@ -84,7 +137,7 @@ test('Python preserves literal data and suite structure while ignoring ordinary 
 });
 
 test('legacy migration is selective and blocks both sides of ambiguous v1 text', () => {
-  assert.equal(BUILTIN_SYMBOL_NORMALIZATION_VERSION, 'kairos-lexical-v2');
+  assert.equal(BUILTIN_SYMBOL_NORMALIZATION_VERSION, 'kairos-lexical-v3');
   const legacyJs = 'function f ( ) { return 1 ; }';
   for (const raw of ['function f(){return 1;}', 'function f(){return\n1;}']) {
     assert.notEqual(normalizeJsCode(raw), legacyJs);

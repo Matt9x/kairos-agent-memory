@@ -24,7 +24,7 @@ The opt-in [VS Code](integrations/vscode/README.md) and [PyCharm](integrations/j
 
 See the [Chinese guide](docs/ide.zh-CN.md) and [two-session experiments](research/ide/README.zh-CN.md). The test drivers generate isolated projects and automate decisions there. Do not infer human uptake, runtime compatibility or a stable release from these tasks.
 
-This checkout adds SQLite schema 4, a new symbol normalization policy and opt-in bound review. Use a new database for the demo. Back up existing databases and verify ownership before [adopting a legacy scope](docs/worktree-isolation.md). Existing symbol references may require a [one-time review](docs/symbol-policy.md).
+This checkout upgrades SQLite to schema 5, updates symbol normalization and adds opt-in bound review. Use a new database for the demo. Back up existing databases and verify ownership before [adopting a legacy scope](docs/worktree-isolation.md). Existing symbol references may require a [one-time review](docs/symbol-policy.md).
 
 ```text
 MCP / CLI / TypeScript API
@@ -188,7 +188,7 @@ See [`SPEC.md`](SPEC.md) for the complete protocol, command semantics, table sch
 
 ### SQLite schema (current)
 
-Versioned via `schema_migrations` (v1 canonical tables + FTS5; v2 revision triggers; v3 transitions + workspace metadata; v4 bound reviews + replacement IDs):
+The `schema_migrations` table tracks v1 canonical tables and FTS5, v2 revision triggers, v3 transitions and workspace metadata, v4 bound reviews and replacement IDs, and v5 [legacy replacement recovery](docs/storage-recovery.md).
 
 | Table | Purpose |
 | --- | --- |
@@ -217,6 +217,8 @@ npm run demo -- --explain
 GitHub Actions (`.github/workflows/ci.yml`) runs the same typecheck/build/test/pack checks on Node 22 and 24.
 
 Run `npm test` for the core and host suite. The IDE host tests use Python 3.10+ (override discovery with an absolute `KAIROS_TEST_PYTHON` path). The runner builds TypeScript, then discovers source test and smoke files, including rollback, real process interruption, worktree isolation, trace redaction, client replay, and storage port conformance. These use generated data. Desktop, headless platform and public input studies are separate opt-in runs.
+
+Run `npm run test:ide` for the VS Code controller and Python inspection suites. The historical [order study](research/order-study/VERIFY.zh-CN.md) pins the earlier Python inspector by digest. Run its verifier in a separate checkout of `caf9ec7600e5aedb5f097dbcee2fa604fcf5c7b0`. The verifier reports `changed_driver` with the current inspector.
 
 - [Git, CLI and MCP replay](docs/client-replay.md) and [retrieval diagnosis](docs/retrieval-replay.md).
 - [Historical replay](docs/historical-replay.md), [task evaluator](docs/task-evaluation.md) and [internal pilot protocol](docs/agent-pilot.md).

@@ -19,6 +19,10 @@ All fixtures use synthetic data. The recovery tests create disposable SQLite fil
 4. A committed edit can still be `needs_review`. Check the current sources before explicit confirmation. A receipt alone cannot certify that the statement is correct. Higher-level review operations have their own transaction and retry contract.
 5. If an otherwise valid store has a missing derived index, use `store.rebuildSearchIndex(scopeId)` and recheck expected hits and hidden IDs. A rebuild never repairs canonical data. For a damaged receipt or failed integrity check, protect the original and inspect a verified copy in isolation.
 
+### Historical replacements
+
+Before v4, a superseded claim kept the replacement ID only in its command receipt. The v5 data migration also handles stores already opened with v4. It fills an empty link only when one well-formed persisted supersede command matches the claim, scope, command key and update timestamp. The replacement must be a distinct claim in the same scope. Hidden claims, missing targets and conflicting links are skipped. The migration preserves receipts and review history. The usual eligibility checks still run on retry. Verify the links on a restored copy before upgrading the live database.
+
 ### What the recovery suite measures
 
 - The writer stops inside an SQLite trigger after inserting the command receipt, or immediately after the native commit before returning its result. Both boundaries are exercised for `edit`, `confirm` and `delete`. The parent opens a fresh connection, checks row and index effects, retries with writes disabled where a receipt exists, and verifies the other scope.

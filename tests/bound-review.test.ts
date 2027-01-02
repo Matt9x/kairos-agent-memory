@@ -400,3 +400,35 @@ test('a no-op review consumes its predecessor even without a claim row change', 
     { code: 'REVIEW_CHANGED' });
   assert.equal(s.store.readClaimReviews('base', 'q').length, 2);
 });
+
+for (const example of [
+  {
+    title: 'a semicolon-free declaration must not hide a later block var',
+    file: 'policy.js', rejection: 'SOURCE_UNAVAILABLE',
+    before: 'var quota = () => 3;\nconst active = true\n',
+    after: 'var quota = () => 3;\nconst active = true\nif (active) { var quota = () => 5; }\n',
+    statement: 'quota returns three',
+  },
+  {
+    title: 'the newline after a TypeScript non-null assertion changes the updated variable',
+    file: 'policy.ts', rejection: 'REVIEW_CHANGED',
+    before: 'function quota(){ let x=1,y=2; x!++\ny; return x; }',
+    after: 'function quota(){ let x=1,y=2; x!\n++y; return x; }',
+    statement: 'quota returns two',
+  },
+]) {
+  test(example.title, async t => {
+    const { repoRoot, s } = await fixture(t, true);
+    const file = join(repoRoot, example.file);
+    writeFileSync(file, example.before);
+    const proposal = { claimId: 'quota', statement: example.statement, sources: ['symbol:' + example.file + '#quota'] };
+    assert.equal((await s.remember(proposal)).eligible, true);
+    const { reviewId } = await s.reconcile({ mode: 'review', ...proposal });
+    assert.ok(reviewId);
+    writeFileSync(file, example.after);
+    const { hits } = await s.recall({ query: 'quota' });
+    assert.ok(!hits.some(hit => hit.claimId === proposal.claimId));
+    await assert.rejects(s.reconcile({ mode: 'refresh', ...proposal, reviewId }), { code: example.rejection });
+    assert.deepEqual(s.store.readClaimReviews(s.scopeId, proposal.claimId), []);
+  });
+}
