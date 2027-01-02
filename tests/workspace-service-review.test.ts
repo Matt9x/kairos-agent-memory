@@ -176,6 +176,7 @@ test('service retire modes, refresh statement and commandId retries; null single
     assert.equal(updated.eligible, true);
     assert.equal(updated.statement, newStatement);
     assert.equal(updated.refreshed, true);
+    assert.equal(updated.reviewBound, false, 'a same-source refresh without a review ID stays unbound by default');
     const updatedRetry = await service.reconcile({
       mode: 'refresh',
       claimId: strictCandidate.claimId,
@@ -185,6 +186,7 @@ test('service retire modes, refresh statement and commandId retries; null single
     assert.equal(updatedRetry.status, 'confirmed');
     assert.equal(updatedRetry.eligible, true);
     assert.equal(updatedRetry.refreshed, false);
+    assert.equal(updatedRetry.reviewBound, false);
 
     // Candidate drift guidance must suggest delete (candidate -> archived is an illegal transition).
     const candidateActions = actionsForBlockers('cand', 'candidate', [

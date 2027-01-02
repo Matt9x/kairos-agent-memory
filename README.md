@@ -107,7 +107,9 @@ All tools return structured JSON (`structuredContent` + a text JSON block), sepa
 | `memory_explain` | `claimId` | Stored-projection diagnosis with observation time and last sync: `{ claimId, status, eligible, blockers, nextActions }`. No statement, source text, version or digest values. |
 | `memory_status` | none | Scope health overview: `confirmed`, `candidate`, `needs_review`, `drifted`, `superseded`, `archived` counts, latest sync timestamp/head and suggested actions. |
 
-Use synchronized hits only. For stale evidence, propose a checked statement, call `review`, read each required source, then call `refresh` with the same proposal and its `reviewId`. Call `memory_recall` again. A missing or changed source can require retirement. Compatibility mode still allows unbound refresh on the same evidence set and marks it `reviewBound: false`. Enable `--require-review` on each client to reject this path.
+Use synchronized hits only. For stale evidence, propose a checked statement, call `review`, read each required source, then call `refresh` with the same proposal and its `reviewId`. Call `memory_recall` again. A missing or changed source can require retirement.
+
+By default, `refresh` can update a statement without a `reviewId` when the source IDs stay the same and no `reason` is supplied. The result reports `reviewBound: false`. To require a matching review for every refresh, pass `--require-review` to each CLI invocation or MCP server, or use `requireReview: true` in the SDK. Adding or removing sources always requires a matching review, an explicit statement and a reason. The separate `supersede` operation synchronizes the workspace and checks the replacement claim's eligibility.
 
 ---
 
@@ -214,7 +216,7 @@ npm pack --dry-run
 npm run demo -- --explain
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) runs the same typecheck/build/test/pack checks on Node 22 and 24.
+GitHub Actions (`.github/workflows/ci.yml`) runs type checking, build, `npm test`, `npm run test:sqlite`, `npm run test:ide` and the package dry run on both Node 22 and 24 with Python 3.12.
 
 Run `npm test` for the core and host suite. The IDE host tests use Python 3.10+ (override discovery with an absolute `KAIROS_TEST_PYTHON` path). The runner builds TypeScript, then discovers source test and smoke files, including rollback, real process interruption, worktree isolation, trace redaction, client replay, and storage port conformance. These use generated data. Desktop, headless platform and public input studies are separate opt-in runs.
 
