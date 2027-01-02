@@ -1,0 +1,44 @@
+{
+  "schema": "kairos/m6-js-local-verification-v1",
+  "dateUtc": "2026-12-30",
+  "scope": "Local checks, no human responses or remote publication",
+  "candidate": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+  "environment": {"node": "24.18.0", "typescript": "5.9.3", "python": "3.14.0", "system": "Windows"},
+  "independentAudit": {
+    "command": "python -I -B -S verify.py --cache cache",
+    "historicalOwners": 49,
+    "candidatePackages": 111,
+    "development": {"units": 187, "strata": 3, "cacheFiles": 641},
+    "holdout": {"units": 1519, "strata": 3, "cacheFiles": 3546},
+    "result": "All registered paired counts and intervals matched. This audit does not independently parse JavaScript."
+  },
+  "replay": {
+    "holdoutRuns": 2,
+    "observationsSha256": "58af62cb172307fcbaa559d5669266466d86517a33b6ea8414070b817ce4b3b2",
+    "summarySha256": "43b7c27d355932cba8245035f389f09b13860b4674e87a048ba0816f02b1f365",
+    "identical": true
+  },
+  "syntheticTests": {"nodeTestsPassed": 9, "archiveTestsPassed": 5},
+  "browser": {
+    "command": "python -I -B browser_test.py",
+    "engine": "Edge",
+    "version": "159.0.4402.78",
+    "playwright": "1.63.0",
+    "fileScheme": true,
+    "viewports": [1440, 1000, 768, 390, 320],
+    "starterFilesChecked": 37,
+    "uniqueFilesChecked": 133,
+    "realJudgments": 0,
+    "syntheticRoundTrip": true,
+    "pageNetworkRequests": 0,
+    "faults": 0,
+    "htmlSha256": "f31fa1a18b55a14ae63b5e335107f08c57917bb0b9f424e8ba031e24fbf8c7d3"
+  },
+  "review": {
+    "scope": "Empty response templates only. No verified human selection, human gap, or genuine response branch.",
+    "starterQuestions": 37,
+    "allQuestions": 736,
+    "received": 0,
+    "gap": null
+  }
+}

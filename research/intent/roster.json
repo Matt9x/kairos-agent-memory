@@ -1,0 +1,2880 @@
+{
+  "crossOwners": [
+    "1313e",
+    "acornjs",
+    "actions",
+    "adaltas",
+    "adamwdraper",
+    "agershun",
+    "agronholm",
+    "aio-libs",
+    "airbnb",
+    "ajv-validator",
+    "akiran",
+    "alangpierce",
+    "alasql",
+    "alecthomas",
+    "alexei",
+    "alexreardon",
+    "alkaline-ml",
+    "alpinejs",
+    "amueller",
+    "andialbrecht",
+    "angular",
+    "angus-c",
+    "anomalyco",
+    "anthropics",
+    "antvis",
+    "apache",
+    "apexcharts",
+    "applitopia",
+    "arogozhnikov",
+    "arrow-py",
+    "asottile",
+    "astanin",
+    "astropy",
+    "astropy-affiliated",
+    "atlassian",
+    "automattic",
+    "avajs",
+    "avoidwork",
+    "axios",
+    "babel",
+    "babylonjs",
+    "barrust",
+    "bashtage",
+    "bayesian-optimization",
+    "bcherny",
+    "bcoe",
+    "beautifier",
+    "beautify-web",
+    "benjamine",
+    "benjaminvanryseghem",
+    "benjamn",
+    "bgrins",
+    "bgub",
+    "bigcat88",
+    "binarymuse",
+    "blakeembrey",
+    "blitz-js",
+    "bokeh",
+    "bottlepy",
+    "bpampuch",
+    "bradymholt",
+    "brianc",
+    "browserify",
+    "bunkat",
+    "burntsushi",
+    "bvaughn",
+    "c0fec0de",
+    "c2fo",
+    "c3js",
+    "caesar0301",
+    "canvg",
+    "caolan",
+    "carpedm20",
+    "catamphetamine",
+    "cdelker",
+    "cdgriffith",
+    "cduck",
+    "chaijs",
+    "chalk",
+    "chartbeat-labs",
+    "chartjs",
+    "cheeriojs",
+    "chrisveness",
+    "clean-css",
+    "cli-table",
+    "codex-rs",
+    "coin-or",
+    "coleifer",
+    "colinhacks",
+    "collective",
+    "color-js",
+    "colour-science",
+    "contra",
+    "corteva",
+    "cosmiconfig",
+    "cpburnz",
+    "csstree",
+    "cujojs",
+    "cvxgrp",
+    "cvxpy",
+    "cytoscape",
+    "d3",
+    "dagrejs",
+    "dask",
+    "date-fns",
+    "dateutil",
+    "davidchambers",
+    "davidhalter",
+    "davidkpiano",
+    "davidtheclark",
+    "debug-js",
+    "deepmind",
+    "delgan",
+    "delvedor",
+    "developit",
+    "developmentseed",
+    "dexie",
+    "dfahlander",
+    "dgasmith",
+    "dgilland",
+    "dinerojs",
+    "dirtyhairy",
+    "dividab",
+    "django",
+    "dlevs",
+    "dolanmiu",
+    "domchristie",
+    "doowb",
+    "downshift-js",
+    "dpath-maintainers",
+    "dry-python",
+    "dsherret",
+    "dubzzz",
+    "dynaconf",
+    "ealush",
+    "eemeli",
+    "effector",
+    "egoist",
+    "ekalinin",
+    "emberjs",
+    "emotion-js",
+    "encode",
+    "enquirer",
+    "epeli",
+    "ericsmekens",
+    "erikrose",
+    "eslint",
+    "eslint-community",
+    "esri",
+    "estools",
+    "eta-dev",
+    "evanhahn",
+    "evansd",
+    "evanw",
+    "evercoder",
+    "exceljs",
+    "executablebooks",
+    "explosion",
+    "expressjs",
+    "eyeseast",
+    "fabricjs",
+    "facebook",
+    "facebookresearch",
+    "facelessuser",
+    "factoryboy",
+    "falconry",
+    "fastapi",
+    "fastify",
+    "fatal1ty",
+    "fb55",
+    "feature-engine",
+    "final-form",
+    "fisshy",
+    "fitnr",
+    "fkhadra",
+    "floating-ui",
+    "fmti",
+    "fnando",
+    "foliojs",
+    "fontello",
+    "fonttools",
+    "form-data",
+    "formatjs",
+    "formidablelabs",
+    "formium",
+    "framer",
+    "frictionlessdata",
+    "fsspec",
+    "gcanti",
+    "geographiclib",
+    "geopandas",
+    "geopy",
+    "geospace-code",
+    "geospatialpython",
+    "geostat-framework",
+    "gerrymanoim",
+    "getlogbook",
+    "getpelican",
+    "git",
+    "git-for-windows",
+    "gitbrent",
+    "github",
+    "gka",
+    "google",
+    "google-deepmind",
+    "googlechromelabs",
+    "gorakhargosh",
+    "gpbl",
+    "grahamdumpleton",
+    "grantjenks",
+    "graphology",
+    "gristlabs",
+    "gruns",
+    "gruntjs",
+    "gulpjs",
+    "gvergnaud",
+    "gweis",
+    "h2non",
+    "hacker0x01",
+    "handlebars-lang",
+    "hapijs",
+    "harrisiirak",
+    "harttle",
+    "has2k1",
+    "helpers",
+    "heuer",
+    "hgrecco",
+    "hhatto",
+    "hiddentao",
+    "highcharts",
+    "highlightjs",
+    "hij1nx",
+    "hips",
+    "holoviz",
+    "hopding",
+    "html-to-text",
+    "http-party",
+    "hugapi",
+    "huggingface",
+    "hughsk",
+    "hukkin",
+    "hynek",
+    "hypothesisworks",
+    "i18next",
+    "iamhosseindhv",
+    "iamkun",
+    "ianstormtaylor",
+    "iarna",
+    "ibis-project",
+    "icebob",
+    "icrar",
+    "ics-py",
+    "imageio",
+    "immerjs",
+    "immutable-js",
+    "import-js",
+    "infernojs",
+    "infinidat",
+    "infusion",
+    "inikulin",
+    "instagram",
+    "ipython",
+    "isaacs",
+    "istanbuljs",
+    "jab",
+    "jacomyal",
+    "jakubroztocil",
+    "jamesturk",
+    "janl",
+    "jaraco",
+    "jaredpalmer",
+    "jashkenas",
+    "jasmine",
+    "jazzband",
+    "jcrist",
+    "jd",
+    "jedwatson",
+    "jeremyfa",
+    "jessicategner",
+    "jestjs",
+    "jetbrains",
+    "jetbrains-research",
+    "jfilter",
+    "jiffyclub",
+    "jimp-dev",
+    "jmcnamara",
+    "jmespath",
+    "joke2k",
+    "jonobr1",
+    "jonschlinkert",
+    "josdejong",
+    "joshuawise",
+    "jprichardson",
+    "jquast",
+    "jquense",
+    "jquery",
+    "jsdom",
+    "jshint",
+    "json5",
+    "jstat",
+    "jsverify",
+    "jsvine",
+    "jsx-eslint",
+    "jtlapp",
+    "juliangarnier",
+    "julienpalard",
+    "jupyter",
+    "jupyterlab",
+    "justmoon",
+    "kangax",
+    "katex",
+    "kayjan",
+    "keleshev",
+    "kentcdodds",
+    "kieler",
+    "kludex",
+    "kmike",
+    "knex",
+    "knowledgecode",
+    "knsv",
+    "koajs",
+    "konradhalas",
+    "konvajs",
+    "kornia",
+    "kozea",
+    "kpdecker",
+    "krisk",
+    "ladjs",
+    "lark-parser",
+    "lddubeau",
+    "leaflet",
+    "leaverou",
+    "leeoniya",
+    "leonidas-from-xiv",
+    "lepture",
+    "less",
+    "liabru",
+    "lidatong",
+    "life4",
+    "lincolnloop",
+    "lit",
+    "litl",
+    "ljharb",
+    "lmfit",
+    "lodash",
+    "log4js-node",
+    "loilo",
+    "lorenwest",
+    "louischatriot",
+    "lovell",
+    "lucaong",
+    "lukeapage",
+    "lukeed",
+    "lxml",
+    "macbre",
+    "mafintosh",
+    "magicstack",
+    "mahmoud",
+    "manuelbieh",
+    "mapbox",
+    "maplibre",
+    "marcomusy",
+    "mariocasciaro",
+    "markdown-it",
+    "markedjs",
+    "marshmallow-code",
+    "martinblech",
+    "mathandy",
+    "mathiasbynens",
+    "mathjax",
+    "matplotlib",
+    "matplotlib-dev",
+    "matt9x",
+    "matthewwithanm",
+    "mde",
+    "mdevils",
+    "medikoo",
+    "meodai",
+    "mermaid-js",
+    "messageformat",
+    "meta",
+    "mholt",
+    "micheles",
+    "micromark",
+    "micromatch",
+    "microsoft",
+    "microsoftgraph",
+    "mihaifm",
+    "mikaelbr",
+    "mikedh",
+    "mikemcl",
+    "mikolalysenko",
+    "minimistjs",
+    "mishoo",
+    "mithriljs",
+    "mitmproxy",
+    "mixmark-io",
+    "mkdocs",
+    "mkdocstrings",
+    "mljs",
+    "mobxjs",
+    "mochajs",
+    "modelcontextprotocol",
+    "modin-project",
+    "moment",
+    "more-itertools",
+    "motiondivision",
+    "movingpandas",
+    "moxystudio",
+    "mozilla",
+    "mozillazg",
+    "mozman",
+    "mpmath",
+    "mrdoob",
+    "mrmlnc",
+    "mrrio",
+    "mscdex",
+    "msiemens",
+    "mwaskom",
+    "mwouts",
+    "mysticatea",
+    "nanostores",
+    "nashdot",
+    "nashwaan",
+    "naturalintelligence",
+    "naturalnode",
+    "nedbat",
+    "neogeny",
+    "networkx",
+    "nextapps-de",
+    "nfarina",
+    "nixtla",
+    "nltk",
+    "nock",
+    "node-cache",
+    "node-config",
+    "node-fetch",
+    "node-formidable",
+    "node-schedule",
+    "nodeca",
+    "nodejs",
+    "nodejs-foundation",
+    "nolimits4web",
+    "nozbe",
+    "npkgz",
+    "npm",
+    "numpy",
+    "nuxt",
+    "olado",
+    "oliver-moran",
+    "olivernn",
+    "ollama",
+    "omgovich",
+    "omry",
+    "oozcitak",
+    "open-cli-tools",
+    "openai",
+    "opencode",
+    "opencode-ai",
+    "opengeospatial",
+    "openlayers",
+    "optuna",
+    "orling",
+    "ota-meshi",
+    "pallets",
+    "pallets-eco",
+    "pandas-dev",
+    "paperjs",
+    "parallax",
+    "parcel-bundler",
+    "paulmillr",
+    "pavdmyt",
+    "pdfminer",
+    "pelotom",
+    "peterbrittain",
+    "peterolson",
+    "petkaantonov",
+    "petl-developers",
+    "phaserjs",
+    "photonstorm",
+    "pillarjs",
+    "pillow",
+    "pimterry",
+    "pinojs",
+    "pixijs",
+    "plotly",
+    "pmndrs",
+    "pngjs",
+    "pola-rs",
+    "ponyorm",
+    "popmotion",
+    "popperjs",
+    "postcss",
+    "preactjs",
+    "prettier",
+    "prettytable",
+    "primus",
+    "prismjs",
+    "processing",
+    "proj4js",
+    "prompt-toolkit",
+    "prosemirror",
+    "psf",
+    "pshihn",
+    "pudo",
+    "pugjs",
+    "py-pdf",
+    "pycqa",
+    "pydantic",
+    "pydata",
+    "pydot",
+    "pyeve",
+    "pygments",
+    "pyinvoke",
+    "pylint-dev",
+    "pypa",
+    "pyparsing",
+    "pyproj4",
+    "pyqtgraph",
+    "pysal",
+    "pytest-dev",
+    "python",
+    "python-attrs",
+    "python-babel",
+    "python-docx",
+    "python-excel",
+    "python-humanize",
+    "python-jsonschema",
+    "python-markdown",
+    "python-openxml",
+    "python-parsy",
+    "python-pendulum",
+    "python-pillow",
+    "python-poetry",
+    "python-quantities",
+    "python-websockets",
+    "pytoolz",
+    "pytorch-ignite-org",
+    "pytorch-lightning",
+    "pytries",
+    "pytroll",
+    "pyvista",
+    "qix-",
+    "qunitjs",
+    "qwenlm",
+    "ramda",
+    "rapidfuzz",
+    "rasbt",
+    "rasterio",
+    "rawify",
+    "rbarrois",
+    "rcs",
+    "react-dnd",
+    "react-dropzone",
+    "react-grid-layout",
+    "react-hook-form",
+    "react-icons",
+    "react-syntax-highlighter",
+    "reactivex",
+    "reactjs",
+    "recharts",
+    "redis",
+    "reduxjs",
+    "regebro",
+    "regl-project",
+    "remarkjs",
+    "remeda",
+    "remix-run",
+    "restify",
+    "reworkcss",
+    "rhalff",
+    "rich-harris",
+    "riot",
+    "rnag",
+    "rollup",
+    "rr-",
+    "rsalmei",
+    "rsheftel",
+    "rspeer",
+    "runtypes",
+    "rustedpy",
+    "s3u",
+    "sanic-org",
+    "sanity-io",
+    "sass",
+    "sboudrias",
+    "scanny",
+    "scikit-image",
+    "scikit-learn",
+    "scikit-learn-contrib",
+    "scipy",
+    "scitools",
+    "sciunto-org",
+    "scrapinghub",
+    "scrapy",
+    "scurker",
+    "sdispater",
+    "selfrefactor",
+    "seperman",
+    "sequelize",
+    "sethmmorton",
+    "sgrondin",
+    "shapely",
+    "sheetjs",
+    "shelljs",
+    "showdownjs",
+    "sideway",
+    "sidorares",
+    "simonhaenisch",
+    "simov",
+    "simple-statistics",
+    "simplejson",
+    "sindresorhus",
+    "sinonjs",
+    "sissaschool",
+    "sktime",
+    "slevithan",
+    "sloisel",
+    "sloria",
+    "socketio",
+    "solidjs",
+    "spencermountain",
+    "sphinx-doc",
+    "spulec",
+    "sqlalchemy",
+    "sqlfluff",
+    "sqlmodel",
+    "squidfunk",
+    "sst",
+    "stackworx",
+    "starcounter-jack",
+    "statelyai",
+    "statsmodels",
+    "stdlib-js",
+    "stefankoegl",
+    "stefanterdell",
+    "steveukx",
+    "streamich",
+    "strml",
+    "styled-components",
+    "stylelint",
+    "stylus",
+    "substack",
+    "suor",
+    "sveltejs",
+    "svg",
+    "sympy",
+    "syntax-tree",
+    "tailwindlabs",
+    "taleinat",
+    "tannerlinsley",
+    "taoqf",
+    "tape-testing",
+    "tartley",
+    "tautologistics",
+    "taylorhakes",
+    "techfort",
+    "tehshrike",
+    "tensorly",
+    "terkelg",
+    "termcolor",
+    "terser",
+    "testdouble",
+    "textualize",
+    "textx",
+    "thetutlage",
+    "thlorenz",
+    "thysultan",
+    "tiangolo",
+    "tinche",
+    "tj",
+    "tkem",
+    "tobymao",
+    "toji",
+    "topojson",
+    "tornadoweb",
+    "tox-dev",
+    "tqdm",
+    "trentm",
+    "tschaub",
+    "turfjs",
+    "twbs",
+    "tweenjs",
+    "twipped",
+    "typeorm",
+    "typescript-eslint",
+    "typestack",
+    "typestrong",
+    "typicode",
+    "uber",
+    "un33k",
+    "unexpectedjs",
+    "unidata",
+    "unifiedjs",
+    "unionai-oss",
+    "unit8co",
+    "unjs",
+    "unshiftio",
+    "urllib3",
+    "vacanza",
+    "validatorjs",
+    "vega",
+    "vercel",
+    "verigak",
+    "visionmedia",
+    "visjs",
+    "vispy",
+    "vitejs",
+    "vscode",
+    "vuejs",
+    "wanasit",
+    "wbolster",
+    "webpack",
+    "webreflection",
+    "websockets",
+    "weiran-zsd",
+    "weixsong",
+    "wemap",
+    "winkjs",
+    "winstonjs",
+    "wireservice",
+    "wise-libs",
+    "wiselibs",
+    "wolever",
+    "wolph",
+    "wooorm",
+    "workalendar",
+    "wouter2203",
+    "wycats",
+    "xflr6",
+    "xjamundx",
+    "xlwings",
+    "xmldom",
+    "xolox",
+    "yahoo",
+    "yannickcr",
+    "yargs",
+    "yocontra",
+    "yt-project",
+    "zarr-developers"
+  ],
+  "lock": "7919613eb2ede3e61d51297bab9cfcc1322f487b3b16a555b5bad8f88344de3f",
+  "selected": [
+    {
+      "category": "repeat",
+      "id": "kd3e3062046",
+      "newForm": [
+        [],
+        [
+          "start",
+          "end",
+          "t"
+        ]
+      ],
+      "newLine": 123,
+      "newParams": [
+        [
+          "start",
+          "both",
+          true
+        ],
+        [
+          "end",
+          "both",
+          true
+        ],
+        [
+          "t",
+          "both",
+          true
+        ],
+        [
+          "shortest_path",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "pytransform3d/rotations/_slerp.py",
+      "newSha": "153d0cd0617424ad6e651906754b40319791ff0479d98da0ebfa7048d9549bf0",
+      "oldForm": [
+        [
+          "start"
+        ],
+        [
+          "end",
+          "t"
+        ]
+      ],
+      "oldLine": 35,
+      "oldParams": [
+        [
+          "start",
+          "both",
+          true
+        ],
+        [
+          "end",
+          "both",
+          true
+        ],
+        [
+          "t",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "pytransform3d/rotations/_slerp.py",
+      "oldSha": "41b37f717afbab1db153935effa402a9052703fb6e1903af4864967531b79820",
+      "oldSlotMap": {
+        "end": "v1",
+        "start": "v0",
+        "t": "v2"
+      },
+      "parent": 2,
+      "rank": [
+        0,
+        3,
+        false,
+        false,
+        4,
+        "0008878976e11099f91600fca7daa07a81ae9ee1efa719735d5f3315c7a940e9"
+      ],
+      "repo": "dfki-ric/pytransform3d",
+      "roleChange": false,
+      "swap": [
+        "start",
+        "end"
+      ],
+      "symbol": "quaternion_slerp"
+    },
+    {
+      "category": "repeat",
+      "id": "k21212d3900",
+      "newForm": [
+        [],
+        [
+          "u",
+          "v"
+        ]
+      ],
+      "newLine": 123,
+      "newParams": [
+        [
+          "u",
+          "both",
+          true
+        ],
+        [
+          "v",
+          "both",
+          true
+        ],
+        [
+          "w",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "skfem/helpers.py",
+      "newSha": "12ffcd74535a796ed7917bd82a3a5cefce5adce3f311cc6d2a18bf42d41c36c4",
+      "oldForm": [
+        [],
+        [
+          "u",
+          "v"
+        ]
+      ],
+      "oldLine": 141,
+      "oldParams": [
+        [
+          "u",
+          "both",
+          true
+        ],
+        [
+          "v",
+          "both",
+          true
+        ],
+        [
+          "w",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "skfem/helpers.py",
+      "oldSha": "19f13f891df3c6cc5fbd43b89e444d8acfc749c8ec826aa25040d9895d92c5bc",
+      "oldSlotMap": {
+        "u": "v0",
+        "v": "v1"
+      },
+      "parent": 16,
+      "rank": [
+        0,
+        2,
+        false,
+        false,
+        3,
+        "02cd39483f4bc4787e0259c86a3784ae9ff217b82472656f11af9211b43af7e3"
+      ],
+      "repo": "kinnala/scikit-fem",
+      "roleChange": false,
+      "swap": [
+        "u",
+        "v"
+      ],
+      "symbol": "prod"
+    },
+    {
+      "category": "repeat",
+      "id": "k4f23930d01",
+      "newForm": [
+        [],
+        [
+          "src_crs",
+          "dst_crs",
+          "geom"
+        ]
+      ],
+      "newLine": 49,
+      "newParams": [
+        [
+          "src_crs",
+          "both",
+          true
+        ],
+        [
+          "dst_crs",
+          "both",
+          true
+        ],
+        [
+          "geom",
+          "both",
+          true
+        ],
+        [
+          "antimeridian_cutting",
+          "both",
+          false
+        ],
+        [
+          "antimeridian_offset",
+          "both",
+          false
+        ],
+        [
+          "precision",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "fiona/transform.py",
+      "newSha": "662a8c03ee0f2e8e466d984ce1d3601a8059fc55ebea1bfb0482b393f611d596",
+      "oldForm": [
+        [
+          "src_crs"
+        ],
+        [
+          "dst_crs",
+          "geom"
+        ]
+      ],
+      "oldLine": 46,
+      "oldParams": [
+        [
+          "src_crs",
+          "both",
+          true
+        ],
+        [
+          "dst_crs",
+          "both",
+          true
+        ],
+        [
+          "geom",
+          "both",
+          true
+        ],
+        [
+          "antimeridian_cutting",
+          "both",
+          false
+        ],
+        [
+          "antimeridian_offset",
+          "both",
+          false
+        ],
+        [
+          "precision",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "fiona/transform.py",
+      "oldSha": "b35ee6b04b142f843add043d2cc9e503d0a3a74d713ef0d9975fc86d1af5f2be",
+      "oldSlotMap": {
+        "dst_crs": "v1",
+        "geom": "v2",
+        "src_crs": "v0"
+      },
+      "parent": 18,
+      "rank": [
+        0,
+        3,
+        false,
+        false,
+        6,
+        "16822d9f3a3a2ca2a095d3b126753f559517490bb8a4c8cca624910feaf0913b"
+      ],
+      "repo": "Toblerity/Fiona",
+      "roleChange": false,
+      "swap": [
+        "src_crs",
+        "dst_crs"
+      ],
+      "symbol": "transform_geom"
+    },
+    {
+      "category": "repeat",
+      "id": "kecbaa1aba1",
+      "newForm": [
+        [],
+        [
+          "latitude",
+          "longitude"
+        ]
+      ],
+      "newLine": 187,
+      "newParams": [
+        [
+          "latitude",
+          "both",
+          true
+        ],
+        [
+          "longitude",
+          "both",
+          true
+        ],
+        [
+          "force_zone_number",
+          "both",
+          false
+        ],
+        [
+          "force_zone_letter",
+          "both",
+          false
+        ],
+        [
+          "force_northern",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "utm/conversion.py",
+      "newSha": "7e66c560212927f358df9de5cad2ae163172eb01e5cff9394718ee72613d6ae4",
+      "oldForm": [
+        [
+          "latitude",
+          "longitude"
+        ],
+        []
+      ],
+      "oldLine": 189,
+      "oldParams": [
+        [
+          "latitude",
+          "both",
+          true
+        ],
+        [
+          "longitude",
+          "both",
+          true
+        ],
+        [
+          "force_zone_number",
+          "both",
+          false
+        ],
+        [
+          "force_zone_letter",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "utm/conversion.py",
+      "oldSha": "cc34a59f7285d171ec4076f0b39a6f7dd743daed387a6b3bd7486dc23263da86",
+      "oldSlotMap": {
+        "latitude": "v0",
+        "longitude": "v1"
+      },
+      "parent": 23,
+      "rank": [
+        0,
+        2,
+        false,
+        false,
+        5,
+        "0202acc527dcf4604482f8486f16802aff4b3440169b30a839d11a6619476c5e"
+      ],
+      "repo": "Turbo87/utm",
+      "roleChange": false,
+      "swap": [
+        "latitude",
+        "longitude"
+      ],
+      "symbol": "from_latlon"
+    },
+    {
+      "category": "repeat",
+      "id": "k919fc2d675",
+      "newForm": [
+        [],
+        [
+          "n",
+          "start",
+          "stop"
+        ]
+      ],
+      "newLine": 44,
+      "newParams": [
+        [
+          "n",
+          "both",
+          true
+        ],
+        [
+          "cmap",
+          "kw",
+          false
+        ],
+        [
+          "start",
+          "kw",
+          false
+        ],
+        [
+          "stop",
+          "kw",
+          false
+        ],
+        [
+          "alpha",
+          "kw",
+          false
+        ]
+      ],
+      "newPath": "osmnx/plot.py",
+      "newSha": "5f2f43d402454d3ddd00933086095f2b8b0d55a070a8f22d95ddee1719384474",
+      "oldForm": [
+        [
+          "n"
+        ],
+        [
+          "start",
+          "stop"
+        ]
+      ],
+      "oldLine": 21,
+      "oldParams": [
+        [
+          "n",
+          "both",
+          true
+        ],
+        [
+          "cmap",
+          "both",
+          false
+        ],
+        [
+          "start",
+          "both",
+          false
+        ],
+        [
+          "stop",
+          "both",
+          false
+        ],
+        [
+          "alpha",
+          "both",
+          false
+        ],
+        [
+          "return_hex",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "osmnx/plot.py",
+      "oldSha": "5a6865b2bfba9566b253e6d035139f58400d4b69ab8083b5263165420c80327a",
+      "oldSlotMap": {
+        "n": "v0",
+        "start": "v1",
+        "stop": "v2"
+      },
+      "parent": 30,
+      "rank": [
+        0,
+        3,
+        false,
+        false,
+        5,
+        "4ac11895a86b5390f86300748755469ba903fe52ae3c1586c293a385a8fefbcf"
+      ],
+      "repo": "gboeing/osmnx",
+      "roleChange": false,
+      "swap": [
+        "start",
+        "stop"
+      ],
+      "symbol": "get_colors"
+    },
+    {
+      "category": "repeat",
+      "id": "ke3457a65ee",
+      "newForm": [
+        [],
+        [
+          "lr_scheduler",
+          "warmup_start_value",
+          "warmup_duration",
+          "warmup_end_value"
+        ]
+      ],
+      "newLine": 1048,
+      "newParams": [
+        [
+          "lr_scheduler",
+          "both",
+          true
+        ],
+        [
+          "warmup_start_value",
+          "both",
+          true
+        ],
+        [
+          "warmup_duration",
+          "both",
+          true
+        ],
+        [
+          "warmup_end_value",
+          "both",
+          false
+        ],
+        [
+          "save_history",
+          "both",
+          false
+        ],
+        [
+          "output_simulated_values",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "ignite/handlers/param_scheduler.py",
+      "newSha": "73bdf42c84baa1b0cd347da38ad7360510cae803b7e857c3dded71df7e8e7a7e",
+      "oldForm": [
+        [
+          "lr_scheduler",
+          "warmup_start_value"
+        ],
+        [
+          "warmup_duration",
+          "warmup_end_value"
+        ]
+      ],
+      "oldLine": 786,
+      "oldParams": [
+        [
+          "lr_scheduler",
+          "both",
+          true
+        ],
+        [
+          "warmup_start_value",
+          "both",
+          true
+        ],
+        [
+          "warmup_duration",
+          "both",
+          true
+        ],
+        [
+          "warmup_end_value",
+          "both",
+          false
+        ],
+        [
+          "save_history",
+          "both",
+          false
+        ],
+        [
+          "output_simulated_values",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "ignite/handlers/param_scheduler.py",
+      "oldSha": "fa301f18d9f197b2a8d482c718d0d19c81877a41e6b63a29a5b951ca5f59a66a",
+      "oldSlotMap": {
+        "lr_scheduler": "v0",
+        "warmup_duration": "v2",
+        "warmup_end_value": "v3",
+        "warmup_start_value": "v1"
+      },
+      "parent": 76,
+      "rank": [
+        0,
+        4,
+        false,
+        false,
+        6,
+        "5730e7b677ac9eed76670f50de38777f4ef165babadff3e7b17eece835a5ffe7"
+      ],
+      "repo": "pytorch/ignite",
+      "roleChange": false,
+      "swap": [
+        "warmup_start_value",
+        "warmup_end_value"
+      ],
+      "symbol": "create_lr_scheduler_with_warmup"
+    },
+    {
+      "category": "repeat",
+      "id": "ke8c41e3528",
+      "newForm": [
+        [],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "newLine": 303,
+      "newParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ],
+        [
+          "batch_x",
+          "both",
+          false
+        ],
+        [
+          "batch_y",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "torch_geometric/nn/pool/__init__.py",
+      "newSha": "554f5c3dd2c2f8c3e0b7591f4b46707a17d20f7834577d1542e4755a8d26cd91",
+      "oldForm": [
+        [],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "oldLine": 217,
+      "oldParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ],
+        [
+          "batch_x",
+          "both",
+          false
+        ],
+        [
+          "batch_y",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "torch_geometric/nn/pool/__init__.py",
+      "oldSha": "b190f9fee2f53001f89c92050c3c0bab5a4fb121f2557a6966adfc109a9ca618",
+      "oldSlotMap": {
+        "x": "v0",
+        "y": "v1"
+      },
+      "parent": 81,
+      "rank": [
+        0,
+        2,
+        false,
+        false,
+        4,
+        "290572045f571366672435b272edab109dbbb487d9ce81621de6ebe59a35050d"
+      ],
+      "repo": "pyg-team/pytorch_geometric",
+      "roleChange": false,
+      "swap": [
+        "x",
+        "y"
+      ],
+      "symbol": "nearest"
+    },
+    {
+      "category": "repeat",
+      "id": "k3f751ff85e",
+      "newForm": [
+        [],
+        [
+          "src_index",
+          "dest_index"
+        ]
+      ],
+      "newLine": 383,
+      "newParams": [
+        [
+          "src_index",
+          "both",
+          true
+        ],
+        [
+          "dest_index",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/napari/utils/events/containers/_nested_list.py",
+      "newSha": "818cd690454c4301fd4d69d652037021f2bd696ebbe228d2c6964b39f7a89e45",
+      "oldForm": [
+        [
+          "src_index"
+        ],
+        [
+          "dest_index"
+        ]
+      ],
+      "oldLine": 363,
+      "oldParams": [
+        [
+          "src_index",
+          "both",
+          true
+        ],
+        [
+          "dest_index",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "napari/utils/events/containers/_nested_list.py",
+      "oldSha": "b7899ba0199ee95516d057be9fb1f634855459dad9ce39f6b4e91bceb62bd653",
+      "oldSlotMap": {
+        "dest_index": "v1",
+        "src_index": "v0"
+      },
+      "parent": 128,
+      "rank": [
+        0,
+        2,
+        false,
+        true,
+        2,
+        "0819fd3c35b317346928bb7c8d2e41d5a7764ac1cbc697454a6ff290586275ba"
+      ],
+      "repo": "napari/napari",
+      "roleChange": false,
+      "swap": [
+        "src_index",
+        "dest_index"
+      ],
+      "symbol": "NestableEventedList.move"
+    },
+    {
+      "category": "repeat",
+      "id": "k90a3df74ff",
+      "newForm": [
+        [],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "newLine": 914,
+      "newParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ]
+      ],
+      "newPath": "kivy/core/image/__init__.py",
+      "newSha": "c11faf802c27ff4f25510b77db0ea35c8a1a1cf4fdd9d4709c00df9a006c0a4a",
+      "oldForm": [
+        [
+          "x",
+          "y"
+        ],
+        []
+      ],
+      "oldLine": 921,
+      "oldParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "kivy/core/image/__init__.py",
+      "oldSha": "85774b3f4bb93f7fa1ba48cdd31e81291bbd2b841b621fd4f3cc7b9ca1cdc77e",
+      "oldSlotMap": {
+        "x": "v0",
+        "y": "v1"
+      },
+      "parent": 129,
+      "rank": [
+        0,
+        2,
+        false,
+        true,
+        2,
+        "01088714456138d2063fae52959a38f786746ca508bfa92b0c63cf09265b96f5"
+      ],
+      "repo": "kivy/kivy",
+      "roleChange": false,
+      "swap": [
+        "x",
+        "y"
+      ],
+      "symbol": "Image.read_pixel"
+    },
+    {
+      "category": "repeat",
+      "id": "k13df2f1f56",
+      "newForm": [
+        [],
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "newLine": 394,
+      "newParams": [
+        [
+          "text",
+          "both",
+          false
+        ],
+        [
+          "pos_x",
+          "both",
+          false
+        ],
+        [
+          "pos_y",
+          "both",
+          false
+        ],
+        [
+          "font",
+          "both",
+          false
+        ],
+        [
+          "font_size",
+          "both",
+          false
+        ],
+        [
+          "text_align",
+          "both",
+          false
+        ],
+        [
+          "text_vertical_align",
+          "both",
+          false
+        ],
+        [
+          "graphic_basicstyle_opts",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "pyecharts/options/charts_options.py",
+      "newSha": "37e1eb89e02b91116193d1593ccbe5293b8c705d75965aa41873c31af2cc48e5",
+      "oldForm": [
+        [],
+        [
+          "pos_x",
+          "pos_y"
+        ]
+      ],
+      "oldLine": 629,
+      "oldParams": [
+        [
+          "text",
+          "both",
+          false
+        ],
+        [
+          "pos_x",
+          "both",
+          false
+        ],
+        [
+          "pos_y",
+          "both",
+          false
+        ],
+        [
+          "font",
+          "both",
+          false
+        ],
+        [
+          "text_align",
+          "both",
+          false
+        ],
+        [
+          "text_vertical_align",
+          "both",
+          false
+        ],
+        [
+          "graphic_basicstyle_opts",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "pyecharts/options/charts_options.py",
+      "oldSha": "7f70034def960c331f2a87168fdd1b8d52d4ce6c65f079ae1c17c6dcdde78a79",
+      "oldSlotMap": {
+        "pos_x": "v0",
+        "pos_y": "v1"
+      },
+      "parent": 132,
+      "rank": [
+        0,
+        2,
+        true,
+        true,
+        8,
+        "0634ac91e610cb7a91f479f5ba000bdaea2e0b9bb48dae5fd01fbae6ccc41b7e"
+      ],
+      "repo": "pyecharts/pyecharts",
+      "roleChange": false,
+      "swap": [
+        "pos_x",
+        "pos_y"
+      ],
+      "symbol": "GraphicTextStyleOpts.__init__"
+    },
+    {
+      "category": "repeat",
+      "id": "k21a5f61b97",
+      "newForm": [
+        [],
+        [
+          "paths",
+          "row",
+          "col"
+        ]
+      ],
+      "newLine": 1035,
+      "newParams": [
+        [
+          "paths",
+          "both",
+          true
+        ],
+        [
+          "row",
+          "both",
+          false
+        ],
+        [
+          "col",
+          "both",
+          false
+        ],
+        [
+          "use_max",
+          "both",
+          false
+        ],
+        [
+          "penalty",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "dtaidistance/dtw.py",
+      "newSha": "f958006ade2786cd4bd2d3010e18ce1e3cf3cfd5c8a35610fc45d67a8dc48749",
+      "oldForm": [
+        [
+          "paths"
+        ],
+        [
+          "row",
+          "col"
+        ]
+      ],
+      "oldLine": 984,
+      "oldParams": [
+        [
+          "paths",
+          "both",
+          true
+        ],
+        [
+          "row",
+          "both",
+          false
+        ],
+        [
+          "col",
+          "both",
+          false
+        ],
+        [
+          "use_max",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "dtaidistance/dtw.py",
+      "oldSha": "95fe9280a4cf0d47b01f9df82f2b55b082ef0e5e040beaca6b5c8af6e1ef223c",
+      "oldSlotMap": {
+        "col": "v2",
+        "paths": "v0",
+        "row": "v1"
+      },
+      "parent": 137,
+      "rank": [
+        0,
+        3,
+        false,
+        false,
+        5,
+        "5149ef078c457c65f69257e10a235d2e527a3e021edd4c60e4bf63eece918ef4"
+      ],
+      "repo": "wannesm/dtaidistance",
+      "roleChange": false,
+      "swap": [
+        "row",
+        "col"
+      ],
+      "symbol": "best_path"
+    },
+    {
+      "category": "repeat",
+      "id": "kb7c98d1e6b",
+      "newForm": [
+        [],
+        [
+          "d_lon",
+          "d_lat"
+        ]
+      ],
+      "newLine": 132,
+      "newParams": [
+        [
+          "d_lon",
+          "both",
+          true
+        ],
+        [
+          "d_lat",
+          "both",
+          true
+        ],
+        [
+          "cf",
+          "both",
+          false
+        ],
+        [
+          "lon1",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "xesmf/util.py",
+      "newSha": "0366fa71ae5cce8917c931f46ac47161db9c0e1ef2b71dd1380e9ed82abc36c1",
+      "oldForm": [
+        [],
+        [
+          "d_lon",
+          "d_lat"
+        ]
+      ],
+      "oldLine": 72,
+      "oldParams": [
+        [
+          "d_lon",
+          "both",
+          true
+        ],
+        [
+          "d_lat",
+          "both",
+          true
+        ]
+      ],
+      "oldPath": "xesmf/util.py",
+      "oldSha": "6d99c12be725dc871fc6e5d8801205481dd618b0ef4e5b174353ede914cfb2a7",
+      "oldSlotMap": {
+        "d_lat": "v1",
+        "d_lon": "v0"
+      },
+      "parent": 142,
+      "rank": [
+        0,
+        2,
+        false,
+        false,
+        4,
+        "10579f05b1eea857d522dac80237b177f301e9d607119aea5afaa65c6e7bff40"
+      ],
+      "repo": "pangeo-data/xESMF",
+      "roleChange": false,
+      "swap": [
+        "d_lon",
+        "d_lat"
+      ],
+      "symbol": "grid_global"
+    },
+    {
+      "category": "repeat",
+      "id": "k3e951aec4c",
+      "newForm": [
+        [],
+        [
+          "gdf",
+          "from_crs",
+          "to_crs"
+        ]
+      ],
+      "newLine": 1356,
+      "newParams": [
+        [
+          "gdf",
+          "both",
+          true
+        ],
+        [
+          "from_crs",
+          "both",
+          false
+        ],
+        [
+          "to_crs",
+          "both",
+          false
+        ],
+        [
+          "inplace",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "salem/gis.py",
+      "newSha": "a4b40b2a9c2a039a42a47f6d38345cc9adb7fd9f6e5019f04e2b7d8520b62e50",
+      "oldForm": [
+        [
+          "gdf",
+          "from_crs"
+        ],
+        [
+          "to_crs"
+        ]
+      ],
+      "oldLine": 1352,
+      "oldParams": [
+        [
+          "gdf",
+          "both",
+          true
+        ],
+        [
+          "from_crs",
+          "both",
+          false
+        ],
+        [
+          "to_crs",
+          "both",
+          false
+        ],
+        [
+          "inplace",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "salem/gis.py",
+      "oldSha": "ebce83be57b7b92a58ea8cf821825e80759f3a5bcee15e34e5ad954bd01da084",
+      "oldSlotMap": {
+        "from_crs": "v1",
+        "gdf": "v0",
+        "to_crs": "v2"
+      },
+      "parent": 146,
+      "rank": [
+        0,
+        3,
+        false,
+        false,
+        4,
+        "07852630dc4ca9c522b9ff8a992b761cb9a44a5bee34c3f2bda2f40402f74262"
+      ],
+      "repo": "fmaussion/salem",
+      "roleChange": false,
+      "swap": [
+        "from_crs",
+        "to_crs"
+      ],
+      "symbol": "transform_geopandas"
+    },
+    {
+      "category": "repeat",
+      "id": "ke63db9a36b",
+      "newForm": [
+        [],
+        [
+          "src",
+          "dst"
+        ]
+      ],
+      "newLine": 424,
+      "newParams": [
+        [
+          "src",
+          "both",
+          true
+        ],
+        [
+          "dst",
+          "both",
+          true
+        ],
+        [
+          "ttol",
+          "both",
+          false
+        ],
+        [
+          "stol",
+          "both",
+          false
+        ],
+        [
+          "padding",
+          "both",
+          false
+        ],
+        [
+          "align",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "odc/geo/overlap.py",
+      "newSha": "4f6818215febc4b798770c90a93c4d9fa96fffb9100b04fd26b1ac25c5020bb4",
+      "oldForm": [
+        [
+          "src"
+        ],
+        [
+          "dst"
+        ]
+      ],
+      "oldLine": 419,
+      "oldParams": [
+        [
+          "src",
+          "both",
+          true
+        ],
+        [
+          "dst",
+          "both",
+          true
+        ],
+        [
+          "ttol",
+          "both",
+          false
+        ],
+        [
+          "stol",
+          "both",
+          false
+        ],
+        [
+          "padding",
+          "both",
+          false
+        ],
+        [
+          "align",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "odc/geo/overlap.py",
+      "oldSha": "eb71fc392ae46ba20f549654586a4fbf1d87e9a311a666c73cc4211000e5f095",
+      "oldSlotMap": {
+        "dst": "v1",
+        "src": "v0"
+      },
+      "parent": 147,
+      "rank": [
+        0,
+        2,
+        false,
+        false,
+        6,
+        "6ba0dde569e226f87796cbc1c2e5ed853328233f6d95b5422b7966347f31b43a"
+      ],
+      "repo": "opendatacube/odc-geo",
+      "roleChange": false,
+      "swap": [
+        "src",
+        "dst"
+      ],
+      "symbol": "compute_reproject_roi"
+    },
+    {
+      "category": "repeat",
+      "id": "kfbc2e183ad",
+      "newForm": [
+        [],
+        [
+          "source",
+          "target"
+        ]
+      ],
+      "newLine": 333,
+      "newParams": [
+        [
+          "source",
+          "both",
+          true
+        ],
+        [
+          "target",
+          "both",
+          true
+        ],
+        [
+          "context",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "src/xclim/core/units.py",
+      "newSha": "d7e5c2662568fc0483f168b4f3d552a43286d0d9a03c31461e106667e859d3c7",
+      "oldForm": [
+        [
+          "source"
+        ],
+        [
+          "target"
+        ]
+      ],
+      "oldLine": 264,
+      "oldParams": [
+        [
+          "source",
+          "both",
+          true
+        ],
+        [
+          "target",
+          "both",
+          true
+        ],
+        [
+          "context",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "xclim/core/units.py",
+      "oldSha": "e69b592f8554835c5d5c4e86bd9d78d24be0422be1665a842f81e566619ff293",
+      "oldSlotMap": {
+        "source": "v0",
+        "target": "v1"
+      },
+      "parent": 148,
+      "rank": [
+        0,
+        2,
+        false,
+        false,
+        3,
+        "03c6b403d82d9c8f11cbe74ff8e594c584c9f0458abdef29bd3b2f1bf75caf3c"
+      ],
+      "repo": "Ouranosinc/xclim",
+      "roleChange": false,
+      "swap": [
+        "source",
+        "target"
+      ],
+      "symbol": "convert_units_to"
+    },
+    {
+      "category": "repeat",
+      "id": "k3f49b65213",
+      "newForm": [
+        [],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "newLine": 17,
+      "newParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ],
+        [
+          "sigma_n_sq",
+          "both",
+          false
+        ],
+        [
+          "data_range",
+          "both",
+          false
+        ],
+        [
+          "reduction",
+          "both",
+          false
+        ]
+      ],
+      "newPath": "piq/vif.py",
+      "newSha": "e7512ed919915e4800efcb5f71736a78b85a31ce24256cd474c4d147c0555b3b",
+      "oldForm": [
+        [],
+        [
+          "x",
+          "y"
+        ]
+      ],
+      "oldLine": 17,
+      "oldParams": [
+        [
+          "x",
+          "both",
+          true
+        ],
+        [
+          "y",
+          "both",
+          true
+        ],
+        [
+          "sigma_n_sq",
+          "both",
+          false
+        ],
+        [
+          "data_range",
+          "both",
+          false
+        ],
+        [
+          "reduction",
+          "both",
+          false
+        ]
+      ],
+      "oldPath": "piq/vif.py",
+      "oldSha": "b639c7db906aaea09debbec2a04d5bbffbe5b9643ecc0109af2924a594ece864",
+      "oldSlotMap": {
+        "x": "v0",
+        "y": "v1"
+      },
+      "parent": 159,
+      "rank": [
+        0,
+        2,
+        false,
+        false,
+        5,
+        "29abda5ae74a0af7ceb6a9025882b45704d28ac4f26619d580e98d30d29b46cc"
+      ],
+      "repo": "photosynthesis-team/piq",
+      "roleChange": false,
+      "swap": [
+        "x",
+        "y"
+      ],
+      "symbol": "vif_p"
+    }
+  ],
+  "skips": [
+    {
+      "index": 86,
+      "position": 0,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 4,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 5,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 7,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 8,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 1,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 2,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 3,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 6,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 9,
+      "tier": 0,
+      "why": "A symmetric squared-distance operation is out of scope."
+    },
+    {
+      "index": 87,
+      "position": 0,
+      "tier": 0,
+      "why": "A range bound that is larger cannot also serve as the smaller bound."
+    },
+    {
+      "index": 81,
+      "position": 0,
+      "tier": 0,
+      "why": "Loss selection uses external registered behavior and global training configuration."
+    },
+    {
+      "index": 81,
+      "position": 1,
+      "tier": 0,
+      "why": "Model construction depends on global architecture and device configuration."
+    },
+    {
+      "index": 92,
+      "position": 0,
+      "tier": 0,
+      "why": "A vector of coordinates cannot be exchanged with the scalar membership level."
+    },
+    {
+      "index": 98,
+      "position": 0,
+      "tier": 0,
+      "why": "Different feature/response shape assumptions and random spectral initialization."
+    },
+    {
+      "index": 98,
+      "position": 1,
+      "tier": 0,
+      "why": "Different feature/response shape assumptions and random spectral initialization."
+    },
+    {
+      "index": 98,
+      "position": 2,
+      "tier": 0,
+      "why": "Interval bounds must be ordered."
+    },
+    {
+      "index": 98,
+      "position": 3,
+      "tier": 0,
+      "why": "The new wrapper does not forward the supplied left operand, so its directional effect is unresolved."
+    },
+    {
+      "index": 159,
+      "position": 0,
+      "tier": 0,
+      "why": "Peak signal-to-noise ratio uses a symmetric error in the shared input domain."
+    },
+    {
+      "index": 116,
+      "position": 0,
+      "tier": 0,
+      "why": "Plotting has file input and output."
+    },
+    {
+      "index": 116,
+      "position": 1,
+      "tier": 0,
+      "why": "Encoding invokes hidden recurrent model, dictionary and device state."
+    },
+    {
+      "index": 111,
+      "position": 0,
+      "tier": 0,
+      "why": "Labels are unused, and feature and label contracts differ."
+    },
+    {
+      "index": 111,
+      "position": 1,
+      "tier": 0,
+      "why": "Feature and label contract mismatch, and protected-group metadata is required."
+    },
+    {
+      "index": 111,
+      "position": 2,
+      "tier": 0,
+      "why": "Feature and label contract mismatch, and protected-group metadata is required."
+    },
+    {
+      "index": 111,
+      "position": 3,
+      "tier": 0,
+      "why": "Feature and label contract mismatch, and protected-group metadata is required."
+    },
+    {
+      "index": 110,
+      "position": 0,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 2,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 4,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 5,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 6,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 7,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 8,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 9,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 10,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 11,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 12,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 13,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 14,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 15,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 16,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 17,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 18,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 19,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 1,
+      "tier": 0,
+      "why": "Training requires model state, initialized feature and target schemas, and potentially random initialization."
+    },
+    {
+      "index": 110,
+      "position": 3,
+      "tier": 0,
+      "why": "Dispatch depends on unknown child transformers, with no single reversible interface guaranteed."
+    },
+    {
+      "index": 16,
+      "position": 0,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 16,
+      "position": 1,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 16,
+      "position": 2,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 16,
+      "position": 3,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 148,
+      "position": 0,
+      "tier": 0,
+      "why": "Day-of-year climatology and timestamped data do not have interchangeable coordinate requirements."
+    },
+    {
+      "index": 117,
+      "position": 0,
+      "tier": 0,
+      "why": "Input and output filenames imply external file effects."
+    },
+    {
+      "index": 117,
+      "position": 1,
+      "tier": 0,
+      "why": "Input and output filenames imply external file effects."
+    },
+    {
+      "index": 117,
+      "position": 2,
+      "tier": 0,
+      "why": "Input and output filenames imply external file effects."
+    },
+    {
+      "index": 4,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 5,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 6,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 7,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 11,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 14,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 15,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 21,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 22,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 24,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 26,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 27,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 28,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 29,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 32,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 33,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 34,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 35,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 36,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 39,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 40,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 41,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 43,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 46,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 50,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 53,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 54,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 56,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 57,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 58,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 60,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 62,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 63,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 69,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 72,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 73,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 75,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 78,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 79,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 82,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 84,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 85,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 86,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 87,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 88,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 92,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 96,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 97,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 98,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 99,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 100,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 102,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 107,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 109,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 110,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 111,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 112,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 114,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 115,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 116,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 117,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 121,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 122,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 123,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 124,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 127,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 131,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 135,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 136,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 139,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 140,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 141,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 143,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 145,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 151,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 152,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 153,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 156,
+      "why": "no_eligible_pair"
+    },
+    {
+      "index": 157,
+      "why": "cap_reserve"
+    },
+    {
+      "index": 158,
+      "why": "no_eligible_pair"
+    }
+  ]
+}

@@ -1,0 +1,2502 @@
+{
+  "designSha256": "165656c7c5d2e377206e7ea1867159c5d5756bd539624747e6350be6ffb7f271",
+  "exclusions": {
+    "inputSha256": {
+      "examples/historical-replay.holdout.json": "57b9877344ce8c4d015cd7bcd84b7a1a8ff29c18776a225b330612a6adbc1a62",
+      "examples/historical-replay.manifest.json": "8fddacffd7d0c4ea6c69a5ace6a98f5b859b82e1b6465d75db0ca6d9b0cea363",
+      "research/utility/data/selection/a-control.json": "76ca4e07daf2ed779708f5dc47ad1afa9b8df28bc2f13e5487ddb53bd6acd41e",
+      "research/utility/data/selection/a.json": "7bed96bf9889455f76979c5c418a3afbf7d2de8b2ac1d760ed51802ddb8a9709",
+      "research/utility/data/selection/b.json": "3ea921f9ce60813dff37f092f2c4ae4a17133c467cb51626f6fe2068de18c8b0",
+      "research/utility/data/selection/c-control.json": "1745f6acc66fe8b0e9cb1674fadef500c416d5db9d8e3747029653249da89057",
+      "research/utility/data/selection/c.json": "d87b84669df0696f84e52d9a122f7c04b18311dbbd00dc7ba3b1ec5f66320545",
+      "research/utility/data/tasks.json": "769a74ae75f30214674cff8dd4c0f5f6ce65fc1109c2dbb9e2c528f11ae00d46",
+      "research/utility/repairs/tasks.json": "dacf6fb5582ff92e5a4022adf6a3e2cff28b12a7bdd1f34b929aa7e950efc22b"
+    },
+    "owners": [
+      "agronholm",
+      "aio-libs",
+      "dateutil",
+      "delgan",
+      "django",
+      "encode",
+      "fastapi",
+      "hukkin",
+      "kludex",
+      "marshmallow-code",
+      "matplotlib",
+      "matt9x",
+      "microsoft",
+      "moment",
+      "mrdoob",
+      "mwaskom",
+      "networkx",
+      "numpy",
+      "pallets",
+      "pandas-dev",
+      "plotly",
+      "preactjs",
+      "psf",
+      "pydantic",
+      "pydata",
+      "pygments",
+      "pypa",
+      "pytest-dev",
+      "python-attrs",
+      "python-babel",
+      "python-markdown",
+      "python-pendulum",
+      "python-pillow",
+      "python-poetry",
+      "redis",
+      "scikit-image",
+      "scikit-learn",
+      "scipy",
+      "sdispater",
+      "sphinx-doc",
+      "sqlalchemy",
+      "statsmodels",
+      "sveltejs",
+      "tailwindlabs",
+      "textualize",
+      "tornadoweb",
+      "urllib3",
+      "vitejs",
+      "vuejs"
+    ],
+    "repositories": [
+      "agronholm/apscheduler",
+      "aio-libs/aiohttp",
+      "dateutil/dateutil",
+      "delgan/loguru",
+      "django/django",
+      "encode/httpx",
+      "encode/starlette",
+      "fastapi/fastapi",
+      "fastapi/typer",
+      "hukkin/tomli",
+      "kludex/starlette",
+      "marshmallow-code/marshmallow",
+      "matplotlib/matplotlib",
+      "matt9x/kairos-agent-memory",
+      "microsoft/vscode",
+      "moment/moment",
+      "mrdoob/three.js",
+      "mwaskom/seaborn",
+      "networkx/networkx",
+      "numpy/numpy",
+      "pallets/click",
+      "pallets/flask",
+      "pallets/jinja",
+      "pallets/werkzeug",
+      "pandas-dev/pandas",
+      "plotly/plotly.py",
+      "preactjs/preact",
+      "psf/black",
+      "psf/requests",
+      "pydantic/pydantic",
+      "pydata/xarray",
+      "pygments/pygments",
+      "pypa/packaging",
+      "pytest-dev/pytest",
+      "python-attrs/attrs",
+      "python-babel/babel",
+      "python-markdown/markdown",
+      "python-pendulum/pendulum",
+      "python-pillow/pillow",
+      "python-poetry/tomlkit",
+      "redis/redis-py",
+      "scikit-image/scikit-image",
+      "scikit-learn/scikit-learn",
+      "scipy/scipy",
+      "sdispater/pendulum",
+      "sphinx-doc/sphinx",
+      "sqlalchemy/sqlalchemy",
+      "statsmodels/statsmodels",
+      "sveltejs/svelte",
+      "tailwindlabs/tailwindcss",
+      "textualize/rich",
+      "tornadoweb/tornado",
+      "urllib3/urllib3",
+      "vitejs/vite",
+      "vuejs/core"
+    ]
+  },
+  "rows": [
+    {
+      "next": {
+        "gitHead": "6dc537416ad628b3959b3ff963fbdcfdb380e0a3",
+        "integrity": "sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==",
+        "license": "MIT",
+        "published": "2025-06-08T16:23:04.888Z",
+        "repository": "acornjs/acorn",
+        "version": "8.15.0"
+      },
+      "old": {
+        "gitHead": "ceb7bfd9ed3b377976a2aaee95b0bb7bf360b636",
+        "integrity": "sha512-7zFpHzhnqYKrkYdUjF1HI1bzd0VygEGX8lFk4k5zVMqHEoES+P+7TKI+EvLO9WVMJ8eekdO0aDEK044xTXwPPA==",
+        "license": "MIT",
+        "published": "2022-10-24T14:01:34.172Z",
+        "repository": "acornjs/acorn",
+        "version": "8.8.1"
+      },
+      "package": "acorn",
+      "slot": 0,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "b1d4f239aaec15fad943c3490deddf941698f4a8",
+        "integrity": "sha512-GMXzWtsc57XAtguZgaQViUOzs0KTkk8ojr3/xAxXLITqf/3EMwxC0inyETfDFjH/Krbhuep0HNbbjI9i/q3F3g==",
+        "license": "MIT",
+        "published": "2024-07-24T20:39:20.856Z",
+        "repository": "jashkenas/underscore",
+        "version": "1.13.7"
+      },
+      "old": {
+        "gitHead": "e8f86fb4c670ff00abade85064c4a9cf4456fbbd",
+        "integrity": "sha512-+A5Sja4HP1M08MaXya7p5LvjuM7K6q/2EaC0+iovj/wOcMsTzMvDFbasi/oSapiwOlt252IqsKqPjCl7huKS0A==",
+        "license": "MIT",
+        "published": "2022-09-23T22:21:19.436Z",
+        "repository": "jashkenas/underscore",
+        "version": "1.13.6"
+      },
+      "package": "underscore",
+      "slot": 1,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "91d6eb5c3d1ca8acb4e8e3926005acf2b066c211",
+        "integrity": "sha512-3Ybi1tAuwAP9s0r1UQ2J4n5Y0G05bJkpUIO0/bI9MhwmD70S5aTWbXGBwxHrelT+XM1k6dM0pk+SwNkpTRN7Pg==",
+        "license": "MIT",
+        "published": "2025-06-16T13:58:02.262Z",
+        "repository": "postcss/postcss",
+        "version": "8.5.6"
+      },
+      "old": {
+        "gitHead": "1d4c509c114a0dd8270cb5241c5eee7d01f91674",
+        "integrity": "sha512-6Q04AXR1212bXr5fh03u8aAwbLxAQNGQ/Q1LNa0VfOI06ZAlhPHtQvE4OIdpj4kLThXilalPnmDSOD65DcHt+g==",
+        "license": "MIT",
+        "published": "2022-12-11T17:35:18.202Z",
+        "repository": "postcss/postcss",
+        "version": "8.4.20"
+      },
+      "package": "postcss",
+      "slot": 2,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "51557784b829c87ff8d138206598764f2eb957b1",
+        "integrity": "sha512-7NzBL0rN6fMUW+f7A6Io4h40qQlG+xGmtMxfbnH/K7TAtt8JQWVQK+6g0UXKMeVJoyV5EkkNsErQ8pVD3bLHbA==",
+        "license": "MIT",
+        "published": "2025-09-08T14:47:54.486Z",
+        "repository": "chalk/chalk",
+        "version": "5.6.2"
+      },
+      "old": {
+        "gitHead": "a370f468a43999e4397094ff5c3d17aadcc4860e",
+        "integrity": "sha512-ree3Gqw/nazQAPuJJEy+avdl7QfZMcUvmHIKgEZkGL+xOBzRvup5Hxo6LHuMceSxOabuJLJm5Yp/92R9eMmMvA==",
+        "license": "MIT",
+        "published": "2022-12-08T18:46:27.169Z",
+        "repository": "chalk/chalk",
+        "version": "5.2.0"
+      },
+      "package": "chalk",
+      "slot": 3,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "48687898dd26d4e935a0e5ecf6720e7c5aeac15d",
+        "integrity": "sha512-7MptL8U0cqcFdzIzwOTHoilX9x5BrNqye7Z/LuC7kCMRio1EMSyqRK3BEAUD7sXRq4iT4AzTVuZdhgQ2TCvYLg==",
+        "license": "MIT",
+        "published": "2025-01-05T10:38:42.236Z",
+        "repository": "mrmlnc/fast-glob",
+        "version": "3.3.3"
+      },
+      "old": {
+        "gitHead": "a028e3670ba3186a102cb9108e3a6e48c1148a9e",
+        "integrity": "sha512-DVj4CQIYYow0BlaelwK1pHl5n5cRSJfM60UA0zK891sVInoPri2Ekj7+e1CT3/3qxXenpI+nBBmQAcJPJgaj4w==",
+        "license": "MIT",
+        "published": "2022-09-09T06:40:27.748Z",
+        "repository": "mrmlnc/fast-glob",
+        "version": "3.2.12"
+      },
+      "package": "fast-glob",
+      "slot": 4,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "02b7a5c6c9500ad1a0d95a894ccc1e9f0942d222",
+        "integrity": "sha512-t5EcLVS6QPBNqM2z8fakk/NKel+Xzshgt8FFKAn+qwlD1pzZWxh0nVCrvFK7ZDb6XucZeF9z8C7CBWTRIVApAw==",
+        "license": "MIT",
+        "published": "2025-10-31T05:07:50.879Z",
+        "repository": "iamkun/dayjs",
+        "version": "1.11.19"
+      },
+      "old": {
+        "gitHead": "f72b537ad60d654e2eec44ff08896c183b14eb37",
+        "integrity": "sha512-+Yw9U6YO5TQohxLcIkrXBeY73WP3ejHWVvx8XCk3gxvQDCTEmS48ZrSZCKciI7Bhl/uCMyxYtE9UqRILmFphkQ==",
+        "license": "MIT",
+        "published": "2022-12-06T15:11:37.718Z",
+        "repository": "iamkun/dayjs",
+        "version": "1.11.7"
+      },
+      "package": "dayjs",
+      "slot": 5,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "a4f8b0f1e30bf08e44da96ff5575ffdae7aa9b12",
+        "integrity": "sha512-5QvjGxYVjxO59MGU2lHVYpRWBBtKHnlIAcSe1uNFCkkptUh63NFRj0FJQm7nR67puEruUci/ZkjmEFrjCAyP4A==",
+        "license": "MIT",
+        "published": "2025-05-19T14:49:51.040Z",
+        "repository": "mholt/papaparse",
+        "version": "5.5.3"
+      },
+      "old": {
+        "gitHead": "e11ee26581d9f497087b4c3ee00c2a77645b81d2",
+        "integrity": "sha512-6dNZu0Ki+gyV0eBsFKJhYr+MdQYAzFUGlBMNj3GNrmHxmz1lfRa24CjFObPXtjcetlOv5Ad299MhIK0znp3afw==",
+        "license": "MIT",
+        "published": "2022-03-15T10:34:22.631Z",
+        "repository": "mholt/papaparse",
+        "version": "5.3.2"
+      },
+      "package": "papaparse",
+      "slot": 6,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "0692be58103e1ea8052d5d45ab11cc02e197eea5",
+        "integrity": "sha512-TywoWNNRbhoD0BXs1P3ZEScW8W5iKrnbithIl0YH+uCmBd0QpPOA8yc82DS3BIE5Ma6FnBVUsJ7wVUDz4dvOWQ==",
+        "license": "MIT",
+        "published": "2025-10-25T12:07:44.078Z",
+        "repository": "tj/commander.js",
+        "version": "14.0.2"
+      },
+      "old": {
+        "gitHead": "0b4198dde02cc8fc571c1265afa5bde447f6fca8",
+        "integrity": "sha512-5EEkTNyHNGFPD2H+c/dXXfQZYa/scCKasxWcXJaWnNJ99pnQN9Vnmqow+p+PlFPE63Q6mThaZws1T+HxfpgtPw==",
+        "license": "MIT",
+        "published": "2022-09-30T07:28:04.231Z",
+        "repository": "tj/commander.js",
+        "version": "9.4.1"
+      },
+      "package": "commander",
+      "slot": 7,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "570c8009c40990fe5b0f742c5ae114c107a5024f",
+        "integrity": "sha512-6jQTc5z0KJFtr1UgFpIL3N9XSC3saRaI9PwWtzM2pSqkNGtiNkYY2OSwkOGDK2XcTRcLb1pi/aNkKZz0nxVH4Q==",
+        "license": "MIT",
+        "published": "2025-12-29T09:21:37.186Z",
+        "repository": "immerjs/immer",
+        "version": "11.1.3"
+      },
+      "old": {
+        "gitHead": "8aac6ca35dd3c89457d9059019653bdecc362e99",
+        "integrity": "sha512-qenGE7CstVm1NrHQbMh8YaSzTZTFNP3zPqr3YU0S0UY441j4bJTg4A2Hh5KAhwgaiU6ZZ1Ar6y/2f4TblnMReQ==",
+        "license": "MIT",
+        "published": "2022-10-22T13:17:04.853Z",
+        "repository": "immerjs/immer",
+        "version": "9.0.16"
+      },
+      "package": "immer",
+      "slot": 8,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "6364a47674088c416bcd64afcf8b8b2f75d586fb",
+        "integrity": "sha512-IkxPpb5rS/d1IiLbHMgfPuS0FgiWTtFIm/Nj+2woXDLTZ7fOT2eqzgYbdMlLweqlHbsZjxEChoVK+7iph7jyQg==",
+        "license": "MIT",
+        "published": "2025-07-21T09:06:39.470Z",
+        "repository": "cheeriojs/cheerio",
+        "version": "1.1.2"
+      },
+      "old": {
+        "gitHead": "35c4917205dca9d08139c95419e2626c0689e38a",
+        "integrity": "sha512-8/MzidM6G/TgRelkzDG13y3Y9LxBjCb+8yOEZ9+wwq5gVF2w2pV0wmHvjfT0RvuxGyR7UEuK36r+yYMbT4uKgA==",
+        "license": "MIT",
+        "published": "2016-08-23T12:21:40.447Z",
+        "repository": "cheeriojs/cheerio",
+        "version": "0.22.0"
+      },
+      "package": "cheerio",
+      "slot": 9,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "086fa6b5bae325da18734750cddee231ce578930",
+        "integrity": "sha512-mplynKqc1C2hTVYxd0PU2xQAc22TI1vShAYGksCCfxbn/dFwnHTNi1bvYsBTkhdUNtGIf5xNOg938rrSSYvS9A==",
+        "license": "ISC",
+        "published": "2025-11-30T07:58:42.380Z",
+        "repository": "eemeli/yaml",
+        "version": "2.8.2"
+      },
+      "old": {
+        "gitHead": "c914dcc9dd19c9c4da065fbbc4c920f244304dec",
+        "integrity": "sha512-e0WHiYql7+9wr4cWMx3TVQrNwejKaEe7/rHNmQmqRjazfOP5W8PB6Jpebb5o6fIapbz9o9+2ipcaTM2ZwDI6lw==",
+        "license": "ISC",
+        "published": "2022-12-30T09:58:13.392Z",
+        "repository": "eemeli/yaml",
+        "version": "2.2.1"
+      },
+      "package": "yaml",
+      "slot": 10,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "16209f52c1f7e9b51b60dbe054f9de04fe405247",
+        "integrity": "sha512-boeBdiS0ghpWcSwoNm/jJBwdpFaMnZWRzjA6SkUMYb40SVaN1x7mmfGKp0jvexGcx+7y2La5zRZsYFZI6Qpypg==",
+        "license": "MIT",
+        "published": "2025-11-20T17:01:43.302Z",
+        "repository": "markedjs/marked",
+        "version": "17.0.1"
+      },
+      "old": {
+        "gitHead": "813234f7b5d72d3d9302ec8c7d45e5554997dd29",
+        "integrity": "sha512-jPueVhumq7idETHkb203WDD4fMA3yV9emQ5vLwop58lu8bTclMghBWcYAavlDqIEMaisADinV1TooIFCfqOsYQ==",
+        "license": "MIT",
+        "published": "2022-12-23T15:42:52.818Z",
+        "repository": "markedjs/marked",
+        "version": "4.2.5"
+      },
+      "package": "marked",
+      "slot": 11,
+      "split": "development"
+    },
+    {
+      "next": {
+        "gitHead": "f0b1fb524a681bc8c37dd6c35886420f8c2470c3",
+        "integrity": "sha512-GQWAHhxhxWBWA8oIBr1XahFVjQ9Fic6MK9ikijfd4TZHfE2+urfk+irVlR5VOn48uwMgM+loRRBJd6Yjsbc0zQ==",
+        "license": "MIT",
+        "published": "2025-10-10T16:29:39.432Z",
+        "repository": "ramda/ramda",
+        "version": "0.32.0"
+      },
+      "old": {
+        "gitHead": "c207cf1be650e8373bef85a77198ba23647c9165",
+        "integrity": "sha512-9QnLuG/kPVgWvMQ4aODhsBUFKOUmnbUnsSXACv+NCQZcHbeb+v8Lodp8OVxtRULN1/xOyYLLaL6npE6dMq5QTA==",
+        "license": "MIT",
+        "published": "2022-01-16T03:05:15.196Z",
+        "repository": "ramda/ramda",
+        "version": "0.28.0"
+      },
+      "package": "ramda",
+      "slot": 12,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "4f0668fd9ecd4a9d5e0ff18d2f7797146e2e1a69",
+        "integrity": "sha512-10g+LXHpn3qG/sa7Yi3/eJUk6iFoPnfB1/l5Avj4BaGTIcQT7qQd4UblsoqqJvBsiMD5GIWv5TfNKh/x4Yj5hQ==",
+        "license": "MIT",
+        "published": "2025-12-31T13:48:47.266Z",
+        "repository": "remeda/remeda",
+        "version": "2.33.0"
+      },
+      "old": {
+        "gitHead": "7641ab1a07c8ab03ea3f780c75ff58985a047cf0",
+        "integrity": "sha512-DJkLBUzi0dEigDuyPtVe50aNzQq8EBQOintPaxvzwSNreXOGsRnvfGiK+cTsY+nUgGCBrcFxcvH8MIg2skfIZA==",
+        "license": "MIT",
+        "published": "2022-11-12T08:00:12.138Z",
+        "repository": "remeda/remeda",
+        "version": "1.3.0"
+      },
+      "package": "remeda",
+      "slot": 13,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-IE9csY7lnhxBnA8g/WI5eg/hygA6MGWJMSNfFRrBlXUciADEhS1EDB0SIsMSvzubzIlOBbVITSsypCsW717poA==",
+        "license": "MIT",
+        "published": "2025-12-30T22:57:10.818Z",
+        "repository": "dubzzz/fast-check",
+        "version": "4.5.3"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-5Yk9kfPy1DR8+9nl+wgRbXGM+p7e25nDRuZ/4b3TjIaWu53p/KkwS4uyKFc+Ek2Ft5nF40KRCbPYGrWYp0SjPw==",
+        "license": "MIT",
+        "published": "2022-12-24T15:49:39.929Z",
+        "repository": "dubzzz/fast-check",
+        "version": "3.5.0"
+      },
+      "package": "fast-check",
+      "slot": 14,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "78d32a46a832f814393bb0d76c1b83246beb64dd",
+        "integrity": "sha512-p6u1bG3YSnINT5RQmx/yRZBpenIl30kVxkTLDyHLIMk0gict704Q9n+thfDI7lTRm9vXdDYutVzXhzcThxTnXA==",
+        "license": "MIT",
+        "published": "2025-10-13T07:38:03.359Z",
+        "repository": "immutable-js/immutable-js",
+        "version": "5.1.4"
+      },
+      "old": {
+        "gitHead": "7e33ca96d861c0a67cd7c60c814389aee2cba1dd",
+        "integrity": "sha512-7WYV7Q5BTs0nlQm7tl92rDYYoyELLKHoDMBKhrxEoiV4mrfVdRz8hzPiYOzH7yWjzoVEamxRuAqhxL2PLRwZYQ==",
+        "license": "MIT",
+        "published": "2022-12-23T13:37:54.204Z",
+        "repository": "immutable-js/immutable-js",
+        "version": "4.2.1"
+      },
+      "package": "immutable",
+      "slot": 15,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": "50b010210df25c470386f7e39a9389a4a77b3842",
+        "integrity": "sha512-M9/ELqF6fy8FwmkpnF0S3YKOqMyoWJ4+CS5Efg2ct3oY9daQvd/Pc71FpGZsVsbl3Cpb+IIcjBDUnnyBdQbq4w==",
+        "license": "MIT",
+        "published": "2023-12-23T16:47:28.099Z",
+        "repository": "reduxjs/redux",
+        "version": "5.0.1"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-oSBmcKKIuIR4ME29/AeNUnl5L+hvBq7OaJWzaptTQJAntaPvxIJqfnjbaEiCzzaIz+XmVILfqAM3Ob0aXLPfjA==",
+        "license": "MIT",
+        "published": "2022-04-18T21:55:15.566Z",
+        "repository": "reduxjs/redux",
+        "version": "4.2.0"
+      },
+      "package": "redux",
+      "slot": 16,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": "989de2d198e7a15c1fc1b981e1a96e50083ff2a0",
+        "integrity": "sha512-UczzB+0nnwGotYSgllfARAqWCJ5e/skuV2K/l+Zyck/H6pJIhLXuBnz+6vn2i211o7DtbE78HQtsYEKICHGI+g==",
+        "license": "MIT",
+        "published": "2025-09-26T14:06:07.233Z",
+        "repository": "mobxjs/mobx",
+        "version": "6.15.0"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-1kBLBdSNG2bA522HQdbsTvwAwYf9hq9FWxmlhX7wTsJUAI54907J+ozfGW+LoYUo06vjit748g6QH1AAGLNebw==",
+        "license": "MIT",
+        "published": "2022-11-14T19:06:04.304Z",
+        "repository": "mobxjs/mobx",
+        "version": "6.7.0"
+      },
+      "package": "mobx",
+      "slot": 17,
+      "split": "holdout"
+    },
+    {
+      "excluded": "license-not-whitelisted",
+      "next": {
+        "gitHead": "e5351d02e225e275ac0e497c7b66eaa5f0c88791",
+        "integrity": "sha512-dhKf903U/PQZY6boNNtAGdWbG85WAbjT/1xYoZIC7FAY0yWapOBQVsVrDl58W86//e1VpMNBtRV4MaXfdMySFA==",
+        "license": null,
+        "published": "2025-02-22T03:00:42.711Z",
+        "repository": "reactivex/rxjs",
+        "version": "7.8.2"
+      },
+      "old": {
+        "gitHead": "0a4e8bf12b59b80b8012b8e8da044d6b48d865f5",
+        "integrity": "sha512-F2+gxDshqmIub1KdvZkaEfGDwLNpPvk9Fs6LD/MyQxNgMds/WH9OdDDXOmxUZpME+iSK3rQCctkL0DYyytUqMg==",
+        "license": null,
+        "published": "2022-12-15T23:25:47.887Z",
+        "repository": "reactivex/rxjs",
+        "version": "7.8.0"
+      },
+      "package": "rxjs",
+      "slot": 18,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "3e6f6815f7ac8f4ef3df429a7157844f69e514fb",
+        "integrity": "sha512-yt6ZGME9f4F6WHwevrvpAjh42HMvocuSnSIHUGycBqXIJdhqGSPQzTpGF+1NLREk/58IdPxEMfPcFCjlMhclGw==",
+        "license": "MIT",
+        "published": "2025-12-20T02:33:00.504Z",
+        "repository": "react-hook-form/react-hook-form",
+        "version": "7.69.0"
+      },
+      "old": {
+        "gitHead": "1647bb2295ef4f7633b0e30c2158dac9e0a2898a",
+        "integrity": "sha512-5QNTmqJtDb88WV5n41b6+AmcDMVyaJ3tccPgHAgS215w3jZ3bmJhDO27kNTr8u4YHNYXmS7p1/4/KachBAlUtw==",
+        "license": "MIT",
+        "published": "2022-12-30T23:42:43.541Z",
+        "repository": "react-hook-form/react-hook-form",
+        "version": "7.41.3"
+      },
+      "package": "react-hook-form",
+      "slot": 19,
+      "split": "holdout"
+    },
+    {
+      "excluded": "unknown-or-changed-repository",
+      "next": {
+        "gitHead": "91475adbf33579561e580eceea0c031f4ec2e992",
+        "integrity": "sha512-5nI94BMnlFDdQRBY4Sz39WkhxajZJ57Fzs8wVbtsQlm5ScKIR1QLYqv/ultBnobObtlUyxpxoLodpixrsf36Og==",
+        "license": null,
+        "published": "2025-11-10T17:02:05.434Z",
+        "repository": "jaredpalmer/formik",
+        "version": "2.4.9"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-LQLcISMmf1r5at4/gyJigGn0gOwFbeEAlji+N9InZF6LIMXnFNkO42sCI8Jt84YZggpD4cPWObAZaxpEFtSzNA==",
+        "license": null,
+        "published": "2021-06-02T17:04:11.795Z",
+        "repository": "formium/formik",
+        "version": "2.2.9"
+      },
+      "package": "formik",
+      "slot": 20,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "32a3698e95ad4bf494cfe79849570ad6ea58a1ae",
+        "integrity": "sha512-ALBtUj0AfjJt3uNRQoL1tL2tMvj6Gp/6e39dnfT6uzpelGru8v1tPOGBzayOWbPJvujM8JojDk3E1LxeFisBNg==",
+        "license": "MIT",
+        "published": "2025-11-30T01:03:43.033Z",
+        "repository": "pmndrs/zustand",
+        "version": "5.0.9"
+      },
+      "old": {
+        "gitHead": "0736a1c8bb54f5af3a5abc9ac043cf3abfc83004",
+        "integrity": "sha512-PsdRT8Bvq22Yyh1tvpgdHNE7OAeFKqJXUxtJvj1Ixw2B9O2YZ1M34ImQ+xyZah4wZrR4lENMoDUutKPpyXCQ/Q==",
+        "license": "MIT",
+        "published": "2022-12-05T13:12:31.807Z",
+        "repository": "pmndrs/zustand",
+        "version": "4.1.5"
+      },
+      "package": "zustand",
+      "slot": 21,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "b4ab94ca608cd5b581bfc12b20dd8d95b35b3009",
+        "integrity": "sha512-Zw/uYiiyF6pUT1qmKbZziChgNPRu+ZRneAsMUDU6IwmXdWt5JwcUfy2bvLOCUtz5UniaN/Zx5aFttZYbYc7O/A==",
+        "license": "MIT",
+        "published": "2025-12-31T23:02:10.195Z",
+        "repository": "colinhacks/zod",
+        "version": "4.3.4"
+      },
+      "old": {
+        "gitHead": "c9e4ed4095d77f5b43a5ba11d8f76b56ea48e5c6",
+        "integrity": "sha512-1MzNQdAvO+54H+EaK5YpyEy0T+Ejo/7YLHS93G3RnYWh5gaotGHwGeN/ZO687qEDU2y4CdStQYXVHIgrUl5UVQ==",
+        "license": "MIT",
+        "published": "2022-12-12T21:13:26.222Z",
+        "repository": "colinhacks/zod",
+        "version": "3.20.2"
+      },
+      "package": "zod",
+      "slot": 22,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "b413bf65ecdbea965a8e22060a16b5caa9b2c39b",
+        "integrity": "sha512-GKHFX2nXul2/4Dtfxhozv701jLQHdf6J34YDh2cEkpqoo8le5Mg6/LrdseVLrFarmFygZTlfIhHx/QKfb/QWXw==",
+        "license": "MIT",
+        "published": "2025-09-21T13:59:55.107Z",
+        "repository": "jquense/yup",
+        "version": "1.7.1"
+      },
+      "old": {
+        "gitHead": "d072af33b84acef4f2bd355ff5637048edb95bae",
+        "integrity": "sha512-Z2Fe1bn+eLstG8DRR6FTavGD+MeAwyfmouhHsIUgaADz8jvFKbO/fXc2trJKZg+5EBjh4gGm3iU/t3onKlXHIg==",
+        "license": "MIT",
+        "published": "2021-10-12T17:26:14.439Z",
+        "repository": "jquense/yup",
+        "version": "0.32.11"
+      },
+      "package": "yup",
+      "slot": 23,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": "313b902b9a72c64501074db9bc2b9897d2db5140",
+        "integrity": "sha512-Ukq0owbQXxa/U3EGtsdVBkR1w7KOQ5gIBqdH2hkvknzZPYvBxb/aa6E8L7tmjFtkwZBu3UXBbjIgPo/Ez4xaNg==",
+        "license": "MIT",
+        "published": "2024-09-17T04:37:03.810Z",
+        "repository": "date-fns/date-fns",
+        "version": "4.1.0"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-dDCnyH2WnnKusqvZZ6+jA1O51Ibt8ZMRNkDZdyAyK4YfbDwa/cEmuztzG5pk6hqlp9aSBPYcjOlktquahGwGeA==",
+        "license": "MIT",
+        "published": "2022-09-13T12:36:12.348Z",
+        "repository": "date-fns/date-fns",
+        "version": "2.29.3"
+      },
+      "package": "date-fns",
+      "slot": 24,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "e118970cb40a15b2e9e50556f387db9b072b666a",
+        "integrity": "sha512-glI4YY2Jy6JII5l3d5FN6rcrIbKSQqKPhWsIRYPK2IK8Mm4Q1ZZFdYIaDqglUNf7gNwG+kWIzTn0omzzE0VkvQ==",
+        "license": "MIT",
+        "published": "2025-09-23T02:48:44.393Z",
+        "repository": "wanasit/chrono",
+        "version": "2.9.0"
+      },
+      "old": {
+        "gitHead": "0d9d4476a226fb0c76918bddcc58f5d72d8f4c40",
+        "integrity": "sha512-GasdFCw4tsb8UKlwyJW1S+3bdN06vsyGR2cEDMlhEGI7ic4SQRnLyl/hbItwSum6pPkkUTrzFcaR3C2tZnnO5Q==",
+        "license": "MIT",
+        "published": "2022-12-25T05:13:32.921Z",
+        "repository": "wanasit/chrono",
+        "version": "2.5.0"
+      },
+      "package": "chrono-node",
+      "slot": 25,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-hM3dHSBMeaJ0Ktp7W38BJZ7O1zOgaFEsn41PDk+yHoEtfLV+PoJt9E9xAlZiWgf/iqEqionN0ebHFZIDAp+iGw==",
+        "license": "BSD-3-Clause",
+        "published": "2023-11-10T20:05:55.744Z",
+        "repository": "jakubroztocil/rrule",
+        "version": "2.8.1"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-4p20u/1U7WqR3Nb1hOUrm0u1nSI7sO93ZUVZEZ5HeF6Gr5OlJuyhwEGRvUHq8ZfrPsq5gfa5b9dqnUs/kPqpIw==",
+        "license": "BSD-3-Clause",
+        "published": "2022-07-11T01:52:06.650Z",
+        "repository": "jakubroztocil/rrule",
+        "version": "2.7.1"
+      },
+      "package": "rrule",
+      "slot": 26,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "94d4541626ae3ac6c847e3d4c6e31aca1a8879b4",
+        "integrity": "sha512-tdQAmyA18i4J7wprpYq8ClcxZy3SC31QMeByyCFyRt7BVHdREQZ5lpzoe5mFEYZUWe+oq8HBvk9JjpibyEV4Jg==",
+        "license": "ISC",
+        "published": "2023-05-30T21:53:24.048Z",
+        "repository": "d3/d3-array",
+        "version": "3.2.4"
+      },
+      "old": {
+        "gitHead": "9ca0012d9a99956f5d5b7adedc31244c570a761b",
+        "integrity": "sha512-gUY/qeHq/yNqqoCKNq4vtpFLdoCdvyNpWoC/KNjhGbhDuQpAM9sIQQKkXSNpXa9h5KySs/gzm7R88WkUutgwWQ==",
+        "license": "ISC",
+        "published": "2022-12-03T18:06:15.282Z",
+        "repository": "d3/d3-array",
+        "version": "3.2.1"
+      },
+      "package": "d3-array",
+      "slot": 27,
+      "split": "holdout"
+    },
+    {
+      "excluded": "license-not-whitelisted",
+      "next": {
+        "gitHead": "3c2a9150dc8af060ec3f86250d1ff92e7eeacb63",
+        "integrity": "sha512-HfnAcScQm9drGryodlDqeS3WAl4gUTYGDcOtcqL/8s23MZ28Ib1i8XnYK3ZdjNuaW/L4BAp9lIp8vxAMrcuu1w==",
+        "license": null,
+        "published": "2025-11-05T13:28:56.709Z",
+        "repository": "josdejong/mathjs",
+        "version": "15.1.0"
+      },
+      "old": {
+        "gitHead": "eb9b56db886064d978dc9a8200e52b9fec0730a4",
+        "integrity": "sha512-vJ/+SqWtxjW6/aeDRt8xL3TlOVKqwN15BIyTGVqGbIWuiqgY4SxZ0yLuna82YH9CB757iFP7uJ4m3KvVBX7Qcg==",
+        "license": null,
+        "published": "2022-12-05T11:07:52.996Z",
+        "repository": "josdejong/mathjs",
+        "version": "11.5.0"
+      },
+      "package": "mathjs",
+      "slot": 28,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": "b2fc422a5e291e1b574ae0d403575b0e602a6084",
+        "integrity": "sha512-latSnyDNt/8zYUB6VIJ6PCh2jBjJX6gnDsoCZ7LyW7GkqrD51EWwa9qCoGixj8YqBtETQK/xY7OmpTF8xz1DdQ==",
+        "license": "MIT",
+        "published": "2025-08-08T20:11:53.810Z",
+        "repository": "toji/gl-matrix",
+        "version": "3.4.4"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-wcCp8vu8FT22BnvKVPjXa/ICBWRq/zjFfdofZy1WSpQZpphblv12/bOQLBC1rMM7SGOFS9ltVmKOHil5+Ml7gA==",
+        "license": "MIT",
+        "published": "2021-10-05T20:15:31.160Z",
+        "repository": "toji/gl-matrix",
+        "version": "3.4.3"
+      },
+      "package": "gl-matrix",
+      "slot": 29,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-os/OippSlX1RlWWr+QDPcGUZs0uoqr32urfxESG9U93lhUfbnlyckte84Q8P1UQY/qth983AS1JONKmLS4T0nw==",
+        "license": null,
+        "published": "2025-11-28T10:49:37.625Z",
+        "repository": "gka/chroma.js",
+        "version": "3.2.0"
+      },
+      "old": {
+        "gitHead": "cd1b3c0926c7a85cbdc3b1453b3a94006de91a92",
+        "integrity": "sha512-U9eDw6+wt7V8z5NncY2jJfZa+hUH8XEj8FQHgFJTrUFnJfXYf4Ml4adI2vXZOjqRDpFWtYVWypDfZwnJ+HIR4A==",
+        "license": null,
+        "published": "2022-02-03T00:55:31.592Z",
+        "repository": "gka/chroma.js",
+        "version": "2.4.2"
+      },
+      "package": "chroma-js",
+      "slot": 30,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "4fda9a3edf1a966070e4cd9ed91e47b500df2110",
+        "integrity": "sha512-ezmVcLR3xAVp8kYOm4GS45ZLLgIE6SPAFoduLr6hTDajwb3KZ2F46gulK3XpcwRFb5KKGCSezCBAY4Dw4HsyXA==",
+        "license": "MIT",
+        "published": "2025-11-14T18:41:59.513Z",
+        "repository": "qix-/color",
+        "version": "5.0.3"
+      },
+      "old": {
+        "gitHead": "561a34c111c3d4f736b7d7516cafd1d290392186",
+        "integrity": "sha512-1rXeuUUiGGrykh+CeBdu5Ie7OJwinCgQY0bc7GCRxy5xVHy+moaqkpL/jqQq0MtQOeYcrqEz4abc5f0KtU7W4A==",
+        "license": "MIT",
+        "published": "2022-04-05T09:15:16.379Z",
+        "repository": "qix-/color",
+        "version": "4.2.3"
+      },
+      "package": "color",
+      "slot": 31,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "5e5bddb37b1dafeb88e4531bd19afeb1cc24ad29",
+        "integrity": "sha512-1+BhOB8ahCn4O0cep0Sh2l9KCOfOdY+BXJnKMHFFzDEouSr/el18QwXEMRlOj9UY5nCeA8UN3a/82rUWRBeyBw==",
+        "license": "MIT",
+        "published": "2025-06-27T15:55:34.023Z",
+        "repository": "evercoder/culori",
+        "version": "4.0.2"
+      },
+      "old": {
+        "gitHead": "8452888676e271a68841ef11d73f4ab604d44a0c",
+        "integrity": "sha512-920cvHdCgdrkmiTgV09/qyGpk3d0RrktiU38bUigBDrNcK/19xRobKBzhSGoBpS9dy03P1OfC8zorQcnZKkK7A==",
+        "license": "MIT",
+        "published": "2021-12-05T12:45:09.254Z",
+        "repository": "evercoder/culori",
+        "version": "2.0.3"
+      },
+      "package": "culori",
+      "slot": 32,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "cc482e775913e6625137572a3712d2826170e53a",
+        "integrity": "sha512-qQKT4zQxXl8lLwBtHMWwaTcGfFOZviOJet3Oy/xmGk2gZH677CJM9EvtfdSkgWcATZhj/55JZ0rmy3myCT5lsA==",
+        "license": "MIT",
+        "published": "2025-11-12T15:18:03.524Z",
+        "repository": "nodeca/js-yaml",
+        "version": "4.1.1"
+      },
+      "old": {
+        "gitHead": "2cef47bebf60da141b78b085f3dea3b5733dcc12",
+        "integrity": "sha512-wpxZs9NoxZaJESJGIZTyDEaYpl0FKSA+FB9aJiyemKhMwkxQg63h4T1KJgUGHpTqPDNRcmmYLugrRjJlBtWvRA==",
+        "license": "MIT",
+        "published": "2021-04-14T21:07:09.057Z",
+        "repository": "nodeca/js-yaml",
+        "version": "4.1.0"
+      },
+      "package": "js-yaml",
+      "slot": 33,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "c0e42c9cf0ec6b9e1f453279e36f621ce782d2eb",
+        "integrity": "sha512-CEE+jwpgLn+MmtCpVcPtiCZpVtB6Z2OKPTr34pycYYoL7sxdOkXDdQ4lRiw6ioC0q6BLqhc6cKweCVvral8yhw==",
+        "license": "MIT",
+        "published": "2025-07-16T18:42:20.965Z",
+        "repository": "adaltas/node-csv",
+        "version": "6.1.0"
+      },
+      "old": {
+        "gitHead": "64895113de5e884a05f5d860ab63ed6b83fb240d",
+        "integrity": "sha512-kEWkAPleNEdhFNkHQpFHu9RYPogsFj3dx6bCxL847fsiLgidzWg0z/O0B1kVWMJUc5ky64zGp18LX2T3DQrOfw==",
+        "license": "MIT",
+        "published": "2022-11-28T09:44:16.399Z",
+        "repository": "adaltas/node-csv",
+        "version": "5.3.3"
+      },
+      "package": "csv-parse",
+      "slot": 34,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "0fe7ccb4b7f30236fb05f623be6924961d296d3d",
+        "integrity": "sha512-a54IwgWPaeBCAAsv13YgmALOF1elABB08FxO9i+r4VFk5Vl4pKokRPeX8u5TCgSsPi6ec1otfLjdOpVcgbpshg==",
+        "license": "MIT",
+        "published": "2024-03-18T23:17:52.302Z",
+        "repository": "markdown-it/markdown-it",
+        "version": "14.1.0"
+      },
+      "old": {
+        "gitHead": "e843acc9edad115cbf8cf85e676443f01658be08",
+        "integrity": "sha512-lTlxriVoy2criHP0JKRhO2VDG9c2ypWCsT237eDiLqi09rmbKoUetyGHq2uOIRoRS//kfoJckS0eUzzkDR+k2Q==",
+        "license": "MIT",
+        "published": "2022-05-03T14:27:58.189Z",
+        "repository": "markdown-it/markdown-it",
+        "version": "13.0.1"
+      },
+      "package": "markdown-it",
+      "slot": 35,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "9958ba5cfaf01c93ea9e1a48650fb3074eff98ce",
+        "integrity": "sha512-/6NVYu4U819R2pUIk79n67SYgJHWCce0a5xTP979WbNp0FL9MN1I1QK662IDU1b6JzKTvmhgI7T7JYIxBi3kMQ==",
+        "license": "MIT",
+        "published": "2022-04-21T00:33:05.614Z",
+        "repository": "showdownjs/showdown",
+        "version": "2.1.0"
+      },
+      "old": {
+        "gitHead": "9958ba5cfaf01c93ea9e1a48650fb3074eff98ce",
+        "integrity": "sha512-/6NVYu4U819R2pUIk79n67SYgJHWCce0a5xTP979WbNp0FL9MN1I1QK662IDU1b6JzKTvmhgI7T7JYIxBi3kMQ==",
+        "license": "MIT",
+        "published": "2022-04-21T00:33:05.614Z",
+        "repository": "showdownjs/showdown",
+        "version": "2.1.0"
+      },
+      "package": "showdown",
+      "slot": 36,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": "08cb242e7d4aee787114eb04cc7ab18314d82f92",
+        "integrity": "sha512-Xwwo44whKBVCYoliBQwaPvtd/2tYFkRQtXDWj1nackaV2JPXx3L0+Jvd8/qCJ2p+ML0/XVkJ2q+Mr+UVdpJK5w==",
+        "license": "BSD-3-Clause",
+        "published": "2024-12-25T17:53:19.490Z",
+        "repository": "highlightjs/highlight.js",
+        "version": "11.11.1"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-1rRqesRFhMO/PRF+G86evnyJkCgaZFOI+Z6kdj15TA18funfoqJXvgPCLSf0SWq3SRfg1j3HlDs8o4s3EGq1oQ==",
+        "license": "BSD-3-Clause",
+        "published": "2022-11-23T22:09:49.104Z",
+        "repository": "highlightjs/highlight.js",
+        "version": "11.7.0"
+      },
+      "package": "highlight.js",
+      "slot": 37,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "93cca40b364215210f23a9e35f085a682a2b8175",
+        "integrity": "sha512-DEvV2ZF2r2/63V+tK8hQvrR2ZGn10srHbXviTlcv7Kpzw8jWiNTqbVgjO3IY8RxrrOUF8VPMQQFysYYYv0YZxw==",
+        "license": "MIT",
+        "published": "2025-03-10T17:56:20.460Z",
+        "repository": "prismjs/prism",
+        "version": "1.30.0"
+      },
+      "old": {
+        "gitHead": "59e5a3471377057de1f401ba38337aca27b80e03",
+        "integrity": "sha512-Kx/1w86q/epKcmte75LNrEoT+lX8pBpavuAbvJWRXar7Hz8jrtF+e3vY751p0R8H9HdArwaCTNDDzHg/ScJK1Q==",
+        "license": "MIT",
+        "published": "2022-08-23T10:42:14.395Z",
+        "repository": "prismjs/prism",
+        "version": "1.29.0"
+      },
+      "package": "prismjs",
+      "slot": 38,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "1e81e728e841313bd284a59370d3313e946e1007",
+        "integrity": "sha512-TwAZM+zE5Tq3lrEHvOlvwgj1XLWQCtaaibSN11Q+gGBAS7Y1uZSWwXXRe4iF6OXnaq1riyQAPFOBtYc77Mxq0g==",
+        "license": "MIT",
+        "published": "2024-12-24T10:48:38.846Z",
+        "repository": "fb55/htmlparser2",
+        "version": "10.0.0"
+      },
+      "old": {
+        "gitHead": "4763205746cd80120b5d2b69041197a394d24ba9",
+        "integrity": "sha512-4lVbmc1diZC7GUJQtRQ5yBAeUCL1exyMwmForWkRLnwyzWBFxN633SALPMGYaWZvKe9j1pRZJpauvmxENSp/EA==",
+        "license": "MIT",
+        "published": "2022-04-29T15:43:48.277Z",
+        "repository": "fb55/htmlparser2",
+        "version": "8.0.1"
+      },
+      "package": "htmlparser2",
+      "slot": 39,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "f99c093156d2ac3f5f7a8a169c8b39b4a230be67",
+        "integrity": "sha512-9m4m5GSgXjL4AjumKzq1Fgfp3Z8rsvjRNbnkVwfu2ImRqE5D0LnY2QfDen18FSY9C573YU5XxSapdHZTZ2WolA==",
+        "license": "MIT",
+        "published": "2025-07-09T21:02:26.323Z",
+        "repository": "inikulin/parse5",
+        "version": "8.0.0"
+      },
+      "old": {
+        "gitHead": "1f34d804e5f4719585667e6284921534a465691b",
+        "integrity": "sha512-Czj1WaSVpaoj0wbhMzLmWD69anp2WH7FXMB9n1Sy8/ZFF9jolSQVMu1Ij5WIyGmcBmhk7EOndpO4mIpihVqAXw==",
+        "license": "MIT",
+        "published": "2022-11-20T21:57:42.503Z",
+        "repository": "inikulin/parse5",
+        "version": "7.1.2"
+      },
+      "package": "parse5",
+      "slot": 40,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "2e3828995507e1b68e01c21ee9f35501a48355f0",
+        "integrity": "sha512-yQ3rwFWRfwNUY7H5vpU0wfdkNSnvnJinhF9830Swlaxl03zsOjCfmX0ugac+3LtK0lYSgwL/KXc8oYL3mG4YFQ==",
+        "license": "MIT",
+        "published": "2025-02-06T10:47:12.580Z",
+        "repository": "thysultan/stylis.js",
+        "version": "4.3.6"
+      },
+      "old": {
+        "gitHead": "ad2cead307da972a221ab10c6d07f8085423ec5e",
+        "integrity": "sha512-GP6WDNWf+o403jrEp9c5jibKavrtLW+/qYGhFxFrG8maXhwTBI7gLLhiBb0o7uFccWN+EOS9aMO6cGHWAO07OA==",
+        "license": "MIT",
+        "published": "2022-10-26T18:58:21.459Z",
+        "repository": "thysultan/stylis.js",
+        "version": "4.1.3"
+      },
+      "package": "stylis",
+      "slot": 41,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": "1df9072ee9ebdadc791bf35dfb1dbc3ef9f1948f",
+        "integrity": "sha512-UKgI3/KON4u6ngSsnDADsUERqhZknsVZbnuzlRZXLQCmfC/MDld42fTydUE9B+Mla1AL6SJ/Pp6SlEFi/AVGfw==",
+        "license": null,
+        "published": "2025-12-14T19:38:58.070Z",
+        "repository": "less/less.js",
+        "version": "4.5.1"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-w16Xk/Ta9Hhyei0Gpz9m7VS8F28nieJaL/VyShID7cYvP6IL5oHeL6p4TXSDJqZE/lNv0oJ2pGVjJsRkfwm5FA==",
+        "license": null,
+        "published": "2022-06-08T19:30:07.532Z",
+        "repository": "less/less.js",
+        "version": "4.1.3"
+      },
+      "package": "less",
+      "slot": 42,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "354254f7859bd9cd22c762fc8fada73a74bf2947",
+        "integrity": "sha512-0eW44TGN5SQXU1mWSkKwFstI/22X2bG1nYzZTYMAWjylYURhse752YgbE4Cx46AC+bAvI+/dYTPRk1LqSUnu6w==",
+        "license": "MIT",
+        "published": "2024-12-06T17:26:29.749Z",
+        "repository": "csstree/csstree",
+        "version": "3.1.0"
+      },
+      "old": {
+        "gitHead": "593bf37cedfbc052ad0890a6ee851510034ad437",
+        "integrity": "sha512-6Fv1DV/TYw//QF5IzQdqsNDjx/wc8TrMBZsqjL9eW01tWb7R7k/mq+/VXfJCl7SoD5emsJop9cOByJZfs8hYIw==",
+        "license": "MIT",
+        "published": "2022-12-14T17:32:22.353Z",
+        "repository": "csstree/csstree",
+        "version": "2.3.1"
+      },
+      "package": "css-tree",
+      "slot": 43,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "fbf300f9d89820364ddc9b2efa05b92b8c01b692",
+        "integrity": "sha512-v6UNi1+3hSlVvv8fSaoUbggEM5VErKmmpGA7Pl3HF8V6uKY7rvClBOJlH6yNwQtfTueNkGVpOv/mtWL9L4bgRA==",
+        "license": "MIT",
+        "published": "2025-12-03T04:35:23.210Z",
+        "repository": "prettier/prettier",
+        "version": "3.7.4"
+      },
+      "old": {
+        "gitHead": "af6099925fdb638143ae6cf9cf615cf2f41b9e69",
+        "integrity": "sha512-lqGoSJBQNJidqCHE80vqZJHWHRFoNYsSpP9AjFhlhi9ODCJA541svILes/+/1GM3VaL/abZi7cpFzOpdR9UPKg==",
+        "license": "MIT",
+        "published": "2022-12-07T17:26:38.191Z",
+        "repository": "prettier/prettier",
+        "version": "2.8.1"
+      },
+      "package": "prettier",
+      "slot": 44,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "9278324aa0023d223874825b0d4b6ac75783096a",
+        "integrity": "sha512-LEyamqS7W5HB3ujJyvi0HQK/dtVINZvd5mAAp9eT5S/ujByGjiZLCzPcHVzuXbpJDJF/cxwHlfceVUDZ2lnSTw==",
+        "license": "MIT",
+        "published": "2025-12-12T22:44:54.630Z",
+        "repository": "eslint/eslint",
+        "version": "9.39.2"
+      },
+      "old": {
+        "gitHead": "d9a39c7685496999b95b11486881d411089ab34e",
+        "integrity": "sha512-0tQQEVdmPZ1UtUKXjX7EMm9BlgJ08G90IhWh0PKDCb3ZLsgAOHI8fYSIzYVZej92zsgq+ft0FGsxhJ3xo2tbuA==",
+        "license": "MIT",
+        "published": "2022-12-31T05:39:56.815Z",
+        "repository": "eslint/eslint",
+        "version": "8.31.0"
+      },
+      "package": "eslint",
+      "slot": 45,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-KKBU1VGYR7ORr3At5HAtUQ+TV3SzRCXmA/8OdDZiLDBIZxVyzXuztPjfLd3BV1PRAQGCMWWSHYhL0F8d5uHBDQ==",
+        "license": "MIT",
+        "published": "2025-10-23T15:17:47.492Z",
+        "repository": "babel/babel",
+        "version": "7.28.5"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-T3Z9oHybU+0vZlY9CiDSJQTD5ZapcW18ZctFMi0MOAl/4BjFF4ul7NVSARLdbGO5vDqy9eQiGTV0LtKfvCYvcg==",
+        "license": "MIT",
+        "published": "2022-12-22T09:45:20.131Z",
+        "repository": "babel/babel",
+        "version": "7.20.7"
+      },
+      "package": "@babel/parser",
+      "slot": 46,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "88f1430c42fe76db421623106546e50627271952",
+        "integrity": "sha512-3nk8Y3a9Ea8szgKhinMlGMhGMw89mqule3KWczxhIzqudyHdCIOHw8WJlj/r329fACjKLEh13ZSk7oE22kyeIw==",
+        "license": "MIT",
+        "published": "2025-12-20T09:29:58.450Z",
+        "repository": "rollup/rollup",
+        "version": "4.54.0"
+      },
+      "old": {
+        "gitHead": "87f20273995dda04bdc5f8c95fc2627fc368f47f",
+        "integrity": "sha512-nGGylpmblyjTpF4lEUPgmOw6OVxRvnI6Iuuh6Lz4O/X66cVOX1XJSsqP1YamxQ+mPuFE7qJxLFDSCk8rNv5dDw==",
+        "license": "MIT",
+        "published": "2022-12-28T06:04:04.978Z",
+        "repository": "rollup/rollup",
+        "version": "3.9.0"
+      },
+      "package": "rollup",
+      "slot": 47,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "31799cfa56faecf99ccd6a9ae6ec82e030b8f680",
+        "integrity": "sha512-t/R3R/n0MSwnnazuPpPNVO60LX0SKL45pyl9YlvxIdkH0Of7D5qM2EVe+yASRIlY5pZ73nclYJfNANGWPwFDZw==",
+        "license": "BSD-2-Clause",
+        "published": "2025-11-05T12:36:21.971Z",
+        "repository": "terser/terser",
+        "version": "5.44.1"
+      },
+      "old": {
+        "gitHead": "b90215a1936d2e689e37cdfc3863bc7ab2e4dabd",
+        "integrity": "sha512-xvQfyfA1ayT0qdK47zskQgRZeWLoOQ8JQ6mIgRGVNwZKdQMU+5FkCBjmv4QjcrTzyZquRw2FVtlJSRUmMKQslw==",
+        "license": "BSD-2-Clause",
+        "published": "2022-12-02T12:44:12.273Z",
+        "repository": "terser/terser",
+        "version": "5.16.1"
+      },
+      "package": "terser",
+      "slot": 48,
+      "split": "holdout"
+    },
+    {
+      "excluded": "unknown-or-changed-repository",
+      "next": {
+        "gitHead": "1eab9a1c5e360f375cd77cafc3921ec7558fb705",
+        "integrity": "sha512-9/KXeZUKKJwqCXUdBxFJ3vPh467OCckSBmYDwSK/EtV090K+iMJ7zx2S3HLVDIWFQdqMIsZWbnaGiba18aWhaA==",
+        "license": "MIT",
+        "published": "2025-02-27T17:54:00.320Z",
+        "repository": "beautifier/js-beautify",
+        "version": "1.15.4"
+      },
+      "old": {
+        "gitHead": "01c1c8982ce172ea251db832e4f5e385fb986ee1",
+        "integrity": "sha512-5SOX1KXPFKx+5f6ZrPsIPEY7NwKeQz47n3jm2i+XeHx9MoRsfQenlOP13FQhWvg8JRS0+XLO6XYUQ2GX+q+T9A==",
+        "license": "MIT",
+        "published": "2022-10-21T16:34:59.312Z",
+        "repository": "beautify-web/js-beautify",
+        "version": "1.14.7"
+      },
+      "package": "js-beautify",
+      "slot": 49,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "899cfdf5dc99de324fb6f1087aa9bab4d4bc2f00",
+        "integrity": "sha512-2NlIDTwUWJN0mRPQOdtQBzbUHvdGY2P1VXSyU83Q3xKxM7WHX2Ql8dKq782Q9TgQUNOLEzEYu9bzLNj1q88I5w==",
+        "license": "BSD-2-Clause",
+        "published": "2023-06-29T20:18:37.341Z",
+        "repository": "estools/escodegen",
+        "version": "2.1.0"
+      },
+      "old": {
+        "gitHead": "ab53cd5489fd15c3624386465d1f7a0544cda6c8",
+        "integrity": "sha512-mmHKys/C8BFUGI+MAWNcSYoORYLMdPzjrknd2Vc+bUsjN5bXcr8EhrNB+UTqfL1y3I9c4fw2ihgtMPQLBRiQxw==",
+        "license": "BSD-2-Clause",
+        "published": "2020-08-05T23:19:25.188Z",
+        "repository": "estools/escodegen",
+        "version": "2.0.0"
+      },
+      "package": "escodegen",
+      "slot": 50,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "801be934007c3ed0ef66c620641b1668e92c891d",
+        "integrity": "sha512-i5uvt8C3ikiWeNZSVZNWcfZPItFQOsYTUAOkcUPGd8DqDy1uOUikjt5dG+uRlwyvR108Fb9DOd4GvXfT0N2/uQ==",
+        "license": "BSD-3-Clause",
+        "published": "2025-07-24T05:12:51.288Z",
+        "repository": "mozilla/source-map",
+        "version": "0.7.6"
+      },
+      "old": {
+        "gitHead": "a999ec31686810d8a6aa2e8ff76c5df9bc3bfdcd",
+        "integrity": "sha512-l3BikUxvPOcn5E74dZiq5BGsTb5yEwhaTSzccU6t4sDOH8NWJCstKO5QT2CvtFoK6F0saL7p9xHAqHOlCPJygA==",
+        "license": "BSD-3-Clause",
+        "published": "2022-06-04T22:57:10.068Z",
+        "repository": "mozilla/source-map",
+        "version": "0.7.4"
+      },
+      "package": "source-map",
+      "slot": 51,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==",
+        "license": "MIT",
+        "published": "2025-10-24T00:59:47.122Z",
+        "repository": "rich-harris/magic-string",
+        "version": "0.30.21"
+      },
+      "old": {
+        "gitHead": "c87d5eb7f5bece32c2b34480d576cbb190c31971",
+        "integrity": "sha512-8UnnX2PeRAPZuN12svgR9j7M1uWMovg/CEnIwIG0LFkXSJJe4PdfUGiTGl8V9bsBHFUtfVINcSyYxd7q+kx9fA==",
+        "license": "MIT",
+        "published": "2022-12-03T22:01:55.526Z",
+        "repository": "rich-harris/magic-string",
+        "version": "0.27.0"
+      },
+      "package": "magic-string",
+      "slot": 52,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "3495aa675d57794a05e84429f3e62fd993009122",
+        "integrity": "sha512-4UEqdc2RYGHZc7Doyqkrqiln3p9X2DZVxaGbwhn2pi7MrRagKaOcIKe8L3OxYcbhXLgLFUS3zAYuQjKBQgmuNg==",
+        "license": "MIT",
+        "published": "2025-05-27T14:27:19.495Z",
+        "repository": "yargs/yargs",
+        "version": "18.0.0"
+      },
+      "old": {
+        "gitHead": "e0651ad4d8120907d2d55daa2e8cc866016e558d",
+        "integrity": "sha512-1/9UrdHjDZc0eOU0HxOHoS78C69UD3JRMvzlJ7S79S2nTaWRA/whGCTV8o9e/N/1Va9YIV7Q4sOxD8VV4pCWOw==",
+        "license": "MIT",
+        "published": "2022-11-03T16:30:07.660Z",
+        "repository": "yargs/yargs",
+        "version": "17.6.2"
+      },
+      "package": "yargs",
+      "slot": 53,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "20d4bdb708ff6a7d0c1be5ad00194b58a5cdb637",
+        "integrity": "sha512-m0pg2zscbYgWbqRR6ABga5c3sZdEon7bSgjnlXC64kxtxLOyjRcbbUkLj7HFyy/FTD+P2xdBWu8snGhYI0jc4A==",
+        "license": "MIT",
+        "published": "2025-09-16T03:30:20.976Z",
+        "repository": "sindresorhus/ora",
+        "version": "9.0.0"
+      },
+      "old": {
+        "gitHead": "702d1feea59d246e990b859de73e4bbe10d5950a",
+        "integrity": "sha512-EJQ3NiP5Xo94wJXIzAyOtSb0QEIAUu7m8t6UZ9krbz0vAJqr92JpcK/lEXg91q6B9pEGqrykkd2EQplnifDSBw==",
+        "license": "MIT",
+        "published": "2022-06-27T23:12:04.032Z",
+        "repository": "sindresorhus/ora",
+        "version": "6.1.2"
+      },
+      "package": "ora",
+      "slot": 54,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "9577efd51114e61fb035b7cc493adf0c0dc7921b",
+        "integrity": "sha512-+W/5efTR7y5HRD7gACw9yQjqMVvEMLBHmboM/kPWam+H+Hmyrgjh6YncVKK122YZkXrLudzTuAukUw9FnMf7IQ==",
+        "license": "MIT",
+        "published": "2024-05-12T16:36:50.079Z",
+        "repository": "cli-table/cli-table3",
+        "version": "0.6.5"
+      },
+      "old": {
+        "gitHead": "5b2c997aaa820a794825294318a8c2989a3a56c5",
+        "integrity": "sha512-w5Jac5SykAeZJKntOxJCrm63Eg5/4dhMWIcuTbo9rpE+brgaSZo0RuNJZeOyMgsUdhDeojvgyQLmjI+K50ZGyg==",
+        "license": "MIT",
+        "published": "2022-09-15T19:20:41.454Z",
+        "repository": "cli-table/cli-table3",
+        "version": "0.6.3"
+      },
+      "package": "cli-table3",
+      "slot": 55,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "66ccf0bda0e1aa18d9efcf128018dfbad4f7ca0e",
+        "integrity": "sha512-NxNv/kLguCA7p3jE8oL2aEBsrJWgAakBpgmgK6lpPWV+WuOmY6r2/zbAVnP+T8bQlA0nzHXSJSJW0Hq7ylaD2Q==",
+        "license": "MIT",
+        "published": "2021-10-07T21:23:57.263Z",
+        "repository": "terkelg/prompts",
+        "version": "2.4.2"
+      },
+      "old": {
+        "gitHead": "66ccf0bda0e1aa18d9efcf128018dfbad4f7ca0e",
+        "integrity": "sha512-NxNv/kLguCA7p3jE8oL2aEBsrJWgAakBpgmgK6lpPWV+WuOmY6r2/zbAVnP+T8bQlA0nzHXSJSJW0Hq7ylaD2Q==",
+        "license": "MIT",
+        "published": "2021-10-07T21:23:57.263Z",
+        "repository": "terkelg/prompts",
+        "version": "2.4.2"
+      },
+      "package": "prompts",
+      "slot": 56,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "70bdb0fedc3ed355d9d8fe4f00ac9b3874f94f61",
+        "integrity": "sha512-rRqJg/6gd538VHvR3PSrdRBb/1Vy2YfzHqzvbhGIQpDRKIa4FgV/54b5Q1xYSxOOwKvjXweS26E0Q+nAMwp2pQ==",
+        "license": "MIT",
+        "published": "2023-07-28T12:26:30.586Z",
+        "repository": "enquirer/enquirer",
+        "version": "2.4.1"
+      },
+      "old": {
+        "gitHead": "d605f81da3c1ba5bb22fcb5cd5d6ff7f010e26eb",
+        "integrity": "sha512-yjNnPr315/FjS4zIsUxYguYUPP2e1NK4d7E7ZOLiyYCcbFBiTMyID+2wvm2w6+pZ/odMA7cRkjhsPbltwBOrLg==",
+        "license": "MIT",
+        "published": "2020-07-02T13:00:19.453Z",
+        "repository": "enquirer/enquirer",
+        "version": "2.3.6"
+      },
+      "package": "enquirer",
+      "slot": 57,
+      "split": "holdout"
+    },
+    {
+      "excluded": "license-not-whitelisted",
+      "next": {
+        "gitHead": "3bfb9604fabcd372fd13bbacef90339d10d1aa92",
+        "integrity": "sha512-tvZgpqk6fz4BaNZ66ZsRaZnbHvP/jG3uKJvAZOwEVUL4RTA5nJeeLYfyN9/VA8NX/V3IBG+hkeuGpKjvELkVhA==",
+        "license": null,
+        "published": "2025-11-19T16:04:02.567Z",
+        "repository": "isaacs/node-glob",
+        "version": "13.0.0"
+      },
+      "old": {
+        "gitHead": "d844b2c1debfb7a408a8a219aea6cd5c66cfdea4",
+        "integrity": "sha512-ull455NHSHI/Y1FqGaaYFaLGkNMMJbavMrEGFXG/PGrg6y7sutWHUHrz6gy6WEBH6akM1M414dWKCNs+IhKdiQ==",
+        "license": "ISC",
+        "published": "2022-05-13T17:08:32.787Z",
+        "repository": "isaacs/node-glob",
+        "version": "8.0.3"
+      },
+      "package": "glob",
+      "slot": 58,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "eec6f0bab6a05de4ffb6cf65357f4b5226a58dd9",
+        "integrity": "sha512-5gTmgEY/sqK6gFXLIsQNH19lWb4ebPDLA4SdLP7dsWkIXHWlG66oPuVvXSGFPppYZz8ZDZq0dYYrbHfBCVUb1Q==",
+        "license": "MIT",
+        "published": "2025-07-15T19:39:26.492Z",
+        "repository": "micromatch/picomatch",
+        "version": "4.0.3"
+      },
+      "old": {
+        "gitHead": "5467a5a9638472610de4f30709991b9a56bb5613",
+        "integrity": "sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==",
+        "license": "MIT",
+        "published": "2022-01-02T17:18:24.430Z",
+        "repository": "micromatch/picomatch",
+        "version": "2.3.1"
+      },
+      "package": "picomatch",
+      "slot": 59,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "1de81e98a8ff3afb5cf4a6b4dc63a93216728dd3",
+        "integrity": "sha512-VWSRii4t0AFm6ixFFmLLx1t7wS1gh+ckoa84aOeapGum0h+EZd1EhEumSB+ZdDLnEPuucsVB9oB7cxJHap6Afg==",
+        "license": "MIT",
+        "published": "2025-12-18T17:26:35.464Z",
+        "repository": "jprichardson/node-fs-extra",
+        "version": "11.3.3"
+      },
+      "old": {
+        "gitHead": "0e76a7215409b4242947d17f8c2309e69b10b02e",
+        "integrity": "sha512-0rcTq621PD5jM/e0a3EJoGC/1TC5ZBCERW82LQuwfGnCa1V8w7dpYH1yNu+SLb6E5dkeCBzKEyLGlFrnr+dUyw==",
+        "license": "MIT",
+        "published": "2022-11-29T23:39:46.795Z",
+        "repository": "jprichardson/node-fs-extra",
+        "version": "11.1.0"
+      },
+      "package": "fs-extra",
+      "slot": 60,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "a25789b09b1192fa8414c35f2cd679ae2e1d5192",
+        "integrity": "sha512-SdsKMrI9TdgjdweUSR9MweHA4EJ8YxHn8DFaDisvhVlUOe4BF1tLD7GAj0lIqWVl+dPb/rExr0Btby5loQm20Q==",
+        "license": "ISC",
+        "published": "2025-10-07T18:00:51.643Z",
+        "repository": "npm/node-semver",
+        "version": "7.7.3"
+      },
+      "old": {
+        "gitHead": "dc0fe202faaf19a545ce5eeab3480be84180a082",
+        "integrity": "sha512-NB1ctGL5rlHrPJtFDVIVzTyQylMLu9N9VICA6HSFJo8MCGVTMW6gfpicwKmmK/dAjTOrqu5l63JJOpDSrAis3A==",
+        "license": "ISC",
+        "published": "2022-10-04T19:40:47.960Z",
+        "repository": "npm/node-semver",
+        "version": "7.3.8"
+      },
+      "package": "semver",
+      "slot": 61,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-UeJmFfOrAQS8OJWPZ4qtgHyWExa088/MtK5UEyoJGFH67cDEXkZSviOiKRCZ4Xij0zxI3JECgYs3oKx+AizQBA==",
+        "license": null,
+        "published": "2024-04-12T15:23:09.278Z",
+        "repository": "mde/ejs",
+        "version": "3.1.10"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-/sXZeMlhS0ArkfX2Aw780gJzXSMPnKjtspYZv+f3NiKLlubezAHDU5+9xz6gd3/NhG3txQCo6xlglmTS+oTGEQ==",
+        "license": null,
+        "published": "2022-05-11T18:55:21.234Z",
+        "repository": "mde/ejs",
+        "version": "3.1.8"
+      },
+      "package": "ejs",
+      "slot": 62,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "c77c20383f42b2fb9bcba6da4982e3ed2434350b",
+        "integrity": "sha512-2XaT+HpYGuc2uTExq9TVRhLsso+Dxym6PWaKpn36wfBmTI779OQ7iP/XaZHzrnGyzU4SHpFrTYLKfVyBfAhVNA==",
+        "license": "MIT",
+        "published": "2025-12-15T06:43:32.036Z",
+        "repository": "i18next/i18next",
+        "version": "25.7.3"
+      },
+      "old": {
+        "gitHead": "5698af18ce30d6688c1ea354734c2e6279e83bbe",
+        "integrity": "sha512-9Tm1ezxWyzV+306CIDMBbYBitC1jedQyYuuLtIv7oxjp2ohh8eyxP9xytIf+2bbQfhH784IQKPSYp+Zq9+YSbw==",
+        "license": "MIT",
+        "published": "2022-12-19T09:47:25.686Z",
+        "repository": "i18next/i18next",
+        "version": "22.4.6"
+      },
+      "package": "i18next",
+      "slot": 63,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "813e273a658677852ab37e6f47c98a9d9352ccde",
+        "integrity": "sha512-71ippSywq5Yb7/tVYyGbkBggbU8H3u5Rz56fH60jGFgr8uHwxs+aSKeqmluIVzM0m0kB7xQjKS6qPfd0b2ZoqQ==",
+        "license": "MIT",
+        "published": "2021-03-28T19:27:59.176Z",
+        "repository": "janl/mustache.js",
+        "version": "4.2.0"
+      },
+      "old": {
+        "gitHead": "813e273a658677852ab37e6f47c98a9d9352ccde",
+        "integrity": "sha512-71ippSywq5Yb7/tVYyGbkBggbU8H3u5Rz56fH60jGFgr8uHwxs+aSKeqmluIVzM0m0kB7xQjKS6qPfd0b2ZoqQ==",
+        "license": "MIT",
+        "published": "2021-03-28T19:27:59.176Z",
+        "repository": "janl/mustache.js",
+        "version": "4.2.0"
+      },
+      "package": "mustache",
+      "slot": 64,
+      "split": "holdout"
+    },
+    {
+      "excluded": "unknown-or-changed-repository",
+      "next": {
+        "gitHead": "8dc3d2517b41d12b1e06f88a449f30d27c137c21",
+        "integrity": "sha512-vafaFqs8MZkRrSX7sFVUdo3ap/eNiLnb4IakshzvP56X5Nr1iGKAIqdX6tMlm6HcNRIkr6AxO5jFEoJzzpT8aQ==",
+        "license": "MIT",
+        "published": "2023-08-01T21:19:12.508Z",
+        "repository": "handlebars-lang/handlebars.js",
+        "version": "4.7.8"
+      },
+      "old": {
+        "gitHead": "a9a8e403213583ca90cb7c872d3a22796c37d961",
+        "integrity": "sha512-aAcXm5OAfE/8IXkcZvCepKU3VzW1/39Fb5ZuqMtgI/hT8X2YgoMvBY5dLhq/cpOvw7Lk1nK/UF71aLG/ZnVYRA==",
+        "license": "MIT",
+        "published": "2021-02-15T09:39:02.858Z",
+        "repository": "wycats/handlebars.js",
+        "version": "4.7.7"
+      },
+      "package": "handlebars",
+      "slot": 65,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "0fc671bc390cac3b9900fc3616347eeeecd91d5a",
+        "integrity": "sha512-NF9zbsP79l4ao2SNrH3NkfmFgN/hBYSQo90saIVI1o5GpjAdCPVstVzO1MrLOakHoEhYkrtRjPK6Ob521aoYWQ==",
+        "license": "BSD-3-Clause",
+        "published": "2025-12-23T22:03:29.485Z",
+        "repository": "lit/lit",
+        "version": "3.3.2"
+      },
+      "old": {
+        "gitHead": "33a9302dc400b13ef12b33b8419be3b8aab06bf7",
+        "integrity": "sha512-DtnUP6vR3l4Q8nRPPNBD+UxbAhwJPeky+OVbi3pdgMqm0g57xFSl1Sj64D1rIB+nVNdiVVg8YxB0hqKjvdadZA==",
+        "license": "BSD-3-Clause",
+        "published": "2022-12-08T19:32:28.962Z",
+        "repository": "lit/lit",
+        "version": "2.5.0"
+      },
+      "package": "lit",
+      "slot": 66,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "d115f5beab200c819699e1db9d7eb7b5b1009a21",
+        "integrity": "sha512-OguPdidb+fbHQSU4Q4ZiLKnzWo8Wwsf5bZfbvu7//a9oTYoqD/fWpe96NuHkoS9h0ccGOTe0C4NGXdtS0iObOw==",
+        "license": "MIT",
+        "published": "2025-02-19T13:34:47.133Z",
+        "repository": "syntax-tree/hast-util-to-html",
+        "version": "9.0.5"
+      },
+      "old": {
+        "gitHead": "919d63bb990983d12a4270ce5d16e7b803512c32",
+        "integrity": "sha512-/D/E5ymdPYhHpPkuTHOUkSatxr4w1ZKrZsG0Zv/3C2SRVT0JFJG53VS45AMrBtYk0wp5A7ksEhiC8QaOZM95+A==",
+        "license": "MIT",
+        "published": "2021-10-30T14:15:33.174Z",
+        "repository": "syntax-tree/hast-util-to-html",
+        "version": "8.0.3"
+      },
+      "package": "hast-util-to-html",
+      "slot": 67,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "242105bd6e18c61ca10f37d99529b89f1be37518",
+        "integrity": "sha512-xKvGhPWw3k84Qjh8bI3ZeJjqnyadK+GEFtazSfZv/rKeTkTjOJho6mFqh2SM96iIcZokxiOpg78GazTSg8+KHA==",
+        "license": "MIT",
+        "published": "2024-06-19T12:33:43.464Z",
+        "repository": "unifiedjs/unified",
+        "version": "11.0.5"
+      },
+      "old": {
+        "gitHead": "b9358691047ad72e6390dfc3c3eedc15509e01fa",
+        "integrity": "sha512-pUSWAi/RAnVy1Pif2kAoeWNBa3JVrx0MId2LASj8G+7AiHWoKZNTomq6LG326T68U7/e263X6fTdcXIy7XnF7Q==",
+        "license": "MIT",
+        "published": "2022-03-08T09:28:29.205Z",
+        "repository": "unifiedjs/unified",
+        "version": "10.1.2"
+      },
+      "package": "unified",
+      "slot": 68,
+      "split": "holdout"
+    },
+    {
+      "excluded": "unknown-or-changed-repository",
+      "next": {
+        "gitHead": "de740c7d52c0278bbc36d8eac218ab74995c6420",
+        "integrity": "sha512-FCxlKLNGknS5ba/1lmpYijMUzX2esxW5xQqjWxw2eHFfS2MSdaHVINFmhjo+qN1WhZhNimq0dZATN9pH0IDrpA==",
+        "license": "MIT",
+        "published": "2023-09-18T09:42:28.170Z",
+        "repository": null,
+        "version": "11.0.0"
+      },
+      "old": {
+        "gitHead": "5a2a5c98547f833b57dea3d357a84a62d5a2ed92",
+        "integrity": "sha512-1fUyHr2jLsVOkhbvPRBJ5zTKZZyD6yZzYaWCS6BPBdQ8vEMBCH+9zNCDA6tET/zHCi/jLqjCWtlJZUPk+DbnFw==",
+        "license": "MIT",
+        "published": "2021-11-18T18:25:06.350Z",
+        "repository": null,
+        "version": "10.0.1"
+      },
+      "package": "remark-parse",
+      "slot": 69,
+      "split": "holdout"
+    },
+    {
+      "excluded": "unknown-or-changed-repository",
+      "next": {
+        "gitHead": "3fae15528f69dfaf2a8865a7f7d92bfb4abd7bc9",
+        "integrity": "sha512-zpe98Q6kvavpCr1NPVSCMebCKfD7CA2NqZ+rykeNhONIJBpc1tFKt9hucLGwha3jNTNI8lHpctWJWoimVF4PfA==",
+        "license": "MIT",
+        "published": "2025-02-27T14:04:03.516Z",
+        "repository": null,
+        "version": "4.0.2"
+      },
+      "old": {
+        "gitHead": "7da9cab3304cf7f03b06fb4d5390b5b328215fc7",
+        "integrity": "sha512-6Mj0yHLdUZjHnOPgr5xfWIMqMWS12zDN6iws9SLuSz76W8jTtAv24MN4/CL7gJrl5vtxGInkkqDv/JIoRsQOvA==",
+        "license": "MIT",
+        "published": "2022-10-06T17:43:40.674Z",
+        "repository": null,
+        "version": "3.1.0"
+      },
+      "package": "micromark",
+      "slot": 70,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "752cdc3e935f05d53ef74636d58951d6f05dfeb7",
+        "integrity": "sha512-DHmkeG5FbW6tLCkbMQTi1ihWycfzljrn0V7umUUuewxx7aoINcI71ksgBX9fTPNXhlsK4/JoMgKwI/iCde+BRw==",
+        "license": "MIT",
+        "published": "2025-11-21T17:30:50.789Z",
+        "repository": "konvajs/konva",
+        "version": "10.0.12"
+      },
+      "old": {
+        "gitHead": "20a91feaa34f52c2328f7c2a20082ee7879266c9",
+        "integrity": "sha512-6I/TZppgY3Frs//AvZ87YVQLFxLywitb8wLS3qMM+Ih9e4QcB5Yy8br6eq7DdUzxPdbsYTz1FQBHzNxs08M1Tw==",
+        "license": "MIT",
+        "published": "2022-11-09T18:29:05.622Z",
+        "repository": "konvajs/konva",
+        "version": "8.3.14"
+      },
+      "package": "konva",
+      "slot": 71,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "d15112c9e8ac339f0f74f563959d0423d291308d",
+        "integrity": "sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA==",
+        "license": "BSD-2-Clause",
+        "published": "2023-05-18T11:04:11.088Z",
+        "repository": "leaflet/leaflet",
+        "version": "1.9.4"
+      },
+      "old": {
+        "gitHead": "2892e7c852cf44cb5b4bdf3a0cf428eddadd3e9b",
+        "integrity": "sha512-iB2cR9vAkDOu5l3HAay2obcUHZ7xwUBBjph8+PGtmW/2lYhbLizWtG7nTeYht36WfOslixQF9D/uSIzhZgGMfQ==",
+        "license": "BSD-2-Clause",
+        "published": "2022-11-18T17:40:41.616Z",
+        "repository": "leaflet/leaflet",
+        "version": "1.9.3"
+      },
+      "package": "leaflet",
+      "slot": 72,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "4a989ef0ae937b32252d6c19d78435dffe560f07",
+        "integrity": "sha512-122U5gamPqNgLpLOkogFJhgpywvd/5en2kETIDW+Ubfi9lPnZ0G9HWRdG+CX0oP8od2d6u6ky3eewIYYlrVczw==",
+        "license": "BSD-2-Clause",
+        "published": "2025-11-04T19:48:14.310Z",
+        "repository": "openlayers/openlayers",
+        "version": "10.7.0"
+      },
+      "old": {
+        "gitHead": "6d07af1c0f186e1537c36c3977be1a568d61a255",
+        "integrity": "sha512-eqJ1hhVQQ3Ap4OhYq9DRu5pz9RMpLhmoTauDoIqpn7logVi1AJE+lXjEHrPrTSuZYjtFbMgqr07sxoLNR65nrw==",
+        "license": "BSD-2-Clause",
+        "published": "2022-12-22T08:05:12.039Z",
+        "repository": "openlayers/openlayers",
+        "version": "7.2.2"
+      },
+      "package": "ol",
+      "slot": 73,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "9c5cf9fac7ec04a71b516e2aff3f7d76876be369",
+        "integrity": "sha512-GIjfiT9dbmHRiYi6Nl2yFCq7kkwdkp1W/lp2J99rX0yo9tgJGn3lKQATztIjb5tVtevcBtIdICNWqlq5+E8/Pw==",
+        "license": "MIT",
+        "published": "2025-10-13T08:54:35.850Z",
+        "repository": "chartjs/chart.js",
+        "version": "4.5.1"
+      },
+      "old": {
+        "gitHead": "810ceb7741fb2360ba21ea3b9c7fd2af0ce615ae",
+        "integrity": "sha512-P0pCosNXp+LR8zO/QTkZKT6Hb7p0DPFtypEeVOf+6x06hX13NIb75R0DXUA4Ksx/+48chDQKtCCmRCviQRTqsA==",
+        "license": "MIT",
+        "published": "2022-12-17T16:16:41.270Z",
+        "repository": "chartjs/chart.js",
+        "version": "4.1.1"
+      },
+      "package": "chart.js",
+      "slot": 74,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-OOchDgh4F2CchOX94cRVqhvy7b3AFb+/rQXyswmzmGakRfkMgoWVjfnLWkRirfLEfuD4ysVW16eXzwt3jHIzKA==",
+        "license": "MIT",
+        "published": "2025-08-21T06:33:44.504Z",
+        "repository": "floating-ui/floating-ui",
+        "version": "1.7.4"
+      },
+      "old": {
+        "gitHead": "e052538dde9a1db4824990bfb38b4579a6ff60cf",
+        "integrity": "sha512-TSogMPVxbRe77QCj1dt8NmRiJasPvuc+eT5jnJ6YpLqgOD2zXc5UA3S1qwybN+GVCDNdKfpKy1oj8RpzLJvh6A==",
+        "license": "MIT",
+        "published": "2022-12-26T05:55:54.872Z",
+        "repository": "floating-ui/floating-ui",
+        "version": "1.1.0"
+      },
+      "package": "@floating-ui/dom",
+      "slot": 75,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "06b351087e4c5f61c4c850908da07eecf85abbcf",
+        "integrity": "sha512-BHd6U1VPEIksrXlyXjMmRWO0onmdNPaTAFduzqR3pgjvi7KfmUCAm/0cj49u2D7B0zNjMw02TSeXfinC1hDCXg==",
+        "license": "MIT",
+        "published": "2025-10-21T15:18:59.359Z",
+        "repository": "nolimits4web/swiper",
+        "version": "12.0.3"
+      },
+      "old": {
+        "gitHead": "e6806c932cb9d044a2c7584cbfa81d964e276c8f",
+        "integrity": "sha512-zveyEFBBv4q1sVkbJHnuH4xCtarKieavJ4SxP0QEHvdpPLJRuD7j/Xg38IVVLbp7Db6qrPsLUePvxohYx39Agw==",
+        "license": "MIT",
+        "published": "2022-11-21T12:23:05.995Z",
+        "repository": "nolimits4web/swiper",
+        "version": "8.4.5"
+      },
+      "package": "swiper",
+      "slot": 76,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "2605d2cec4adfbb3770fd4a34b4bf0fce2e566f6",
+        "integrity": "sha512-PIM7E43PBxKce8OQeezAs9j4TP+5yDpZVbuurd1h5phUxEKIu+G2a+EUZzIC5nS1mJktDJWzbqS23n1tsAf5QA==",
+        "license": "MIT",
+        "published": "2025-10-21T08:30:47.680Z",
+        "repository": "prosemirror/prosemirror-model",
+        "version": "1.25.4"
+      },
+      "old": {
+        "gitHead": "0395aae881400b80045c7004fd21cfe0921ea34a",
+        "integrity": "sha512-yUVejauEY3F1r7PDy4UJKEGeIU+KFc71JQl5sNvG66CLVdKXRjhWpBW6KMeduGsmGOsw85f6EGrs6QxIKOVILA==",
+        "license": "MIT",
+        "published": "2022-11-18T16:16:27.987Z",
+        "repository": "prosemirror/prosemirror-model",
+        "version": "1.18.3"
+      },
+      "package": "prosemirror-model",
+      "slot": 77,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "d700f18c719695780c5ce84d7b2a6b2554119dfb",
+        "integrity": "sha512-z8BX7DSJ/JoPjOsRSW6Sj/k0FhYb2COZ42ezVHmPBAT7gNTWMAbDXjyL8Hd1wp3ZzlIThAeSjKdigBRJ/740DQ==",
+        "license": "MIT",
+        "published": "2019-02-04T04:47:03.673Z",
+        "repository": "applitopia/immutable-sorted",
+        "version": "0.2.11"
+      },
+      "old": {
+        "gitHead": "d700f18c719695780c5ce84d7b2a6b2554119dfb",
+        "integrity": "sha512-z8BX7DSJ/JoPjOsRSW6Sj/k0FhYb2COZ42ezVHmPBAT7gNTWMAbDXjyL8Hd1wp3ZzlIThAeSjKdigBRJ/740DQ==",
+        "license": "MIT",
+        "published": "2019-02-04T04:47:03.673Z",
+        "repository": "applitopia/immutable-sorted",
+        "version": "0.2.11"
+      },
+      "package": "immutable-sorted",
+      "slot": 78,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "f1ee2f404d6bf96d59c04db80c1f404742afa3fa",
+        "integrity": "sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==",
+        "license": "MIT",
+        "published": "2025-07-06T22:50:38.844Z",
+        "repository": "mikemcl/decimal.js",
+        "version": "10.6.0"
+      },
+      "old": {
+        "gitHead": "77a72453c6669084ca776e11a8611129c2d8e78e",
+        "integrity": "sha512-VBBaLc1MgL5XpzgIP7ny5Z6Nx3UrRkIViUkPUdtl9aya5amy3De1gsUUSB1g3+3sExYNjCAsAznmukyxCb1GRA==",
+        "license": "MIT",
+        "published": "2022-12-04T13:02:59.775Z",
+        "repository": "mikemcl/decimal.js",
+        "version": "10.4.3"
+      },
+      "package": "decimal.js",
+      "slot": 79,
+      "split": "holdout"
+    },
+    {
+      "excluded": "unknown-or-changed-repository",
+      "next": {
+        "gitHead": "32737c93d0aa669efc51b326e40b07eb1b934afc",
+        "integrity": "sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==",
+        "license": "MIT",
+        "published": "2025-08-22T11:44:45.549Z",
+        "repository": "rawify/fraction.js",
+        "version": "5.3.4"
+      },
+      "old": {
+        "gitHead": "9d2f3d4abe58918cf19c82167784d36204834a1e",
+        "integrity": "sha512-MhLuK+2gUcnZe8ZHlaaINnQLl0xRIGRfcGk2yl8xoQAfHrSsL3rYu6FCmBdkdbhc9EPlwyGHewaRsvwRMJtAlA==",
+        "license": "MIT",
+        "published": "2022-03-05T21:35:24.883Z",
+        "repository": "infusion/fraction.js",
+        "version": "4.2.0"
+      },
+      "package": "fraction.js",
+      "slot": 80,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "8cc77fc8fbb7c57d161425240ea2ed40a1c0b165",
+        "integrity": "sha512-TJ+8eOFdp+INvzR4zAuwBQJznDUfktMtOB6g/hUcGh3rcyjxbz4Te57Pgri8Q9bhSQ7Zys4IYOGhFdnlgeB6Lw==",
+        "license": "MIT",
+        "published": "2025-03-11T08:25:27.969Z",
+        "repository": "mljs/matrix",
+        "version": "6.12.1"
+      },
+      "old": {
+        "gitHead": "666fdc4da03decebb0d82c126b77ec35dd621700",
+        "integrity": "sha512-rUyEhfNPzqFsltYwvjNeYQXlYEaVea3KgzcJKJteQUj2WVAGFx9fLNRjtMR9mg2B6bd5buxlmkZmxM4hmO+SKg==",
+        "license": "MIT",
+        "published": "2022-11-05T12:20:13.160Z",
+        "repository": "mljs/matrix",
+        "version": "6.10.4"
+      },
+      "package": "ml-matrix",
+      "slot": 81,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "f335cbf80462b821ec9ee2b1e864c0b762515397",
+        "integrity": "sha512-2O3dkPAAC6JavuMm8+4+pgTk+5hoAs+CjZ+sWcQLkX9+/tHRuTkQh/Oaifr8qDmZ8iEHb771Ea6G8CdwkrgvYA==",
+        "license": "MIT",
+        "published": "2025-12-12T05:24:13.930Z",
+        "repository": "naturalintelligence/fast-xml-parser",
+        "version": "5.3.3"
+      },
+      "old": {
+        "gitHead": "1ff4e9ad7f7e5cc3352de150d8199709d5884945",
+        "integrity": "sha512-/Nmo3823Rfx7UTJosQNz6hBVbszfv1Unb7A4iNJZhvCGCgtIHv/uODmrYIH8vc05+XKZ4hNIOv6SlBejvJgATw==",
+        "license": "MIT",
+        "published": "2022-11-19T12:29:53.586Z",
+        "repository": "naturalintelligence/fast-xml-parser",
+        "version": "4.0.12"
+      },
+      "package": "fast-xml-parser",
+      "slot": 82,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "cf3e061e22e98152b88068c2345bc02581f4d6c7",
+        "integrity": "sha512-T4rieHaC1EXcES0Kxxj4JWgaUQHDk+qwHcYOCFHfiwKz7tOVPLq7Hjq9dM1WCMhylqMEfP7hMcOIChvotiZegA==",
+        "license": "MIT",
+        "published": "2023-07-26T10:23:09.713Z",
+        "repository": "leonidas-from-xiv/node-xml2js",
+        "version": "0.6.2"
+      },
+      "old": {
+        "gitHead": "8fc5b926846cd4ef9a2dbccd411705e0c110a708",
+        "integrity": "sha512-ySPiMjM0+pLDftHgXY4By0uswI3SPKLDw/i3UXbnO8M/p28zqexCUoPmQFrYD+/1BzhGJSs2i1ERWKJAtiLrug==",
+        "license": "MIT",
+        "published": "2019-12-19T17:15:22.365Z",
+        "repository": "leonidas-from-xiv/node-xml2js",
+        "version": "0.4.23"
+      },
+      "package": "xml2js",
+      "slot": 83,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "098d16d6b86c5f215d48658c3005cb54b1325603",
+        "integrity": "sha512-mjzqwWRD9Y1J1KUi7W97Gja1bwOOM5Ug0EZ6UDK3xS7j7mndrkwozHtSblfomlzyB4NepioNt+B2sOSzczVgtQ==",
+        "license": "MIT",
+        "published": "2025-12-26T10:56:39.553Z",
+        "repository": "jsdom/jsdom",
+        "version": "27.4.0"
+      },
+      "old": {
+        "gitHead": "22f7c3c51829a6f14387f7a99e5cdf087f72e685",
+        "integrity": "sha512-SYhBvTh89tTfCD/CRdSOm13mOBa42iTaTyfyEWBdKcGdPxPtLFBXuHR8XHb33YNYaP+lLbmSvBTsnoesCNJEsQ==",
+        "license": "MIT",
+        "published": "2022-11-20T10:30:53.156Z",
+        "repository": "jsdom/jsdom",
+        "version": "20.0.3"
+      },
+      "package": "jsdom",
+      "slot": 84,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "dfc2fa88969b2d63014e3f6afd49a4e4449996e5",
+        "integrity": "sha512-jalJsOwIKuQJSeTvsgzPe9iJzyfVaEJiEXl+25EkKevsULHvMJzpNqwvj1jOESWdmgKDiXObyjOYwlUqG7wo1Q==",
+        "license": "ISC",
+        "published": "2025-08-21T08:56:47.934Z",
+        "repository": "webreflection/linkedom",
+        "version": "0.18.12"
+      },
+      "old": {
+        "gitHead": "5b31c583c79423d97fa1982d9a30a8f0a0982485",
+        "integrity": "sha512-V+c0AAFMTVJA2iAhrdd+u44lL0TjL6hBenVB061VQ6BHqTAHtXw1v5F1/CHGKtwg0OHm+hrGbepb9ZSFJ7lJkg==",
+        "license": "ISC",
+        "published": "2022-11-24T10:21:41.554Z",
+        "repository": "webreflection/linkedom",
+        "version": "0.14.21"
+      },
+      "package": "linkedom",
+      "slot": 85,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-KGtmPY2kS0thCWGK0VuPyOS+pBKhhe8gXztzA2ilAOhbUbxa9homF1bOyKvhGzMLXUoRds9IOmr/v5lr/lqNmA==",
+        "license": "MIT",
+        "published": "2024-12-26T08:39:22.680Z",
+        "repository": "taoqf/node-fast-html-parser",
+        "version": "7.0.1"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-3muP9Uy/Pz7bQa9TNYVQzWJhNZMqyCx7xJle8kz2/y1UgzAUyXXShc1IcPaJy6u07CE3K5rQcRwlvHzmlySRjg==",
+        "license": "MIT",
+        "published": "2022-11-15T08:26:09.790Z",
+        "repository": "taoqf/node-fast-html-parser",
+        "version": "6.1.4"
+      },
+      "package": "node-html-parser",
+      "slot": 86,
+      "split": "holdout"
+    },
+    {
+      "excluded": "duplicate-owner",
+      "next": {
+        "gitHead": "42e7b697393a9b9ff732f9bd3ab1db87c3c208b2",
+        "integrity": "sha512-Kxl3KJGb/gxkaUMOjRsQ8IrXiGW75O4E3RPjFIINOVH8AMl2SQ/yWdTzWwF3FevIX9LcMAjJW+GRwAlAbTSXdg==",
+        "license": "MIT",
+        "published": "2025-09-01T11:47:08.387Z",
+        "repository": "sindresorhus/string-width",
+        "version": "8.1.0"
+      },
+      "old": {
+        "gitHead": "9f90691968ad356c807aaad1a5ed98d795749932",
+        "integrity": "sha512-HnLOCR3vjcY8beoNLtcjZ5/nxn2afmME6lhrDrebokqMap+XbeW8n9TXpPDOqdGK5qcI3oT0GKTW6wC7EMiVqA==",
+        "license": "MIT",
+        "published": "2022-02-28T08:22:05.036Z",
+        "repository": "sindresorhus/string-width",
+        "version": "5.1.2"
+      },
+      "package": "string-width",
+      "slot": 87,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "0265e4d131ecad8e11c420fa4be98b75dc92c33d",
+        "integrity": "sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==",
+        "license": "MIT",
+        "published": "2019-05-25T05:06:57.998Z",
+        "repository": "blakeembrey/pluralize",
+        "version": "8.0.0"
+      },
+      "old": {
+        "gitHead": "0265e4d131ecad8e11c420fa4be98b75dc92c33d",
+        "integrity": "sha512-Nc3IT5yHzflTfbjgqWcCPpo7DaKy4FnpB0l/zCAW0Tc7jxAiuqSxHasntB3D7887LSrA93kDJ9IXovxJYxyLCA==",
+        "license": "MIT",
+        "published": "2019-05-25T05:06:57.998Z",
+        "repository": "blakeembrey/pluralize",
+        "version": "8.0.0"
+      },
+      "package": "pluralize",
+      "slot": 88,
+      "split": "holdout"
+    },
+    {
+      "excluded": "duplicate-owner",
+      "next": {
+        "gitHead": "8aaff31471c918d3eac2b40939c601bee37375dd",
+        "integrity": "sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==",
+        "license": "MIT",
+        "published": "2024-04-03T22:34:57.150Z",
+        "repository": "blakeembrey/change-case",
+        "version": "5.4.4"
+      },
+      "old": {
+        "gitHead": "76a21a7f6f2a226521ef6abd345ff309cbd01fb0",
+        "integrity": "sha512-bSxY2ws9OtviILG1EiY5K7NNxkqg/JnRnFxLtKQ96JaviiIxi7djMrSd0ECT9AC+lttClmYwKw53BWpOMblo7A==",
+        "license": "MIT",
+        "published": "2020-12-02T00:32:08.964Z",
+        "repository": "blakeembrey/change-case",
+        "version": "4.1.2"
+      },
+      "package": "change-case",
+      "slot": 89,
+      "split": "holdout"
+    },
+    {
+      "excluded": "duplicate-owner",
+      "next": {
+        "gitHead": "6a35bb190a494f233864a0d958fad162869e9603",
+        "integrity": "sha512-kIH5nQUKB8ORZrwjk40GUgnhzuzxwKb6n5L+anOVmVSrjgix1pfNqVNl0tEcOP4AaFYdke3NNpNiGDSD112lcA==",
+        "license": "MIT",
+        "published": "2025-11-02T16:19:29.697Z",
+        "repository": "sindresorhus/camelcase-keys",
+        "version": "10.0.1"
+      },
+      "old": {
+        "gitHead": "015d7901a509642a6fda41d6bae56e7c06793a7c",
+        "integrity": "sha512-qMKdlOfsjlezMqxkUGGMaWWs17i2HoL15tM+wtx8ld4nLrUwU58TFdvyGOz/piNP842KeO8yXvggVQSdQ828NA==",
+        "license": "MIT",
+        "published": "2022-08-29T07:28:43.451Z",
+        "repository": "sindresorhus/camelcase-keys",
+        "version": "8.0.2"
+      },
+      "package": "camelcase-keys",
+      "slot": 90,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "daab9285fa8869c4b999f4ef50f0e3ca5b7a2129",
+        "integrity": "sha512-h+z7HKHYXj6wJU+AnS/+IH8Uh9fdcX1Lrhg1/VMdf9PwoBQXFcXiAdsy2tSK0P6gKwJLXp02r90ahUCqHk9rrw==",
+        "license": "MIT",
+        "published": "2023-03-26T12:33:10.935Z",
+        "repository": "simov/slugify",
+        "version": "1.6.6"
+      },
+      "old": {
+        "gitHead": "fe95a7ea45ef3db25dc4f39cc62cbc6f414064ff",
+        "integrity": "sha512-8mo9bslnBO3tr5PEVFzMPIWwWnipGS0xVbYf65zxDqfNwmzYn1LpiKNrR6DlClusuvo+hDHd1zKpmfAe83NQSQ==",
+        "license": "MIT",
+        "published": "2022-01-03T14:56:12.058Z",
+        "repository": "simov/slugify",
+        "version": "1.6.5"
+      },
+      "package": "slugify",
+      "slot": 91,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "f354c0ef8689f4592807e85fa5bc0157588390c7",
+        "integrity": "sha512-FxFz0qFhyBsGdIsb697f/EkvHzi5SZOhWAjxcx2dLt+Q532bAlhswcXGYB1yzjZ69kW8UoadFBw7TyNwlq96Iw==",
+        "license": "MIT",
+        "published": "2025-09-18T08:00:21.429Z",
+        "repository": "simonhaenisch/prettier-plugin-organize-imports",
+        "version": "4.3.0"
+      },
+      "old": {
+        "gitHead": "3cceaf4a0c97f5a438f0490901590dbdc590aa3b",
+        "integrity": "sha512-bty7C2Ecard5EOXirtzeCAqj4FU4epeuWrQt/Z+sh8UVEpBlBZ3m3KNPz2kFu7KgRTQx/C9o4/TdquPD1jOqjQ==",
+        "license": "MIT",
+        "published": "2022-11-25T14:20:30.670Z",
+        "repository": "simonhaenisch/prettier-plugin-organize-imports",
+        "version": "3.2.1"
+      },
+      "package": "prettier-plugin-organize-imports",
+      "slot": 92,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-sSuxWU5j5SR9QQji/o2qMvqRNYRDOcBTgsJ/DeCf4iSN4gW+gNMXM7wFIP+fdXZxoNiAnHUTGjCr+TSWXdRDKg==",
+        "license": "BSD-3-Clause",
+        "published": "2025-05-22T13:42:28.816Z",
+        "repository": "kpdecker/jsdiff",
+        "version": "8.0.2"
+      },
+      "old": {
+        "gitHead": "9254a6dd61715be97a0143d66da9c459b32df6e2",
+        "integrity": "sha512-D+mk+qE8VC/PAUrlAU34N+VfXev0ghe5ywmpqrawphmVZc1bEfn56uo9qpyGp1p4xpzOHkSW4ztBd6L7Xx4ACw==",
+        "license": "BSD-3-Clause",
+        "published": "2022-05-23T02:22:24.851Z",
+        "repository": "kpdecker/jsdiff",
+        "version": "5.1.0"
+      },
+      "package": "diff",
+      "slot": 93,
+      "split": "holdout"
+    },
+    {
+      "excluded": "unknown-or-changed-repository",
+      "next": {
+        "gitHead": "6d953dfb9f004e4aa25f5ab55a4583cc14cb1c21",
+        "integrity": "sha512-m1O9HW3/GNHxzSIXWw1wCNXXsgLlxrP0OI6+ycGUhiUHkikqW3OrwVHz+lxeNBe5yqLESdIcj8PowHQ2zLvUvQ==",
+        "license": "MIT",
+        "published": "2024-09-28T13:44:14.659Z",
+        "repository": null,
+        "version": "1.2.3"
+      },
+      "old": {
+        "gitHead": "ab3abe11ed118d0cee18786395300a6f5290dcb9",
+        "integrity": "sha512-BXUKIkUuh6cmmxzi5OIbUJxrG8OAk2MqoL1DtO3Wo9D2faJg2ph5ntyuQeLqaHJmzER6H5tllCDA9ZnNe9BVGg==",
+        "license": "MIT",
+        "published": "2018-11-12T15:36:14.298Z",
+        "repository": null,
+        "version": "1.2.2"
+      },
+      "package": "highlight-words-core",
+      "slot": 94,
+      "split": "holdout"
+    },
+    {
+      "excluded": "duplicate-owner",
+      "next": {
+        "gitHead": "b7849f7632461fe2b08a81a3a0e1eae3113dbe36",
+        "integrity": "sha512-nODzvTiYVRGRqAOvE84Vk5JDPyyxsVk0/fbA/bq7RqlnhksGpset09XTxbpvLTIjoaF7K8Z8DG8yHtKGTPSYRw==",
+        "license": "MIT",
+        "published": "2025-09-21T07:36:56.073Z",
+        "repository": "sindresorhus/pretty-bytes",
+        "version": "7.1.0"
+      },
+      "old": {
+        "gitHead": "40430a6ba8c5f1130a96a5093272930e15d96255",
+        "integrity": "sha512-6UqkYefdogmzqAZWzJ7laYeJnaXDy2/J+ZqiiMtS7t7OfpXWTlaeGMwX8U6EFvPV/YWWEKRkS8hKS4k60WHTOg==",
+        "license": "MIT",
+        "published": "2022-02-13T18:17:05.542Z",
+        "repository": "sindresorhus/pretty-bytes",
+        "version": "6.0.0"
+      },
+      "package": "pretty-bytes",
+      "slot": 95,
+      "split": "holdout"
+    },
+    {
+      "excluded": "duplicate-owner",
+      "next": {
+        "gitHead": "3860701f68e3075511f111a28ca2838fc906fca8",
+        "integrity": "sha512-/+40ljC3ONVnYIttjMWrlL51nItDAbBrq2upN8BPyvGU/2n5Oxw3tbNwORCaNuNqLJnxGqOfjUuhsv7l5Q4IsQ==",
+        "license": "MIT",
+        "published": "2025-09-25T03:51:22.483Z",
+        "repository": "sindresorhus/cli-spinners",
+        "version": "3.3.0"
+      },
+      "old": {
+        "gitHead": "45cef9dff64ac5e36b46a194c68bccba448899ac",
+        "integrity": "sha512-qu3pN8Y3qHNgE2AFweciB1IfMnmZ/fsNTEE+NOFjmGB2F/7rLhnhzppvpCnN4FovtP26k8lHyy9ptEbNwWFLzw==",
+        "license": "MIT",
+        "published": "2022-07-24T21:17:46.815Z",
+        "repository": "sindresorhus/cli-spinners",
+        "version": "2.7.0"
+      },
+      "package": "cli-spinners",
+      "slot": 96,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-tRkV3HJ1ASwm19THiiLIXLO7Im7wlTuKnvkYaTkyoAPefqjNg7W7DHKUlGRxy9vxDvbyCYQkQozvptuMkGCg8A==",
+        "license": "MIT",
+        "published": "2023-02-19T11:24:29.315Z",
+        "repository": "npkgz/cli-progress",
+        "version": "3.12.0"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-lCPoS6ncgX4+rJu5bS3F/iCz17kZ9MPZ6dpuTtI0KXKABkhyXIdYB3Inby1OpaGti3YlI3EeEkM9AuWpelJrVA==",
+        "license": "MIT",
+        "published": "2022-06-26T10:36:21.147Z",
+        "repository": "npkgz/cli-progress",
+        "version": "3.11.2"
+      },
+      "package": "cli-progress",
+      "slot": 97,
+      "split": "holdout"
+    },
+    {
+      "excluded": "duplicate-owner",
+      "next": {
+        "gitHead": "ac2a35ff5f45e213b99987e8142fe568d74c4dd2",
+        "integrity": "sha512-2bxTP2yUH7AJj/VAXfcA+4IcWGdQ87HwBANLt5XxGTeomo8yG0y95N1um9i5StvhT/Bl0/2cARA5v1PpPXUxUA==",
+        "license": "MIT",
+        "published": "2025-09-08T15:13:28.338Z",
+        "repository": "chalk/chalk-template",
+        "version": "1.1.2"
+      },
+      "old": {
+        "gitHead": "f2b34e84e1a4730e5cb12b3b7892a1911fcf421e",
+        "integrity": "sha512-r6AUjtuzcj1878vCCAbAqizipEN5zxbQEx1Ug7LcAG+iSOBzOuQnKPXtZJGDPHOyXOblG5/J0md+KY10xqtpVQ==",
+        "license": "MIT",
+        "published": "2022-12-26T12:15:33.873Z",
+        "repository": "chalk/chalk-template",
+        "version": "0.5.0"
+      },
+      "package": "chalk-template",
+      "slot": 98,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "6894dbd263d007fb6d2843b393443024e3d207a1",
+        "integrity": "sha512-/6w/C21Pm1A7aZitlI5Ni/2J6FFQN8i1Cvz3kHABAAbw93v/NlvKdVOqz7CCWz/3iv/JplRSEEZ83XION15ovw==",
+        "license": "MIT",
+        "published": "2022-05-16T15:48:22.352Z",
+        "repository": "doowb/ansi-colors",
+        "version": "4.1.3"
+      },
+      "old": {
+        "gitHead": "6894dbd263d007fb6d2843b393443024e3d207a1",
+        "integrity": "sha512-/6w/C21Pm1A7aZitlI5Ni/2J6FFQN8i1Cvz3kHABAAbw93v/NlvKdVOqz7CCWz/3iv/JplRSEEZ83XION15ovw==",
+        "license": "MIT",
+        "published": "2022-05-16T15:48:22.352Z",
+        "repository": "doowb/ansi-colors",
+        "version": "4.1.3"
+      },
+      "package": "ansi-colors",
+      "slot": 99,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "8475a0469ad6dcf85335a3fa7a046f97073525bf",
+        "integrity": "sha512-qHKU+BzPXzEDwToFBzlI+3oI2jeN3xRNP421ifoF2Fw7ej+5zEO3Z5wUKPjz00jhz9/ESerIUGfhPqqkOqlWPA==",
+        "license": "MIT",
+        "published": "2025-05-22T13:59:05.388Z",
+        "repository": "naturalnode/natural",
+        "version": "8.1.0"
+      },
+      "old": {
+        "gitHead": "67b73770fd3dd88b6d89f089efb1190915a3e2c7",
+        "integrity": "sha512-9gou32p9w5dnvZWZRMlPUhoqMz/+7XX7arqB0f39AokLx+1yW7C5X0M/7KUzQLnDNCRwsDXCpqC181iXbOYndA==",
+        "license": "MIT",
+        "published": "2022-12-30T00:46:08.153Z",
+        "repository": "naturalnode/natural",
+        "version": "6.0.1"
+      },
+      "package": "natural",
+      "slot": 100,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "ad8f5c21cb810236551da8c6512ba733e67357ee",
+        "integrity": "sha512-+LfG9Fik+OuI8SLwsiR02IVdjcnRCy5MufYLi0C3TdMT56L/pjB0alMVGgoWJF8pN9Rc7FESycZB9BMNWIid5w==",
+        "license": null,
+        "published": "2022-06-08T17:29:04.841Z",
+        "repository": "mathjax/mathjax-src",
+        "version": "3.2.2"
+      },
+      "old": {
+        "gitHead": "ad8f5c21cb810236551da8c6512ba733e67357ee",
+        "integrity": "sha512-+LfG9Fik+OuI8SLwsiR02IVdjcnRCy5MufYLi0C3TdMT56L/pjB0alMVGgoWJF8pN9Rc7FESycZB9BMNWIid5w==",
+        "license": null,
+        "published": "2022-06-08T17:29:04.841Z",
+        "repository": "mathjax/mathjax-src",
+        "version": "3.2.2"
+      },
+      "package": "mathjax-full",
+      "slot": 101,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "6d5a74ba53cb1e55767f26d9bf7b6fb47fc4ed06",
+        "integrity": "sha512-B7qPcEVE3NVkmSJbaYxvv4cHkVW7DQsZz13pUMrfS8z8Q/BuShN+gcTXrUlPiGqM2/t/EEaI030bpxMqY8gMlw==",
+        "license": "MIT",
+        "published": "2024-11-05T14:49:55.640Z",
+        "repository": "ericsmekens/jsep",
+        "version": "1.4.0"
+      },
+      "old": {
+        "gitHead": "b955cd55c4c3d725dc9399161ccf5c5d436b4220",
+        "integrity": "sha512-qofGylTGgYj9gZFsHuyWAN4jr35eJ66qJCK4eKDnldohuUoQFbU3iZn2zjvEbd9wOAhP9Wx5DsAAduTyE1PSWQ==",
+        "license": "MIT",
+        "published": "2022-12-06T23:32:17.026Z",
+        "repository": "ericsmekens/jsep",
+        "version": "1.3.8"
+      },
+      "package": "jsep",
+      "slot": 102,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "1b942f01f4093afe8f9ba729c3850b229f69eb12",
+        "integrity": "sha512-X7hshQbLyMJ/3RPhyObLARM2sNxxmRALLKx1+NVFFnQ9gKzmCrxm9+uLIAdBcvc8FNLpctqlQ2V6AE92Ol9UDQ==",
+        "license": "ISC",
+        "published": "2025-07-16T18:01:43.642Z",
+        "repository": "mapbox/earcut",
+        "version": "3.0.2"
+      },
+      "old": {
+        "gitHead": "ae33a9fc9731c76519e66081995387e08d48eb65",
+        "integrity": "sha512-/pjZsA1b4RPHbeWZQn66SWS8nZZWLQQ23oE3Eam7aroEFGEvwKAsJfZ9ytiEMycfzXWpca4FA9QIOehf7PocBQ==",
+        "license": "ISC",
+        "published": "2022-07-05T13:37:00.412Z",
+        "repository": "mapbox/earcut",
+        "version": "2.2.4"
+      },
+      "package": "earcut",
+      "slot": 103,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": "f56edb1abbb8530e532158f7cbd403228f5b0018",
+        "integrity": "sha512-/aTqmnRta7x7MCCpExk7HQL2O4owCT2h8NT//9I1OQ9vt29Pa0BzSAkR5lwFUcQ7491yVi/3CXU9jQ5o0Mn2Sw==",
+        "license": "MIT",
+        "published": "2019-12-03T17:04:44.979Z",
+        "repository": "dagrejs/dagre",
+        "version": "0.8.5"
+      },
+      "old": {
+        "gitHead": "f56edb1abbb8530e532158f7cbd403228f5b0018",
+        "integrity": "sha512-/aTqmnRta7x7MCCpExk7HQL2O4owCT2h8NT//9I1OQ9vt29Pa0BzSAkR5lwFUcQ7491yVi/3CXU9jQ5o0Mn2Sw==",
+        "license": "MIT",
+        "published": "2019-12-03T17:04:44.979Z",
+        "repository": "dagrejs/dagre",
+        "version": "0.8.5"
+      },
+      "package": "dagre",
+      "slot": 104,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "72af5edb6cd988851f42dc25f9e1092fd2d9e7cf",
+        "integrity": "sha512-iJc4TwyANnOGR1OmWhsS9ayRS3s+XQ185FmuHObThD+5AeJCakAAbWv8KimMTt08xCCLNgneQwFp+JRJOr9qGQ==",
+        "license": "MIT",
+        "published": "2025-08-12T13:42:05.615Z",
+        "repository": "cytoscape/cytoscape.js",
+        "version": "3.33.1"
+      },
+      "old": {
+        "gitHead": "28829f59b3c06a2b6b91e4b1fff78bb0684e3796",
+        "integrity": "sha512-gRZqJj/1kiAVPkrVFvz/GccxsXhF3Qwpptl32gKKypO4IlqnKBjTOu+HbXtEggSGzC5KCaHp3/F7GgENrtsFkA==",
+        "license": "MIT",
+        "published": "2022-09-13T14:54:21.623Z",
+        "repository": "cytoscape/cytoscape.js",
+        "version": "3.23.0"
+      },
+      "package": "cytoscape",
+      "slot": 105,
+      "split": "holdout"
+    },
+    {
+      "excluded": "no-forward-pair",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-la8gPM1WYeFznb/JqF4GiTkRRPZsfaj2+kCxqQgr2MJylMmIKUwBfWW8Wa5fml/8gmtlD5yI01MP1QCZPWmppA==",
+        "license": "MIT",
+        "published": "2022-08-15T12:37:19.871Z",
+        "repository": null,
+        "version": "11.0.5"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-la8gPM1WYeFznb/JqF4GiTkRRPZsfaj2+kCxqQgr2MJylMmIKUwBfWW8Wa5fml/8gmtlD5yI01MP1QCZPWmppA==",
+        "license": "MIT",
+        "published": "2022-08-15T12:37:19.871Z",
+        "repository": null,
+        "version": "11.0.5"
+      },
+      "package": "popmotion",
+      "slot": 106,
+      "split": "holdout"
+    },
+    {
+      "next": {
+        "gitHead": "ae41389753fe53c88b13c38e9bd2f3c1e9e59e9a",
+        "integrity": "sha512-Ys3RuvLdAeI14fsdKCQy7ytu4057QX6Bb7m4jwmfd6iKmUmLquTwk1ut0e4NtRQgCeq/s2Lv5+oMBjz6c7ZuIg==",
+        "license": "MIT",
+        "published": "2025-10-07T07:26:46.935Z",
+        "repository": "juliangarnier/anime",
+        "version": "4.2.2"
+      },
+      "old": {
+        "gitHead": "0a1234bf30c32cdfdd434ddae122e55c696c3070",
+        "integrity": "sha512-sWno3ugFryK5nhiDm/2BKeFCpZv7vzerWUcUPyAZLDhMek3+S/p418ldZJbJXo5ZUOpfm2kP2XRO4NJcULMy9A==",
+        "license": "MIT",
+        "published": "2020-10-12T15:16:48.733Z",
+        "repository": "juliangarnier/anime",
+        "version": "3.2.1"
+      },
+      "package": "animejs",
+      "slot": 107,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": null,
+        "integrity": "sha512-Coz956cos/EPDlhs6+jsdTxKuJDPT7B5SVIWgABwROyxjY7Xbr8wkzD68Et+NxnV7DLJ3nJdAC2r9InuV/4Jew==",
+        "license": "MIT",
+        "published": "2025-10-27T21:30:14.582Z",
+        "repository": "solidjs/solid",
+        "version": "1.9.10"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-5x33mEbPI8QLuywvFjQP4krjWDr8xiYFgZx9KCBH7b0ZzypQCHaUubob7bK6i+1u6nhaAqhWtvXS587Kb8DShA==",
+        "license": "MIT",
+        "published": "2022-12-21T00:26:10.616Z",
+        "repository": "solidjs/solid",
+        "version": "1.6.6"
+      },
+      "package": "solid-js",
+      "slot": 108,
+      "split": "holdout"
+    },
+    {
+      "excluded": "missing-or-identical-githead",
+      "next": {
+        "gitHead": "e0426a90cdd7a9130342da3930e07385fe2a4632",
+        "integrity": "sha512-gaCPRVoMq8WGDcWj9p4YWzCMPHzE0WNl6W8ADIx9c3JBEIdMkJGMzW+uzXvxHMltwcYACr9jP+32H8/hgwMR7w==",
+        "license": "MIT",
+        "published": "2025-12-15T16:33:35.001Z",
+        "repository": "vercel/swr",
+        "version": "2.3.8"
+      },
+      "old": {
+        "gitHead": null,
+        "integrity": "sha512-IhUx5yPkX+Fut3h0SqZycnaNLXLXsb2ECFq0Y29cxnK7d8r7auY2JWNbCW3IX+EqXUg3rwNJFlhrw5Ye/b6k7w==",
+        "license": "MIT",
+        "published": "2022-12-09T16:10:29.711Z",
+        "repository": "vercel/swr",
+        "version": "2.0.0"
+      },
+      "package": "swr",
+      "slot": 109,
+      "split": "holdout"
+    },
+    {
+      "excluded": "duplicate-owner",
+      "next": {
+        "gitHead": "27ec7ac0b0743a367fb01a7f40192f3042bd91f2",
+        "integrity": "sha512-Qmqgo2Ho1/JRTquo0EWw0ZA/k4wTUNPMIBg98ALGN1V/0Gupic7dg4GDYUhNbiLsYHpp48VgpaCDpDIKV+jNkQ==",
+        "license": "MIT",
+        "published": "2025-02-17T19:28:27.209Z",
+        "repository": "mobxjs/mobx-state-tree",
+        "version": "7.0.2"
+      },
+      "old": {
+        "gitHead": "0c07dd4243db57ba8a6c44a7ddb7cc506f1d63f2",
+        "integrity": "sha512-XW19rasJLmbmiSVMMGjwZGUvwLvfuwuhjLJK56dSXUb3Mny3s4pb6THfpqTPu1P/D+A9o0C0u8EsYW5S71YO8Q==",
+        "license": "MIT",
+        "published": "2022-12-05T18:52:56.876Z",
+        "repository": "mobxjs/mobx-state-tree",
+        "version": "5.1.7"
+      },
+      "package": "mobx-state-tree",
+      "slot": 110,
+      "split": "holdout"
+    }
+  ],
+  "schema": "kairos/m6-js-release-lock-v1"
+}

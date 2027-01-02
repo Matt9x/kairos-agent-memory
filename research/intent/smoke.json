@@ -1,0 +1,107 @@
+{
+  "defaultDriver": "2290bdf21e65e515b6a0c8f32c1e05d248286996c382a5caa042812d13b503ef",
+  "drivers": {
+    "desktop.cjs": "bc4b0df27ede3f25ad603eec566d1f88e95b7c10796995a92b4b257ebad85d1f",
+    "guarded.cjs": "4c24abbd46c958fd40168bd6ec79c4cd2369757da1ec7f88c4612be0d2d22482"
+  },
+  "extension": "151580f80cc487e6296571f971203f560c4063c5698a22c0bb44a562db1f1b5e",
+  "outcomes": {
+    "adapt": [
+      true,
+      true
+    ],
+    "auto": [
+      true,
+      false
+    ],
+    "control": [
+      true,
+      true
+    ],
+    "omitted": [
+      true,
+      true
+    ],
+    "repeat": [
+      true,
+      false
+    ]
+  },
+  "receipts": {
+    "adapt": {
+      "distinctApps": true,
+      "distinctHosts": true,
+      "editor": "1.150.0",
+      "intent": [
+        "adapt",
+        "adapt"
+      ],
+      "pair": "c77c8d26b7daa6d1c63b800ef4c0c1e83ab629814b10348193b8c56db91b94c3",
+      "production": true,
+      "status": [
+        "current",
+        "current"
+      ]
+    },
+    "auto": {
+      "distinctApps": true,
+      "distinctHosts": true,
+      "editor": "1.150.0",
+      "intent": [
+        "auto",
+        "auto"
+      ],
+      "pair": "490c35a6954e7be50889289f2a3ca251e604a2e451673650f69c25905629852b",
+      "production": true,
+      "status": [
+        "eligible",
+        "eligible"
+      ]
+    },
+    "control": {
+      "distinctApps": true,
+      "distinctHosts": true,
+      "editor": "1.150.0",
+      "intent": [
+        null,
+        null
+      ],
+      "pair": "fe07f6e7a06d3a12df931be2534f8c86885437aca393d0da47d6da2725fa7844",
+      "production": true,
+      "status": [
+        null,
+        null
+      ]
+    },
+    "omitted": {
+      "distinctApps": true,
+      "distinctHosts": true,
+      "editor": "1.150.0",
+      "intent": [
+        null,
+        null
+      ],
+      "pair": "9f14a74fc605f0ac9a9cf2f09276d8b41ee3304a5d274322a401f2e87b1c2eef",
+      "production": true,
+      "status": [
+        "current",
+        "current"
+      ]
+    },
+    "repeat": {
+      "distinctApps": true,
+      "distinctHosts": true,
+      "editor": "1.150.0",
+      "intent": [
+        "repeat",
+        "repeat"
+      ],
+      "pair": "25817d6189c95781dd2924d0add008c4b472414681bf386c51f77e04fea1eddf",
+      "production": true,
+      "status": [
+        "eligible",
+        "eligible"
+      ]
+    }
+  }
+}

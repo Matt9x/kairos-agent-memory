@@ -1,0 +1,207 @@
+{
+  "scope": "previously seen, regression only",
+  "previous": "5b905eb9baba67490e1890f080deed2c50ea70cc",
+  "commit": "9557eb99c9753b10fe842ca6cc7aaa04e6657068",
+  "boundary": "kairos-js-callable-v3",
+  "symbolResolver": "1c4036ff104d42eab7e85c9a8457b3954af301408fe4922d6d4c61711eced15b",
+  "compiled": "a60f22d6370608811d901c79374f4552bc255bca4c04734049eb5de0628b4764",
+  "first": {
+    "n": 1519,
+    "paired": 1260,
+    "unknown": 257,
+    "otherExclusions": 2,
+    "changed": []
+  },
+  "second": {
+    "n": 2484,
+    "paired": 2384,
+    "unknown": 93,
+    "otherExclusions": 7,
+    "changed": []
+  },
+  "firstRows": "d4348928a7b0d0cafb4be8e597cdbcab2d5e8dc2b920e2ec46d5dabc23fe38d1",
+  "secondRows": "c2b24b7ca10cd70a727cb1499d49dbacd3b0dd8bd7dca7eb44a546f1d5b5e095",
+  "firstRestored": "2f6bfc120a5ac8d845d3bc0958591fada5f5e1afcb55b0c21d5f8eb2f0560cdc",
+  "anchors": {
+    "counts": {
+      "first-old": {
+        "files": 2894,
+        "same": 12270,
+        "dropped": 139,
+        "added": 0,
+        "rebound": 0
+      },
+      "first-next": {
+        "files": 98,
+        "same": 2183,
+        "dropped": 4,
+        "added": 0,
+        "rebound": 0
+      },
+      "second-old": {
+        "files": 251,
+        "same": 3087,
+        "dropped": 6,
+        "added": 0,
+        "rebound": 0
+      },
+      "second-next": {
+        "files": 192,
+        "same": 2360,
+        "dropped": 4,
+        "added": 0,
+        "rebound": 0
+      }
+    },
+    "known": {
+      "accessors": {
+        "dropped": 84
+      },
+      "variables": {
+        "dropped": 55
+      }
+    },
+    "unexpected": [
+      {
+        "prefix": "first",
+        "era": "next",
+        "slot": 45,
+        "enrolled": true,
+        "id": "a24009c43c2556929a5b74c48e666701a1e5f53d9dceffc697d50ed0ee042e91",
+        "source": "58d5d1d20a47c1a4a98e9afa9e9537ea7f38a1c1aac1b9b04aad0791e9d9cf23",
+        "delta": "dropped",
+        "oldLine": 1377
+      },
+      {
+        "prefix": "first",
+        "era": "next",
+        "slot": 77,
+        "enrolled": true,
+        "id": "6e229eb86c38b81210a401d28014875fb55275383e46ff2bc4833957119f1e85",
+        "source": "a07fd75d13dd2765526589fd31fdd0307037e6e27dfece91301ca371d3b5fe0c",
+        "delta": "dropped",
+        "oldLine": 183
+      },
+      {
+        "prefix": "first",
+        "era": "next",
+        "slot": 77,
+        "enrolled": true,
+        "id": "df31cf3a32a8f422976f7c42c559546d1dd2d7cbe3bad49876a93c1f7f49f7d1",
+        "source": "4b49bcdd5ebab990d9f1d8a9839162afd9089496e58337779d7d962367f15660",
+        "delta": "dropped",
+        "oldLine": 45
+      },
+      {
+        "prefix": "first",
+        "era": "next",
+        "slot": 81,
+        "enrolled": true,
+        "id": "a1dfd90dc7cbe711311e2c9502c21fd177b5249e5822f906fafd1d2a549dc4d1",
+        "source": "180fc3bced7470e888f276ac635bf589e2da440f9aac9d7a1a540482703a2a13",
+        "delta": "dropped",
+        "oldLine": 5523
+      },
+      {
+        "prefix": "second",
+        "era": "old",
+        "slot": 11,
+        "enrolled": true,
+        "id": "a9e0632393d4dab4edf1b3b01e7c8ed274a09266c650695b53e0903f1114b579",
+        "source": "3436ffa40c6c88706668701fa1b3f473ba7959119a242f6b865365094c492204",
+        "delta": "dropped",
+        "oldLine": 26
+      },
+      {
+        "prefix": "second",
+        "era": "old",
+        "slot": 33,
+        "enrolled": true,
+        "id": "12499c41650d7223729ff72d9fb04f45b3062923d953564898ebaa706af46000",
+        "source": "6a4c7142e3ab389cfb275f5e57995377e97ff08527ba38f8324eb5d0845f671e",
+        "delta": "dropped",
+        "oldLine": 309
+      },
+      {
+        "prefix": "second",
+        "era": "old",
+        "slot": 116,
+        "enrolled": true,
+        "id": "75444e0ba79b6043a08b046e829ac0ac2f7663fb1f0cb6ad86bd506c2c63ed03",
+        "source": "58bedc723b80f49aad2cbeab2a908d45577038aaa62077051ea5c73f77097cce",
+        "delta": "dropped",
+        "oldLine": 226
+      },
+      {
+        "prefix": "second",
+        "era": "old",
+        "slot": 155,
+        "enrolled": true,
+        "id": "2bdaf1890fe8d4d95df9c6bae866e274dac15a605d1c23ea221433a910474d53",
+        "source": "b83e8305422b6965e2802947ab7b3f72f3f5dea059bd41db54feb0d4d1de4e3a",
+        "delta": "dropped",
+        "oldLine": 10
+      },
+      {
+        "prefix": "second",
+        "era": "old",
+        "slot": 204,
+        "enrolled": true,
+        "id": "e44ca9a6211695ef98077ea3806f72ed1c34b2c985cd9d7c0416057ad2f651a2",
+        "source": "0884064fbdee0832b5a5220b3cfe8483c2c009b1b91c49f31dd94e125c346a78",
+        "delta": "dropped",
+        "oldLine": 52
+      },
+      {
+        "prefix": "second",
+        "era": "old",
+        "slot": 204,
+        "enrolled": true,
+        "id": "7c6d0a1eb4dd1f35c710943afd4dbfa1cb72fecd8f007bb5b862ec1639dca29b",
+        "source": "923c1d488bb4877c7fab2a6408f221e0aae8e968ba468da1cf4ba0341874fcc0",
+        "delta": "dropped",
+        "oldLine": 105
+      },
+      {
+        "prefix": "second",
+        "era": "next",
+        "slot": 11,
+        "enrolled": true,
+        "id": "a9e0632393d4dab4edf1b3b01e7c8ed274a09266c650695b53e0903f1114b579",
+        "source": "3e088cc949e98ccef11611d64f11b3035182c257dd055587f3cc3081b59b8f85",
+        "delta": "dropped",
+        "oldLine": 27
+      },
+      {
+        "prefix": "second",
+        "era": "next",
+        "slot": 33,
+        "enrolled": true,
+        "id": "12499c41650d7223729ff72d9fb04f45b3062923d953564898ebaa706af46000",
+        "source": "bee40763a4543f0bc8df101ad64bd92e94ca2850680e099c5c90bca9a4e4e186",
+        "delta": "dropped",
+        "oldLine": 317
+      },
+      {
+        "prefix": "second",
+        "era": "next",
+        "slot": 204,
+        "enrolled": true,
+        "id": "e44ca9a6211695ef98077ea3806f72ed1c34b2c985cd9d7c0416057ad2f651a2",
+        "source": "918a4beee95625afe5f350e89796c60dd3486cf60e4cbb4093dbc071901e12a0",
+        "delta": "dropped",
+        "oldLine": 52
+      },
+      {
+        "prefix": "second",
+        "era": "next",
+        "slot": 204,
+        "enrolled": true,
+        "id": "7c6d0a1eb4dd1f35c710943afd4dbfa1cb72fecd8f007bb5b862ec1639dca29b",
+        "source": "ab4801384abae56811d38c4a9997f0142da9a1b4b459ac6fbc695dfb0e383c77",
+        "delta": "dropped",
+        "oldLine": 97
+      }
+    ]
+  }
+}

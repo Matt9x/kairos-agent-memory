@@ -1,0 +1,42 @@
+{
+  "schema": "kairos/m6-js-old-responses-v1",
+  "questionsSha256": "202a20da3e624725ca3da8a080be8f079ae8669929b6cdf8e90547d243b1b27f",
+  "rows": [
+    {
+      "id": "2277dd223abdf9466dafdb73",
+      "oldVerdict": null,
+      "selection": null,
+      "anchors": []
+    },
+    {
+      "id": "bc0898f3f73c11d7c83131c2",
+      "oldVerdict": null,
+      "selection": null,
+      "anchors": []
+    },
+    {
+      "id": "62670e79dc66fff7ab973580",
+      "oldVerdict": null,
+      "selection": null,
+      "anchors": []
+    },
+    {
+      "id": "b9a2b4ef6f393a053164ad9c",
+      "oldVerdict": null,
+      "selection": null,
+      "anchors": []
+    },
+    {
+      "id": "8feb185c42d2820af9259b29",
+      "oldVerdict": null,
+      "selection": null,
+      "anchors": []
+    },
+    {
+      "id": "0f3345bb37058590969c4d73",
+      "oldVerdict": null,
+      "selection": null,
+      "anchors": []
+    }
+  ]
+}

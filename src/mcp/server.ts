@@ -60,7 +60,7 @@ const TOOLS: Tool[] = [
       'Record one durable architectural/engineering memory bound to one or more exact file:, section: or symbol: sources. '
       + 'Kairos resolves the current workspace source state and stores a historical source ref (id/version/digest). '
       + 'Default policy "grounded" confirms immediately only when the live provenance gate passes; "strict" always stores a candidate '
-      + 'that must later be confirmed with memory_reconcile mode="refresh". Use for stable facts/rules, not transient task state. '
+      + 'that needs review and explicit refresh with the reviewId. Use for stable facts/rules, not transient task state. '
       + 'Returns structured JSON with the claimId, status, sources and nextActions.',
     inputSchema: {
       type: 'object',
@@ -123,7 +123,7 @@ const TOOLS: Tool[] = [
       + 'then applies the live provenance gate. Returns { hits, staleHints, syncSummary, nextActions } as structured JSON. '
       + 'ONLY hits are usable memory. staleHints are NOT valid memory: they identify a blocked claimId and non-leaking blocker codes/sourceIds. '
       + 'When staleHints exist, do not act on that memory; re-read the listed source file/symbol and call memory_reconcile '
-      + 'with { mode: "refresh", claimId } before relying on it.',
+      + 'with mode="review" and the proposed statement, then refresh with the reviewId.',
     inputSchema: {
       type: 'object',
       additionalProperties: false,
@@ -163,6 +163,9 @@ const TOOLS: Tool[] = [
       'Handle source-driven memory drift, pending candidates, statement updates and retirement. '
       + 'mode="preview": list claims that source drift would move to needs_review plus non-leaking pending/stale claims (no writes). '
       + 'mode="apply": persist those moves to needs_review with invalidatedAt. '
+      + 'mode="suggest": pass one authorized symbol URI in sources for optional, read-only same-file dependency suggestions. '
+      + 'mode="review": supply the checked statement and proposed source set to obtain a reviewId and evidence diff. '
+      + 'Re-read all required sources. Repeat the proposal with reviewId for a bound refresh. '
       + 'mode="refresh": for the given claimId, re-resolve its current source(s), refresh the stored historical refs/digest via edit (and optional replacement statement), and confirm via the live gate. '
       + 'Use refresh ONLY after re-reading the current file/symbol and confirming the statement is still true. '
       + 'mode="archive" / mode="delete": retire a claim that is obsolete or whose source disappeared, so it stops appearing in staleHints/doctor. '
@@ -173,23 +176,25 @@ const TOOLS: Tool[] = [
       properties: {
         mode: {
           type: 'string',
-          enum: ['preview', 'apply', 'refresh', 'archive', 'delete', 'supersede'],
+          enum: ['preview', 'apply', 'suggest', 'review', 'refresh', 'archive', 'delete', 'supersede'],
           description: 'preview (read-only), apply (mark drifted claims needs_review), refresh (re-read sources + edit + confirm), archive/delete (retire obsolete claim), or supersede (replace with replacementClaimId).',
         },
         claimId: {
           type: 'string',
-          description: 'Required for refresh/archive/delete/supersede; ignored by preview/apply.',
+          description: 'Required for review/refresh/archive/delete/supersede; ignored by preview/apply.',
         },
         sources: {
           type: 'array',
           items: { type: 'string', minLength: 1 },
-          description: 'Optional replacement source URIs for mode="refresh"; defaults to the claim\'s persisted historical source ids.',
+          description: 'Proposed source URIs for review or refresh; defaults to the claim\'s persisted historical source ids.',
         },
         statement: {
           type: 'string',
           minLength: 1,
-          description: 'Optional replacement statement for mode="refresh" when the fact text itself changed; edit+confirm still gates on live source eligibility.',
+          description: 'Explicitly restate the fact for review and bound refresh; edit+confirm still gates on live source eligibility.',
         },
+        reviewId: { type: 'string', minLength: 1, description: 'Observation id from review. Required for protected refresh.' },
+        reason: { type: 'string', minLength: 1, description: 'Explain any evidence set changes at refresh.' },
         replacementClaimId: {
           type: 'string',
           description: 'Required for mode="supersede": the id of a live-eligible replacement claim.',
@@ -217,7 +222,7 @@ const TOOLS: Tool[] = [
     name: 'memory_explain',
     title: 'Explain one claim eligibility decision',
     description:
-      'Explain whether one claimId is currently live-eligible or exactly which non-leaking blockers block it (for example source-digest-mismatch, '
+      'Explain whether a claim passes against the stored projection (no workspace sync) or exactly which non-leaking blockers block it (for example source-digest-mismatch, '
       + 'source-version-mismatch, source-invalidated, source-expired, claim-not-confirmed). Returns structured JSON with status, eligible, '
       + 'blockers and nextActions. It does not return claim payload text. Use it to decide whether to re-read a source and refresh the claim.',
     inputSchema: {
@@ -391,13 +396,18 @@ export async function callKairosTool(
         autoSync: args.autoSync as boolean | undefined,
       })) };
     } else if (name === 'memory_reconcile') {
-      rejectUnknownKeys(args, ['mode', 'claimId', 'commandId', 'sources', 'statement', 'replacementClaimId', 'receiptId']);
+      rejectUnknownKeys(args, ['mode', 'claimId', 'commandId', 'sources', 'statement', 'replacementClaimId', 'receiptId', 'reviewId', 'reason']);
       const mode = args.mode;
-      if (mode !== 'preview' && mode !== 'apply' && mode !== 'refresh'
+      if (mode !== 'preview' && mode !== 'apply' && mode !== 'suggest' && mode !== 'review' && mode !== 'refresh'
         && mode !== 'archive' && mode !== 'delete' && mode !== 'supersede') {
-        throw new KairosWorkspaceError('INVALID_ARGUMENT', 'mode must be "preview", "apply", "refresh", "archive", "delete" or "supersede"');
+        throw new KairosWorkspaceError('INVALID_ARGUMENT', 'mode must be "preview", "apply", "suggest", "review", "refresh", "archive", "delete" or "supersede"');
+      }
+      for (const key of ['reviewId', 'reason', 'sources', 'statement']) {
+        if (args[key] === null) throw new KairosWorkspaceError('INVALID_ARGUMENT', key + ' may not be null');
       }
       payload = { ...(await service.reconcile({
+        reviewId: optionalString(args, 'reviewId'),
+        reason: optionalString(args, 'reason'),
         mode,
         claimId: optionalString(args, 'claimId'),
         commandId: optionalString(args, 'commandId'),
@@ -456,7 +466,7 @@ export function createKairosMcpServer(options: WorkspaceMemoryServiceOptions): K
       instructions:
         'Kairos is a provenance-first, fail-closed memory server. Call memory_recall before relying on past project knowledge; '
         + 'only "hits" are usable memory. "staleHints" are blocked claims and must never be treated as valid. '
-        + 'When code changes, re-read the cited source and use memory_reconcile mode="refresh" only if the statement is still true. '
+        + 'Call memory_reconcile mode="review" with the proposed statement, check all sources, then refresh with the same proposal and reviewId. '
         + 'Use memory_remember to store durable facts bound to exact file:/section:/symbol: sources.',
     },
   );
@@ -496,6 +506,7 @@ function parseServerArgs(argv: readonly string[]): McpServerCliOptions {
   let repoRoot = envValue('KAIROS_REPO') ?? process.cwd();
   let dbPath = envValue('KAIROS_DB');
   let scopeId = envValue('KAIROS_SCOPE') ?? 'workspace';
+  let requireReview = false;
   let policy = envValue('KAIROS_POLICY') ?? 'grounded';
   let traceFile = envValue('KAIROS_TRACE_FILE') ?? envValue('KAIROS_TRACE');
   let granularity = envValue('KAIROS_GRANULARITY') ?? 'file';
@@ -515,6 +526,7 @@ function parseServerArgs(argv: readonly string[]): McpServerCliOptions {
     };
     if (arg === '--help' || arg === '-h') { help = true; continue; }
     if (arg === '--version' || arg === '-v') { version = true; continue; }
+    if (arg === '--require-review') { requireReview = true; continue; }
     if (name === 'repo') { repoRoot = readValue(); continue; }
     if (name === 'db') { dbPath = readValue(); continue; }
     if (name === 'scope') { scopeId = readValue(); continue; }
@@ -534,6 +546,7 @@ function parseServerArgs(argv: readonly string[]): McpServerCliOptions {
     dbPath,
     scopeId,
     defaultPolicy: policy,
+    requireReview,
     traceFile,
     provenanceGranularity: granularity,
     help,
@@ -550,6 +563,7 @@ Options:
   --repo <path>          Git workspace root (default: cwd; env KAIROS_REPO)
   --db <path>            SQLite path (default: <repo>/.kairos/memory.db; env KAIROS_DB)
   --scope <id>           Memory scope id (default: workspace; env KAIROS_SCOPE)
+  --require-review       Reject refresh without a matching reviewId
   --policy <mode>        Default remember policy: grounded | strict (default: grounded)
   --trace-file <path>    Append TraceEvent JSONL records (aliases: --trace; env KAIROS_TRACE_FILE)
   --granularity <level>  Git discovery granularity: file | section | symbol (default: file)

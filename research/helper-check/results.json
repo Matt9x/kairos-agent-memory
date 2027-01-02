@@ -1,0 +1,1095 @@
+{
+  "schema": "seen-helper-check/1",
+  "seal": "c1460b7e8ca138e822ecd62d0b765e4ca91a5f83f27a5581571388ba3368e556",
+  "node": "v24.18.0",
+  "typescript": "5.9.3",
+  "previousStudySeal": "2e49b0b017db3fdc4ebb6f67faee681f85a757e650e707902e4c5e695fb03e7d",
+  "historyHash": "13d5557e2fb1b5550e4e4ce8ea9e018dfbd1578841184eb3777afab50c16f6f1",
+  "currentManifest": "0909fdcd43cfc34532e2a4d1d424d2e1cdd8cf8cfe538397fd716e30be785193",
+  "implementation": {
+    "paths.mjs": "1e846f873d38b630dcdb041d3b80076fc897729dc79b089b302085a4229eee12",
+    "check.mjs": "ba63c48b69d9d8d437d6093e1460ffc43ed04801c1a420e3601c9a4e9058749c"
+  },
+  "results": [
+    {
+      "id": "b2a91ab61b094e3b1173669f255afed9ba154ed6905684cc77297cabb1ca4527",
+      "slot": 4,
+      "representativeEdge": "506a2d57148de9234fcdf2af",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "836e4cde4c1fdc9f11bccc15b5ab1f4716ddbeb1e7f06dacbd559ca89ff142e6",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "77e9752faffdd2ae96ee944645531e7bc93ab0b234b32b28778d9b0b246ce411",
+      "slot": 11,
+      "representativeEdge": "cad0d6f08e3635a8c1eb054e",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "83fa181288f15f4be781fe8baa6735fcfee169efbf3f7710a86a50c6cac5acb5",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": true,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "26a26ab419cb7811de18ed61eb6574ae756871d4b6b695b40c3c917f2ec74dd4"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "d8a3de86bc454c0287b8a01c6c12ba6c928134e6093bd4e234dac5025675014e",
+      "slot": 19,
+      "representativeEdge": "7f96b56614af308e30737be0",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "4821f6ace1360b94e5e5d696e92ac96c07a45db06ee07c6e3754b8dbeb79eeaa",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": true,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 3
+      }
+    },
+    {
+      "id": "74df928fe16993241c0ab4aefcfd2bdee020d0ca8f4d1eb4ff5132487f2334cf",
+      "slot": 20,
+      "representativeEdge": "7ce081e14c76ae43f6bbb4bb",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "82a32b91243615a180c202f50de310e52d4e7441bca5786d118c4e0a3684f61b",
+      "slot": 20,
+      "representativeEdge": "096b878795100edf13763091",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "91d75695c59f29ad0a881c643dcf531f3553c7abd134b665dc09a6da5ceb04d9",
+      "slot": 20,
+      "representativeEdge": "98bfc414b0536d7e648d5dbd",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "e6aa3d861dc4b609dab1b3740c1fee67932d479102b206742e2baf73ffea50ce",
+      "slot": 20,
+      "representativeEdge": "527bcb727d149d5fdcfc2bd3",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "2b20627d1bf5004bfe711adf182911cd4e4e137017d0396bd74f682a7a8cdc35",
+      "slot": 25,
+      "representativeEdge": "beb0f5ca1986ee2017059215",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "d6ce870972c06afea80a069bd250f8518f4905595b3cdbd965082af0697a24af",
+      "helper": "missing-helper",
+      "caller": "missing-caller",
+      "relation": "missing-helper",
+      "local": "missing-helper",
+      "main": "missing-helper"
+    },
+    {
+      "id": "4e2f0f694159b9c725fe6608b5815f827e01e4bf9b1853fcaccea95402d0c612",
+      "slot": 25,
+      "representativeEdge": "80d5e6021e6d9868a83f4512",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "d6ce870972c06afea80a069bd250f8518f4905595b3cdbd965082af0697a24af",
+      "helper": "unique",
+      "caller": "missing-caller",
+      "signatureChanged": false,
+      "relation": "missing-caller",
+      "newArityMatch": null,
+      "first": {
+        "status": "same",
+        "digest": "d3462b108bb052ec7b8561791257727675709ec3e98e406e3ca48e769281283a"
+      },
+      "local": "same",
+      "main": "missing-caller"
+    },
+    {
+      "id": "6677b3111bebb2c18a1c0d5cc62b1544118ae70b987b3979369040a390beaaf0",
+      "slot": 25,
+      "representativeEdge": "5ac346985bbdd289f577cdc1",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "e7431dc5b1f2c3e7a578a933a35db90165d7b7dedf707f0c32326e9a5814970f",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": true,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "unsupported-path"
+      },
+      "local": "unsupported-path",
+      "main": "unsupported-path",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "7124cc9ee6d72da4b559f7135b3629089368e1daadb2059ace10bfdf593657d1",
+      "slot": 25,
+      "representativeEdge": "bc6940ed18e805830382dfd5",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "ae2f7021b9bdfc972eca3c75999770e4451c74002e64754c56f5980fe1388aae",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": true,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "local": "signature-changed",
+      "main": "signature-changed",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "4f8b679fa38a1b7354776a872c738cc55a75e29447220c4d5a3289a398da4e18",
+      "slot": 30,
+      "representativeEdge": "25ee1bf92406e54037715718",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "d6e880e50de9d541837aaf71b37771bf71d3b6e7f1efbe7dcbd032974d732a60",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "6b911b7bd958509cbec7acca82515d5bf32e81a30b47dfa47accf2ee71ac6987",
+      "slot": 34,
+      "representativeEdge": "512703d44f9d829d725dbb3d",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "9d02ef63370c396ddc11ed49ce22bf82f1c6f7b765ca9034f31c96515863185a",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": true,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "b288887bd4458baf527ddcdda86fb74f8798a7595bdf344388c8ccefb0b3bb91",
+      "slot": 34,
+      "representativeEdge": "306f18f2f5d66864886b1982",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "3815c2d9c02301b9579e90807edf90b0ce268d909e53379f413dacb9d3825b70",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": true,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "28f8967a89cc240d5eb220bfc1be673086c400ca0d966322db6b6bd09392b006",
+      "slot": 41,
+      "representativeEdge": "d9e91f963a657964447348d1",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": false,
+      "currentFileSha256": "2436b2f1359730a98a8ffd23f825ffb84cd26e521a3979b487b64bbd9d565389",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": false,
+      "first": {
+        "status": "same",
+        "digest": "26a26ab419cb7811de18ed61eb6574ae756871d4b6b695b40c3c917f2ec74dd4"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 3
+      }
+    },
+    {
+      "id": "7c245508ab4d45687f68d20d8fdea0a3fe20bf3ff989b30ba64faac6884414a2",
+      "slot": 41,
+      "representativeEdge": "70836625fd2f6eab9a5de851",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "f0b1b6e1a6c9486d263483c96dad213141582d339d06a96e6915d390b0111f89",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 3
+      }
+    },
+    {
+      "id": "c9852ef61c513a423b4c9d24fcdac47af84c2d639bca97c4e2f69727c375c4c7",
+      "slot": 51,
+      "representativeEdge": "06677253cebbf5b27d102f0a",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "3ca4c57003919261feaa13e927216a02d950d1488580a30de9b7eac88433f4f2",
+      "slot": 71,
+      "representativeEdge": "936669f762e88aabe779f110",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "e9c316eda0fbbe3b4a12988f16df567f693db3f0933fefa5890a168a423ee020",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "435e3bd91c8bbe0f1a89c8765f30ab7c7f7c10f1ad02e51ac1e0d6443dc89572"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "2453a2cff01ea3cdd735a2a768a0a81d27040e68e51b4f155952c5ab4a07714b",
+      "slot": 87,
+      "representativeEdge": "d7191ab60b5fb7377437d8e8",
+      "wholeBodyClosed": true,
+      "pair": true,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path",
+      "localContrast": "missing-path",
+      "mainContrast": "missing-path"
+    },
+    {
+      "id": "4ba0e295fc33de9b25f2551a6dc4376f7d15756db884f60eba79c3fceb665c9a",
+      "slot": 87,
+      "representativeEdge": "1869d2bbcb9090d3f86eab7c",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "8a9685f95924bac020c56b3dcee547fc148516f6f7deb74c2053cec82379b30a",
+      "slot": 87,
+      "representativeEdge": "747e63e3414cfe4965477b69",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "ec4ab6511bc9a4a1ee10bf372f6d9a024378aa439fc22e4cdfa220b0a162b69e",
+      "slot": 87,
+      "representativeEdge": "6a39af732703ba54f610e300",
+      "wholeBodyClosed": true,
+      "pair": true,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path",
+      "localContrast": "missing-path",
+      "mainContrast": "missing-path"
+    },
+    {
+      "id": "3f4968e65d341844c3174365ff191acb12be21feae8fd8d17d1a7039925bdc99",
+      "slot": 98,
+      "representativeEdge": "42028084117cf3c2d6225da6",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "a89466296c4989fc3cec3e7d2c2c92fcdecf51e094c9f4aaeff56b2822b787d7",
+      "slot": 114,
+      "representativeEdge": "153de91c63715a76dca331e7",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "b21b7010034f4b47a30e840df9deaa4067b9f0066c648bc04116f30266369850",
+      "helper": "different-kind-helper",
+      "caller": "different-kind-caller",
+      "relation": "different-kind-helper",
+      "local": "different-kind-helper",
+      "main": "different-kind-helper"
+    },
+    {
+      "id": "b10127fb9670b1a0168f1e398f163a00693590521b18416420a28ffbeadfbc81",
+      "slot": 114,
+      "representativeEdge": "72d6d0f182a13b92c99edd76",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "b21b7010034f4b47a30e840df9deaa4067b9f0066c648bc04116f30266369850",
+      "helper": "different-kind-helper",
+      "caller": "unique",
+      "relation": "different-kind-helper",
+      "local": "different-kind-helper",
+      "main": "different-kind-helper"
+    },
+    {
+      "id": "5d9650f29eef0b183e2684166be3857d3d64687cd3b7d98e962314f0e17e7651",
+      "slot": 116,
+      "representativeEdge": "0aa6f8817d0e905f83a95754",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "5ae4ae636c1ec59e5bc8737666875fac66b903afa6d10f08c3de9c6cd9217c81",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 4
+      }
+    },
+    {
+      "id": "8d0c65c7fdc59447c0f5ab0ca6ae82b9d30723f0ac49e921109fa515971da754",
+      "slot": 116,
+      "representativeEdge": "47167dd28154544617f9f95d",
+      "wholeBodyClosed": true,
+      "pair": true,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path",
+      "localContrast": "missing-path",
+      "mainContrast": "missing-path"
+    },
+    {
+      "id": "97eb06c2cc71ad5fae9bb656e7565160ed8faf0c6f5c1d450fc8a1e26a9f432d",
+      "slot": 116,
+      "representativeEdge": "51a985a6d7cc9caaccb935a2",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "60d1bc3742b1f6d3b4d78b34cf8f6fad2bd308bca7f27a2f52f16c9a2b4d2ddf",
+      "helper": "unique",
+      "caller": "missing-caller",
+      "signatureChanged": false,
+      "relation": "missing-caller",
+      "newArityMatch": null,
+      "first": {
+        "status": "changed",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "changed",
+      "main": "missing-caller"
+    },
+    {
+      "id": "dd8665f1dc944a6c8a8827f2a0703571824896f619d2afc34875dcc75c788373",
+      "slot": 116,
+      "representativeEdge": "aafa1999c0eb42ab4f47333d",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "60d1bc3742b1f6d3b4d78b34cf8f6fad2bd308bca7f27a2f52f16c9a2b4d2ddf",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "322230327aa8790ad0629591d2a1e0c38b96ac9a8d3f8224fddcdd7ab5737628",
+      "slot": 119,
+      "representativeEdge": "1ebbcf48c0f064c4d2de23d5",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "f39b1ff4213f875bc00130dc5cf9d6940ff9802e4e6f2b06c0d4aab0aee9f213",
+      "helper": "missing-helper",
+      "caller": "unique",
+      "relation": "missing-helper",
+      "local": "missing-helper",
+      "main": "missing-helper"
+    },
+    {
+      "id": "bd3db6097e82127da9788fcfee03a26ca902f540504cb6675f87dd118f11848b",
+      "slot": 119,
+      "representativeEdge": "e50649b499d3bf88a0ad2b1a",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "55946b6af37728d8dc07ba6b305fe5782e893b54289cad7a965910ed9fe08790",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": true,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "unsupported-path"
+      },
+      "local": "unsupported-path",
+      "main": "unsupported-path",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 4
+      }
+    },
+    {
+      "id": "29f4dc836611c43b082c1220fb2600e22d8f1fb3a9aedcd4e2490971d9376499",
+      "slot": 128,
+      "representativeEdge": "2e632dc53d6924bfe8fdc704",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "be0c4b13a3bf1de9cbb8ee8a29c02fd0a879b99683d013060c7cad7da5872695",
+      "slot": 128,
+      "representativeEdge": "d92cb33bfcfcdb63d2e94048",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "5f9a97ee30587ef1032061e6ac5443788074c49ab69ac313bf0d2cac97096625",
+      "slot": 131,
+      "representativeEdge": "d648b8a2b9478ed2f0ceba49",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "5d8f988b756161b05cdabebef224ff0055a1c1ddbe88421d074b19e36ad38ef6",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": true,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "519de1c5a248c020e21ad4f0c62c1e98bb0be162f95e22ff076d2a6ec1fb6342",
+      "slot": 137,
+      "representativeEdge": "de8a2a020e87e735b4855953",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "91c7b328eaaf2954474b5d62b2584359d3099f00064ffbc0ea7a2d1f3e9427f7",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "9210a5bdce288348e2a59e23b2e3081f935563ba70be71ea6bd5fce91c5fa8b6",
+      "slot": 145,
+      "representativeEdge": "0a90d22592c449b24c0fb86f",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "57d220574427063053c8b2bb72809f8feada66935c696ffb66a3c2542c81e8fd",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "d60e00c410af7db77cdff9d70c29e2c23537d168df97717dd4290f99f826aa4c",
+      "slot": 155,
+      "representativeEdge": "f4207f44740e52806a69d03f",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "ineligible-missing-or-ambiguous-license",
+      "local": "ineligible-missing-or-ambiguous-license",
+      "main": "ineligible-missing-or-ambiguous-license"
+    },
+    {
+      "id": "238cf33b8e69cd5b228d2246a4dfe1eb043b349d8f6cae77d1ac789a225deb90",
+      "slot": 167,
+      "representativeEdge": "1b389e47a04a967a30ac210c",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "a9ebd1ccd988237b6098493e76a9fe24a21874a6d6aea6ea9f5aa365a92ca4d7",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 4
+      }
+    },
+    {
+      "id": "7b1a09f59c620eca0ca7ec153a2d4b914c669f0806faab4f7a7a819020e29cb5",
+      "slot": 167,
+      "representativeEdge": "851ea7f86d7f5dba35275bcb",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "2f88bcc5132f1ac1a13dc4531b0abf22a621a13d1399dc00cfdfee3c5dfee8f8",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 4
+      }
+    },
+    {
+      "id": "c53ad2b96262575ad535fc19ce0fe44baf1b64d880e0d9ac3437fc5fd7f95fae",
+      "slot": 188,
+      "representativeEdge": "f2c153ee9c8191c2fa206e3d",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "2338b4d6af856250f1352a3f76b892e755fd849c983184d7bb7b7d53e11144aa",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "26a26ab419cb7811de18ed61eb6574ae756871d4b6b695b40c3c917f2ec74dd4"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 3
+      }
+    },
+    {
+      "id": "d7566d9f9d9d4ca6d99fe1013662ced90536582371901ff6bc7673383b30d69b",
+      "slot": 188,
+      "representativeEdge": "8f274490cb6854f251efaa08",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "0079dfc96818efa18ac346b7909b65f41a8f17bd259a558f78acf389ae8ec4ab",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "f6104eadcdd2d0f1bec58b62e614f4861b1a2c227805191fd5c6a26b056a3861"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "4d9b44425b775215eb1ec9818ef4a85ad01fa5626bab36ce0bc54d1b8140795f",
+      "slot": 190,
+      "representativeEdge": "cfb47d960eb14f3815b4ebe1",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "e84e23dfc82373c0f2e5f3e0f958e7150839be62be0fa32c50bf51842808bb74",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "26a26ab419cb7811de18ed61eb6574ae756871d4b6b695b40c3c917f2ec74dd4"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": true,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "c044ff4818ebb284728c4fa0887e8fa634da140934ad800057629ea34fdb4718",
+      "slot": 191,
+      "representativeEdge": "9a1f650f5126b2054330f2ce",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "158ee95a70a582578ef41ac584c08d62e20511dc3b7db92b0d5d3920522a5343",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "49e820497dc10343e1260d745552e39f81b3e2eafdfc8487e36093112b4bc1a4",
+      "slot": 220,
+      "representativeEdge": "579e75604107f312bb72e998",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "2c332c02026177fff4d97134ccc07ab020de9b283e885db32ae7f5683534afc3",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "e8b2475789f8b0bf17379cd35331cf99832830d2e94d73b27a92fb450ae5ac1a",
+      "slot": 220,
+      "representativeEdge": "16692776c8479c2eb49fbab4",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "2c332c02026177fff4d97134ccc07ab020de9b283e885db32ae7f5683534afc3",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": false,
+        "directed": false,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "f7b0ca70360dd46f2e91952e4c35d7571906e8f7c595b30ae865bca372c837b0",
+      "slot": 220,
+      "representativeEdge": "585cedd674f703ff35e57561",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "2c332c02026177fff4d97134ccc07ab020de9b283e885db32ae7f5683534afc3",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "matched",
+        "file": false,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 2
+      }
+    },
+    {
+      "id": "bf4abc5da9be7acdf7bb542c0e7031cae645f18f4c773e05364f1cdabc4c56bf",
+      "slot": 225,
+      "representativeEdge": "607edf0daa82b542e09fcefd",
+      "wholeBodyClosed": true,
+      "pair": true,
+      "oldArityMatch": true,
+      "currentFileSha256": "7880b62b8eac22ba1059e1373c54b7ee16983b6ead14bb341d9cfedec6677f4e",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "26a26ab419cb7811de18ed61eb6574ae756871d4b6b695b40c3c917f2ec74dd4"
+      },
+      "local": "same",
+      "main": "same",
+      "probes": [
+        {
+          "status": "same",
+          "digest": "26a26ab419cb7811de18ed61eb6574ae756871d4b6b695b40c3c917f2ec74dd4"
+        },
+        {
+          "status": "same",
+          "digest": "b851687c2c5f35e640076068424b13d8ced739f6e6d42e64584e3e365461ae52"
+        }
+      ],
+      "localContrast": "same",
+      "mainContrast": "same",
+      "history": {
+        "status": "matched",
+        "file": true,
+        "symbol": true,
+        "directed": true,
+        "targeted": true,
+        "records": 1
+      }
+    },
+    {
+      "id": "9efd6f752cae23b911e913639003e7b9355ca7969028a7eb32b187eb7d769727",
+      "slot": 240,
+      "representativeEdge": "84b3303511264d52dfdd990d",
+      "wholeBodyClosed": false,
+      "pair": false,
+      "oldArityMatch": true,
+      "relation": "missing-path",
+      "local": "missing-path",
+      "main": "missing-path"
+    },
+    {
+      "id": "c6fd0cfc10e4e9c60caf598679f4f69d429741358dda328e486a5477c8746906",
+      "slot": 244,
+      "representativeEdge": "37b901e21d62a0849481fb06",
+      "wholeBodyClosed": true,
+      "pair": false,
+      "oldArityMatch": true,
+      "currentFileSha256": "69f3b1237cdce432e5a23eeec0ea71313929e7d7bd837f4e3e07de3e237470d5",
+      "helper": "unique",
+      "caller": "unique",
+      "signatureChanged": false,
+      "callerSignatureChanged": false,
+      "relation": "retained",
+      "newArityMatch": true,
+      "first": {
+        "status": "same",
+        "digest": "0afb012f0ae870b0ad5cb4be71edada1e3df075831dd1577346e65ba7951524e"
+      },
+      "local": "same",
+      "main": "same",
+      "history": {
+        "status": "history-unpaired"
+      }
+    }
+  ]
+}

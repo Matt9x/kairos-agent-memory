@@ -1,0 +1,235 @@
+[
+  {
+    "repo": "sveltejs/svelte",
+    "license": "LICENSE.md",
+    "versions": [
+      {
+        "tag": "v3.24.1",
+        "commit": "a62d7362150bacc6c84fe8c813ba9b8849216763",
+        "license": "LICENSE",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "a8e26a756d84eff8def7e0b9468c415cbdcc6bf2",
+            "sha256": "27dd0380a6213166ede767a335bf187f7824eeb42b029ddf6613e471697e97d1"
+          },
+          {
+            "path": "src/runtime/internal/dom.ts",
+            "blob": "7087336a6b29e321ea059fee81476562be3ab2c9",
+            "sha256": "a9ef94d5b4a972c5993fb238ca21d53ab84fee6fd267a21ecd7cd1a6c0daf23e"
+          },
+          {
+            "path": "src/runtime/internal/utils.ts",
+            "blob": "3fd0a2b70166399c91f9e90846dcbe0924e5c119",
+            "sha256": "ed0f185a2bdb93175f1d713f17c01a4192e64d877d67d8325f9de3dd21564220"
+          },
+          {
+            "path": "src/runtime/internal/style_manager.ts",
+            "blob": "31d7573a769ee57a538841841c937de1417a76e9",
+            "sha256": "8869559cd083d3783304233b318fb0338974c5c4aef0618987f173adb69d399e"
+          }
+        ]
+      },
+      {
+        "tag": "v3.59.2",
+        "commit": "06553d9b0927bcd9016842abef749a226b86dd9e",
+        "inputs": [
+          {
+            "path": "LICENSE.md",
+            "blob": "aa744067687d862b9f085562b90a1500cabaf3fa",
+            "sha256": "97a941bae1c510c556c5daf017180e4939ea392357d9a7bae2657e3e20c69c42"
+          },
+          {
+            "path": "src/runtime/internal/dom.ts",
+            "blob": "066fa6eb1c0239c8bec097bba560b030537c1d7e",
+            "sha256": "6cecba780b97a46e1412d3a21a47e33c47dd47ef951794bb2854666673a4b8e7"
+          },
+          {
+            "path": "src/runtime/internal/utils.ts",
+            "blob": "192f40140e4c6c26e5ebf5c0aec9c13e0f436057",
+            "sha256": "c51245efe03c289518a2ad27e96a38e20626eed73e41107a5a843b9e438d75b7"
+          },
+          {
+            "path": "src/runtime/internal/style_manager.ts",
+            "blob": "36dc1e60446f7dcaa12af2145a6071188b87bc5e",
+            "sha256": "ba3d02b1cd3a52e487c422d00a6468881dcc320651d45043b8343f1887cda7a4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "mrdoob/three.js",
+    "license": "LICENSE",
+    "versions": [
+      {
+        "tag": "r140",
+        "commit": "860af3c012915be534f8a5c37d745e2dff339e04",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "b90fa96a3200d2452bf058f1f70f115b790994dd",
+            "sha256": "fbf3943930dacbf56aabb8dc5d816440bd16aa6f4cc78ddbdf12106ee1807832"
+          },
+          {
+            "path": "src/math/MathUtils.js",
+            "blob": "e3a330f9529a342aeb35304771f738b23e7804d2",
+            "sha256": "ac446d86a2f1c68bd976744ee81e442a800593424f41bf17fac0448bb784df08"
+          },
+          {
+            "path": "src/utils.js",
+            "blob": "6ae2c2e404f6e3b4eab7fe24781ec75c73d4edc0",
+            "sha256": "6623a58278f24f3e1e9ea7764b0dbc43891ee1de1eced2c556aad92a6ccec3b7"
+          },
+          {
+            "path": "src/renderers/webgl/WebGLUtils.js",
+            "blob": "be468bdd53cde4d575bb02a10fbb87528b9eda0e",
+            "sha256": "e9c23efa137f0c24678dc1160d4a6362384789a8c7713a0ad50d8739931b5399"
+          }
+        ]
+      },
+      {
+        "tag": "r170",
+        "commit": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "d33709fbf00f10b928bae20baf72a5c6da92d03a",
+            "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+          },
+          {
+            "path": "src/math/MathUtils.js",
+            "blob": "e4d4448b8e7ee8a55801302b3743b1657e33e5bf",
+            "sha256": "3b1ac730ab38f7030cbafdb39db37d50c09e6f1bb26cf0ee73de8f3bcf3175a0"
+          },
+          {
+            "path": "src/utils.js",
+            "blob": "6700462399514c8353d9c8b5741a0c4e8a0bcdce",
+            "sha256": "7dae752fe15d4ec70e804c5b69f37828396c80440bb5d12cc8ec2d069844bd8b"
+          },
+          {
+            "path": "src/renderers/webgl/WebGLUtils.js",
+            "blob": "239407e7dfdb3cf98b8927f8cac9d399a1441394",
+            "sha256": "8796fa68bb9053b614dd921a4623688e3f7a5d6d21566a8afab29e5e4c315560"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "tailwindlabs/tailwindcss",
+    "license": "LICENSE",
+    "versions": [
+      {
+        "tag": "v3.3.0",
+        "commit": "3809127a2ce7e8173611ae40c7a260bb56e6342f",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "d6a82290738a9f78946cbcb4594535d6984086dd",
+            "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+          },
+          {
+            "path": "src/util/dataTypes.js",
+            "blob": "55cc005799f66325bec03102098d8002552ed797",
+            "sha256": "17db2dcd3be891131a7e7413f1d356632cb08e426990112c608a808054fe05d1"
+          },
+          {
+            "path": "src/util/pluginUtils.js",
+            "blob": "407019c905a61522f763579081cd1d0458ead186",
+            "sha256": "bbb3c5e7ebda108a326490ec2f1da289de87c68ccdf407ef61114405f66a1343"
+          },
+          {
+            "path": "src/lib/setupContextUtils.js",
+            "blob": "0749da68dbdc5a02708ea486147b1b4d2c63e2d7",
+            "sha256": "09fbbe820d773d9ff29df37f5d81e1443ea0064433cfa05dd3a013cd21e0ade1"
+          }
+        ]
+      },
+      {
+        "tag": "v3.4.17",
+        "commit": "4f9f603e12b51cc53b8a09c7739b8f88c8eb87eb",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "d6a82290738a9f78946cbcb4594535d6984086dd",
+            "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+          },
+          {
+            "path": "src/util/dataTypes.js",
+            "blob": "9447732938cd534f55938b69f5558edaaf52d362",
+            "sha256": "ee0d5bca87a84abe1f814470fbf0f85df9f7ec7f0d6f584ee7db6d2764e2c4ba"
+          },
+          {
+            "path": "src/util/pluginUtils.js",
+            "blob": "8a71e16173b80ae6843b6f25533a8a2ed138f32f",
+            "sha256": "263ba0ea63e53f84d8af85fc11d842916465ecc4b9da470ecb3c62cec808e399"
+          },
+          {
+            "path": "src/lib/setupContextUtils.js",
+            "blob": "004c93682a8f64732e40b3d4733991f7c387f511",
+            "sha256": "b0c20f80fccbb1fa4a50d39a08d38ef39b8fd00090dbd8830cf29b7f99541076"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "moment/moment",
+    "license": "LICENSE",
+    "versions": [
+      {
+        "tag": "2.24.0",
+        "commit": "96d0d6791ab495859d09a868803d31a55c917de1",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "8618b7333d6f520594c2f7b7c3c884e766f3e782",
+            "sha256": "8f38f320bbf5eb84c08e08676f7ee1d2204ebe5797f6a090d077329cf212fca3"
+          },
+          {
+            "path": "src/lib/units/week-calendar-utils.js",
+            "blob": "5be8a5fa6eca9959513f45fbbbd3f2d991df7b0a",
+            "sha256": "03921a63a2d8658bcee9383c6236737fdc0f06110dfc224461e32702306fb563"
+          },
+          {
+            "path": "src/lib/units/month.js",
+            "blob": "f504ed35e233e9851ec768866305506839094f1d",
+            "sha256": "a950ceae62a01889c22f38c65b568ac00f694584e0908e3fb44d2a4b3a9bb21b"
+          },
+          {
+            "path": "src/lib/create/from-string.js",
+            "blob": "c5ad56bab8b7cf73a8752c78673bc045ef3a2028",
+            "sha256": "5f57a19c49c43e704b95e5a4a1182dde85a1d83f939abae49b13415e3ffd0844"
+          }
+        ]
+      },
+      {
+        "tag": "2.30.1",
+        "commit": "485d9a7d709bd5f3869a7ad24630cf0746d072dc",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "8618b7333d6f520594c2f7b7c3c884e766f3e782",
+            "sha256": "8f38f320bbf5eb84c08e08676f7ee1d2204ebe5797f6a090d077329cf212fca3"
+          },
+          {
+            "path": "src/lib/units/week-calendar-utils.js",
+            "blob": "be67184cadb85db3c0ee8f26a3b3cb8c472e387c",
+            "sha256": "3199c233ab75fe8032321616ad0b762b855a064a73c86062fa329c65911e38c0"
+          },
+          {
+            "path": "src/lib/units/month.js",
+            "blob": "9a326aa33a1ca04959e078c61c85ef759af3b9d2",
+            "sha256": "07733b6337ac58654c2c8530df0cd7440bcb2960fdaefe0a75630d04f55e0562"
+          },
+          {
+            "path": "src/lib/create/from-string.js",
+            "blob": "58739b9d7c6e49936a18808bee7b25f39bcd9dc3",
+            "sha256": "30d3f2feebddfbfc974fa144441a12dd71dfe1d2e58f7564b9f66c2c8d2b03ee"
+          }
+        ]
+      }
+    ]
+  }
+]

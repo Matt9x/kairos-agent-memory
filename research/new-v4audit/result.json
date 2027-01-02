@@ -1,0 +1,60 @@
+{
+  "scope": "previously seen, regression only",
+  "previous": "5b905eb9baba67490e1890f080deed2c50ea70cc",
+  "commit": "43b9889ca924fe8dbd70baa8480767ddf69bc03f",
+  "boundary": "kairos-js-callable-v4",
+  "symbolResolver": "1881490a44b2619a67b57551fa6feeef83f3e6a8572d256032862562efce7536",
+  "compiled": "27ae65e91c8e2b2917e3166c98ab7ca09877f8999ea885e72ae849918fe128a8",
+  "first": {
+    "n": 1519,
+    "paired": 1260,
+    "unknown": 257,
+    "otherExclusions": 2,
+    "changed": []
+  },
+  "second": {
+    "n": 2484,
+    "paired": 2384,
+    "unknown": 93,
+    "otherExclusions": 7,
+    "changed": []
+  },
+  "firstRows": "d4348928a7b0d0cafb4be8e597cdbcab2d5e8dc2b920e2ec46d5dabc23fe38d1",
+  "secondRows": "c2b24b7ca10cd70a727cb1499d49dbacd3b0dd8bd7dca7eb44a546f1d5b5e095",
+  "firstRestored": "2f6bfc120a5ac8d845d3bc0958591fada5f5e1afcb55b0c21d5f8eb2f0560cdc",
+  "anchorParent": "9557eb99c9753b10fe842ca6cc7aaa04e6657068",
+  "anchors": {
+    "counts": {
+      "first-old": {
+        "files": 2894,
+        "same": 12270,
+        "dropped": 0,
+        "added": 0,
+        "rebound": 0
+      },
+      "first-next": {
+        "files": 98,
+        "same": 2183,
+        "dropped": 0,
+        "added": 0,
+        "rebound": 0
+      },
+      "second-old": {
+        "files": 251,
+        "same": 3087,
+        "dropped": 0,
+        "added": 0,
+        "rebound": 0
+      },
+      "second-next": {
+        "files": 192,
+        "same": 2360,
+        "dropped": 0,
+        "added": 0,
+        "rebound": 0
+      }
+    },
+    "known": {},
+    "unexpected": []
+  }
+}

@@ -1,0 +1,385 @@
+[
+  {
+    "change": "add",
+    "newCall": "api(n=draw_count, replace=can_repeat, weights=odds, random_state=seed_value)",
+    "note": "Add per-row sampling probabilities to the seeded draw.",
+    "parent": "sci-04",
+    "request": "Sample draw_count rows from the bound inventory table. The Boolean can_repeat permits repeated selections when true. Use odds, a vector of relative selection probabilities aligned with the rows, and seed_value, an integer seed for repeatability. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "draw_count",
+      "can_repeat",
+      "odds",
+      "seed_value"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(readings, axis=direction, keepdims=retain_axes, where=included)",
+    "note": "Add an element selection mask to the reduction.",
+    "parent": "sci-08",
+    "request": "Sum the numeric array readings along the dimension numbered by direction. Include only entries marked true in the same-shaped Boolean array included. The Boolean retain_axes decides whether reduced dimensions stay in the result with length one. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "readings",
+      "direction",
+      "retain_axes",
+      "included"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(summaries, positions=centers, widths=spans, showfliers=draw_outliers)",
+    "note": "Add a switch for plotting outlier markers.",
+    "parent": "sci-10",
+    "request": "On the bound axes, draw boxes from summaries, a list of precomputed box plot records that include outlier values. Place the boxes at centers and give them the horizontal extents in spans. Use the Boolean draw_outliers to decide whether to mark outlying observations. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "summaries",
+      "centers",
+      "spans",
+      "draw_outliers"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(harvests, col=district_field, height=panel_inches, hue=season_field)",
+    "note": "Add color grouping within facets while retaining the panel dimension.",
+    "parent": "sci-11",
+    "request": "Build a FacetGrid for the table harvests. Make one column per category of the field named by district_field. Each panel should measure panel_inches inches vertically. Within each panel, distinguish the groups in the field named by season_field with different colors. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "harvests",
+      "district_field",
+      "panel_inches",
+      "season_field"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(scan, mask=region)",
+    "note": "Drop the custom bin count while retaining the distribution sampling region.",
+    "parent": "sci-14",
+    "request": "Equalize the entire floating-point grayscale array scan. Estimate the intensity distribution only from locations marked true in the Boolean array region. Leave the histogram resolution at its default. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "scan",
+      "region"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(railway, source=origin, target=destination, weight=distance_field, method=solver)",
+    "note": "Add explicit algorithm selection for the weighted path.",
+    "parent": "sci-16",
+    "request": "In the NetworkX graph railway, find a minimum-distance route from node origin to node destination. Each edge stores its length under the attribute named by distance_field. Use solver, a supported algorithm name supplied by the caller, to choose how the route is computed. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "railway",
+      "origin",
+      "destination",
+      "distance_field",
+      "solver"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(signal, maxlag=lag_limit, regression=trend_code, autolag=selection_rule)",
+    "note": "Add the criterion for automatic lag selection.",
+    "parent": "sci-18",
+    "request": "Apply the augmented Dickey-Fuller test to the time series signal. Consider at most lag_limit lags and use trend_code to specify the deterministic terms in the fitted model. Choose the lag count automatically using the information criterion named by selection_rule. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "signal",
+      "lag_limit",
+      "trend_code",
+      "selection_rule"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(cutoffs, dim=along_field, skipna=ignore_gaps, keep_attrs=retain_metadata)",
+    "note": "Add control over attribute preservation in the quantile result.",
+    "parent": "sci-20",
+    "request": "Compute quantiles of the bound DataArray at the probability levels in cutoffs, reducing the dimension named by along_field. The Boolean ignore_gaps controls omission of missing observations. The Boolean retain_metadata determines whether the result inherits the array's attributes. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "cutoffs",
+      "along_field",
+      "ignore_gaps",
+      "retain_metadata"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(summits, lat=parallel_field, lon=meridian_field, color=range_field, size=elevation_field)",
+    "note": "Add marker scaling by a numeric field.",
+    "parent": "sci-24",
+    "request": "Construct a map scatter figure from the table summits without displaying it. The column names parallel_field and meridian_field identify latitude and longitude respectively. Use the column named by range_field to give each mountain range a distinct marker hue. Scale the markers according to the positive elevations in the column named by elevation_field. Respond with one api(...) expression using each variable exactly once.",
+    "variables": [
+      "summits",
+      "parallel_field",
+      "meridian_field",
+      "range_field",
+      "elevation_field"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(exhibits)",
+    "note": "Use the schema's configured cardinality instead of supplying a per-call override.",
+    "parent": "b-marshmallow-serialize",
+    "request": "Serialize exhibits, a group of museum items, with the bound schema. The curator already configured the schema for groups, so let that setting determine how to handle the input.",
+    "variables": [
+      "exhibits"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(forecast, include=metrics, by_alias=wire_names, exclude_none=drop_nulls)",
+    "note": "Add a switch for omitting null readings while keeping field selection and alias handling.",
+    "parent": "b-fastapi-aliases",
+    "request": "Prepare the forecast model for a JSON weather widget. Limit the result to the field names in metrics. When wire_names is true, use each field's declared alias. When drop_nulls is true, remove entries whose values are null, keeping zero readings.",
+    "variables": [
+      "forecast",
+      "metrics",
+      "wire_names",
+      "drop_nulls"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(album)",
+    "note": "Drop the explicit relationship setting and rely on the default change check.",
+    "parent": "b-sqlalchemy-dirty",
+    "request": "Ask the bound session whether album, an already attached music catalog object, has any net changes. Use the session method's default treatment of track list edits.",
+    "variables": [
+      "album"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(headline)",
+    "note": "Remove the configurable character policy and use the ASCII default.",
+    "parent": "b-django-slug",
+    "request": "Turn headline, the title of a gardening article, into a URL slug using the built-in ASCII policy. Leave all optional settings at their defaults.",
+    "variables": [
+      "headline"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(poster, filename=download_name, headers=metadata, media_type=mime)",
+    "note": "Specify the MIME type in addition to the download name and response metadata.",
+    "parent": "b-starlette-file",
+    "request": "Initialize the bound response for a poster download. The poster variable points to the local artwork. Suggest download_name to the browser, attach the HTTP fields in metadata, and use mime as the explicit content type because the artwork has no extension.",
+    "variables": [
+      "poster",
+      "download_name",
+      "metadata",
+      "mime"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(accent, start=offset)",
+    "note": "Extend formatting through the remaining text by omitting the upper bound.",
+    "parent": "b-rich-style",
+    "request": "In the bound text object, apply the formatting specified by accent from the character at the zero-based offset through the last character. Let the library determine where the text stops.",
+    "variables": [
+      "accent",
+      "offset"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(illustration, dest=output_file, force=replace_existing)",
+    "note": "Supply the current version's optional overwrite policy for conflicting files.",
+    "parent": "b-sphinx-copy",
+    "request": "Write the copy call for a documentation build fixture. The illustration variable identifies a diagram and output_file is its published location. If a different diagram is already there, permit replacement only when replace_existing is true.",
+    "variables": [
+      "illustration",
+      "output_file",
+      "replace_existing"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(recipe, recurse=expand, filter=choose_field, dict_factory=make_mapping, retain_collection_types=preserve_sequences)",
+    "note": "Use a caller-provided mapping constructor alongside the existing conversion options.",
+    "parent": "b-attrs-convert",
+    "request": "Export the recipe object to a mapping. Let expand control conversion of nested objects and choose_field decide which attributes to keep. Construct the result with the supplied mapping constructor make_mapping. During nested conversion, let preserve_sequences keep the original collection classes.",
+    "variables": [
+      "recipe",
+      "expand",
+      "choose_field",
+      "make_mapping",
+      "preserve_sequences"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(exclude=omissions, update=revisions, deep=independent)",
+    "note": "Add field removal when copying a model with replacements and optional nested cloning.",
+    "parent": "b-pydantic-copy",
+    "request": "Duplicate the bound event model for a new timetable. Leave out the field names listed in omissions and apply the replacements in revisions to other fields. Let independent decide whether the duplicate also owns separate copies of nested objects.",
+    "variables": [
+      "omissions",
+      "revisions",
+      "independent"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(invoke_without_command=standalone, help=overview, epilog=footer, hidden=unlisted)",
+    "note": "Add closing text to the command documentation while retaining invocation and visibility settings.",
+    "parent": "b-typer-callback",
+    "request": "Create the callback decorator for a drawing CLI. Let standalone allow the callback to run without a subcommand. Display overview as the full command description and footer as the closing paragraph after the options. Let unlisted determine whether the command stays out of the command list.",
+    "variables": [
+      "standalone",
+      "overview",
+      "footer",
+      "unlisted"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(action, reply_status)",
+    "note": "Keep the HTTP verb and response status but omit the header-presence flag.",
+    "parent": "c01-stable",
+    "request": "For an HTTP response with numeric result reply_status, ask the bound retry policy whether to try the HTTP verb action again. Assume the server supplied no Retry-After field and rely on the default for that case. Write only a single api(...) expression.",
+    "variables": [
+      "action",
+      "reply_status"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(socket_address, protocols=dialects, heartbeat=ping_period, max_msg_size=message_limit, params=query_fields)",
+    "note": "Add query string entries to the WebSocket request.",
+    "parent": "c02-stable",
+    "request": "Prepare a WebSocket request on the bound session for the address socket_address. Offer the subprotocol identifiers in dialects. Send pings every ping_period seconds, cap each incoming message at message_limit bytes and include the query string entries from the mapping query_fields. Write only a single api(...) expression.",
+    "variables": [
+      "socket_address",
+      "dialects",
+      "ping_period",
+      "message_limit",
+      "query_fields"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(catalog_key, match=field_glob, count=batch_hint, no_values=fields_only)",
+    "note": "Add a switch for returning field identifiers alone.",
+    "parent": "c04-stable",
+    "request": "Prepare a hash iterator on the bound client for catalog_key. Select fields using the glob field_glob and suggest batch_hint units of work per scan. The boolean fields_only determines whether to yield just field identifiers instead of pairs. Write only a single api(...) expression.",
+    "variables": [
+      "catalog_key",
+      "field_glob",
+      "batch_hint",
+      "fields_only"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(draft_bytes)",
+    "note": "Keep the binary stream and drop the custom float reader.",
+    "parent": "c05-stable",
+    "request": "Read a TOML document from draft_bytes, an open in-memory binary stream. Use the parser's built-in handling of decimal literals. Write only a single api(...) expression.",
+    "variables": [
+      "draft_bytes"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(distribution, validate=strict_mode)",
+    "note": "Add optional checking of the distribution identifier.",
+    "parent": "c06-stable",
+    "request": "Normalize the package identifier distribution for a package index. Use the boolean strict_mode to decide whether to reject malformed identifiers before normalization. Write only a single api(...) expression.",
+    "variables": [
+      "distribution",
+      "strict_mode"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(date_label, template, locale=language_tag)",
+    "note": "Omit the explicit time zone while retaining the language selection.",
+    "parent": "c08-stable",
+    "request": "Parse the calendar text date_label using the pattern template. Interpret month names according to language_tag and leave the time zone at its default. Write only a single api(...) expression.",
+    "variables": [
+      "date_label",
+      "template",
+      "language_tag"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(search_term)",
+    "note": "Drop the explicit space-encoding switch.",
+    "parent": "c09-stable",
+    "request": "Escape the text search_term for use as one URL query component. Leave whitespace handling at the library default. Write only a single api(...) expression.",
+    "variables": [
+      "search_term"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(input=article_buffer, output=html_buffer)",
+    "note": "Keep both streams and omit the codec override.",
+    "parent": "c10-stable",
+    "request": "Use the bound Markdown processor to read an article from the binary stream article_buffer and write the resulting HTML to the binary stream html_buffer. Both streams are in memory. Rely on the default text codec. Write only a single api(...) expression.",
+    "variables": [
+      "article_buffer",
+      "html_buffer"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(document_path)",
+    "note": "Drop the content sample and select by file path alone.",
+    "parent": "c11-unchanged",
+    "request": "Choose a lexer class using only the file path supplied as document_path. No sample text is available. Write only a single api(...) expression.",
+    "variables": [
+      "document_path"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(lazy=defer_work, depth=caller_offset, colors=interpret_markup)",
+    "note": "Add a switch for color tag interpretation.",
+    "parent": "c12-stable",
+    "request": "Configure the bound logger for one message. The boolean defer_work controls whether to evaluate formatting arguments on demand. Move back caller_offset stack frames when attributing the message. Use the boolean interpret_markup to decide whether to interpret color tags. Write only a single api(...) expression.",
+    "variables": [
+      "defer_work",
+      "caller_offset",
+      "interpret_markup"
+    ]
+  },
+  {
+    "change": "add",
+    "newCall": "api(subtotal, iso_unit, locale=region_tag, group_separator=group_digits, numbering_system=digit_system)",
+    "note": "Add a numbering system for the monetary display.",
+    "parent": "c13-stable",
+    "request": "Render the monetary amount subtotal in the unit identified by the ISO 4217 code iso_unit. Use region_tag for the regional conventions and the boolean group_digits to control thousands grouping. Select the numeric symbols associated with the numbering system identifier digit_system. Write only a single api(...) expression.",
+    "variables": [
+      "subtotal",
+      "iso_unit",
+      "region_tag",
+      "group_digits",
+      "digit_system"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(preferences)",
+    "note": "Drop the explicit ordering flag.",
+    "parent": "c14-stable",
+    "request": "Turn the mapping preferences into TOML text. Use the serializer's default key ordering. Write only a single api(...) expression.",
+    "variables": [
+      "preferences"
+    ]
+  },
+  {
+    "change": "remove",
+    "newCall": "api(schedule_spec)",
+    "note": "Omit the explicit time zone when constructing the trigger.",
+    "parent": "c15-stable",
+    "request": "Build a trigger from the five-field cron string schedule_spec using the bound factory. Leave the time zone selection to the factory. Write only a single api(...) expression.",
+    "variables": [
+      "schedule_spec"
+    ]
+  }
+]

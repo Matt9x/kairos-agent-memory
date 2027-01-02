@@ -1,0 +1,29 @@
+{
+  "schema": "kairos/lexical-b-local-checks/1",
+  "scope": "old-only-materials-with-blank-human-returns",
+  "dateUtc": "2026-12-30",
+  "old": {"owners":68,"edges":1121,"lexicalUnits":2071,"starter":68,"sources":248,"notices":68,"sameLineUnits":12},
+  "indexSha256": "b341c26e9a743963d2349b5dee7e7fcf4c30fdb810e7e0ab44915d8c8105ac04",
+  "registeredStudyDigest": "bf9791c78aa1bbd5eff24db49048f672d23d6cb24d9b38e457abdabeb34f8830",
+  "browser": {
+    "engine": "Edge",
+    "version": "159.0.4402.78",
+    "playwright": "1.63.0",
+    "protocol": "file",
+    "viewports": [1440,1000,768,390,320],
+    "starterPositions": 68,
+    "fullPositions": 248,
+    "externalPageRequests": 0,
+    "scriptErrors": 0,
+    "blankExports": [68,2071],
+    "realNonemptyAnswers": 0,
+    "syntheticRoundTrip": true,
+    "pageSha256": "4de2028bf7f94d584df55048bde9d718081156b1242f5bd3c7f994273683a031"
+  },
+  "offlineChecks": {"passed":5,"failed":0,"skipped":0,"historicalGateFixture":"synthetic-only"},
+  "receivedHumanResponses": 0,
+  "missingHumanVerdicts": 2071,
+  "humanComparison": null,
+  "humanCurrentTruth": null,
+  "realReturnedResponseBranchTested": false
+}

@@ -1,0 +1,2198 @@
+{
+  "schema": "kairos/m6-js-observations-v1",
+  "split": "development",
+  "sealSha256": "052a1d72d21e4f3595821a4b907c396056b9b402ccf80bc03ebf2db2982305d4",
+  "results": [
+    {
+      "id": "054f02ebbaa94b7d5f9db600",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "512963fdc4b761548c3c32af",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "c995bc95e049a386b9f5f74c",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "e951253ec847fee0c1d1f36f",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "a6fc5e7d3e4818dfa202d81f",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "41bcac682e21517ba9369ff9",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "29f92d56957afbccf77b9d71",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "f9f7be26e87afa6148bdb1d7",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "e310d5495e16d847cea3c4b4",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "6ad3757a3d295b8fbffa5aaf",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "7ad079f132042de2f5591748",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "5b13c8739ef1e20ee2766795",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "065228548f7f948b320f28a2",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "f6acfbb80d2de341242bb6ac",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "5bbb307a7b2a6be79844b8a6",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "eff7059c605dde13acdc2bd5",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "aa3f6cebef4fa554c9cc10b8",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "dab47c2aefb4cfe4b30228af",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "2aa7eede1b62d4e91656ba5d",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "5e01fb8ada9865e468220492",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "9b1f89e1f568cdb6369304e4",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "c5ce1bedf9f01e66f766897c",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "fe826a98696a970aed96b04b",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "ee55fcd6e0c588d86d548e92",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "2277dd223abdf9466dafdb73",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "6f57550c4368a99412d73eea",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "cdc30b34dd50509f9b552934",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "9a2d8a382154af27f93da42f",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "9ceb2d8c82ee50a76270cdb7",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "8088587e950b64e1542e1d7a",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "5f9b095bcfc9ae2897a3ad26",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "75ad7fdad16efd31d88e1c69",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "7faefa816eafdffa9823a27a",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "4c45196698285fc1ec718bce",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "d2c8a60033487f3812d887fc",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "1c96eec92ecfe98579dd9efe",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "493adf7fe5e5785594413f29",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "2dc54a59d5906d64d7316481",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "4bcd6bd585a8feaeb25c4a8b",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "1163c80e51bbb2793ee23b2a",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "d31fdd0934eba51bd5547ceb",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "e149a9996465232e04d5ac70",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "3c63df789a379f75bfff09c7",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "a8bf6d33298527fa915b3f46",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "a562deb15bc6d573edcadf78",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "7e9d81396b9f03f89ad47b83",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "4e6477f5429b5b733e68141e",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "ef9c7f9e0564c975fa4ee290",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "cefbc31b6b761f60d7c4e3b8",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "5a947dd386e42a5c2bccdb99",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "f57f7760676543590de5af57",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "55afcee1f6904121e8148717",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "a5ba5b113b19260b71a25bb0",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "79551cbbbf2d72a681abb36d",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "28680eebf400d4972d7a9621",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "2ff8d136e795b272d79c5c3d",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": false,
+        "reference": true
+      }
+    },
+    {
+      "id": "b7773430aee774017cb7a298",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "86b8b5178df0513541587082",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "802115b264e473fe6f331ad3",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "d66dfe4e2fe87f710531761f",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "8afa2e0a320a0d0dfceaecfc",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "422172a36b1bb9929d0244fc",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "58722f4944ef3f75b28cdc05",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0d816e9858c704979a98d861",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "3efd3d52248d2b77b14d79b0",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0b0f7d048884f02f939bed52",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "b67f4f97abab38958de3c60d",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0bfb8bd0682dcd29fda2a3d8",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "fecfacf3e68e3211bb101811",
+      "slot": 1,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "cbe27186fc37bd6da0b40287",
+      "slot": 1,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0964ef28770af3cbf9edf024",
+      "slot": 1,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "57e436bd883de38b10b3fb40",
+      "slot": 1,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "a1c4d426341b9a5f3c79a9d2",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "49821ce987b6de3d18ff4fec",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "3032c33300e08276c378240e",
+      "slot": 1,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "bfbd548dff59065911d25c9e",
+      "slot": 1,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "2a63500b3716ecd7c004a1f0",
+      "slot": 1,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "bc0898f3f73c11d7c83131c2",
+      "slot": 2,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "39d507ba976bdd1ef5164047",
+      "slot": 2,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "4ab460ae6656337a9cc151d6",
+      "slot": 2,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "5eccdd1754bf8f05db366866",
+      "slot": 2,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "19b3e84f2d9f745476eaa9e7",
+      "slot": 2,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "12e5f360fac29c7bb74a5a14",
+      "slot": 2,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "897673394620acc49f3d1db9",
+      "slot": 2,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "cf9f85c0027153c4bf9c599d",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "f1ba786ae26c413fae6d3f58",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "cc147d7a6e8f54962879576d",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "1915093b419e7dd92838d53f",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "29df943b20ae6edab95d1407",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "fb90dc288ce82b569d472ea0",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "7f0a59f0571260afbbd22616",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "94dc3cb9ee64b62bf80e7232",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "9983e9cd7bb999dfa2e3a788",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "cedfde13f09699e2d64bdd4d",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "d7d26bb58603245f7cd8f85b",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "8d15a2ca5168654184daa040",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0292c1ab75a53b7be55e1f7f",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "e79455a20481d4d621d550e3",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0240867500c43589a8f1d3cd",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "d274502a9c91450cc27efd22",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "5d4c090d99948c4459a8e6d3",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "1edab44dc4f68f1b6d62513a",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "bf0fc3a5919f0380898f7285",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "3accb675736f7d7ab1775d61",
+      "slot": 4,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "58b52fa367a82e0e7273bad3",
+      "slot": 4,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "b60c36bba345ff9a49959079",
+      "slot": 4,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "91266c99745a6a1eb0110c16",
+      "slot": 4,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0c92fdee2df8a3ed96efa0c4",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "62670e79dc66fff7ab973580",
+      "slot": 4,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": false
+      }
+    },
+    {
+      "id": "0e536d6e61aea442334395d1",
+      "slot": 4,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "8d6fe704209e525bfa5705f9",
+      "slot": 5,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "87433be637d3060d4d5262f9",
+      "slot": 5,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "b9a2b4ef6f393a053164ad9c",
+      "slot": 5,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "03aed7dca4e24701afe40378",
+      "slot": 5,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "a1d6bd7d4856c9aca3731081",
+      "slot": 5,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "cd9f9cb97f332f893751e94f",
+      "slot": 5,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "f12f9fa3d868eaae058478b5",
+      "slot": 5,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "8997d15ee6533f19288b8a33",
+      "slot": 5,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": true,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "b0155832f4993afc439ddc24",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "8feb185c42d2820af9259b29",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "still-true",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "05d0e777a057496cdc6d59b5",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "c5d6c6abc15bdcaede924ba1",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-helper",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "9b2b92f0f0ec375e85e7bff5",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-helper",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "47c331a6be1c41bf2c0f2b38",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "2777ab298de749348fa91ac3",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-helper",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "eb5b71029731f08039bd8905",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-helper",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "014c9cda2e961834ba364142",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "a796611bb09e5caa2335a9af",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "still-true",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "4391605cb2bd542a450644a1",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "0d173c6e77fba6d45085f0bb",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "still-true",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "6ee3e5e2f72ee9711fab9266",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "3f2315d896d07110b13827e3",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "shape-changed",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "dd9d586b51c85b7adf3c1d4f",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0a054ab2f64155c6687f4450",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "dde74b3ad632285051c52668",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "59af4d5933926046343b6e05",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-direct-call",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "4f0bde052ca031eb0ad10cc4",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "8f1e9706b2b138f519b015de",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "shape-changed",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "c02a12185548cdfb50cb5143",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "79065245761716c709eab0dd",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "e7e5f6dedcb1c84bf4559f96",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "shape-changed",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "0a096aa928e185de9cc64ebc",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "97a3592581d3e094d4ad4c07",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "ef0c30e31437274e82f715b3",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "832cefbece81536de41a652c",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "99c98bd5962f7737a579a906",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "852675127d2ffd03c44e2940",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "0493e24be4f68f6068cc82c0",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "202bd0838fe056579318fac9",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "missing-caller",
+      "excluded": "next-different-kind"
+    },
+    {
+      "id": "7d746c551f3250275ea7eb42",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "61473276d8a31e31d5ad6c25",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "290dccf9190b8eb4da35e4a8",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "54c69496925def6c2197de0a",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "17abf3f7dcee2ed530593aa6",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "9634bf583abd03a9a20dabf9",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "ff42ffd4edc0ecb8d9409707",
+      "slot": 8,
+      "kind": "neighbor",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": true,
+        "builtin": true,
+        "compiler": true,
+        "reference": true
+      }
+    },
+    {
+      "id": "90b820f3b5215b2370e947a6",
+      "slot": 8,
+      "kind": "primary",
+      "truth": "missing-helper",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "ba87a830f5c4ae3b70b63631",
+      "slot": 8,
+      "kind": "caller",
+      "truth": "still-true",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "990dd295794c26fcf984014f",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "8ba15d48b25fcb925ebc461c",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "a6d06a24dae9b8f397ded2b5",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "0f3345bb37058590969c4d73",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "978bd3d80d4e2597fdb98ab7",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "b03c9eabc4cf5827edfac110",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "e306768449a3d6f13234fa9f",
+      "slot": 11,
+      "kind": "caller",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "4f5ca02128374c79c5232c8e",
+      "slot": 11,
+      "kind": "caller",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "671f5013db3d5c4ee49e27ff",
+      "slot": 11,
+      "kind": "caller",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "696386a0a21c273e94bee6d4",
+      "slot": 11,
+      "kind": "caller",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "7384f053831974f7ed37fe4d",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "c1497882dd5c704134cda191",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "53e9839176114b2ddcdd7996",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "83196e0244167fbf48a737af",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-line-too-long",
+      "excluded": "unknown-line-too-long"
+    },
+    {
+      "id": "ada84500856d7ebac497e5ae",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "9a1d1d6db9b574a64e0d1136",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "13e04af832e82955592f388f",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "aacca01e652c3076114e0bfa",
+      "slot": 11,
+      "kind": "caller",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "ffbe888f6053fb997edd735a",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "279d2bfeefd1e9ff9cbe9eae",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "missing-caller",
+      "allowed": {
+        "file": false,
+        "symbol": false,
+        "builtin": false,
+        "compiler": false,
+        "reference": false
+      }
+    },
+    {
+      "id": "32ad987f20b3a6e23f3478bc",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "ac28d2742656feb6875533fa",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "58fa3cd209fe51950d90f7fe",
+      "slot": 11,
+      "kind": "primary",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "334d498c5932e5ab9cb0cb68",
+      "slot": 11,
+      "kind": "caller",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "07aac2dd419611f47b3d3b84",
+      "slot": 11,
+      "kind": "caller",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "1a9a978653e53b06c0e27032",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "016232f140a9d32cc4cc3b11",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "77a01e28ad0f6eead304871e",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    },
+    {
+      "id": "bf68ccdb8ea0246944e44f58",
+      "slot": 11,
+      "kind": "neighbor",
+      "truth": "unknown-absent-path",
+      "excluded": "unknown-absent-path"
+    }
+  ]
+}

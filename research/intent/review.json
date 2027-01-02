@@ -1,0 +1,389 @@
+{
+  "rationale": {
+    "128": {
+      "direction": "Exchanging the indices moves a different item and changes the ordering.",
+      "shared": "Distinct nonadjacent positive indices within the same fresh flat list, without callbacks."
+    },
+    "129": {
+      "direction": "The two transposed locations contain different colors.",
+      "shared": "Cached square image buffer with distinct valid integer indices."
+    },
+    "132": {
+      "direction": "Their assignments distinguish two different points on the drawing surface.",
+      "shared": "Two distinct positive pixel offsets accepted as either coordinate."
+    },
+    "137": {
+      "direction": "Changing the initial ordered cell changes the route endpoint.",
+      "shared": "An in-memory square warping grid admits both interior starting cells with a finite route."
+    },
+    "142": {
+      "direction": "Assignment to the two axes changes the grid shape.",
+      "shared": "Both increments divide 180 and hence also 360. They are positive and smaller than a hemisphere."
+    },
+    "146": {
+      "direction": "The two coordinate systems have different false northings, so exchanging them reverses the applied shift.",
+      "shared": "Two explicit local metric reference systems and a nonempty table of points without conflicting projection metadata. Neither direction requires an external grid."
+    },
+    "147": {
+      "direction": "Reversing the conversion changes the direction of the pixel mapping and which region to read.",
+      "shared": "Two unequal, overlapping affine image grids in the same coordinate system. Both are in-memory grid descriptors."
+    },
+    "148": {
+      "direction": "The chosen array contributes the observations and the other contributes the resulting unit.",
+      "shared": "Two in-memory numeric arrays with explicit compatible units of length, avoiding context-dependent conversions."
+    },
+    "159": {
+      "direction": "The reference image supplies the signal model in this directional information-fidelity metric.",
+      "shared": "Both nonconstant grayscale images have the same valid batch and spatial dimensions, range, numeric type and device."
+    },
+    "16": {
+      "direction": "Their ordered outer products differ even though the scalar contractions would be symmetric.",
+      "shared": "Two nonparallel vector fields with identical evaluation and component shapes, no third factor."
+    },
+    "18": {
+      "direction": "Changing transformation direction changes the signed shift applied to the coordinates.",
+      "shared": "Complete local metric projection definitions differing only in false easting; a nonempty in-memory point valid in either frame. No online grids or outside data."
+    },
+    "2": {
+      "direction": "Exchanging the endpoints changes which orientation the interpolated pose is closer to.",
+      "shared": "Distinct, non-antipodal unit quaternions representing different poses and a fraction strictly between zero and one half."
+    },
+    "23": {
+      "direction": "Interchanging the two distinct angles specifies a different geographic point.",
+      "shared": "Both positive angles lie strictly between two and sixty degrees, inside both supported geographic domains."
+    },
+    "30": {
+      "direction": "The first and last colors in the resulting sequence are exchanged.",
+      "shared": "Two distinct palette positions in the unit interval with different colors under the same default palette. The implementation samples in either direction."
+    },
+    "76": {
+      "direction": "Exchanging the endpoint rates reverses the ramp. The caller supplies both rates and the whole ramp duration.",
+      "shared": "A fresh single-group scheduler with explicit, unequal positive endpoints, both different from the following main rate. The linear interpolation accepts either direction."
+    },
+    "81": {
+      "direction": "The documented direction controls the number of returned neighbor assignments.",
+      "shared": "Distinct finite point matrices of unequal lengths and equal feature width with no ties. Both serve as search pools and queries. The documented wrapper contract is used; no native backend execution is inferred."
+    }
+  },
+  "reject": [
+    {
+      "index": 86,
+      "position": 0,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 4,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 5,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 7,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 8,
+      "tier": 0,
+      "why": "Series features and regression or class labels have different shape contracts."
+    },
+    {
+      "index": 86,
+      "position": 1,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 2,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 3,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 6,
+      "tier": 0,
+      "why": "Unsupervised input and auxiliary labels are not interchangeable, and labels can be ignored."
+    },
+    {
+      "index": 86,
+      "position": 9,
+      "tier": 0,
+      "why": "A symmetric squared-distance operation is out of scope."
+    },
+    {
+      "index": 87,
+      "position": 0,
+      "tier": 0,
+      "why": "A range bound that is larger cannot also serve as the smaller bound."
+    },
+    {
+      "index": 81,
+      "position": 0,
+      "tier": 0,
+      "why": "Loss selection uses external registered behavior and global training configuration."
+    },
+    {
+      "index": 81,
+      "position": 1,
+      "tier": 0,
+      "why": "Model construction depends on global architecture and device configuration."
+    },
+    {
+      "index": 92,
+      "position": 0,
+      "tier": 0,
+      "why": "A vector of coordinates cannot be exchanged with the scalar membership level."
+    },
+    {
+      "index": 98,
+      "position": 0,
+      "tier": 0,
+      "why": "Different feature/response shape assumptions and random spectral initialization."
+    },
+    {
+      "index": 98,
+      "position": 1,
+      "tier": 0,
+      "why": "Different feature/response shape assumptions and random spectral initialization."
+    },
+    {
+      "index": 98,
+      "position": 2,
+      "tier": 0,
+      "why": "Interval bounds must be ordered."
+    },
+    {
+      "index": 98,
+      "position": 3,
+      "tier": 0,
+      "why": "The new wrapper does not forward the supplied left operand, so its directional effect is unresolved."
+    },
+    {
+      "index": 159,
+      "position": 0,
+      "tier": 0,
+      "why": "Peak signal-to-noise ratio uses a symmetric error in the shared input domain."
+    },
+    {
+      "index": 116,
+      "position": 0,
+      "tier": 0,
+      "why": "Plotting has file input and output."
+    },
+    {
+      "index": 116,
+      "position": 1,
+      "tier": 0,
+      "why": "Encoding invokes hidden recurrent model, dictionary and device state."
+    },
+    {
+      "index": 111,
+      "position": 0,
+      "tier": 0,
+      "why": "Labels are unused, and feature and label contracts differ."
+    },
+    {
+      "index": 111,
+      "position": 1,
+      "tier": 0,
+      "why": "Feature and label contract mismatch, and protected-group metadata is required."
+    },
+    {
+      "index": 111,
+      "position": 2,
+      "tier": 0,
+      "why": "Feature and label contract mismatch, and protected-group metadata is required."
+    },
+    {
+      "index": 111,
+      "position": 3,
+      "tier": 0,
+      "why": "Feature and label contract mismatch, and protected-group metadata is required."
+    },
+    {
+      "index": 110,
+      "position": 0,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 2,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 4,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 5,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 6,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 7,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 8,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 9,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 10,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 11,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 12,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 13,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 14,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 15,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 16,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 17,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 18,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 19,
+      "tier": 0,
+      "why": "Feature maps or frames and labels are not a pair of interchangeable inputs, or one role is ignored."
+    },
+    {
+      "index": 110,
+      "position": 1,
+      "tier": 0,
+      "why": "Training requires model state, initialized feature and target schemas, and potentially random initialization."
+    },
+    {
+      "index": 110,
+      "position": 3,
+      "tier": 0,
+      "why": "Dispatch depends on unknown child transformers, with no single reversible interface guaranteed."
+    },
+    {
+      "index": 16,
+      "position": 0,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 16,
+      "position": 1,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 16,
+      "position": 2,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 16,
+      "position": 3,
+      "tier": 0,
+      "why": "Dot, double-dot, inner and triple-dot contractions are symmetric for common real inputs."
+    },
+    {
+      "index": 148,
+      "position": 0,
+      "tier": 0,
+      "why": "Day-of-year climatology and timestamped data do not have interchangeable coordinate requirements."
+    },
+    {
+      "index": 117,
+      "position": 0,
+      "tier": 0,
+      "why": "Input and output filenames imply external file effects."
+    },
+    {
+      "index": 117,
+      "position": 1,
+      "tier": 0,
+      "why": "Input and output filenames imply external file effects."
+    },
+    {
+      "index": 117,
+      "position": 2,
+      "tier": 0,
+      "why": "Input and output filenames imply external file effects."
+    }
+  ],
+  "shortlist": "7919613eb2ede3e61d51297bab9cfcc1322f487b3b16a555b5bad8f88344de3f"
+}

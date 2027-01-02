@@ -1,0 +1,1277 @@
+{
+  "schema": "kairos/js-old-actual-ranges-v1",
+  "allDescriptorsBefore": {
+    "exact-variable": 1860,
+    "exact-function": 3892,
+    "named-expression": 69,
+    "outside-scope": 178,
+    "exact-class": 894,
+    "exact-constructor": 639,
+    "exact-method": 4718,
+    "getter-wrong-name": 176,
+    "exact-interface": 14,
+    "exact-type": 11,
+    "exact-enum": 2,
+    "no-implementation": 19,
+    "function-wrong-end": 2,
+    "multiple-declarations": 9,
+    "setter-wrong-name": 68,
+    "variable-wrong-end": 55
+  },
+  "allDescriptorsAfter": {
+    "exact-variable": 1860,
+    "exact-function": 3894,
+    "named-expression": 67,
+    "outside-scope": 165,
+    "exact-class": 894,
+    "exact-constructor": 639,
+    "exact-method": 4719,
+    "getter-wrong-name": 57,
+    "exact-interface": 14,
+    "exact-type": 11,
+    "exact-enum": 2,
+    "variable-wrong-end": 55,
+    "setter-wrong-name": 22,
+    "no-implementation": 10
+  },
+  "unchanged": {
+    "exact-variable": 1860,
+    "exact-function": 3892,
+    "named-expression": 67,
+    "outside-scope": 165,
+    "exact-class": 894,
+    "exact-constructor": 639,
+    "exact-method": 4718,
+    "getter-wrong-name": 57,
+    "exact-interface": 14,
+    "exact-type": 11,
+    "exact-enum": 2,
+    "variable-wrong-end": 55,
+    "setter-wrong-name": 22,
+    "no-implementation": 10
+  },
+  "changed": {
+    "getter-wrong-name -> absent": 119,
+    "no-implementation -> absent": 9,
+    "function-wrong-end -> exact-function": 2,
+    "named-expression -> absent": 2,
+    "multiple-declarations -> absent": 9,
+    "setter-wrong-name -> absent": 46,
+    "outside-scope -> absent": 13,
+    "absent -> exact-method": 1
+  },
+  "enrolledChanges": {
+    "getter-wrong-name -> absent": 23,
+    "function-wrong-end -> exact-function": 1,
+    "setter-wrong-name -> absent": 1,
+    "multiple-declarations -> absent": 3
+  },
+  "rows": [
+    {
+      "anchorId": "c646bf60dfe818b581378c4596b1a7709a1c651f87b3d11fde86a263c01fe1d5",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "a98ab5e7ea6d8886e49f8ec09894dc81416bf9b9f9759e3499089b6dd614c8c7",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "e60914e1eebaed5361b866650cc5c72f96103df91d6d9f531b37434a61b7b2e1",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "97c2095784b7cea7ce7677a5d55de374b404a8fc233a54f902955b84b4489ce5",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7d9861a5464882a65539cc13511b8d614126740c6a2c80c147252792a2d2afe8",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3814d7b552d827aac4df923a61ba0271f82936ee9b21feda5b6b40e5f29bced0",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "35115a9e11171a5f8e09cbee99f3a20acef86bf501fd385bbfdeedca7dce9440",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3d5eb04d0096ee723c2e94592c52cefb4fc3485e41461f49bdd65fc639a4c33e",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2bc349ee08861ebf6a1976eae717cd6feef566e57bc5fcbadad61ce562b0967c",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "4971d18055f4cd1d49be286f1e50650b2aa818876616716859ef7fd8fd59524d",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7b2a8b04b2d6cb34c47c885b986aec364ab3363aecd6001386c031896d9cd059",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b8fdd24835b384c384d905e57449b3139f9fdf23d7136fdda273b6c608b676f7",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c87d917ac34e27070b98f1d00101b837f600b09956fdc3d239330a447ec4fc63",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8a98805bbbe9bf21b478949e9ed0ca9a63f145db8652b5669a828ab3e959b1c1",
+      "slot": 22,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "4a1a3c082d7b7f16be974b3a126c0f8061cef37fff32a3bbb024d1cb2ffaf5e5",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "570850fd09e626dcc5505165282f98a12ccfd25e3d10238e272c534afac9ac43",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2f51043715c77c76a658b361a834c639c8f1a5aaeab6d03d2836d6012ad62c17",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "4c3660811980a577d27d1fb3dc035ff4b1bdd67c187d22a28f2e26f6014b2074",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "06c09ecac1a28d0ffe366b475f58ec75fe82a31c1234b90f6052d62be8a449e1",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b07691209179d6b248acedee18886b52014820502d4e7aa70d7d930b51d2d79a",
+      "slot": 25,
+      "oldRange": "function-wrong-end",
+      "revisedRange": "exact-function"
+    },
+    {
+      "anchorId": "54625ce923cd7218d276f12960f81c439d34a2c560d0c6d9471f389ccf17a3d4",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "f86ca7eddd7fc11a4de7f0bced443d4d3bf91f6058a7228423b06b3f5076e3fb",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "bda83cf7b2f7958d1e3ed8d94c9d13d1338aa417c6eba0de6ea68a6796def7a9",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2e7da2ed9807df4f5f11f5542af3ca654b9765d05bb948e9762f0cfa0f5397f4",
+      "slot": 25,
+      "oldRange": "no-implementation",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "861c54f58d525e5bb96b87479e21d6acb10be6b2ccad99210f02afdc1864fd9a",
+      "slot": 35,
+      "oldRange": "named-expression",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3483b2f680a6518ef150648a9ae59f8e21486f1ca30463274fd431d7400cfb5d",
+      "slot": 35,
+      "oldRange": "named-expression",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "df9d1a90a5af00c9bf9c955ed48a69971b2519f653f2ba533e974fc1b5aa0562",
+      "slot": 43,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7cc6e5a7cc03be13f6f7bdf7709605bc8d2cb0b29a2c4b318ceda66a9d27b403",
+      "slot": 43,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "6b1dfe08589d39f2a032d0deaaeae59710db7c9ffa92a8c5e2e4538279f17a6b",
+      "slot": 43,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "20f0a1063e5841c92c286350ee685e13ce94c9d1d097bc09f167fdc1c7ba629b",
+      "slot": 43,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ce0eefb841829b500e97b218cbc0b0862d76d02d07334aa9416117577674da46",
+      "slot": 45,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ec534b3c723d0cd16813ed3e97a9789a65c154f8c08f484baf910da9ab653742",
+      "slot": 45,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "acf20c12b1c24a58703b6fb2a8f66b7e70d5c54eab3b4316b48c30937ea55c7c",
+      "slot": 45,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b9089e8012af1ccac64442d15b01b4cc0ea59386a0e6447b21b8fecd1810d962",
+      "slot": 45,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "d999644b7890c2126199aa3de8cfcb514a90872db7d0e10403edf87e5e7a297d",
+      "slot": 45,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "af4bcd1cfe82a37abca45bf3b54235acfac61e775be4c5b4d51cd1961150ffa4",
+      "slot": 45,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "fb65aad77446821f82e9b1611941ef9f5b111e4bfd3250699be5f038240fbf16",
+      "slot": 45,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c779921e71f7bf226a25e3c8f161f53b514cb889b7fa6a01914574c7fa545c68",
+      "slot": 45,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "4d6ac5802a6da3928ba71140139cf6092c24aaffaf1d23620053b3498db69172",
+      "slot": 48,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c4f0862e21c3f4fc6af93f867c2ecfcca777c70ccb92591f9f56199e31f9b17d",
+      "slot": 48,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "dbaa35f9c8e8f3e989319f46a6658db75334f3a4f3a4f89ad06c81cf72e7e035",
+      "slot": 51,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "97b2628e251c0cc2743604c0063e0093b5e1ee0fb5b037752d98769aeaaf7a78",
+      "slot": 54,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8144bc362189e679e289d1c454609e1001da0b4a368cbca1515ee71f3cf73835",
+      "slot": 54,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "9dd93edfeb454a04c8968c25495e9d9707f1a0527f8a1c148f4513ddaab5690c",
+      "slot": 73,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8cdb376eb15258e294e773f14943b6597b5f1c04741123de4eef98a99b091079",
+      "slot": 73,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "a9f9dd43ce911f0b156870533eda7367f8c11ebe03ade09f937c11e73da4b127",
+      "slot": 76,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "62d6c8522cd8c31e861204bfc3f8c3239d1efd9a085dbc0f03d7e415e1c0e34c",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7c27a78cdb4a46aee0aa1405fe059d225e6d33987078d7b678cc7320be7f2d37",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "e1dfb5923ddea9b586f1f0687d32e0a7e137e67c69a03aeeac560a8e489ce9a2",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7cbab7136e3e251f69481dd1c03f196fd9704ba1e976bc21628f79cb81049700",
+      "slot": 77,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ef66fce0d6e7b5a2501802879aa32924a41d97e2a43044d734b5a57d55da04f6",
+      "slot": 77,
+      "oldRange": "absent",
+      "revisedRange": "exact-method"
+    },
+    {
+      "anchorId": "7b502759e4e6ab6ab9de0cf10df596e865bdb33571ba9e25ae54939b0b8adc92",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "578a23161d7c8f3e09c4f99cae047e7898e2743bd048c4b5ac660a54008f5bc9",
+      "slot": 77,
+      "oldRange": "function-wrong-end",
+      "revisedRange": "exact-function"
+    },
+    {
+      "anchorId": "b3d388428b402c32d4420a80990f647b14efcc109c561292146e48d006e426f1",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "db170c53dcb323b97ac365d5cd0a8324d1e1ccef614417f7c9a4a71f3c4ef96e",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "e39afd68d099749267eb6108e8f38d8612a16815fe9946e32cc59a88fb320c02",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8205f76aa2ef764b5f37ab8c0c769aef0cc2266fa6e25c3ab07ee4212d6b0774",
+      "slot": 77,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b46695e26be491f48400a228101703129c4fac0845aba24428f154716260010d",
+      "slot": 81,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ced8af8d6e4a779a174a7094872df21ad2059367caa9c5cde4043585149b46bd",
+      "slot": 81,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "91c476cd01626d13f01e1a983ec3cbbaaaea38a566f628a0b4be18abbe681651",
+      "slot": 81,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2c2fa2c8387fb89f481ec185eca8f4c87902886e5c1a5aba2b8a308cd8579593",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2d0591752f861a371b603f4bbdc8f111bd6a66d12ef510bcf4da36ebb045daef",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "23429929f92e004ad6ff22525ce1e03184561de66963d1f7f42c0bc19953e327",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "1f391d8d5f3beaa4de2629a0c36b1a6c8d75993a01bf2d60c3cc9688cae4ccce",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "bc8556123a39f8d15a024b28058cc53517832bfeb749fed79410774fea3bd56f",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "6363cbebbf6a632122fd87c6fdece7627ed77c146ee70d857e0fa72681fc77e1",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8257c1c3d770e1a02479252ddf9a0d6ca6e88894e0d6fd667ada032632661766",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "e52e68817b5018c05bbde253b4db100f78be39f41aabd5947e93e896477cd4c0",
+      "slot": 81,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3be0bf7ac87646f7364ef802a6b0999311b55c96f2370bfae951fb16853750fb",
+      "slot": 81,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "5f56c0a903ceff4ee91dacb7515a2b1ec84b1094171c66e7c73029a7fa7ae509",
+      "slot": 81,
+      "oldRange": "multiple-declarations",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "0e372f7529f707c7bdbd95cd75d2c923eb7ce1be58be2b226f5562bd26dc33de",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "41b45e49f784b35a1466a2a94e7787049de73b05a27cf5fb770c1bdd0d1528af",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "61c10576e848b515489703fe535010bc52fc679a9b7d1c68054a20ceb186115c",
+      "slot": 81,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "78baa65b80eaeea6068ff6723030b9ddf997bb456927946404d0b937f3653562",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "38df0ae29c9ecbfbed1fc1f1bb78ecaa39fe168d5284be06e8c7cc5364745a7e",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ba544f34a3dddff3bd449de32a5a7fedc51a35dd32b24e2865e7ecfd730a2435",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c4410c40b094b3c816e34e822fab8fd2297aff89b2ed05d5604f9ac061a96991",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c7b984b03ec3d884341f987bd58116d96949ad8b0669c73937fe699435f75551",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "5a69836f6f15f8021402df51f1ab50644f86eb55cd818f8950714230f4371534",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "01c11fda73548f83e63e475da7ee645bff7bdba564f52ee2baaa21080195eb35",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "9679fe931d88719f341c3d331996c61955960a01ac23f3f9825f11ba5b643b7a",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "4057b94d148f697475ae8f3ddc6ed9f5a9db516cab21292eae7c8b67dd26b035",
+      "slot": 84,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b1d9a24c5356e9f79053f2a0d50ab22d4d3267f5f8f8ce5fe0fba13950f565d5",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3fa0610d7cc68193f956a770c722fb4000812b78f702a70dbfe55d60695cb0dc",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "4040fc8d61c54a81f7518869b51a4b5773e088ae6534eb66b41df69d2f653a27",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8283d5907c3f70384bdcc1c3212a75f4a4080b1e5ed17dae8b6be5882b9dcbb0",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ff28c90db0e0e5e5227d5e91ab1129d2e52527939272622f8d6ef354b31b1286",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "131cccc5bd1ba42d7a5b412cb234f8fcfd7d47326c601c3f0286674c2690f963",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b964b92e3eca9ee9c715002335ee124c3b50bd5cf0a8d13abce421380735db88",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ed35b9d725da4e16e63e287fb37758006caff32eefa59cad517ff504212ecc5a",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "f6dc701375fd36f01eb0970079b224b27febcf5f23deb6728972a0b021b5e9e9",
+      "slot": 84,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "fcd22823de8d15cc633e14ebabd3827e2dd380f7b3fe8765cf1d207b4caf3571",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "0bb640ceeafd686419a3bdecc7761055f7b8209164cdbb9d555578f6361dd416",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "df761fdd53739bb66185fe43aa2abfe990fc5f76e1d57d5b5826a8530526b40e",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "efffab2fa3cc8f55cb36f7cee64a693d70fb507528817e8dc774d8dde7613ae8",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "386add5ad2c57171e388ac9e08987e5e852d93e5f2e9d901e45615da26e5d9a0",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "157f9357dc9ddbd8bf218f3796118efea6f27e6c9375bee5e25e656329d49cb3",
+      "slot": 84,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "66339d2b46b63c4c87e662951d13910d364b68b75aad5431ebdf392359d76d88",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "187712aaa74a84b483f6cf78ec997abbf23a3d395cc59d12c0c661d4c363d583",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7c37ef50eb6cc6bf53849866e2a314de17304cf25afc398606e808c529beabb6",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3f405f10bb10b5d288b1bd8c908a0ddc0f2162c0fc3c76f64d4082ab5b44ed4f",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "9097cb375bdc8143a8b1fd1333135fb00354702e8a1b25fd174de57855ad9461",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "db213dbe6af4d1af218f5bd1fb943c729351ed2618835620e319e3fcd8af41b8",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "d1a56871d78942f2450f6d9b07aa9db1a2a4c9f1ee0908b8a80b891e06568231",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "56dffd1e096a99d3247aae7fa0e8c60cb7991e95f446d6d6680b940af9f5c599",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c612e91ad385eb9dd08c8513def64c93d53afd4a5224224927e141930a10ec47",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3c3d8ebc2f9cc871a453deea927e44b1f2f7433b5f2bc51a6b864d2f35606581",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "f37f133dc67b79f65f58bc87826142ce62385415fcee6557ce03f79db4f0174e",
+      "slot": 84,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "1e8bbd53da16ee807eea4d58392c4271e45d67a3f7a44f54b4ef8664e7887253",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7784d339b5f439ad97f0e8d53ae61062aa99a9db2d1eaf479fcf3c8c2e55c562",
+      "slot": 84,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "5fe6a367dd8900a61aecbe246d5e08ee5414c6d35e961db8b7726c837af5d966",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7a71c3949157715c54c198663c3cf151347ca2fd98b910af8ff17ffdd207b946",
+      "slot": 84,
+      "oldRange": "outside-scope",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "9f4c2f8d2fef605c883129f110246d5d895f26c3747d831f8515b09e535efba8",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "d101fe3069263cebd2d315e824506e8f5c5b32850de9fd9c45a1ef3d4c700419",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3c3b44594f1674a9f81ce363ca6db440f86fa24d9884d7dfcd606709b3cd1bf6",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "1a40559ff2f733e716b30a52487771d0b865a3b40c1220198e7fb696ad70378c",
+      "slot": 84,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2188d4719e4b3f0289d4f0b34d4d2a79859835ddd943def371bc5ce66c649e65",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "22f05ecb5b6a186ca5c95082feaeafcf8484e07958795113f7b544cb5eb641cf",
+      "slot": 84,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c31563da860f81f55afe5344cb8e10b68e1520758a960fd21572623cd7c7c50d",
+      "slot": 84,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "0f7d5ac9fa7c3fefb09d999105dd9fd60921a02e1aeefd9aca6d473a7c25a3f0",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "684bdf2a6150e3bdd2ef833e3d0ef6a722a7d044ef56d1b04c89b4041380f84b",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "442f1a44a7b921b988cd928bd1917c2f94bf381a1badc707cccf6acff17ca587",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b44f1243106e10fa61a82ac47bdeaf0ee70f5f520a896bf67299f0fccf5b9c62",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "e2077d6547227aa2104a9a820b6ba788e59ccc25518dcc83dd6d64d562b620fd",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "86939063607884c074d316c163f4351ce1eaa0dddd0b84afbda39ff567454036",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8bbfb9ee12241880c911dbdfb3da6f57a01e85131a718db57c4767b0ab0d62ef",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "f469440cfe529c4c2c92860a8b23cc5fdf58400692f102e393e05356d72892b1",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3554df5b731eff1e77ee8411008d9417341f6bda927ff4f887da5f6e3afc84c6",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ad2b910c6533d93cae2dbd21c23503fb7debc3c60980719ad0a6694aa705d473",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8a419c9b4dbe0f17166d2ad095e40e50bc494ee81641fb716dfa97414465ad7b",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "1e65d8f043ae0e38bb21ae8304210e0802a484c9e20731cfb9e3c0f8294b3055",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "45b960547a9b82f1f7d522c9e9d02d48c8143276102025aab7c9184e89451b2e",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "5a393bc1eb23726386cecb2d6e54db5f8525855532625958ba36a9d633479c3c",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ee9bc85a77b943a6b283618b451daa20996103b0f937f95fb3c513eb023d8ad9",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "b12975f52219cf1e13cb7d7ea6dde04a58c5680784a4c6c15841b5ef41e5708a",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8b697d83739b4e456b0f75396e0b94e209cecff7a08de896d24a47b3ee840c6b",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "6429220bdcbc6292d9583074e5184e4f1bd7be413be53c23b861e8bf79cff088",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c35f996dcd3faa67309882b6ef272bcb06d83c7a03e7766d3746a2b91ab9ec34",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7fc9d1c6372723d6f60e21c4715803d346e0864db271ad472cb5ce6eaebbd62c",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "5e8fb5f104292d03bf01c799f7b65a6772605378a485802d9bc18017954b4189",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "da4f08f62a91c6df7fc6f9999c86c5aede506acc005b80d16284f4af0ae590f4",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "291915a049ba5c0d1ceb717e68499bd3d16e7a5746561c05f7a28d18803db7de",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "076c03cb9c43e9293955b4e23bba10e5da020d4441c63d63a494f14c327a503a",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "4fa6aa81e0a65bef6fcffc08043090f2ca20e8aa191eda67c7cfe54b90c74dcf",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "8614e0a1c9f860ea83e9cc20d65a236ab0888496f7aa932c6617456a2d47fd5b",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "27524725d1006fa97f8d90cd15203f985d1bc95310cc7d67f18edc79ca465bd0",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "17b06dd977df8b92fc9316f93bd7f2fc23b51cf76a8eca26f583d605e1307f56",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "fbe0744760e6bce3424b1b5831ef7a806a495fb36e7d520d28147dc930dac302",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "fc4bf822e5bc52feea19699e65f4f23e9efbd907450906dc675cb7776178af4f",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "d8287a1f2e9e08077a95b6686293e81cd1d48772749555c8f497ee8ad068476d",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "996943d691e44591d99e4dafa01a2c2cbfbbc30929d43a98f38f1456b96a6dba",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "62264f6454727291c6795cf8a85d05cc84be4b0c310166492f2b9952bcaac315",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ce145ba172942639e7c65e764848e315fd2f33b489d4553096bfbe8a178f28eb",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "073953ab21f6fab91769bb97529c2f1e3042f8b8592c0ddcd5c915be9b6bd813",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ae325e0609a3d9422d5a034d03260a7237225f904935e3e9a46088f04ef7426b",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "22f20fdcfc922367df3d973b73a84c5ff0ae455f5577fcf8258bd2579ae02570",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "941d233c05033a68071d1bea7fbfc0858baac6c3593dcaa6db215764e02a0fa2",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2eaba125fd6fac0e7053c8ced642a1bf0d22f2b00356055b6fe3a093a68374cc",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "9c54ecc50c83fd3c2f48c6c11fb4b147b7b05a5ad5d9618b7026c9aeb5905f4b",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "f4028c767421e18c1a83423d6a425cd26328271d7d89a3b0ea9b1d892762814a",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "f7f5d92e5dfb59c6ce9fa027644fbcc6a8aca85b4095a9efce372d5794f53b6e",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7b19349df383f057e692af384448b233b9d27ef51fba29f9667fed5c15612293",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "54b267dc404782311ae50381cdf07180b94c990e50c936bef6a9d18ab1d1ba19",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "0a3a01aa6a07d0133195e0452b49ab1a82ec5ec29284c6d1dab8369ef13dcc9f",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c08bca0f975a291970dc3ff05a1cd2c10bf66ddfc9c9b35c4faa1f35e60639a6",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "0cb63579343e2020ed0a9bb8900ace10c53497ae7ed6a3157873c440303d92a6",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "cbf9ee46740c3688e3c6dac4450355fae0c1e4e766141c34af20eaa4e3d21327",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "ad436b45809e61f07ad5ebb98ef70313c0a6566dafe916850e336471c4761616",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "578b09b53f31b5422c16c63e06717a0cc13cce82707dff618d810cc21ec19d9d",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "601eee4c0c4d72b8fd4e5916a2e057a1124dfcd77da67ae07dd7a24a1e07575c",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "17d8db1eaee87ed9de794a0834397efaedfc50e40dbb7dcff76841e0edf3a89e",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "235daffc4967aa5c92ea08c42fa3bde88f9b3b3e0e66bac01b82dd39b97f408e",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "9e881d28ba8884f74607b526f793f142e9056ce2afe7b63ada3434ac998589aa",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "f4d731238a7fe771193a5608d6c29be5c7c5da023eebe28dfcef7e749455dc16",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "88e98d96adc1d38739ede72028359ad327af48c808b81ec6babf6bae19f45da0",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "432f4df0fee211983846ea1905068a9ce68260d97d5b17e988ccc2f1362a0d46",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7265000d121559299d0734f61ca55e06c25840c21779e0507ed463bc99c65e87",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "6c18de54a011be1090acab91e047358635b43e90515723aebb0354149450cd83",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "dbcc038cc1c662338c37735ec1ed111dae8177eecc5bf85be7e65d120b601129",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "e50c0f1f6c721dfd50b9883d48df51ff1cd37f5cbd591e4d81b9a7d3dec12142",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "3372854d7f57cce18ea3cf6f23c5b34d6a6393598da1beef367926c8921afc25",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "027cd05c381cfbedccdbdd5b1a8f6c8baef5508e444098a90b2550c9d19e79cb",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "1da5323943ce91cdfa10c522f5fa111b9951267e3b3722cf89b874889945e73b",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "751f7e47ac05473fc097d5f37598fecf812c9021bfd1423a69f4824b836a813a",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "622ca27b1dd5dd20e54585c644651e8b7e3a1ed458079d32ffd0e48233fcbd2a",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "a540043932159761abf784a96ace1cbf1d8cb3d30b005607253b5ca2c8536b3f",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "9dc65a905cfb17195a521457e7b40cd5dc83ffd133e5b9649957179b6e9bfca4",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "85c0ec43764865d6b9a4e37ee5578ea4b76c8249f3271bf13f8e2f920b46bc19",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "fb37c286d2112d0add5c9fa2ada8dabf3c98a925f85b6e1318acded31c5d95ee",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "64802f64abff06e238f994baf6bb44c99cd933d37cec2208e90f02222ac29e5e",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "cf27ff73f409659db60ec17dd91537ff667e52defe334f5fa36eb7fea158c7c5",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "0012c35e8848efa80e48daa467a3e17cf98c136d2f074fd47e804777104023c7",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "018d4004f1fe52cffac07337657104cff7fb0b8a0b562b9dd6b6db27885ac8e7",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "2320fa019034e128dfb3d6dd7e7cb8b891a539de6c7bf59c15dbafb4f9716c31",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "c0606a07a4594c14a4b503e2ef616375a215f4a9ea26e0b2687efc7d8740c510",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "e10479ab70ccb1c86e85489255592615ad7f87ee6397bb7a1e364d91f421fc2e",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "d744854ae5c70d59726174ec8eb438b946ddb0e467062122195ceaad1b2dd3c4",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "073c517b8e8e975fa23f06594ea08a230c6c2e449d5852fd0918e06a95abd4e7",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "67a487bca3c671fff3412baeec2798d121c2e9d4c38fd11cb821fcb80d3b153d",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "7bb176608c34c2814170bde8ad93ab1229f327aa44ae04537edaa9ec158c8fa7",
+      "slot": 85,
+      "oldRange": "getter-wrong-name",
+      "revisedRange": "absent"
+    },
+    {
+      "anchorId": "cf7f93f0f1341d61aa174ce328a539f3dfe039f04c41ced507e95b5dc568df30",
+      "slot": 85,
+      "oldRange": "setter-wrong-name",
+      "revisedRange": "absent"
+    }
+  ]
+}

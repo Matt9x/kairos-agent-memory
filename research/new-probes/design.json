@@ -1,0 +1,38 @@
+{
+  "schema": "kairos/m6-js-release-design-v1",
+  "candidate": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+  "oldBefore": "2023-01-01T00:00:00Z",
+  "nextBefore": "2026-01-01T00:00:00Z",
+  "registry": "https://registry.npmjs.org",
+  "licenses": ["MIT", "ISC", "BSD-2-Clause", "BSD-3-Clause"],
+  "development": [
+    "acorn", "underscore", "postcss", "chalk", "fast-glob", "dayjs",
+    "papaparse", "commander", "immer", "cheerio", "yaml", "marked"
+  ],
+  "holdout": [
+    "ramda", "remeda", "fast-check", "immutable", "redux", "mobx", "rxjs",
+    "react-hook-form", "formik", "zustand", "zod", "yup", "date-fns", "chrono-node",
+    "rrule", "d3-array", "mathjs", "gl-matrix", "chroma-js", "color", "culori",
+    "js-yaml", "csv-parse", "markdown-it", "showdown", "highlight.js", "prismjs",
+    "htmlparser2", "parse5", "stylis", "less", "css-tree", "prettier", "eslint",
+    "@babel/parser", "rollup", "terser", "js-beautify", "escodegen", "source-map",
+    "magic-string", "yargs", "ora", "cli-table3", "prompts", "enquirer", "glob",
+    "picomatch", "fs-extra", "semver", "ejs", "i18next", "mustache", "handlebars",
+    "lit", "hast-util-to-html", "unified", "remark-parse", "micromark", "konva",
+    "leaflet", "ol", "chart.js", "@floating-ui/dom", "swiper", "prosemirror-model",
+    "immutable-sorted", "decimal.js", "fraction.js", "ml-matrix", "fast-xml-parser",
+    "xml2js", "jsdom", "linkedom", "node-html-parser", "string-width", "pluralize",
+    "change-case", "camelcase-keys", "slugify", "prettier-plugin-organize-imports",
+    "diff", "highlight-words-core", "pretty-bytes", "cli-spinners", "cli-progress",
+    "chalk-template", "ansi-colors", "natural", "mathjax-full", "jsep", "earcut",
+    "dagre", "cytoscape", "popmotion", "animejs", "solid-js", "swr", "mobx-state-tree"
+  ],
+  "screen": {
+    "metadataMax": 20971520, "compressedMax": 8388608, "expandedMax": 67108864,
+    "memberMax": 12000, "sourceMax": 184320, "lineMax": 3072,
+    "fileLimit": 250, "filePairs": 6, "edgesPerRepo": 40, "neighborsPerFile": 4
+  },
+  "seed": "kairos-m6-js-release-1",
+  "bootstrap": {"replicates": 10000, "seed": 121630},
+  "registeredMinimum": {"sampledHoldoutRepos": 15, "staleReduction": 0.30, "extraReduction": 0.20}
+}

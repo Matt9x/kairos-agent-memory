@@ -1,0 +1,434 @@
+[
+  {
+    "parent": 3,
+    "prior": {
+      "config": "build_rules",
+      "data": "parsed_row",
+      "data_class": "record_type"
+    },
+    "request": "Create an instance of record_type from the dictionary parsed_row. Apply build_rules to control how fields are converted.",
+    "roles": {
+      "config": "build_rules",
+      "data": "parsed_row",
+      "data_class": "record_type"
+    }
+  },
+  {
+    "parent": 4,
+    "prior": {
+      "cls": "invoice_type",
+      "infer_missing": "fill_absent",
+      "mixin": "json_base"
+    },
+    "request": "Build the schema for invoice_type. Recognize nested models that inherit from json_base and use fill_absent to decide whether to infer missing fields.",
+    "roles": {
+      "cls": "invoice_type",
+      "infer_missing": "fill_absent",
+      "mixin": "json_base"
+    }
+  },
+  {
+    "parent": 5,
+    "prior": {
+      "class_or_instance": "sample_record",
+      "loader": "reader_class"
+    },
+    "request": "Register reader_class as the deserializer for the class of sample_record. Store the association in reader_registry.",
+    "roles": {
+      "class_or_instance": "sample_record",
+      "cls_to_loader": "reader_registry",
+      "loader": "reader_class"
+    }
+  },
+  {
+    "parent": 13,
+    "prior": {
+      "acc": "running_totals",
+      "f": "visit_entry",
+      "obj": "nested_record"
+    },
+    "request": "Walk nested_record with visit_entry, passing running_totals as the accumulator. The callback may modify the original structure while visiting each entry.",
+    "roles": {
+      "acc": "running_totals",
+      "f": "visit_entry",
+      "obj": "nested_record"
+    }
+  },
+  {
+    "parent": 25,
+    "prior": {
+      "arr": "session_times",
+      "end": "upper_bound",
+      "start": "lower_bound"
+    },
+    "request": "Select timestamps from session_times that are at or after lower_bound and strictly before upper_bound.",
+    "roles": {
+      "arr": "session_times",
+      "end": "upper_bound",
+      "start": "lower_bound"
+    }
+  },
+  {
+    "parent": 26,
+    "prior": {
+      "language": "locale_code",
+      "replace": "substitute_text",
+      "string": "caption"
+    },
+    "request": "Use substitute_text in place of each emoji in caption. Leave all remaining options at their defaults.",
+    "roles": {
+      "replace": "substitute_text",
+      "string": "caption"
+    }
+  },
+  {
+    "parent": 37,
+    "prior": {
+      "prec": "working_bits",
+      "z": "sample_point"
+    },
+    "request": "Evaluate the complex digamma function at complex_input. Set the precision in bits to result_bits and round according to rounding_rule.",
+    "roles": {
+      "prec": "result_bits",
+      "rnd": "rounding_rule",
+      "z": "complex_input"
+    }
+  },
+  {
+    "parent": 41,
+    "prior": {
+      "input_tensor": "dense_block",
+      "rank": "bond_limits",
+      "verbose": "show_progress"
+    },
+    "request": "Decompose dense_block into tensor train factors. Limit their internal dimensions with bond_limits and let show_progress control diagnostic output. Leave the decomposition algorithm at its default.",
+    "roles": {
+      "input_tensor": "dense_block",
+      "rank": "bond_limits",
+      "verbose": "show_progress"
+    }
+  },
+  {
+    "parent": 43,
+    "prior": {
+      "P": "penalty_matrix",
+      "x": "coefficients"
+    },
+    "request": "Build a quadratic form with decision_vector on both sides of cost_matrix. Use trust_semidefinite to decide whether to assume the matrix is positive semidefinite without checking.",
+    "roles": {
+      "P": "cost_matrix",
+      "assume_PSD": "trust_semidefinite",
+      "x": "decision_vector"
+    }
+  },
+  {
+    "parent": 45,
+    "prior": {
+      "study": "search_run",
+      "target": "score_of"
+    },
+    "request": "Plot the empirical cumulative distribution for completed trials in experiment. Obtain each score with measure_trial and label the metric with metric_caption.",
+    "roles": {
+      "study": "experiment",
+      "target": "measure_trial",
+      "target_name": "metric_caption"
+    }
+  },
+  {
+    "parent": 46,
+    "prior": {
+      "f": "objective_fn",
+      "pbounds": "search_bounds",
+      "random_state": "rng_seed"
+    },
+    "request": "Initialize the Bayesian optimizer to maximize objective_fn over the parameter intervals in search_bounds. Use rng_seed for reproducible sampling and keep the remaining defaults.",
+    "roles": {
+      "f": "objective_fn",
+      "pbounds": "search_bounds",
+      "random_state": "rng_seed"
+    }
+  },
+  {
+    "parent": 48,
+    "prior": {
+      "differences": "passes",
+      "x": "raw_series"
+    },
+    "request": "Transform readings by subtracting observations step_gap positions apart. Repeat the differencing operation round_count times.",
+    "roles": {
+      "differences": "round_count",
+      "lag": "step_gap",
+      "x": "readings"
+    }
+  },
+  {
+    "parent": 49,
+    "prior": {
+      "pvalue": "significance_prob",
+      "star": "show_marks",
+      "value": "formatted_estimate"
+    },
+    "request": "Annotate formatted_estimate according to the significance probability in significance_prob. Let show_marks decide whether to append significance symbols.",
+    "roles": {
+      "pvalue": "significance_prob",
+      "star": "show_marks",
+      "value": "formatted_estimate"
+    }
+  },
+  {
+    "parent": 51,
+    "prior": {
+      "estimators": "column_models",
+      "verbose": "print_details"
+    },
+    "request": "Initialize the column ensemble with the named classifier and column selections in column_models. Use print_details to control diagnostic messages and keep the default treatment of unassigned columns.",
+    "roles": {
+      "estimators": "column_models",
+      "verbose": "print_details"
+    }
+  },
+  {
+    "parent": 61,
+    "prior": {
+      "include_normals": "write_normals",
+      "scene": "geometry_set",
+      "tree_postprocessor": "edit_metadata"
+    },
+    "request": "Encode geometry_set as binary glTF in memory. Use write_normals to decide whether to include vertex normals, and run edit_metadata on the document tree before serialization. Keep other options at their defaults.",
+    "roles": {
+      "include_normals": "write_normals",
+      "scene": "geometry_set",
+      "tree_postprocessor": "edit_metadata"
+    }
+  },
+  {
+    "parent": 62,
+    "prior": {
+      "allow_non_siblings": "permit_foreign_types",
+      "anchors": "anchor_patterns",
+      "filterers": "selection_rules",
+      "mapping": "colour_catalog"
+    },
+    "request": "Filter colour_catalog with the names and objects in selection_rules. Use permit_foreign_types to decide whether objects of unrelated types may pass through.",
+    "roles": {
+      "allow_non_siblings": "permit_foreign_types",
+      "filterers": "selection_rules",
+      "mapping": "colour_catalog"
+    }
+  },
+  {
+    "parent": 66,
+    "prior": {
+      "curve": "path_segment",
+      "degs": "turn_degrees",
+      "origin": "pivot_point"
+    },
+    "request": "Rotate path_segment counterclockwise around the complex coordinate pivot_point. Use turn_degrees as the amount of rotation in degrees.",
+    "roles": {
+      "curve": "path_segment",
+      "degs": "turn_degrees",
+      "origin": "pivot_point"
+    }
+  },
+  {
+    "parent": 68,
+    "prior": {
+      "angle": "rotation_degrees",
+      "xy": "vertex"
+    },
+    "request": "Rotate diagram_point around pivot. The rotation in degrees is supplied in turn_amount.",
+    "roles": {
+      "angle": "turn_amount",
+      "center": "pivot",
+      "xy": "diagram_point"
+    }
+  },
+  {
+    "parent": 70,
+    "prior": {
+      "box_size": "pixel_pitch",
+      "error_correction": "redundancy_level"
+    },
+    "request": "Initialize a QR code using symbol_level as the grid size index from 1 to 40. Set the error recovery level from recovery_mode and the pixel width of each square from module_pixels. Keep the remaining defaults.",
+    "roles": {
+      "box_size": "module_pixels",
+      "error_correction": "recovery_mode",
+      "version": "symbol_level"
+    }
+  },
+  {
+    "parent": 84,
+    "prior": {
+      "base": "root_prefix",
+      "path": "asset_reference"
+    },
+    "request": "Normalize relative_link against current_document when available. Supply fallback_prefix for links resolved without a document.",
+    "roles": {
+      "base": "fallback_prefix",
+      "page": "current_document",
+      "path": "relative_link"
+    }
+  },
+  {
+    "parent": 90,
+    "prior": {
+      "style": "default_format",
+      "value": "headline"
+    },
+    "request": "Convert message_body to formatted fragments. Apply shared_format to every fragment and use allow_coercion to decide whether other objects can be converted to strings first.",
+    "roles": {
+      "auto_convert": "allow_coercion",
+      "style": "shared_format",
+      "value": "message_body"
+    }
+  },
+  {
+    "parent": 92,
+    "prior": {
+      "event": "pointer_action",
+      "include_label": "count_caption",
+      "width_modifier": "width_delta"
+    },
+    "request": "Check whether pointer_action falls over this widget. Use count_caption to decide whether its label area counts and adjust the hit region width by width_delta.",
+    "roles": {
+      "event": "pointer_action",
+      "include_label": "count_caption",
+      "width_modifier": "width_delta"
+    }
+  },
+  {
+    "parent": 96,
+    "prior": {
+      "indent": "line_prefix",
+      "spaces_for_tab": "tab_width"
+    },
+    "request": "Serialize the element as XML. Use line_prefix for the baseline indentation and expand each tab to tab_width spaces. Keep all remaining settings at their defaults.",
+    "roles": {
+      "indent": "line_prefix",
+      "spaces_for_tab": "tab_width"
+    }
+  },
+  {
+    "parent": 98,
+    "prior": {
+      "column_names": "treat_as_columns",
+      "separator": "suffix_joiner",
+      "values": "raw_headers"
+    },
+    "request": "Make the strings in raw_headers unique by numbering duplicates. Use suffix_joiner before each number and let treat_as_columns determine whether to apply column naming rules.",
+    "roles": {
+      "column_names": "treat_as_columns",
+      "separator": "suffix_joiner",
+      "values": "raw_headers"
+    }
+  },
+  {
+    "parent": 99,
+    "prior": {
+      "exp": "pattern_text",
+      "flags": "match_options",
+      "group": "capture_index"
+    },
+    "request": "Build a parser for the regular expression in pattern_text. Compile it with match_options and return only the capture numbered by capture_index.",
+    "roles": {
+      "exp": "pattern_text",
+      "flags": "match_options",
+      "group": "capture_index"
+    }
+  },
+  {
+    "parent": 101,
+    "prior": {
+      "consume_name": "advance_lookup",
+      "name": "relation_label"
+    },
+    "request": "Initialize a navigation step for the relation identified by relation_label. Match the literal member identifier pinned_member and pass advance_lookup, already false, to prevent consuming a lookup segment.",
+    "roles": {
+      "consume_name": "advance_lookup",
+      "fixed_name": "pinned_member",
+      "name": "relation_label"
+    }
+  },
+  {
+    "parent": 102,
+    "prior": {
+      "context": "parse_session",
+      "types": "known_nodes"
+    },
+    "request": "Initialize model building for builder_session. Register the constructors in registered_classes and use default_node_class as the superclass for newly synthesized nodes.",
+    "roles": {
+      "base_type": "default_node_class",
+      "context": "builder_session",
+      "types": "registered_classes"
+    }
+  },
+  {
+    "parent": 106,
+    "prior": {
+      "nlags": "lag_bins",
+      "variogram_model": "model_family",
+      "weight": "favor_nearby"
+    },
+    "request": "Refit the variogram using the built-in family in model_family. Set the number of distance bins to lag_bins and let favor_nearby determine whether shorter lags receive more emphasis. Leave all other options at their defaults.",
+    "roles": {
+      "nlags": "lag_bins",
+      "variogram_model": "model_family",
+      "weight": "favor_nearby"
+    }
+  },
+  {
+    "parent": 112,
+    "prior": {
+      "arr1": "left_samples",
+      "arr2": "right_samples",
+      "assume_unique": "inputs_are_distinct"
+    },
+    "request": "Find the sorted intersection of two arrays with matching units. Pass left_samples first and right_samples second. Let inputs_are_distinct indicate whether each array is already free of duplicates.",
+    "roles": {
+      "arr1": "left_samples",
+      "arr2": "right_samples",
+      "assume_unique": "inputs_are_distinct"
+    }
+  },
+  {
+    "parent": 115,
+    "prior": {
+      "cond": "keep_mask",
+      "inplace": "modify_existing",
+      "other": "fallback_value"
+    },
+    "request": "Keep entries where keep_mask is true and substitute fallback_value everywhere else. Pass modify_existing to control whether the existing series is updated. Keep the remaining defaults.",
+    "roles": {
+      "cond": "keep_mask",
+      "inplace": "modify_existing",
+      "other": "fallback_value"
+    }
+  },
+  {
+    "parent": 123,
+    "prior": {
+      "node_type": "vertex_class",
+      "relation_attrs": "edges_by_child"
+    },
+    "request": "Build a directed acyclic graph from node_records, keyed by child identifier. Read the list of parent identifiers from the field designated by parents_field and construct vertices using dag_vertex_class.",
+    "roles": {
+      "node_type": "dag_vertex_class",
+      "parent_key": "parents_field",
+      "relation_attrs": "node_records"
+    }
+  },
+  {
+    "parent": 124,
+    "prior": {
+      "lat": "north_degrees",
+      "lng": "east_degrees",
+      "truncate": "clip_bounds"
+    },
+    "request": "Project the longitude east_degrees and latitude north_degrees into the tile grid's coordinate system. Let clip_bounds control whether coordinates are clipped to the supported extent.",
+    "roles": {
+      "lat": "north_degrees",
+      "lng": "east_degrees",
+      "truncate": "clip_bounds"
+    }
+  }
+]

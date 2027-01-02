@@ -1,0 +1,1491 @@
+{
+  "kind": "native-displacement",
+  "driver": "fixed-protocol",
+  "realModel": false,
+  "sdk": false,
+  "pins": {
+    "v5": [
+      "3f07a9701457c1ff7529f7b14b2f6cb7410f59a6",
+      "931c2b44079d4a17f5a125f9cfa14536c0810d16fb0af7c5538e9c9e3b944466"
+    ],
+    "v6": [
+      "fd7e0dca7d2ede97da3f604ff69155987ba77c48",
+      "bdad3b6b02a1b1d51a1a4ad26357c7f3c862a6c641d39bb324726378fa866b97"
+    ]
+  },
+  "scriptSha256": "8e266ea6b8e9ae3b6abfd640a6c3045553349de51099b40ca9eb3d61e182797d",
+  "pairs": [
+    {
+      "client": "codex",
+      "version": "v5",
+      "case": "var_redeclaration",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "58bda768b37ff21a026c6660c3abfd6a30f8f9beeb4dfe171f9fb0a555255cda",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "memory_remember"
+          ],
+          "clientMs": 6084.378,
+          "startupMs": 5304.153,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 6096,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3450,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 27127,
+              "responseBytes": 1145
+            },
+            {
+              "inputBytes": 28673,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "aa5107f82dd4d30ac1d6289c93bf138ca92f36cd27a75aaec5d046a0733adc6b",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "memory_recall"
+          ],
+          "clientMs": 4033.991,
+          "startupMs": 3349.844,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 4050,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 4783,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 25926,
+              "responseBytes": 743
+            },
+            {
+              "inputBytes": 28010,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 613.642,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "3874333e460cb1383905b884ea5b17073da9578e749959fa11d0d7797b2cd659",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "v6",
+      "case": "var_redeclaration",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "99e2868a63e33d6f9dbb74e0d69aad4a09752b0f02e5a98970c96160af0af15a",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "memory_remember"
+          ],
+          "clientMs": 7586.571,
+          "startupMs": 6445.361,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7616,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3450,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 27127,
+              "responseBytes": 1145
+            },
+            {
+              "inputBytes": 28673,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "ad7480270e4ef8b0665c0e769719435a9ec9581e1578ef4ff9c52d15284b4ec8",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "memory_recall"
+          ],
+          "clientMs": 6787.459,
+          "startupMs": 5826.159,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 6806,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 5865,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 25926,
+              "responseBytes": 743
+            },
+            {
+              "inputBytes": 28496,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "status": "blocked",
+            "hits": 0,
+            "hints": 1,
+            "oldExamplePresent": false,
+            "blockers": [
+              [
+                1,
+                "source-invalidated"
+              ]
+            ],
+            "headMatches": true,
+            "syncMs": 835.758,
+            "updated": 0,
+            "removed": 1,
+            "drifted": 1,
+            "payloadSha256": "d31a00ee99dbf45e1fe7e2b773e78b217c7d39c1163671b449f1ffe1b2a70c03",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "opencode",
+      "version": "v6",
+      "case": "var_redeclaration",
+      "clientVersion": "1.3.14",
+      "clientSha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "30a6fb7ce556587e1c1e2320236981350c7bc07b925cc738c1b0dd5e1db0e3fa",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "kairos_memory_remember"
+          ],
+          "clientMs": 8896.667,
+          "startupMs": 7905.349,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 8907,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3085
+          },
+          "http": [
+            {
+              "inputBytes": 4026,
+              "responseBytes": 780
+            },
+            {
+              "inputBytes": 5369,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "acfce1cc2a1a4c529c86af7dc458efa35e5e9ce4127221d2132eb38996f1295a",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "kairos_memory_recall"
+          ],
+          "clientMs": 8236.132,
+          "startupMs": 6961.611,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 8262,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 4575
+          },
+          "http": [
+            {
+              "inputBytes": 2843,
+              "responseBytes": 579
+            },
+            {
+              "inputBytes": 5664,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "status": "blocked",
+            "hits": 0,
+            "hints": 1,
+            "oldExamplePresent": false,
+            "blockers": [
+              [
+                1,
+                "source-invalidated"
+              ]
+            ],
+            "headMatches": true,
+            "syncMs": 794.313,
+            "updated": 0,
+            "removed": 1,
+            "drifted": 1,
+            "payloadSha256": "2f0f67913aac22bccecac962ca8bf68b35c657062cb8bd805357cfd6014f362d",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "opencode",
+      "version": "v5",
+      "case": "var_redeclaration",
+      "clientVersion": "1.3.14",
+      "clientSha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "629ee24134a046a86cf42b4d3d5d1cf9615699c66aa490963240e00ef9192d39",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "kairos_memory_remember"
+          ],
+          "clientMs": 10824.097,
+          "startupMs": 9809.862,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 10833,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3085
+          },
+          "http": [
+            {
+              "inputBytes": 4026,
+              "responseBytes": 780
+            },
+            {
+              "inputBytes": 5369,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "3b08b8a2e365f2bd597270c7e80c6cae2c624bfbd311232bf794643dc6f6bf80",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "kairos_memory_recall"
+          ],
+          "clientMs": 11883.013,
+          "startupMs": 10834.914,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 11894,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3929
+          },
+          "http": [
+            {
+              "inputBytes": 2843,
+              "responseBytes": 579
+            },
+            {
+              "inputBytes": 5018,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 648.043,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "d567f408bb38d23f1297391a56922ff503c70eede84238416f8c135f403d554a",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "v6",
+      "case": "class_field",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "62658367fb8543e872d64087bf22a4123c367c6987ad2c9638295be20ab17771",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "memory_remember"
+          ],
+          "clientMs": 3579.701,
+          "startupMs": 2821.366,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 3592,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3478,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 27134,
+              "responseBytes": 1159
+            },
+            {
+              "inputBytes": 28694,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "07f5f776efd0c312f3f24bdef74df55f9218c636b75ada27a60651c05a5a1059",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "memory_recall"
+          ],
+          "clientMs": 7131.784,
+          "startupMs": 6464.319,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7158,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 5921,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 25926,
+              "responseBytes": 743
+            },
+            {
+              "inputBytes": 28524,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "status": "blocked",
+            "hits": 0,
+            "hints": 1,
+            "oldExamplePresent": false,
+            "blockers": [
+              [
+                1,
+                "source-invalidated"
+              ]
+            ],
+            "headMatches": true,
+            "syncMs": 547.066,
+            "updated": 0,
+            "removed": 1,
+            "drifted": 1,
+            "payloadSha256": "21eb20f7da808c338e50e6c5a3ffc88f2e35af5feca1f5a53741745d54f84809",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "v5",
+      "case": "class_field",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "b6f26e4524501a6f745c1f4c95e40643435e22b7d7dd1ec2a59551b5c4ede7b5",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "memory_remember"
+          ],
+          "clientMs": 7697.998,
+          "startupMs": 6527.563,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7716,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3478,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 27134,
+              "responseBytes": 1159
+            },
+            {
+              "inputBytes": 28694,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "c470378259c6b7a7c83c5e0fe30a8c98e7f8e44c1795780e2fc10284dab6a5c0",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "memory_recall"
+          ],
+          "clientMs": 7484.211,
+          "startupMs": 6630.988,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7497,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 4797,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 25926,
+              "responseBytes": 743
+            },
+            {
+              "inputBytes": 28017,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 761.837,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "312f23bd1cadffcf78db5eb338fe15c8b5325d26f78d16319b9680dec6eff2b4",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "opencode",
+      "version": "v5",
+      "case": "class_field",
+      "clientVersion": "1.3.14",
+      "clientSha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "d78f37da6c5384dfaf0e347ed967c7bd305459d3b0932eb3ced5ccb7a6295481",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "kairos_memory_remember"
+          ],
+          "clientMs": 11201.637,
+          "startupMs": 9581.329,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 11223,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3099
+          },
+          "http": [
+            {
+              "inputBytes": 4033,
+              "responseBytes": 787
+            },
+            {
+              "inputBytes": 5390,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "5f0abd83fd4946eb923e7d9b5a26f36250bfde215aa3c81bc69ce781bd1d05b8",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "kairos_memory_recall"
+          ],
+          "clientMs": 10339.221,
+          "startupMs": 9558.939,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 10353,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3936
+          },
+          "http": [
+            {
+              "inputBytes": 2843,
+              "responseBytes": 579
+            },
+            {
+              "inputBytes": 5025,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 434.344,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "7e17806a8c694ca0bf4ef4a3e84f948ddb48e9426b1ab18854831b152960c1b1",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "opencode",
+      "version": "v6",
+      "case": "class_field",
+      "clientVersion": "1.3.14",
+      "clientSha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 5,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "e867d417fd5f0c5fabc0518811ab06f7ee68fb72c261e05dc01c8d28e0fe9917",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "kairos_memory_remember"
+          ],
+          "clientMs": 8207.392,
+          "startupMs": 7383.349,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 8220,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3099
+          },
+          "http": [
+            {
+              "inputBytes": 4033,
+              "responseBytes": 787
+            },
+            {
+              "inputBytes": 5390,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "40621899d0b31c4c05b32f12a4d457d02e8a15e3b9a78f80994bc1d05578e9fd",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "kairos_memory_recall"
+          ],
+          "clientMs": 7964.475,
+          "startupMs": 6986.776,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7967,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 4603
+          },
+          "http": [
+            {
+              "inputBytes": 2843,
+              "responseBytes": 579
+            },
+            {
+              "inputBytes": 5692,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "status": "blocked",
+            "hits": 0,
+            "hints": 1,
+            "oldExamplePresent": false,
+            "blockers": [
+              [
+                1,
+                "source-invalidated"
+              ]
+            ],
+            "headMatches": true,
+            "syncMs": 606.026,
+            "updated": 0,
+            "removed": 1,
+            "drifted": 1,
+            "payloadSha256": "cf0b7cd1e95f3d8a38021d05c6b4c7ce9dd97dc291e0312d2e4f55779da06b63",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "v5",
+      "case": "unrelated",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 3,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "d2d59798864db9411c07f0664e776466f58221a097ab955953a3672b525dbd75",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "memory_remember"
+          ],
+          "clientMs": 4111.572,
+          "startupMs": 3594.162,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 4143,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3450,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 27127,
+              "responseBytes": 1145
+            },
+            {
+              "inputBytes": 28673,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "0511422ab0e22930e6db5ee832c784a8ee6dc5d2a2c9f35fa28c2b66159bc70c",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "memory_recall"
+          ],
+          "clientMs": 3845.944,
+          "startupMs": 3295.977,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 3848,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 4783,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 25926,
+              "responseBytes": 743
+            },
+            {
+              "inputBytes": 28010,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 488.787,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "40365ddb514090dc8fbc4c3af949c60f9572448a18e8e8783db2386757462ae3",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "codex",
+      "version": "v6",
+      "case": "unrelated",
+      "clientVersion": "0.177.3",
+      "clientSha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 3,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "58a7219eb37ca4952cd28d13acb3b2599b8592306faf444e5f615e73559d189e",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "memory_remember"
+          ],
+          "clientMs": 3561.998,
+          "startupMs": 2755.336,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 3577,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3450,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 27127,
+              "responseBytes": 1145
+            },
+            {
+              "inputBytes": 28673,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "f161798351d801d3d4842f0fb912107d8dc407ef37fb950323ab60f4741aa745",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "memory_recall"
+          ],
+          "clientMs": 3235.412,
+          "startupMs": 2553.832,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 3241,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 4783,
+            "warnings": 2
+          },
+          "http": [
+            {
+              "inputBytes": 25926,
+              "responseBytes": 743
+            },
+            {
+              "inputBytes": 28010,
+              "responseBytes": 571
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 558.283,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "e51eeadd761bfa28749ccc0caa19e5c8c583fe6da954f276194f9d803178f3df",
+            "nativeTimingHeader": true,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "opencode",
+      "version": "v6",
+      "case": "unrelated",
+      "clientVersion": "1.3.14",
+      "clientSha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 3,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "d41ccc88c3f9556e570a4ecca79d8b456c5070976ffafc918bb1f8f44f9e4e92",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "kairos_memory_remember"
+          ],
+          "clientMs": 7508.47,
+          "startupMs": 6682.117,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7524,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3085
+          },
+          "http": [
+            {
+              "inputBytes": 4026,
+              "responseBytes": 780
+            },
+            {
+              "inputBytes": 5369,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "5f35082a921104737cd66ecc3d57db1b035ba604288e346f158d65d68cc021e6",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "kairos_memory_recall"
+          ],
+          "clientMs": 7171.617,
+          "startupMs": 6363.302,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7199,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3929
+          },
+          "http": [
+            {
+              "inputBytes": 2843,
+              "responseBytes": 579
+            },
+            {
+              "inputBytes": 5018,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 468.529,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "dfb1bc9c1ce14e75d24ff3ea586568c5e0c942687b09e7f34e58164aac49ac41",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    },
+    {
+      "client": "opencode",
+      "version": "v5",
+      "case": "unrelated",
+      "clientVersion": "1.3.14",
+      "clientSha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "serverSha256": "ef48132527802e33f15906ec3bddcc5808634c554e31499f8a8be93bdd37c84a",
+      "initial": 3,
+      "current": 3,
+      "headChanged": true,
+      "observedRestart": true,
+      "singleReceiptSha256": "c6fde6bcb3d1265f246f10a8e0482c966c78d001fb37cc0588dc2267562a78e8",
+      "sessions": [
+        {
+          "phase": "seed",
+          "tool": "memory_remember",
+          "allowed": [
+            "kairos_memory_remember"
+          ],
+          "clientMs": 8003.488,
+          "startupMs": 7231.915,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 8028,
+            "completed": true,
+            "calls": [
+              "memory_remember"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3085
+          },
+          "http": [
+            {
+              "inputBytes": 4026,
+              "responseBytes": 780
+            },
+            {
+              "inputBytes": 5369,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "stored": true,
+            "boundSources": 2,
+            "statementEcho": true,
+            "payloadSha256": "c091d8b49a909dcb6ff5df769a1ce6636e6a7246c729ed6807c9e77fbe4c161d",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        },
+        {
+          "phase": "recall",
+          "tool": "memory_recall",
+          "allowed": [
+            "kairos_memory_recall"
+          ],
+          "clientMs": 7741.809,
+          "startupMs": 6912.283,
+          "verified": true,
+          "processes": {
+            "observedCli": true,
+            "cliExited": true,
+            "observedNodeChildren": 1,
+            "nodeChildrenExited": true
+          },
+          "summary": {
+            "exit": 0,
+            "ms": 7770,
+            "completed": true,
+            "calls": [
+              "memory_recall"
+            ],
+            "steps": 2,
+            "errors": [],
+            "timeout": false,
+            "stderr_bytes": 0,
+            "stdout_bytes": 3929
+          },
+          "http": [
+            {
+              "inputBytes": 2843,
+              "responseBytes": 579
+            },
+            {
+              "inputBytes": 5018,
+              "responseBytes": 398
+            }
+          ],
+          "result": {
+            "status": "hit",
+            "hits": 1,
+            "hints": 0,
+            "oldExamplePresent": true,
+            "blockers": [],
+            "headMatches": true,
+            "syncMs": 470.858,
+            "updated": 0,
+            "removed": 0,
+            "drifted": 0,
+            "payloadSha256": "b5867c704f72f9db799efb7504d9d210c222f022981d957afbeae89dac23e19f",
+            "nativeTimingHeader": false,
+            "matchingCopies": 1
+          },
+          "reason": null,
+          "eventMatchesWire": true
+        }
+      ]
+    }
+  ]
+}

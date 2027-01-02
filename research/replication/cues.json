@@ -1,0 +1,290 @@
+{
+  "k0c1ce352ea": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 98,
+    "sameShape": true,
+    "wordOrderMatches": false
+  },
+  "k0dfdae13b0": {
+    "comparison": "compatible",
+    "inputList": "unbound",
+    "interpretationCaution": false,
+    "mentionOrder": "unbound",
+    "parent": 45,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k15af99c0b6": {
+    "comparison": "unbound",
+    "inputList": "unbound",
+    "interpretationCaution": false,
+    "mentionOrder": "unbound",
+    "parent": 115,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "k32a058019e": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 92,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k35f862fd22": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": true,
+    "mentionOrder": "correct",
+    "parent": 84,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k3a4e1719a9": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 4,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k3ab059bcbe": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 48,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k499062a16c": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 43,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k513c0d226f": {
+    "comparison": "rerouted",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 46,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "k5b5fc0c988": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 106,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "k6a9ba1a3cb": {
+    "comparison": "rerouted",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 41,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "k6f20fab522": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 70,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "k7621bb3ebc": {
+    "comparison": "unbound",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 62,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k76aeb22a95": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 37,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k7704869a86": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 3,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k780ef7b81d": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": true,
+    "mentionOrder": "correct",
+    "parent": 112,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k7b47b309c6": {
+    "comparison": "rerouted",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 51,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "k7ddac43e73": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 25,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "k804e023307": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 66,
+    "sameShape": true,
+    "wordOrderMatches": false
+  },
+  "k8ba638ddfb": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 13,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "ka70f8a67a5": {
+    "comparison": "unbound",
+    "inputList": "correct",
+    "interpretationCaution": true,
+    "mentionOrder": "wrong",
+    "parent": 101,
+    "sameShape": true,
+    "wordOrderMatches": false
+  },
+  "kb93f22f24a": {
+    "comparison": "rerouted",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 96,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "kb9e3123d0f": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 99,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "kbc910b068f": {
+    "comparison": "unbound",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 26,
+    "sameShape": false,
+    "wordOrderMatches": false
+  },
+  "kc838ff0720": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 49,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "kd0c6942f2a": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 68,
+    "sameShape": true,
+    "wordOrderMatches": false
+  },
+  "kd0ee53b887": {
+    "comparison": "rerouted",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 61,
+    "sameShape": false,
+    "wordOrderMatches": true
+  },
+  "kd25b7548bd": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 123,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "kd57162fee7": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 90,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "ke070adeada": {
+    "comparison": "unbound",
+    "inputList": "correct",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 5,
+    "sameShape": true,
+    "wordOrderMatches": false
+  },
+  "ke3688a61e9": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "correct",
+    "parent": 124,
+    "sameShape": true,
+    "wordOrderMatches": true
+  },
+  "kf05638e6e5": {
+    "comparison": "compatible",
+    "inputList": "wrong",
+    "interpretationCaution": false,
+    "mentionOrder": "wrong",
+    "parent": 102,
+    "sameShape": true,
+    "wordOrderMatches": false
+  }
+}

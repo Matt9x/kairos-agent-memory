@@ -1,20 +1,29 @@
 {
   "name": "kairos-agent-memory",
-  "version": "0.2.0",
+  "version": "0.3.0-dev.0",
   "description": "Provenance-first, fail-closed long-term memory for coding agents: code/doc symbol provenance, stale-memory blocking, MCP server and CLI.",
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=22.13.0"
+    "node": "^22.16.0 || >=24.0.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json && node scripts/ensure-bin-modes.mjs",
     "build:test": "tsc -p tsconfig.test.json",
-    "test": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js dist-test/tests/memory-persistence-adapter.test.js dist-test/tests/metrics.test.js dist-test/tests/offline-demo.test.js dist-test/tests/sqlite-port.smoke.js dist-test/tests/sqlite-store.test.js dist-test/tests/local-vs-full-equivalence.test.js dist-test/tests/hybrid-retriever.test.js dist-test/tests/sqlite-scale.test.js dist-test/tests/code-provenance-resolvers.test.js dist-test/tests/git-workspace-sync.test.js dist-test/tests/mcp-server.test.js dist-test/tests/cli.test.js dist-test/tests/workspace-service-review.test.js",
+    "test": "npm run build && npm run build:test && node scripts/run-tests.mjs",
     "test:memory": "npm run build:test && node --test dist-test/tests/memory-retrieval.test.js dist-test/tests/memory-eligibility-matrix.test.js",
     "test:persistence": "npm run build:test && node --test dist-test/tests/memory-persistence-adapter.test.js",
     "test:sqlite": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-port.smoke.js",
+    "evaluate:tasks": "npm run build:test && node dist-test/examples/task-evaluation.js",
+    "replay:retrieval": "npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/retrieval-replay.js",
+    "replay:history": "npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/historical-replay.js",
+    "suggest:compiler": "npm run build:test && node dist-test/examples/compiler-suggestions.js",
+    "guide:compiler": "node dist-test/examples/review-guide.js",
+    "replay": "npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/drift-replay.js",
+    "replay:clients": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning dist-test/examples/client-replay.js",
+    "test:review": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/bound-review.test.js",
     "demo": "npm run build:test && node dist-test/examples/offline-memory.js",
+    "demo:review": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning scripts/review-workflow.mjs",
     "test:store": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/sqlite-store.test.js",
     "test:equivalence": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/local-vs-full-equivalence.test.js",
     "test:hybrid": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/hybrid-retriever.test.js",
@@ -23,6 +32,8 @@
     "test:git-sync": "npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/git-workspace-sync.test.js",
     "test:mcp": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/mcp-server.test.js",
     "test:cli": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/cli.test.js",
+    "test:host": "npm run build && npm run build:test && node --disable-warning=ExperimentalWarning --test dist-test/tests/ide-host.test.js",
+    "test:ide": "npm run build && node --test integrations/vscode/assistant.test.cjs integrations/vscode/guarded.test.cjs && python -I -B -S integrations/vscode/test_selection.py && python -I -B -S tests/host/test_call_evidence.py",
     "prepublishOnly": "npm test"
   },
   "dependencies": {
@@ -47,16 +58,24 @@
       "types": "./dist/cli/index.d.ts",
       "import": "./dist/cli/index.js"
     },
+    "./host": {
+      "types": "./dist/host/delivery.d.ts",
+      "import": "./dist/host/delivery.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "host-assets/inspect_call.py",
+    "docs/host-python.md",
+    "docs/ide.zh-CN.md",
     "README.md",
     "SPEC.md",
     "LICENSE"
   ],
   "bin": {
     "kairos": "./dist/cli/index.js",
-    "kairos-mcp": "./dist/mcp/server.js"
+    "kairos-mcp": "./dist/mcp/server.js",
+    "kairos-host": "./dist/host/bin.js"
   }
 }

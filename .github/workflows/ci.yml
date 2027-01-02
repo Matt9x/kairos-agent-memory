@@ -22,9 +22,13 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx tsc --noEmit
       - run: npm run build
       - run: npm test
       - run: npm run test:sqlite
+      - run: npm run test:ide
       - run: npm pack --dry-run

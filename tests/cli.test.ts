@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WorkspaceMemoryService } from '../src/index.js';
+import { seedLegacyDatabase } from './fixtures/storage-legacy.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CLI = join(ROOT, 'dist', 'cli', 'index.js');
@@ -117,7 +118,8 @@ test('CLI end-to-end: init, sync, doctor, inspect, recall and JSONL trace export
     assert.match(init.stdout, /\.kairos[\\/]memory\.db/);
     assert.match(init.stdout, /\.gitignore/);
     assert.match(init.stdout, /"mcpServers"/);
-    assert.match(init.stdout, /"kairos-mcp"/);
+    assert.match(init.stdout, /server\.js/);
+    assert.doesNotMatch(init.stdout, /"npx"/);
     assert.match(init.stdout, /\.cursor\/mcp\.json/);
     assert.match(init.stdout, /\.codex\/config\.toml/);
     assert.match(init.stdout, /\[mcp_servers\.kairos\]/);
@@ -353,4 +355,39 @@ test('CLI module is import-safe and exports runCli without executing the binary'
   assert.equal(process.exitCode, before, 'importing the CLI module must not mutate process.exitCode');
   const help = await mod.runCli(['--version']);
   assert.equal(help, 0);
+});
+
+test('legacy adoption is explicit, init-only and produces a local MCP config with the same database and policy', () => {
+  const repo = initRepo();
+  try {
+    const db = join(repo, 'legacy.sqlite');
+    seedLegacyDatabase(db, 3, {
+      kind: 'delete', scopeId: 'old', claimId: 'removed', commandId: 'c1', receiptId: 'r1',
+      now: '2026-01-01T00:00:00.000Z',
+    });
+    const flags = ['--db', db, '--scope', 'old', '--require-review', '--json'];
+    const before = readFileSync(db);
+    const initial = runCli(repo, ['init', ...flags]);
+    assert.equal(initial.status, 1);
+    assert.match(initial.stderr, /WORKSPACE_SCOPE_UNBOUND/);
+    const implicit = runCli(repo, ['inspect', 'survivor', '--adopt-unbound-scope', ...flags]);
+    assert.equal(implicit.status, 1);
+    assert.match(implicit.stderr, /only valid with init/);
+    assert.deepEqual(readFileSync(db), before);
+    const explicit = runCli(repo, ['init', '--adopt-unbound-scope', ...flags]);
+    assert.equal(explicit.status, 0, explicit.stderr);
+    const result = JSON.parse(explicit.stdout);
+    assert.equal(result.schemaVersion, 5);
+    const config = result.mcp.mcpServers.kairos;
+    assert.equal(config.command, process.execPath);
+    assert.ok(existsSync(config.args[0]));
+    assert.ok(config.args.includes('--require-review'));
+    assert.ok(!config.args.includes('--adopt-unbound-scope'));
+    assert.equal(config.args[config.args.indexOf('--db') + 1], db);
+    assert.equal(config.args[config.args.indexOf('--scope') + 1], 'old');
+    assert.equal(runCli(repo, ['inspect', 'survivor', ...flags]).status, 0);
+    assert.equal(runCli(repo, ['inspect', 'removed', ...flags]).status, 1);
+  } finally {
+    removeTree(repo);
+  }
 });

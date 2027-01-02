@@ -1,0 +1,175 @@
+{
+  "arms": [
+    {
+      "applied": 4,
+      "arm": "none",
+      "client": "codex",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 1,
+      "tokens": 103634
+    },
+    {
+      "applied": 4,
+      "arm": "date",
+      "client": "codex",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 1,
+      "tokens": 103908
+    },
+    {
+      "applied": 4,
+      "arm": "m4",
+      "client": "codex",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 1,
+      "tokens": 103698
+    },
+    {
+      "applied": 6,
+      "arm": "candidate",
+      "client": "codex",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 6,
+      "tokens": 104191
+    },
+    {
+      "applied": 5,
+      "arm": "current",
+      "client": "codex",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 5,
+      "tokens": 104086
+    },
+    {
+      "applied": 3,
+      "arm": "none",
+      "client": "opencode",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 1,
+      "tokens": 16748
+    },
+    {
+      "applied": 4,
+      "arm": "date",
+      "client": "opencode",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 1,
+      "tokens": 18165
+    },
+    {
+      "applied": 3,
+      "arm": "m4",
+      "client": "opencode",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 1,
+      "tokens": 16806
+    },
+    {
+      "applied": 6,
+      "arm": "candidate",
+      "client": "opencode",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 6,
+      "tokens": 17743
+    },
+    {
+      "applied": 6,
+      "arm": "current",
+      "client": "opencode",
+      "clientOk": 8,
+      "n": 8,
+      "passed": 5,
+      "tokens": 18236
+    }
+  ],
+  "averageMs": 16102.72128125,
+  "developmentDigest": "a3c6f93e4228066e03aa67d4b80ad418ce22721dab8a51028415f21ed9c85ca8",
+  "developmentRows": 96,
+  "expectedHours": 11.450824022222223,
+  "ids": [
+    "k05714b4203",
+    "k0a71b8f91f",
+    "k1bc081ebc7",
+    "k23cb1b0768",
+    "k3b17d54bb9",
+    "k4659673897",
+    "k553554a14e",
+    "k57923b2ba0"
+  ],
+  "interpretation": "Descriptive pilot SD, two-sided normal approximation at .05 and .8. Treat each owner as one unit. New sample cannot be assumed to resolve effects near 3 pp.",
+  "ownerCap": 64,
+  "planning": [
+    {
+      "client": "codex",
+      "detect3ppAt80": 2336,
+      "diff": 0.625,
+      "halfWidth64": 0.12679721655773452,
+      "mde64": 0.18124476286709967,
+      "n": 8,
+      "reference": "none",
+      "sd": 0.5175491695067657
+    },
+    {
+      "client": "codex",
+      "detect3ppAt80": 2336,
+      "diff": 0.625,
+      "halfWidth64": 0.12679721655773452,
+      "mde64": 0.18124476286709967,
+      "n": 8,
+      "reference": "m4",
+      "sd": 0.5175491695067657
+    },
+    {
+      "client": "codex",
+      "detect3ppAt80": 3582,
+      "diff": 0.125,
+      "halfWidth64": 0.15701025123987872,
+      "mde64": 0.2244314703920817,
+      "n": 8,
+      "reference": "current",
+      "sd": 0.6408699444616558
+    },
+    {
+      "client": "opencode",
+      "detect3ppAt80": 2336,
+      "diff": 0.625,
+      "halfWidth64": 0.12679721655773452,
+      "mde64": 0.18124476286709967,
+      "n": 8,
+      "reference": "none",
+      "sd": 0.5175491695067657
+    },
+    {
+      "client": "opencode",
+      "detect3ppAt80": 2336,
+      "diff": 0.625,
+      "halfWidth64": 0.12679721655773452,
+      "mde64": 0.18124476286709967,
+      "n": 8,
+      "reference": "m4",
+      "sd": 0.5175491695067657
+    },
+    {
+      "client": "opencode",
+      "detect3ppAt80": 1091,
+      "diff": 0.125,
+      "halfWidth64": 0.08661898902185484,
+      "mde64": 0.12381374411247953,
+      "n": 8,
+      "reference": "current",
+      "sd": 0.3535533905932738
+    }
+  ],
+  "rechecks": 0,
+  "seed": 81041,
+  "setupFailures": 0
+}

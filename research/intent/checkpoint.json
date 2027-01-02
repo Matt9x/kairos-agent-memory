@@ -1,0 +1,27 @@
+{
+  "base": "d31d5bab76c229d33783b3482cb743bf2790aafd",
+  "blindReviewed": 0,
+  "firstUnfinishedStep": "authorized_old_metadata_and_archives",
+  "kind": "pre-acquisition-stop/1",
+  "licenseChecks": 0,
+  "locks": {
+    "SELECTION.zh-CN.md": "5b29dc857ecec43b9006191723efdacf055420ff8aee94f3d4af07067460204e",
+    "acquire.py": "7750b5be5c20e300e0a88cbf9d4c376bcf7813233cd306bf00ecb9725e928e58",
+    "inventory.py": "954c6e0caca7849be8e43b2d264ba1c38ef452131dbb5ec7d1d0ef0ffd4e47cb",
+    "source-plan.json": "07fb837d299c3b47f9475c66145d07de5f04634b9b3b4a4f6b95da278dd756b2"
+  },
+  "matchedPairs": 0,
+  "modelCalls": 0,
+  "nativeSessions": 0,
+  "networkRequests": 0,
+  "newArchives": 0,
+  "observedAt": "2026-12-31T11:10:12+08:00",
+  "oldArchives": 0,
+  "oldTemplateInventories": 0,
+  "prelistedOwners": 160,
+  "qualifiedOwners": 0,
+  "stop": "owner_time_window_no_further_sampling",
+  "targetMax": 16,
+  "verifiedIdentities": 0,
+  "wordedTasks": 0
+}

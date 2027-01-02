@@ -1,0 +1,7128 @@
+{
+  "bootstrap": {
+    "draws": 10000,
+    "limits": "nearest rank 2.5%, 97.5%",
+    "paired": "repository",
+    "seed": 121630
+  },
+  "caller": {
+    "adviceChangesAllOld": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "bindingStampChangesAllOld": {
+      "builtin": 1,
+      "compiler": 1,
+      "file": 0,
+      "reference": 1,
+      "symbol": 1
+    },
+    "bindingStampChangesPaired": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "byRepository": [
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 3,
+        "slot": 12
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 3,
+        "slot": 21
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 5,
+              "rate": 0.83333333
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 6,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 8,
+        "slot": 25
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 17,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 17,
+        "slot": 27
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 1,
+        "slot": 31
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 16,
+              "rate": 0.61538462
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 19,
+              "rate": 0.73076923
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 21,
+              "rate": 0.80769231
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 16,
+              "rate": 0.61538462
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 16,
+              "rate": 0.61538462
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 16,
+              "rate": 0.61538462
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 26,
+        "slot": 32
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 1,
+              "rate": 0.04347826
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 3,
+              "rate": 0.13043478
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 15,
+              "rate": 0.65217391
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 1,
+              "rate": 0.04347826
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 1,
+              "rate": 0.04347826
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 1,
+              "rate": 0.04347826
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 23,
+        "slot": 33
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 3,
+              "rate": 0.23076923
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 4,
+              "rate": 0.30769231
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 13,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 3,
+              "rate": 0.23076923
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 3,
+              "rate": 0.23076923
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 3,
+              "rate": 0.23076923
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 13,
+        "slot": 41
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 8,
+              "rate": 0.30769231
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 8,
+              "rate": 0.30769231
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 26,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 8,
+              "rate": 0.30769231
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 8,
+              "rate": 0.30769231
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 26,
+              "numerator": 8,
+              "rate": 0.30769231
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 31,
+        "slot": 43
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 9,
+              "rate": 0.47368421
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 12,
+              "rate": 0.63157895
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 19,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 9,
+              "rate": 0.47368421
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 9,
+              "rate": 0.47368421
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 9,
+              "rate": 0.47368421
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 26,
+        "slot": 45
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 14,
+              "numerator": 6,
+              "rate": 0.42857143
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 14,
+              "numerator": 14,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 14,
+              "numerator": 4,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 15,
+        "slot": 48
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 5,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 7,
+        "slot": 51
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 1,
+        "slot": 54
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 10,
+              "numerator": 10,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 10,
+              "numerator": 1,
+              "rate": 0.1
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 10,
+        "slot": 55
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 16,
+              "numerator": 1,
+              "rate": 0.0625
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 16,
+              "numerator": 7,
+              "rate": 0.4375
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 16,
+              "numerator": 16,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 16,
+              "numerator": 1,
+              "rate": 0.0625
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 16,
+              "numerator": 1,
+              "rate": 0.0625
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 16,
+              "numerator": 1,
+              "rate": 0.0625
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 23,
+        "slot": 60
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 2,
+        "slot": 68
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 2,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 4,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 4,
+        "slot": 71
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 28,
+              "numerator": 3,
+              "rate": 0.10714286
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 28,
+              "numerator": 3,
+              "rate": 0.10714286
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 28,
+              "numerator": 18,
+              "rate": 0.64285714
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 28,
+              "numerator": 3,
+              "rate": 0.10714286
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 28,
+              "numerator": 3,
+              "rate": 0.10714286
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 28,
+              "numerator": 3,
+              "rate": 0.10714286
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 28,
+        "slot": 72
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 13,
+              "rate": 0.43333333
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 15,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 30,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 13,
+              "rate": 0.43333333
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 13,
+              "rate": 0.43333333
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 13,
+              "rate": 0.43333333
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 31,
+        "slot": 73
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 3,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 12,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 12,
+        "slot": 77
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 2,
+              "rate": 0.0952381
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 2,
+              "rate": 0.0952381
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 21,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 2,
+              "rate": 0.0952381
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 2,
+              "rate": 0.0952381
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 2,
+              "rate": 0.0952381
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 21,
+        "slot": 79
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 18,
+              "rate": 0.85714286
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 21,
+        "slot": 81
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 8,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 10,
+              "rate": 0.83333333
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 12,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 8,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 8,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 8,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 13,
+        "slot": 82
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 24,
+              "numerator": 1,
+              "rate": 0.04166667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 24,
+              "numerator": 2,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 24,
+              "numerator": 11,
+              "rate": 0.45833333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 24,
+              "numerator": 1,
+              "rate": 0.04166667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 24,
+              "numerator": 1,
+              "rate": 0.04166667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 24,
+              "numerator": 1,
+              "rate": 0.04166667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 24,
+        "slot": 84
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 2,
+        "slot": 85
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 1,
+        "slot": 92
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 30,
+        "slot": 100
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 15,
+              "numerator": 12,
+              "rate": 0.8
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 15,
+              "numerator": 13,
+              "rate": 0.86666667
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 15,
+              "numerator": 15,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 15,
+              "numerator": 12,
+              "rate": 0.8
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 15,
+              "numerator": 12,
+              "rate": 0.8
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 15,
+              "numerator": 12,
+              "rate": 0.8
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 17,
+        "slot": 103
+      }
+    ],
+    "changedDecisions": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "directAdvisorAllOld": {
+      "ambiguous-binding": 4,
+      "choose-helper": 493,
+      "unresolved-call": 3
+    },
+    "directAdvisorPaired": {
+      "ambiguous-binding": 2,
+      "choose-helper": 409,
+      "unresolved-call": 2
+    },
+    "oldOwners": 37,
+    "oldUnits": 500,
+    "original": {
+      "builtin": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 91,
+          "rate": 0.24074074
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "compiler": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 118,
+          "rate": 0.31216931
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "file": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 291,
+          "rate": 0.76984127
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "reference": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 91,
+          "rate": 0.24074074
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "symbol": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 91,
+          "rate": 0.24074074
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "originalExclusions": {
+      "old-wrong-span": 1,
+      "unknown-absent-path": 86
+    },
+    "pairedIntervals": [
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "symbol",
+        "baselineErrors": 0,
+        "cases": 35,
+        "errors": 0,
+        "introduced": 0,
+        "metric": "stalePass",
+        "relative95": {
+          "defined": 0,
+          "high": null,
+          "low": null,
+          "undefined": 10000
+        },
+        "relativeReduction": null
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.66089109,
+          "low": 0.39295393,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.52910053,
+        "arm": "targeted",
+        "avoided": 200,
+        "baseline": "file",
+        "baselineErrors": 291,
+        "cases": 378,
+        "errors": 91,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.80139373,
+          "low": 0.57099698,
+          "undefined": 0
+        },
+        "relativeReduction": 0.68728522
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "symbol",
+        "baselineErrors": 91,
+        "cases": 378,
+        "errors": 91,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "relativeReduction": 0.0
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.11370262,
+          "low": 0.03822938,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.07142857,
+        "arm": "targeted",
+        "avoided": 27,
+        "baseline": "compiler",
+        "baselineErrors": 118,
+        "cases": 378,
+        "errors": 91,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.35384615,
+          "low": 0.1459854,
+          "undefined": 0
+        },
+        "relativeReduction": 0.22881356
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "reference",
+        "baselineErrors": 91,
+        "cases": 378,
+        "errors": 91,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "relativeReduction": 0.0
+      }
+    ],
+    "retainedOwners": 28,
+    "retainedUnits": 413,
+    "revised": {
+      "builtin": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 91,
+          "rate": 0.24074074
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "compiler": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 118,
+          "rate": 0.31216931
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "file": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 291,
+          "rate": 0.76984127
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "reference": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 91,
+          "rate": 0.24074074
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "symbol": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 91,
+          "rate": 0.24074074
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "targeted": {
+        "extra": {
+          "denominator": 378,
+          "numerator": 91,
+          "rate": 0.24074074
+        },
+        "stale": {
+          "denominator": 35,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "upgradeBlocksPaired": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "upgradeUnknownPaired": 0
+  },
+  "defaultChange": false,
+  "evidence": "previously-seen-structural-regression",
+  "humanComparison": null,
+  "neighbor": {
+    "adviceChangesAllOld": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "bindingStampChangesAllOld": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "bindingStampChangesPaired": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "byRepository": [
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 9,
+              "numerator": 4,
+              "rate": 0.44444444
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 9,
+              "numerator": 4,
+              "rate": 0.44444444
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 9,
+              "numerator": 9,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 9,
+              "numerator": 4,
+              "rate": 0.44444444
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 9,
+              "numerator": 4,
+              "rate": 0.44444444
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 9,
+              "numerator": 4,
+              "rate": 0.44444444
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 9,
+        "slot": 25
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 3,
+        "slot": 27
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 4,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 4,
+        "slot": 31
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 8,
+              "rate": 0.72727273
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 8,
+              "rate": 0.72727273
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 8,
+              "rate": 0.72727273
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 8,
+              "rate": 0.72727273
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 8,
+              "rate": 0.72727273
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 8,
+              "rate": 0.72727273
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 11,
+        "slot": 32
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 4,
+              "rate": 0.33333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 12,
+        "slot": 33
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 6,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 6,
+        "slot": 41
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 22,
+              "numerator": 5,
+              "rate": 0.22727273
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 22,
+              "numerator": 5,
+              "rate": 0.22727273
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 22,
+              "numerator": 22,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 22,
+              "numerator": 5,
+              "rate": 0.22727273
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 22,
+              "numerator": 5,
+              "rate": 0.22727273
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 22,
+              "numerator": 5,
+              "rate": 0.22727273
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 24,
+        "slot": 43
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 7,
+              "rate": 0.58333333
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 7,
+              "rate": 0.58333333
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 12,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 7,
+              "rate": 0.58333333
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 7,
+              "rate": 0.58333333
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 7,
+              "rate": 0.58333333
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 15,
+        "slot": 45
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 12,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 12,
+              "numerator": 2,
+              "rate": 0.16666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 12,
+        "slot": 48
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 4,
+        "slot": 51
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 6,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 6,
+        "slot": 55
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 9,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 10,
+        "slot": 60
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 2,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 2,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 2,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 2,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 2,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 4,
+        "slot": 68
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 9,
+        "slot": 71
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 18,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 18,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 18,
+              "numerator": 6,
+              "rate": 0.33333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 18,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 18,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 18,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 18,
+        "slot": 72
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 20,
+              "numerator": 6,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 20,
+              "numerator": 7,
+              "rate": 0.35
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 20,
+              "numerator": 20,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 20,
+              "numerator": 6,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 20,
+              "numerator": 6,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 20,
+              "numerator": 6,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 20,
+        "slot": 73
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 5,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 5,
+              "numerator": 2,
+              "rate": 0.4
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 5,
+        "slot": 77
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 4,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 4,
+        "slot": 79
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 1,
+              "rate": 0.09090909
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 1,
+              "rate": 0.09090909
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 7,
+              "rate": 0.63636364
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 1,
+              "rate": 0.09090909
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 1,
+              "rate": 0.09090909
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 11,
+              "numerator": 1,
+              "rate": 0.09090909
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 11,
+        "slot": 81
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 7,
+              "numerator": 2,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 7,
+              "numerator": 2,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 7,
+              "numerator": 7,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 7,
+              "numerator": 2,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 7,
+              "numerator": 2,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 7,
+              "numerator": 2,
+              "rate": 0.28571429
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 8,
+        "slot": 82
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 2,
+              "rate": 0.15384615
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 2,
+              "rate": 0.15384615
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 10,
+              "rate": 0.76923077
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 2,
+              "rate": 0.15384615
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 2,
+              "rate": 0.15384615
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 13,
+              "numerator": 2,
+              "rate": 0.15384615
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 13,
+        "slot": 84
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 12,
+        "slot": 100
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 3,
+              "numerator": 3,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 4,
+        "slot": 103
+      }
+    ],
+    "changedDecisions": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "directAdvisorAllOld": {
+      "choose-helper": 33,
+      "no-direct-call": 87,
+      "unresolved-call": 163
+    },
+    "directAdvisorPaired": {
+      "choose-helper": 25,
+      "no-direct-call": 72,
+      "unresolved-call": 127
+    },
+    "oldOwners": 31,
+    "oldUnits": 283,
+    "original": {
+      "builtin": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 49,
+          "rate": 0.24378109
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "compiler": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 50,
+          "rate": 0.24875622
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "file": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 160,
+          "rate": 0.7960199
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "reference": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 49,
+          "rate": 0.24378109
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "symbol": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 49,
+          "rate": 0.24378109
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "originalExclusions": {
+      "unknown-absent-path": 59
+    },
+    "pairedIntervals": [
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "symbol",
+        "baselineErrors": 0,
+        "cases": 23,
+        "errors": 0,
+        "introduced": 0,
+        "metric": "stalePass",
+        "relative95": {
+          "defined": 0,
+          "high": null,
+          "low": null,
+          "undefined": 10000
+        },
+        "relativeReduction": null
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.66901408,
+          "low": 0.42173913,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.55223881,
+        "arm": "targeted",
+        "avoided": 111,
+        "baseline": "file",
+        "baselineErrors": 160,
+        "cases": 201,
+        "errors": 49,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.79518072,
+          "low": 0.57553957,
+          "undefined": 0
+        },
+        "relativeReduction": 0.69375
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "symbol",
+        "baselineErrors": 49,
+        "cases": 201,
+        "errors": 49,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "relativeReduction": 0.0
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.01477833,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.00497512,
+        "arm": "targeted",
+        "avoided": 1,
+        "baseline": "compiler",
+        "baselineErrors": 50,
+        "cases": 201,
+        "errors": 49,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.05882353,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "relativeReduction": 0.02
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "reference",
+        "baselineErrors": 49,
+        "cases": 201,
+        "errors": 49,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "relativeReduction": 0.0
+      }
+    ],
+    "retainedOwners": 23,
+    "retainedUnits": 224,
+    "revised": {
+      "builtin": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 49,
+          "rate": 0.24378109
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "compiler": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 50,
+          "rate": 0.24875622
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "file": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 160,
+          "rate": 0.7960199
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "reference": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 49,
+          "rate": 0.24378109
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "symbol": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 49,
+          "rate": 0.24378109
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "targeted": {
+        "extra": {
+          "denominator": 201,
+          "numerator": 49,
+          "rate": 0.24378109
+        },
+        "stale": {
+          "denominator": 23,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "upgradeBlocksPaired": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "upgradeUnknownPaired": 0
+  },
+  "newlyResolvableOutsideFrozenRates": 2,
+  "primary": {
+    "adviceChangesAllOld": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "bindingStampChangesAllOld": {
+      "builtin": 1,
+      "compiler": 1,
+      "file": 0,
+      "reference": 1,
+      "symbol": 1
+    },
+    "bindingStampChangesPaired": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "byRepository": [
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 2,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 5,
+        "slot": 12
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 3,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 3,
+        "slot": 21
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 5,
+              "rate": 0.83333333
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 6,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 5,
+              "rate": 0.83333333
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 3,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 6,
+              "numerator": 5,
+              "rate": 0.83333333
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 8,
+        "slot": 25
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 19,
+        "slot": 27
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 1,
+        "slot": 31
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 29,
+              "rate": 0.725
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 32,
+              "rate": 0.8
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 34,
+              "rate": 0.85
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 32,
+              "rate": 0.8
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 29,
+              "rate": 0.725
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 32,
+              "rate": 0.8
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 40,
+        "slot": 32
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 1,
+              "rate": 0.025
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 5,
+              "rate": 0.125
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 28,
+              "rate": 0.7
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 2,
+              "rate": 0.05
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 1,
+              "rate": 0.025
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 40,
+              "numerator": 2,
+              "rate": 0.05
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 40,
+        "slot": 33
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 27,
+              "numerator": 1,
+              "rate": 0.03703704
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 27,
+              "numerator": 2,
+              "rate": 0.07407407
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 27,
+              "numerator": 27,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 27,
+              "numerator": 2,
+              "rate": 0.07407407
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 27,
+              "numerator": 1,
+              "rate": 0.03703704
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 27,
+              "numerator": 2,
+              "rate": 0.07407407
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 31,
+        "slot": 41
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 9,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 9,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 30,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 9,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 9,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 30,
+              "numerator": 9,
+              "rate": 0.3
+            },
+            "stale": {
+              "denominator": 10,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 40,
+        "slot": 43
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 11,
+              "rate": 0.44
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 16,
+              "rate": 0.64
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 25,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 14,
+              "rate": 0.56
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 11,
+              "rate": 0.44
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 14,
+              "rate": 0.56
+            },
+            "stale": {
+              "denominator": 7,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 32,
+        "slot": 45
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 7,
+              "rate": 0.33333333
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 10,
+              "rate": 0.47619048
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 21,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 10,
+              "rate": 0.47619048
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 7,
+              "rate": 0.33333333
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 10,
+              "rate": 0.47619048
+            },
+            "stale": {
+              "denominator": 5,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 26,
+        "slot": 48
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 4,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 4,
+              "numerator": 1,
+              "rate": 0.25
+            },
+            "stale": {
+              "denominator": 6,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 10,
+        "slot": 51
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 1,
+        "slot": 54
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 2,
+              "rate": 0.10526316
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 2,
+              "rate": 0.10526316
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 19,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 2,
+              "rate": 0.10526316
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 2,
+              "rate": 0.10526316
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 19,
+              "numerator": 2,
+              "rate": 0.10526316
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 19,
+        "slot": 55
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 1,
+              "rate": 0.03448276
+            },
+            "stale": {
+              "denominator": 11,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 15,
+              "rate": 0.51724138
+            },
+            "stale": {
+              "denominator": 11,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 29,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 11,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 8,
+              "rate": 0.27586207
+            },
+            "stale": {
+              "denominator": 11,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 1,
+              "rate": 0.03448276
+            },
+            "stale": {
+              "denominator": 11,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 29,
+              "numerator": 8,
+              "rate": 0.27586207
+            },
+            "stale": {
+              "denominator": 11,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 40,
+        "slot": 60
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 1,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 2,
+        "slot": 68
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 5,
+              "rate": 0.625
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 8,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 3,
+              "rate": 0.375
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 8,
+              "numerator": 4,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 8,
+        "slot": 71
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 3,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 3,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 24,
+              "rate": 0.66666667
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 3,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 3,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 3,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 36,
+        "slot": 72
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 34,
+              "numerator": 14,
+              "rate": 0.41176471
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 34,
+              "numerator": 17,
+              "rate": 0.5
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 34,
+              "numerator": 34,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 34,
+              "numerator": 16,
+              "rate": 0.47058824
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 34,
+              "numerator": 14,
+              "rate": 0.41176471
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 34,
+              "numerator": 16,
+              "rate": 0.47058824
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 36,
+        "slot": 73
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 2,
+              "rate": 0.08
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 4,
+              "rate": 0.16
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 25,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 4,
+              "rate": 0.16
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 2,
+              "rate": 0.08
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 25,
+              "numerator": 4,
+              "rate": 0.16
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 25,
+        "slot": 77
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 37,
+              "numerator": 2,
+              "rate": 0.05405405
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 37,
+              "numerator": 2,
+              "rate": 0.05405405
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 37,
+              "numerator": 37,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 37,
+              "numerator": 2,
+              "rate": 0.05405405
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 37,
+              "numerator": 2,
+              "rate": 0.05405405
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 37,
+              "numerator": 2,
+              "rate": 0.05405405
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 37,
+        "slot": 79
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 19,
+              "rate": 0.82608696
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 23,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 23,
+        "slot": 81
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 15,
+              "rate": 0.71428571
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 18,
+              "rate": 0.85714286
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 21,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 17,
+              "rate": 0.80952381
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 15,
+              "rate": 0.71428571
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 21,
+              "numerator": 17,
+              "rate": 0.80952381
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 22,
+        "slot": 82
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 3,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 4,
+              "rate": 0.11111111
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 13,
+              "rate": 0.36111111
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 4,
+              "rate": 0.11111111
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 3,
+              "rate": 0.08333333
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 4,
+              "rate": 0.11111111
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 36,
+        "slot": 84
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            }
+          }
+        },
+        "retained": 2,
+        "slot": 85
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 0,
+              "numerator": 0,
+              "rate": null
+            },
+            "stale": {
+              "denominator": 1,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 1,
+        "slot": 92
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 36,
+              "numerator": 0,
+              "rate": 0.0
+            },
+            "stale": {
+              "denominator": 4,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 40,
+        "slot": 100
+      },
+      {
+        "rates": {
+          "builtin": {
+            "extra": {
+              "denominator": 38,
+              "numerator": 32,
+              "rate": 0.84210526
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "compiler": {
+            "extra": {
+              "denominator": 38,
+              "numerator": 36,
+              "rate": 0.94736842
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "file": {
+            "extra": {
+              "denominator": 38,
+              "numerator": 38,
+              "rate": 1.0
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "reference": {
+            "extra": {
+              "denominator": 38,
+              "numerator": 33,
+              "rate": 0.86842105
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "symbol": {
+            "extra": {
+              "denominator": 38,
+              "numerator": 32,
+              "rate": 0.84210526
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          },
+          "targeted": {
+            "extra": {
+              "denominator": 38,
+              "numerator": 33,
+              "rate": 0.86842105
+            },
+            "stale": {
+              "denominator": 2,
+              "numerator": 0,
+              "rate": 0.0
+            }
+          }
+        },
+        "retained": 40,
+        "slot": 103
+      }
+    ],
+    "changedDecisions": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "directAdvisorAllOld": {
+      "ambiguous-binding": 5,
+      "direct-call": 728,
+      "unresolved-call": 3
+    },
+    "directAdvisorPaired": {
+      "ambiguous-binding": 3,
+      "direct-call": 618,
+      "unresolved-call": 2
+    },
+    "oldOwners": 37,
+    "oldUnits": 736,
+    "original": {
+      "builtin": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 140,
+          "rate": 0.24955437
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "compiler": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 187,
+          "rate": 0.33333333
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "file": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 447,
+          "rate": 0.79679144
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "reference": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 169,
+          "rate": 0.30124777
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "symbol": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 140,
+          "rate": 0.24955437
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "originalExclusions": {
+      "old-wrong-span": 1,
+      "unknown-absent-path": 112
+    },
+    "pairedIntervals": [
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "symbol",
+        "baselineErrors": 0,
+        "cases": 62,
+        "errors": 0,
+        "introduced": 0,
+        "metric": "stalePass",
+        "relative95": {
+          "defined": 0,
+          "high": null,
+          "low": null,
+          "undefined": 10000
+        },
+        "relativeReduction": null
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.64409722,
+          "low": 0.34789157,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.49554367,
+        "arm": "targeted",
+        "avoided": 278,
+        "baseline": "file",
+        "baselineErrors": 447,
+        "cases": 561,
+        "errors": 169,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.77602524,
+          "low": 0.4626087,
+          "undefined": 0
+        },
+        "relativeReduction": 0.62192394
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": -0.0268714,
+          "low": -0.082397,
+          "undefined": 0
+        },
+        "absoluteReduction": -0.0516934,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "symbol",
+        "baselineErrors": 140,
+        "cases": 561,
+        "errors": 169,
+        "introduced": 29,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": -0.10738255,
+          "low": -0.44565217,
+          "undefined": 0
+        },
+        "relativeReduction": -0.20714286
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.06180666,
+          "low": 0.00938086,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.03208556,
+        "arm": "targeted",
+        "avoided": 18,
+        "baseline": "compiler",
+        "baselineErrors": 187,
+        "cases": 561,
+        "errors": 169,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.18947368,
+          "low": 0.03314917,
+          "undefined": 0
+        },
+        "relativeReduction": 0.09625668
+      },
+      {
+        "absolute95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "absoluteReduction": 0.0,
+        "arm": "targeted",
+        "avoided": 0,
+        "baseline": "reference",
+        "baselineErrors": 169,
+        "cases": 561,
+        "errors": 169,
+        "introduced": 0,
+        "metric": "extraReview",
+        "relative95": {
+          "defined": 10000,
+          "high": 0.0,
+          "low": 0.0,
+          "undefined": 0
+        },
+        "relativeReduction": 0.0
+      }
+    ],
+    "retainedOwners": 28,
+    "retainedUnits": 623,
+    "revised": {
+      "builtin": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 140,
+          "rate": 0.24955437
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "compiler": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 187,
+          "rate": 0.33333333
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "file": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 447,
+          "rate": 0.79679144
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "reference": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 169,
+          "rate": 0.30124777
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "symbol": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 140,
+          "rate": 0.24955437
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      },
+      "targeted": {
+        "extra": {
+          "denominator": 561,
+          "numerator": 169,
+          "rate": 0.30124777
+        },
+        "stale": {
+          "denominator": 62,
+          "numerator": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "upgradeBlocksPaired": {
+      "builtin": 0,
+      "compiler": 0,
+      "file": 0,
+      "reference": 0,
+      "symbol": 0
+    },
+    "upgradeUnknownPaired": 0
+  },
+  "schema": "kairos/js-known-regression-summary-v1",
+  "sha256": {
+    "boundaries.json": "b8f9f6524614234a8f16e87f88c52ec37339adb492d969b4379807ce8ba2a00b",
+    "builds.json": "49de80e6499f0aa71171d4c2dc1c5ea84643637e1c9103587df0454d7967c388",
+    "classification.json": "2e53c1d8e3c3b7bdbf2be6a421fa6d7fb229fc3333e28b6f170813d30bd83fa0",
+    "decisions.json": "b69e21fb49b87192b4c5914dd0aa9c9fab11eb9d8c5f7b4f5ea1c7946b94ce0e"
+  }
+}

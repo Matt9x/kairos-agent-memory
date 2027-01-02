@@ -1,0 +1,54 @@
+[
+  {
+    "id": "no-default",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "candidate": [
+      "U",
+      "pick",
+      "nearby"
+    ]
+  },
+  {
+    "id": "default",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "candidate": [
+      "U",
+      "pick",
+      "nearby"
+    ]
+  },
+  {
+    "id": "reverse",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "candidate": [
+      "U",
+      "pick",
+      "nearby"
+    ]
+  },
+  {
+    "id": "constrained",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "candidate": [
+      "U",
+      "pick",
+      "nearby"
+    ]
+  }
+]

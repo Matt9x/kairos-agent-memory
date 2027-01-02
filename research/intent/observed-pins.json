@@ -1,0 +1,16 @@
+{
+  "decision": "hold",
+  "inputs": {
+    "contracts.json": "8552e3e6074b1d3923a6af364f6e6d10e4e0c33e09268704ffbe9820e0bcff17",
+    "incomplete.json": "79b43b4899fb5fd6aa4b5e3d315040830088632e786a0e9714cb05c2589db70e",
+    "observations.json": "35a5cab985edbdc7e345b3b4c3d5f37cebbcc193891cacfb436c68db4171c528",
+    "rows.jsonl": "a171fd314789346fe6095cadf342ff54c508754d057a6f6ba6097ee78b289835",
+    "sessions.json": "af58f913488bb2a8556251b68472f4019543e95ed2e18c7ca8dc8c423ab137df",
+    "submissions.jsonl": "b8f539174adcd1e6acd977c95e0b19aff387d142d2a8142423573fd2cebf33fc",
+    "wire.jsonl": "28dbecba715a3ad3baa900f48ec1f8d02edd7c674dfc399703c61aff96793369"
+  },
+  "kind": "post-run-consistency-only",
+  "officialSummary": false,
+  "rebuiltFromIndependentBytes": true,
+  "sourceCommit": "7078da26fd774c4d32ae6b6447a1b675d0ce0922"
+}

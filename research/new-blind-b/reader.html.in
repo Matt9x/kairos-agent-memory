@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@HASH@@'; base-uri 'none'; form-action 'none'">
+<title>Kairos · 旧版词面盲审</title>
+<style>
+@@STYLE@@
+.readhead button{font-size:14px}.fact{word-break:break-word}.fact code{font-size:15px;color:var(--accent)}
+.kicker{flex-wrap:wrap}.pos span:nth-child(2){background:#eff3ef;color:var(--ink)}
+#details{padding-top:13px;display:grid;gap:6px}
+#details input[type=number]{width:100%;border:1px solid #cad7cf;padding:8px 11px;border-radius:6px}
+#promptsState{font-size:13px;margin-top:5px;color:var(--muted)}#prompt{white-space:pre-wrap}
+#code button.ln{color:#9bb6af;text-decoration:none}#code button.ln:hover{color:#162b2e}
+#anchorGroup input{border:1px solid #cad7cf;border-radius:6px;padding:8px}
+#premises{margin-top:3px}.empty{min-height:clamp(260px,42vh,440px)}
+#questionLabel{overflow-wrap:anywhere}.step{font-weight:600;font-size:14px}.actions{flex-wrap:wrap}
+@media(max-width:560px){.readhead{flex-wrap:wrap}.actions{justify-content:flex-end}.identity .mark{display:none}.bar{gap:4px}.actions button{padding:4px 7px}.right .kicker code{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar">
+  <div class="identity"><span aria-hidden="true" class="mark"><svg viewBox="0 0 30 30" width="25" height="25" fill="none" stroke="#e8f6eb" stroke-linecap="round" stroke-width="3"><path d="M7 5v20M23 5L10 16l12 9"/><circle cx="23" cy="15" r="1.8" fill="#e8f6eb" stroke="none"/></svg></span><strong>Kairos</strong><span>M6 / B</span></div>
+  <div class="actions"><button id="import">导入答卷</button><button id="export" class="primary">导出 JSON</button></div>
+</div></header>
+<main class="shell">
+  <div class="titleline">
+    <div><h1>旧版词面盲审</h1><p class="sub">先选同目录的 prompts.json，再从 sources 文件夹选择旧文件。只核对旧版，不执行代码。</p></div>
+    <div class="switch" role="group" aria-label="审阅范围"><button id="starter" aria-pressed="true">每个所有者一题</button><button id="full" aria-pressed="false">全部题目</button></div>
+  </div>
+  <nav class="navigator" aria-label="题目导航">
+    <div class="progress"><b id="progress"></b><progress id="meter" aria-label="当前答卷进度"></progress></div>
+    <select id="question" aria-label="定位题目"></select>
+    <div class="navtools"><button id="previous">上一题</button><button id="next">下一题</button><button id="todo">下个未审</button></div>
+  </nav>
+  <p class="status" role="status" id="status">本页只在本地运行。离开前请导出答卷。</p>
+  <div class="grid">
+    <article class="sheet" aria-label="旧版源码">
+      <div class="readhead"><div><h2 id="questionLabel"></h2><p id="promptsState">待载入题卡</p></div>
+        <div class="actions"><button id="openPrompts">载入题卡</button><button id="openSources">载入旧文件</button></div></div>
+      <div class="pos"><span id="target"></span><span id="sourceState"></span></div>
+      <div class="source">
+        <div class="empty" id="empty">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 7h15l9 9v20H9zM24 7v10h9M18 22l-4 4 4 4M24 22l4 4-4 4"/></svg>
+          <b>核对旧文件中的调用</b><p>可一次选择多份 .txt 文件。仅显示与下方 SHA-256 匹配的文本。</p>
+          <button id="begin">选择题卡</button>
+        </div>
+        <div id="reader" hidden>
+          <div class="toolbar"><button id="jump">看调用方</button><input id="query" type="search" placeholder="查找文本" aria-label="查找源码文本"><button id="find">查找下一处</button></div>
+          <div id="code" tabindex="0" aria-label="已核验的旧源码"></div>
+        </div>
+      </div>
+      <div class="hash"><small>旧文件 SHA-256</small><code id="sha"></code>
+        <details><summary>文件位置与计数说明</summary><p>源码文件以旧文件哈希值加 .txt 命名。行和列从 1 开始，列按 UTF-16 计数。</p><p id="notice"></p>
+          <p>只数指定函数自身代码块中的语法出现次数，不推断执行频率。排除注释、类型、嵌套函数与类。字符串按解析后的值匹配。比较运算符与字面值所在一侧都须一致。</p></details>
+      </div>
+    </article>
+    <section class="sheet right" aria-label="人工判断">
+      <div class="kicker"><span id="reviewState">待审</span><code id="unitId"></code></div>
+      <h2>请核对调用关系并计数</h2>
+      <p class="sub">左侧标明调用方的声明起点。判断它是否在自身代码块中，直接用函数名调用以下同文件顶层函数。忽略嵌套函数、类、可选调用和同名局部变量。</p>
+      <div class="fact"><strong>待核对的被调方　</strong><code id="subject">待载入</code><p id="prompt">题卡与旧文件均核对哈希后方可记录。</p></div>
+      <hr>
+      <fieldset id="verdict" disabled><legend>是否有这项直接调用？</legend><div class="choices">
+        <label><input type="radio" name="direct" value="yes">有调用</label><label><input type="radio" name="direct" value="no">无调用</label><label><input type="radio" name="direct" value="unknown">无法确定</label>
+      </div></fieldset>
+      <div id="details" hidden>
+        <label class="step" for="count">被调方自身出现上述操作的次数</label>
+        <input id="count" type="number" min="0" step="1" inputmode="numeric" placeholder="按源码计数，可以为零">
+        <fieldset id="premises"><legend>日后复核这条断言，你会保留哪些来源？</legend><div class="choices">
+          <label><input type="radio" name="choice" value="anchors">函数声明</label><label><input type="radio" name="choice" value="file">整个文件</label><label><input type="radio" name="choice" value="abstain">暂不选择</label>
+        </div></fieldset>
+        <div id="anchorGroup" hidden><label for="anchors">声明起点</label><input id="anchors" type="text" autocomplete="off" placeholder="示例 12:1, 38:1">
+          <p class="sub">点击行号可填入首个非空白字符的位置。请核准每处声明的行号和列号，再独立选择最少来源。</p></div>
+      </div>
+      <button class="primary" id="save" disabled>记录并继续</button>
+      <div id="validation" role="status">请先选择题卡与旧文件。</div>
+      <button id="clear" hidden>清除此题记录</button>
+    </section>
+  </div>
+  <div class="foot"><div id="exportScope"></div><div>只检查输入格式，不评判对错。页面关闭后记录将丢失。</div></div>
+  <input type="file" id="promptFile" accept=".json" hidden aria-label="本地旧题卡">
+  <input type="file" id="files" multiple accept=".txt" hidden aria-label="本地旧文件">
+  <input type="file" id="answers" accept=".json" hidden aria-label="本地答卷">
+  <noscript>离线盲审需要本地 JavaScript 支持。</noscript>
+</main>
+<script type="application/json" id="old-index">@@META@@</script>
+<script>@@CODE@@</script>
+</body>
+</html>

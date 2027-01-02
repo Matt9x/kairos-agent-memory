@@ -1,0 +1,3205 @@
+{
+  "plan": "07fb837d299c3b47f9475c66145d07de5f04634b9b3b4a4f6b95da278dd756b2",
+  "projects": [
+    {
+      "accepted": false,
+      "distribution": "compas",
+      "index": 1,
+      "reason": "oversize",
+      "repo": "compas-dev/compas",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "pytransform3d",
+      "index": 2,
+      "new": {
+        "archiveSha256": "31071427d3a416cf66d01ee464b92a527aa7d4ef04b19f15d726f7b1b09bea77",
+        "commit": "b8047fe9ccc796d94b7b2263b5a485e20865fb30",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "9e4e5f2c2a127d160f496dd680396585760cfeb5688ba645b58a0ccacb1a2d92",
+        "published": "2025-12-02T13:47:38.577606Z",
+        "repo": "dfki-ric/pytransform3d",
+        "tag": "3.14.4",
+        "version": "3.14.4"
+      },
+      "old": {
+        "archiveSha256": "1a04cf5a7baaee4e334b9daafe62b1c411dffd94ae992de6153e9278f4ffa333",
+        "commit": "c6fb10b1d17713bd8a2d6becb928c4f6dcf611f9",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "73fa8f37337a43d5c808f7a67ff7e2d350cef2cd06c700782fc6ea789bc7fba8",
+        "published": "2021-11-25T09:30:02.972352Z",
+        "repo": "dfki-ric/pytransform3d",
+        "tag": "1.11.0",
+        "version": "1.11.0"
+      },
+      "repo": "dfki-ric/pytransform3d"
+    },
+    {
+      "accepted": false,
+      "distribution": "spatialmath-python",
+      "index": 3,
+      "reason": "unverified_owner",
+      "repo": "petercorke/spatialmath-python",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "transforms3d",
+      "index": 4,
+      "new": {
+        "archiveSha256": "31c2ed9d893506c936d873e3dc059cb3f5cf46281110dd4c3bd06eeee5ef283b",
+        "commit": "6a43a98e3659d198ff6ce2c90d52ddef50fcf770",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "4e3e3231390bbccc3ed0cd6d9896b2876579614b2c6dd73730e4fa34d59856d0",
+        "published": "2024-06-17T11:43:33.231105Z",
+        "repo": "matthew-brett/transforms3d",
+        "tag": "0.4.2",
+        "version": "0.4.2"
+      },
+      "old": {
+        "archiveSha256": "15d711e4051c6ecac66f137fd43fc7f11b130dcee1027f110a3ee88bc8be4bb3",
+        "commit": "3582a5db55f8a39a62aa32458d19864c5050bd2e",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "a00e1fd3cbb07f00751f9e02d695d31e05083cdcee129e785134bb8f0139493e",
+        "published": "2017-06-16T08:54:00.109189Z",
+        "repo": "matthew-brett/transforms3d",
+        "tag": "0.3.1",
+        "version": "0.3.1"
+      },
+      "repo": "matthew-brett/transforms3d"
+    },
+    {
+      "accepted": true,
+      "distribution": "scikit-spatial",
+      "index": 5,
+      "new": {
+        "archiveSha256": "381b1a5ff360833ac2b6639f03521dc8248404d17971ec8740b0bce9faabac9c",
+        "commit": "67d35f0e543e3f87c6ba2e3a9e10f334c0ec509e",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "125709fcfea81d26017b36c87e3733891dbd33f07186d19bcbcc078eecb8c79a",
+        "published": "2025-04-17T02:14:54.722562Z",
+        "repo": "ajhynes7/scikit-spatial",
+        "tag": "v9.0.1",
+        "version": "9.0.1"
+      },
+      "old": {
+        "archiveSha256": "f67fc919ecf1f7da50948879f6c64603525e98c977f191c602033fdfa524da0f",
+        "commit": "449614fdcb38d1ac7e1d0eb9285f589f1a3d7981",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "125709fcfea81d26017b36c87e3733891dbd33f07186d19bcbcc078eecb8c79a",
+        "published": "2021-10-06T23:52:43.864878Z",
+        "repo": "ajhynes7/scikit-spatial",
+        "tag": "v6.2.0",
+        "version": "6.2.0"
+      },
+      "repo": "ajhynes7/scikit-spatial"
+    },
+    {
+      "accepted": true,
+      "distribution": "bezier",
+      "index": 6,
+      "new": {
+        "archiveSha256": "cad6c2d4c5b404e589649827066c59a2f907a28de54106bfabda7e5445a2380e",
+        "commit": "4c762f6e9bfd1ec74fb4687c178a67791a88012a",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3",
+        "published": "2024-06-21T04:21:40.626179Z",
+        "repo": "dhermes/bezier",
+        "tag": "2024.6.20",
+        "version": "2024.6.20"
+      },
+      "old": {
+        "archiveSha256": "5ccc6ab95e298c13da38d7c38ca85cccbb6191ac4fa02afded62d8b1e1cfb8f5",
+        "commit": "2d878a2256158648601dc7b45cee74d9aa5b9b7a",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3",
+        "published": "2021-02-14T03:01:05.326953Z",
+        "repo": "dhermes/bezier",
+        "tag": "2021.2.12",
+        "version": "2021.2.12"
+      },
+      "repo": "dhermes/bezier"
+    },
+    {
+      "accepted": true,
+      "distribution": "geomdl",
+      "index": 7,
+      "new": {
+        "archiveSha256": "e3e2c611e2eaf3f389259d535a834664b4bd6cb527bb2b1db7e60f7635703603",
+        "commit": "7537b5231d92731816bf5799d65706dcd914a2ef",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "0ccef9b4a3c2e80633d23eb3ccb87d8d049d6446884985f06f66d3215b3bfe04",
+        "published": "2025-05-23T05:32:03.193568Z",
+        "repo": "orbingol/NURBS-Python",
+        "tag": "v5.4.0",
+        "version": "5.4.0"
+      },
+      "old": {
+        "archiveSha256": "552c4078e64471d578f106fe86019165c9f4dc6a6a9c438d8a6d9ac7f99f033b",
+        "commit": "8ae8b127eb0b130a25a6c81e98e90f319733bca0",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "0970186b920a77dd5a88275ed190b67f7eb8ede9923e8c746672545897fe19ed",
+        "published": "2021-01-23T06:38:58.616197Z",
+        "repo": "orbingol/NURBS-Python",
+        "tag": "v5.3.1",
+        "version": "5.3.1"
+      },
+      "repo": "orbingol/NURBS-Python"
+    },
+    {
+      "accepted": false,
+      "distribution": "geomstats",
+      "index": 8,
+      "reason": "oversize",
+      "repo": "geomstats/geomstats",
+      "stage": "new"
+    },
+    {
+      "accepted": false,
+      "distribution": "cadquery",
+      "index": 9,
+      "reason": "no_exact_tag",
+      "repo": "CadQuery/cadquery",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "build123d",
+      "index": 10,
+      "reason": "unverified_owner",
+      "repo": "gumyr/build123d",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "pygeos",
+      "index": 11,
+      "new": {
+        "archiveSha256": "c2ec44e9d68db257613c2e18eba53fbc3916d97c17bebbe7ec3f2defcfd5777a",
+        "commit": "0577df4e94f4f5cf955ca5e729ca4aea4686ad8a",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "fdd4d3d6ee59ba079ac5a43aebfcbd66db91d9068cf790b2687bbe0de3442525",
+        "published": "2022-12-12T08:49:16.986389Z",
+        "repo": "pygeos/pygeos",
+        "tag": "0.14",
+        "version": "0.14"
+      },
+      "old": {
+        "archiveSha256": "bbaf01ec29e77642e9df3e8e0b014b547712529848e7c6e49a42aac4ec0177dc",
+        "commit": "109d87ab9889c510ce0b693f0444353e988c76b0",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "fdd4d3d6ee59ba079ac5a43aebfcbd66db91d9068cf790b2687bbe0de3442525",
+        "published": "2021-12-03T15:30:33.566789Z",
+        "repo": "pygeos/pygeos",
+        "tag": "0.12.0",
+        "version": "0.12.0"
+      },
+      "repo": "pygeos/pygeos"
+    },
+    {
+      "accepted": false,
+      "distribution": "pyglet",
+      "index": 12,
+      "reason": "unverified_owner",
+      "repo": "pyglet/pyglet",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "pygfx",
+      "index": 13,
+      "reason": "oversize",
+      "repo": "pygfx/pygfx",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "pythreejs",
+      "index": 14,
+      "new": {
+        "archiveSha256": "5807af1418e1959cd90518af014e19f8375b4e16b627e06d9cab600385de713d",
+        "commit": "fc1b897ef2939711d6a0a909e0c3c49ff8e1cfbd",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "3f684a85b435fd75f6ab106422b621b4f78c77eab1223c3a77a7edb6a7d245b0",
+        "published": "2023-02-20T00:23:27.283632Z",
+        "repo": "jupyter-widgets/pythreejs",
+        "tag": "2.4.2",
+        "version": "2.4.2"
+      },
+      "old": {
+        "archiveSha256": "53e85a5fae5a4af86d141bb3e325ae1bf0ebfc33f856cab00ac1439a25fd6d50",
+        "commit": "c97f54fa887ab721d418144f45558378be389b73",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "3f684a85b435fd75f6ab106422b621b4f78c77eab1223c3a77a7edb6a7d245b0",
+        "published": "2021-02-26T14:01:21.296093Z",
+        "repo": "jupyter-widgets/pythreejs",
+        "tag": "2.3.0",
+        "version": "2.3.0"
+      },
+      "repo": "jupyter-widgets/pythreejs"
+    },
+    {
+      "accepted": true,
+      "distribution": "meshio",
+      "index": 15,
+      "new": {
+        "archiveSha256": "5cdf6ea49a0b8e42e2bfa4422e40c75460a927019d490425b7248c0c96e6bdaa",
+        "commit": "b2ee99842e119901349fdeee06b5bf61e01f450a",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "3152e464fdd307cac91bf9668c66f86cb8e02cd40d5b48a8da1a241ae1264e79",
+        "published": "2024-01-31T15:09:36.691509Z",
+        "repo": "nschloe/meshio",
+        "tag": "v5.3.5",
+        "version": "5.3.5"
+      },
+      "old": {
+        "archiveSha256": "76e49757ddc798564fd3f731176df133ff3bffc42a50c8b6309c3ed92581cb3a",
+        "commit": "a6175e0d9dfb2aa274392d1cd396e991f0487cbc",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "3152e464fdd307cac91bf9668c66f86cb8e02cd40d5b48a8da1a241ae1264e79",
+        "published": "2021-12-20T11:08:53.439466Z",
+        "repo": "nschloe/meshio",
+        "tag": "v5.2.2",
+        "version": "5.2.2"
+      },
+      "repo": "nschloe/meshio"
+    },
+    {
+      "accepted": true,
+      "distribution": "scikit-fem",
+      "index": 16,
+      "new": {
+        "archiveSha256": "b01d0eb717c8bca4442af39e87f0a8837d75565c41df36f2f74749850add0bb8",
+        "commit": "f598e787feadcc63f077e41bf95d93a784f6c172",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "9cce2a26442705363c052b49394315d36859c77a73362b68f4a54676ee4d326a",
+        "published": "2025-04-24T20:01:08.463200Z",
+        "repo": "kinnala/scikit-fem",
+        "tag": "11.0.0",
+        "version": "11.0.0"
+      },
+      "old": {
+        "archiveSha256": "2106860c64cb26c4b3f8d8009b1c31d7e307d959c8ed75b4eab411564ba43aa0",
+        "commit": "dde292d96608e602a8e24444efe1573ad2f1ed87",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "95aa5346bbe3b9a65f56d580575b59ba37c698d8d7636e9c2858d9937bca2784",
+        "published": "2021-12-27T11:57:52.886889Z",
+        "repo": "kinnala/scikit-fem",
+        "tag": "5.2.0",
+        "version": "5.2.0"
+      },
+      "repo": "kinnala/scikit-fem"
+    },
+    {
+      "accepted": false,
+      "distribution": "rasterstats",
+      "index": 17,
+      "reason": "no_exact_tag",
+      "repo": "perrygeo/python-rasterstats",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "fiona",
+      "index": 18,
+      "new": {
+        "archiveSha256": "9fd63434fbba74dd4a110e46884b6ad56153b1e4dbbabbf49b474594ddfff10f",
+        "commit": "f285ccb45a3769b28aff0282b84475b93a153cf7",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "f21513844e5d274c6250d6d6dc5a567a75a818ab97821896c416dc343af8af51",
+        "published": "2024-09-16T20:14:20.089911Z",
+        "repo": "Toblerity/Fiona",
+        "tag": "1.10.1",
+        "version": "1.10.1"
+      },
+      "old": {
+        "archiveSha256": "9548fed57eb165db3acf23f5362a9ac65a74e15da2917f71e467e59b09b0f2ed",
+        "commit": "1464bc2cf14d64dfac0aa0ba967a4f525381ffe2",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "f21513844e5d274c6250d6d6dc5a567a75a818ab97821896c416dc343af8af51",
+        "published": "2021-05-31T23:03:48.924749Z",
+        "repo": "Toblerity/Fiona",
+        "tag": "1.8.20",
+        "version": "1.8.20"
+      },
+      "repo": "Toblerity/Fiona"
+    },
+    {
+      "accepted": false,
+      "distribution": "earthpy",
+      "index": 19,
+      "reason": "no_forward_release",
+      "repo": "earthlab/earthpy",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "rio-tiler",
+      "index": 20,
+      "reason": "oversize",
+      "repo": "cogeotiff/rio-tiler",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "tilematrix",
+      "index": 21,
+      "new": {
+        "archiveSha256": "2017a04a453d3e385e02ed6dbedc244b09f4f10f6b0ad239b174a5ce51ddebc7",
+        "commit": "275b4d79ca5c4c7d3423a0c6e403735beb081cd8",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c1c890b6cbd034d9909151e7704e64d6584e85169754643e0b3ce6a57a891da6",
+        "published": "2024-11-21T08:00:44.882567Z",
+        "repo": "ungarj/tilematrix",
+        "tag": "2024.11.0",
+        "version": "2024.11.0"
+      },
+      "old": {
+        "archiveSha256": "ff0851c622ab53895dfa6d50d77896180d13a035b5006dae177935bd9c3e1a4a",
+        "commit": "f5797cf2056f7de8de8f284db40b10943e5e40fb",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c1c890b6cbd034d9909151e7704e64d6584e85169754643e0b3ce6a57a891da6",
+        "published": "2021-11-12T12:14:46.677521Z",
+        "repo": "ungarj/tilematrix",
+        "tag": "2021.11.0",
+        "version": "2021.11.0"
+      },
+      "repo": "ungarj/tilematrix"
+    },
+    {
+      "accepted": true,
+      "distribution": "verde",
+      "index": 22,
+      "new": {
+        "archiveSha256": "a7c9ce063f68df7b9fa4833c1c9048a0964e156b51140177ced5c1714e7b4777",
+        "commit": "8d1c58ea4f62290fc8db849748b0706e189ea7be",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "72ed96bc1ec4e76ca1d6195dd860155e4751b49897087085d999c50fba773a74",
+        "published": "2024-06-11T21:58:19.031883Z",
+        "repo": "fatiando/verde",
+        "tag": "v1.8.1",
+        "version": "1.8.1"
+      },
+      "old": {
+        "archiveSha256": "ade4d8a647fab1ed0b88396679412ea3dfd820e84e0932e0d7cd8f32e49608c7",
+        "commit": "a947c37f4f86d5e6b9a745e0a08d4ca71c7ebfb3",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "72ed96bc1ec4e76ca1d6195dd860155e4751b49897087085d999c50fba773a74",
+        "published": "2021-03-22T11:06:47.957500Z",
+        "repo": "fatiando/verde",
+        "tag": "v1.6.1",
+        "version": "1.6.1"
+      },
+      "repo": "fatiando/verde"
+    },
+    {
+      "accepted": true,
+      "distribution": "utm",
+      "index": 23,
+      "new": {
+        "archiveSha256": "b5e1269ad6b9c89d4240ddf1d738a029a4f2fa8072b438e96238cc400bc5a5e9",
+        "commit": "ff3ba48ece7796d6c2161eca39a2d72bac80eae9",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e570c323cb3ee69d159102b71460ef56f4d7f5ec9aa994fed376911184c86dcc",
+        "published": "2025-03-06T11:40:54.273686Z",
+        "repo": "Turbo87/utm",
+        "tag": "v0.8.1",
+        "version": "0.8.1"
+      },
+      "old": {
+        "archiveSha256": "9944f64e8ec053eb39dd2922c684b53db7aa0ba3730e14fd5d64d6e9ee915671",
+        "commit": "670875367bed009bd5384e1b1abdc11c1acdb2cf",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e570c323cb3ee69d159102b71460ef56f4d7f5ec9aa994fed376911184c86dcc",
+        "published": "2020-11-25T11:56:40.790757Z",
+        "repo": "Turbo87/utm",
+        "tag": "v0.7.0",
+        "version": "0.7.0"
+      },
+      "repo": "Turbo87/utm"
+    },
+    {
+      "accepted": true,
+      "distribution": "mgrs",
+      "index": 24,
+      "new": {
+        "archiveSha256": "0bded6f7b0849c6b11a9304479b4e0442a593b3f2a9a2865c86374ced55a31c4",
+        "commit": "53f837785c4b86c41fa6903f40b8669426648d18",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "8bc79cc3beb1447d99b47ff79d2a6412254e85b56d5ff7f9bd13e1f6977a9f6e",
+        "published": "2024-07-07T12:12:15.344675Z",
+        "repo": "hobuinc/mgrs",
+        "tag": "1.5.0",
+        "version": "1.5.0"
+      },
+      "old": {
+        "archiveSha256": "5c7198e9d58a730bd6ab663fb1bd6224df467bed5db74362f082033f4a68b0dc",
+        "commit": "4ee820daadcd5d05ffc9379136e95935563461f3",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "8bc79cc3beb1447d99b47ff79d2a6412254e85b56d5ff7f9bd13e1f6977a9f6e",
+        "published": "2021-08-11T20:58:06.522382Z",
+        "repo": "hobuinc/mgrs",
+        "tag": "1.4.2",
+        "version": "1.4.2"
+      },
+      "repo": "hobuinc/mgrs"
+    },
+    {
+      "accepted": false,
+      "distribution": "PyGeodesy",
+      "index": 25,
+      "reason": "no_exact_tag",
+      "repo": "mrJean1/PyGeodesy",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "haversine",
+      "index": 26,
+      "new": {
+        "archiveSha256": "badd3d1005cd448c750b6182e0800a1ce95eacef5eea23648ead9ed435af798e",
+        "commit": "75744dd100cbf67f2adfc80ada1201b89546a1d3",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "4a5b657ce0f6473ace15c292cd7f0d483b4eef1fd8f31c8a4d58c7a8c27eb20f",
+        "published": "2024-11-28T09:21:53.817026Z",
+        "repo": "mapado/haversine",
+        "tag": "v2.9.0",
+        "version": "2.9.0"
+      },
+      "old": {
+        "archiveSha256": "173887238f9f467d3eb7f58ce3be152dfa08cf8e1fe4cf0ef934b7dba0e27a11",
+        "commit": "3e61c151aeddd0520fa26eab695da0ccc3b42c45",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "4a5b657ce0f6473ace15c292cd7f0d483b4eef1fd8f31c8a4d58c7a8c27eb20f",
+        "published": "2021-09-02T13:03:29.252321Z",
+        "repo": "mapado/haversine",
+        "tag": "v2.5.1",
+        "version": "2.5.1"
+      },
+      "repo": "mapado/haversine"
+    },
+    {
+      "accepted": true,
+      "distribution": "pygmt",
+      "index": 27,
+      "new": {
+        "archiveSha256": "539b39d05f0b63801637ec868645446f2ade1d2ca95488ca3682740ca5931ee1",
+        "commit": "db6020094100759a1b5832ad9d91ad44c4f17097",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "b5bbffb72e7cf9132c407b25e210eade3b806c866acf1c8598bc44491fe8dccb",
+        "published": "2025-10-02T22:51:39.077571Z",
+        "repo": "GenericMappingTools/pygmt",
+        "tag": "v0.17.0",
+        "version": "0.17.0"
+      },
+      "old": {
+        "archiveSha256": "3048bb2cc08326d2828cdb6b4573fde73e929afd41a621245b325ae0e7527b81",
+        "commit": "9e8a7bd81188f87637a7611239db30283f641b39",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "dd62de2007b7dabc3d1fe7dcc9c423f0ab44db9e14caab8c3123f7f94a3e3cbc",
+        "published": "2021-10-29T19:48:30.306961Z",
+        "repo": "GenericMappingTools/pygmt",
+        "tag": "v0.5.0",
+        "version": "0.5.0"
+      },
+      "repo": "GenericMappingTools/pygmt"
+    },
+    {
+      "accepted": true,
+      "distribution": "geoplot",
+      "index": 28,
+      "new": {
+        "archiveSha256": "360f7a4f160bf43c4a20f19f7c5ef553782b795ac349d545241bf299585f3ecf",
+        "commit": "2da7dc7392d0c7525db7585fd741e95c124fe5c6",
+        "license": "MIT",
+        "licensePath": "LICENSE.md",
+        "licenseSha256": "c1b05901300a8f7a4fc337b5197815e7f6444a1c2756e35f3d7e9b1df18146a6",
+        "published": "2022-03-18T17:23:44.046701Z",
+        "repo": "ResidentMario/geoplot",
+        "tag": "0.5.1",
+        "version": "0.5.1"
+      },
+      "old": {
+        "archiveSha256": "0543040bec8be3011eb02be34986cdbb80e87922adf8998cb6ef6af5aa55690a",
+        "commit": "a8758e03d52d5c12a7f894bfbad3849f32fe4b56",
+        "license": "MIT",
+        "licensePath": "LICENSE.md",
+        "licenseSha256": "c1b05901300a8f7a4fc337b5197815e7f6444a1c2756e35f3d7e9b1df18146a6",
+        "published": "2021-09-10T22:58:23.235757Z",
+        "repo": "ResidentMario/geoplot",
+        "tag": "0.4.4",
+        "version": "0.4.4"
+      },
+      "repo": "ResidentMario/geoplot"
+    },
+    {
+      "accepted": true,
+      "distribution": "folium",
+      "index": 29,
+      "new": {
+        "archiveSha256": "d45bdbfd80e87607d28a5f20408f0c2714b6a9300faf14cb60e3b5f5fc5a5f9c",
+        "commit": "5c460674cbe9c2c20f2b81fd3233c26e0a42676e",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "761356977769ad0cd10cfb3358232eb2440f6e74330e7a66915683b1d637bca3",
+        "published": "2025-06-16T20:22:50.318152Z",
+        "repo": "python-visualization/folium",
+        "tag": "v0.20.0",
+        "version": "0.20.0"
+      },
+      "old": {
+        "archiveSha256": "8a737ffb4327a9a2a06f9a849282ccaca4356147bcf8f0edc0aeb873c77a75be",
+        "commit": "92314275afed6b89dd57b4efef2600809d430704",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "c99d3f3fb143dd644b1495cc860723448e1ff10988998d4f6142992335d55bce",
+        "published": "2021-01-18T17:29:40.662784Z",
+        "repo": "python-visualization/folium",
+        "tag": "v0.12.1",
+        "version": "0.12.1"
+      },
+      "repo": "python-visualization/folium"
+    },
+    {
+      "accepted": true,
+      "distribution": "osmnx",
+      "index": 30,
+      "new": {
+        "archiveSha256": "32f5f103a5f6979065bbe9c66ae6474099256a004b8ac91c88d351bf8bd2c83e",
+        "commit": "24d4843d3b2d4ed351a24c86e1e9e2593daa86ec",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "27661908989af71eb206e10d9c3b5ecdda548c39c831813cc75516bf752a9fd8",
+        "published": "2025-11-26T04:07:52.856281Z",
+        "repo": "gboeing/osmnx",
+        "tag": "v2.0.7",
+        "version": "2.0.7"
+      },
+      "old": {
+        "archiveSha256": "755afe3eb8def02db587ebcef7e4199af59fc901fdff58f627267dfbc87de3f5",
+        "commit": "6f9236f20a81416bf34186a811a8ebb76afa0dc8",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "f9e602c5e47c6e4ac1d5a4e29f5578679daaf9cf7343e7677c47b721eb128ec5",
+        "published": "2021-11-17T19:33:39.653502Z",
+        "repo": "gboeing/osmnx",
+        "tag": "v1.1.2",
+        "version": "1.1.2"
+      },
+      "repo": "gboeing/osmnx"
+    },
+    {
+      "accepted": false,
+      "distribution": "pycairo",
+      "index": 31,
+      "reason": "unsupported_license",
+      "repo": "pygobject/pycairo",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "bqplot",
+      "index": 32,
+      "new": {
+        "archiveSha256": "b147fe262484f569286fec29996688fc548e143f9af9361fdd4e7e251b7530ee",
+        "commit": "861aa219a216281c0dc3d910701815949e5b5615",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "cb5e975337295587371256e133154cf534e3dad65ead9a69e35e95ec2b97c859",
+        "published": "2025-05-21T17:32:27.617948Z",
+        "repo": "bqplot/bqplot",
+        "tag": "0.12.45",
+        "version": "0.12.45"
+      },
+      "old": {
+        "archiveSha256": "01bb35514829e69f67d63718d811a4340a6ccad48758d7def1c9369a4fc10525",
+        "commit": "a86c0e2b17930148d4bad455a988c0d9a7e79877",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "cb5e975337295587371256e133154cf534e3dad65ead9a69e35e95ec2b97c859",
+        "published": "2021-10-01T09:15:22.538704Z",
+        "repo": "bqplot/bqplot",
+        "tag": "0.12.31",
+        "version": "0.12.31"
+      },
+      "repo": "bqplot/bqplot"
+    },
+    {
+      "accepted": true,
+      "distribution": "toyplot",
+      "index": 33,
+      "new": {
+        "archiveSha256": "a5b3b834e1650f83369828eb21823ee9e70d708b5d8c62faaffc294cbb0e8cf8",
+        "commit": "52b615ee9435a5185aa3246faad01d1ef5176f3d",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "3f2c149ada89dc7874788fc3aee58ba5a1849fb2f44ba722f6a0a314b401c31f",
+        "published": "2024-09-23T17:34:47.788109Z",
+        "repo": "sandialabs/toyplot",
+        "tag": "v2.0.0",
+        "version": "2.0.0"
+      },
+      "old": {
+        "archiveSha256": "a4de10b48ed717811dfd7a4d3aa18c114f53886836e74501763c3bb90b48903b",
+        "commit": "9c4d999ecec18388b42ffc45439f9481b3292c52",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "3f2c149ada89dc7874788fc3aee58ba5a1849fb2f44ba722f6a0a314b401c31f",
+        "published": "2020-04-22T18:29:32.170681Z",
+        "repo": "sandialabs/toyplot",
+        "tag": "v0.19.0",
+        "version": "0.19.0"
+      },
+      "repo": "sandialabs/toyplot"
+    },
+    {
+      "accepted": true,
+      "distribution": "plotext",
+      "index": 34,
+      "new": {
+        "archiveSha256": "781c97d65c096a224b73ff535cbfb7091b6f4666a7d8ae72c6eab8e217d2c7e3",
+        "commit": "4d19108b93e34a60ba789681756450ae126a76ed",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "42b22c299205a58675060503a3716108be4bff30a1f77b3772e931b8118cfbad",
+        "published": "2024-09-24T15:13:36.296786Z",
+        "repo": "piccolomo/plotext",
+        "tag": "5.3.2",
+        "version": "5.3.2"
+      },
+      "old": {
+        "archiveSha256": "57d36eca29b6c21598ee2589ed98478aabec8aa9ebfe0f7e1de32089cf6823b4",
+        "commit": "00ed104608fffffc5c4fb0d3b1cb442471e475ec",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "42b22c299205a58675060503a3716108be4bff30a1f77b3772e931b8118cfbad",
+        "published": "2021-11-12T08:28:11.782748Z",
+        "repo": "piccolomo/plotext",
+        "tag": "4.0.0",
+        "version": "4.0.0"
+      },
+      "repo": "piccolomo/plotext"
+    },
+    {
+      "accepted": true,
+      "distribution": "webcolors",
+      "index": 35,
+      "new": {
+        "archiveSha256": "3a0c4be81d879724664eca17e375ba49cbea408b85ea2d997907b6a0b4914bcd",
+        "commit": "e6392ba6eeba81b02e666eb3ed02ef2e006344c0",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "224bb9063d1204f687477a680fab945debff8cf717c629510c1d7083d9a7969a",
+        "published": "2025-10-31T07:51:01.778455Z",
+        "repo": "ubernostrum/webcolors",
+        "tag": "25.10.0",
+        "version": "25.10.0"
+      },
+      "old": {
+        "archiveSha256": "83d030cd72edb607d9f8e4e0caf9b6f714e3aabaf4582f28e2f025f89a52afe9",
+        "commit": "502e5e4cd9d1081b41a7162d1eea25e30d695350",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "3f923294a08059ee62a8ce096d1782b024881beaf24dcef67d5c9f35ccbc6771",
+        "published": "2020-02-17T16:18:47.954778Z",
+        "repo": "ubernostrum/webcolors",
+        "tag": "1.11.1",
+        "version": "1.11.1"
+      },
+      "repo": "ubernostrum/webcolors"
+    },
+    {
+      "accepted": true,
+      "distribution": "colourmap",
+      "index": 36,
+      "new": {
+        "archiveSha256": "b04264b62019d7c33daac39e6f8f6de54af83dd50d8dd2ebda7aad052080d6f8",
+        "commit": "baf7d688d5ede7c9b02c4f1d54d847157c300d81",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "fee505976b4d941bb3609668bdb6207a6c7cc0fe72cfecf50165a6dd0dfd5c19",
+        "published": "2025-11-07T13:44:53.629876Z",
+        "repo": "erdogant/colourmap",
+        "tag": "1.2.1",
+        "version": "1.2.1"
+      },
+      "old": {
+        "archiveSha256": "5ae9c9e44f7f2f1b120f08a6efdbda23da8ba46d2dee18f0119a2ebcdeed713e",
+        "commit": "32cc326e35414b515ddd54fad21b80e36df6573d",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "fee505976b4d941bb3609668bdb6207a6c7cc0fe72cfecf50165a6dd0dfd5c19",
+        "published": "2020-03-16T19:37:46.613326Z",
+        "repo": "erdogant/colourmap",
+        "tag": "0.1.1",
+        "version": "0.1.1"
+      },
+      "repo": "erdogant/colourmap"
+    },
+    {
+      "accepted": false,
+      "distribution": "cmcrameri",
+      "index": 37,
+      "reason": "unverified_owner",
+      "repo": "cmcrameri/cmcrameri",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "colormath",
+      "index": 38,
+      "reason": "no_forward_release",
+      "repo": "gtaylor/python-colormath",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "wand",
+      "index": 39,
+      "new": {
+        "archiveSha256": "2d0e904a6738449a67a30dfd5ee392a5bf764d0e2b2f720d8bf337d23971899f",
+        "commit": "9050b4780d8501011c1d7f20939f58cc5ffd6370",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "2c0a47239185e3129e15ca518b894b5790cf361246ee33bd3340743cbb1daf67",
+        "published": "2023-11-03T23:18:41.790179Z",
+        "repo": "emcconville/wand",
+        "tag": "0.6.13",
+        "version": "0.6.13"
+      },
+      "old": {
+        "archiveSha256": "4cc7d96a190f52fecb52a0c0398f50948d2af70d9a477400b1ef2a9416550876",
+        "commit": "1622a4747b1261a4ef0c11a861e934aba15096b6",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f41283e7cf2564a58b9fe41d68e57bff1b4fc84544df7dd5b0aa5a01465a70f4",
+        "published": "2021-08-17T02:13:00.471828Z",
+        "repo": "emcconville/wand",
+        "tag": "0.6.7",
+        "version": "0.6.7"
+      },
+      "repo": "emcconville/wand"
+    },
+    {
+      "accepted": true,
+      "distribution": "mahotas",
+      "index": 40,
+      "new": {
+        "archiveSha256": "6b622154afa6d5aa9546c19bbc2b761930a0cf774e8079aa9765dc92bda1b2c3",
+        "commit": "2ce748d5e50c8263a01715b2fcde495fcf46afbd",
+        "license": "MIT",
+        "licensePath": "COPYING",
+        "licenseSha256": "2602bf1146302602da41e03722b90b02f84eeedb8fcec6868358b852f5b0f450",
+        "published": "2024-07-17T21:10:14.071468Z",
+        "repo": "luispedro/mahotas",
+        "tag": "v1.4.18",
+        "version": "1.4.18"
+      },
+      "old": {
+        "archiveSha256": "8aa9c3f80270908021e92ea807260decd71d9cc7beab65d0f77b7568117ee51b",
+        "commit": "41f77d05fa92aa2b2ffe143136ffcd4d42de644f",
+        "license": "MIT",
+        "licensePath": "COPYING",
+        "licenseSha256": "2602bf1146302602da41e03722b90b02f84eeedb8fcec6868358b852f5b0f450",
+        "published": "2021-10-14T12:52:17.464884Z",
+        "repo": "luispedro/mahotas",
+        "tag": "v1.4.12",
+        "version": "1.4.12"
+      },
+      "repo": "luispedro/mahotas"
+    },
+    {
+      "accepted": true,
+      "distribution": "tifffile",
+      "index": 41,
+      "new": {
+        "archiveSha256": "4097820e10950e851b09efda11dcae32215abd184d32ea88553d2c09db85e1c7",
+        "commit": "976465b328f7724041b230917f65ca29a3e2294b",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "7c2537a6f10b9fd5e847c30f00b782ce158129d1e04729e842431e3326344df9",
+        "published": "2025-12-21T06:23:53.003265Z",
+        "repo": "cgohlke/tifffile",
+        "tag": "v2025.12.20",
+        "version": "2025.12.20"
+      },
+      "old": {
+        "archiveSha256": "ad57a398d24a5ad3ab21ac0253705a0788908033fa35b2e1a917e0c9b13a377f",
+        "commit": "0eadc15ca044429f8af70a59ae9cc5a3d54b18e2",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "5c7b556f9d53844b14b15423eed006b936257fa26b514d7774e87418885f58ca",
+        "published": "2021-11-02T17:00:27.855548Z",
+        "repo": "cgohlke/tifffile",
+        "tag": "v2021.11.2",
+        "version": "2021.11.2"
+      },
+      "repo": "cgohlke/tifffile"
+    },
+    {
+      "accepted": false,
+      "distribution": "albumentations",
+      "index": 42,
+      "reason": "unverified_owner",
+      "repo": "albumentations-team/albumentations",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "cron-descriptor",
+      "index": 43,
+      "new": {
+        "archiveSha256": "a988c3204d74391662c04a75c1f8914d661ace87106e8337b572bc53e53eb0f6",
+        "commit": "40c637fcc1a2464fa4017a94d97ad9c81754d0eb",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "30775ed2b70aa7c234473f5ac99f0b566dffa7daa602534f3bc0e6d5e0735166",
+        "published": "2025-09-03T16:30:21.397858Z",
+        "repo": "Salamek/cron-descriptor",
+        "tag": "2.0.6",
+        "version": "2.0.6"
+      },
+      "old": {
+        "archiveSha256": "97c24c1ca09ad893c1f223680915ca8391b877448ee875bd1f1d9a91a55f2d17",
+        "commit": "87ea9a090e41f702561bd1bbede341d8436666fe",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "30775ed2b70aa7c234473f5ac99f0b566dffa7daa602534f3bc0e6d5e0735166",
+        "published": "2019-09-17T14:34:20.203282Z",
+        "repo": "Salamek/cron-descriptor",
+        "tag": "1.2.24",
+        "version": "1.2.24"
+      },
+      "repo": "Salamek/cron-descriptor"
+    },
+    {
+      "accepted": false,
+      "distribution": "cron-converter",
+      "index": 44,
+      "reason": "unverified_owner",
+      "repo": "Saternius/cron-converter",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "bizdays",
+      "index": 45,
+      "reason": "no_exact_tag",
+      "repo": "wilsonfreitas/python-bizdays",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "pytimeparse2",
+      "index": 46,
+      "new": {
+        "archiveSha256": "a65a6de3a4144559530d3165585228b9fba3c24ce1b747756f473b42975bdb17",
+        "commit": "e00df7506b6925f2c6a5783e89e9f239d128271a",
+        "license": "MIT",
+        "licensePath": "LICENSE.rst",
+        "licenseSha256": "547ce3f969d214b1e894d2ac121781e4a87dffd4dda33aa45c5df3c882575726",
+        "published": "2023-05-11T21:40:46.051624Z",
+        "repo": "onegreyonewhite/pytimeparse2",
+        "tag": "1.7.1",
+        "version": "1.7.1"
+      },
+      "old": {
+        "archiveSha256": "7f664cc7100ce99e732281daf011027072357ff48e71bbce9c493292350ebf0e",
+        "commit": "7eea9f102fa1b5946822a943dc15a0253c1b41e2",
+        "license": "MIT",
+        "licensePath": "LICENSE.rst",
+        "licenseSha256": "547ce3f969d214b1e894d2ac121781e4a87dffd4dda33aa45c5df3c882575726",
+        "published": "2021-11-25T11:06:29.800548Z",
+        "repo": "onegreyonewhite/pytimeparse2",
+        "tag": "1.4.0",
+        "version": "1.4.0"
+      },
+      "repo": "onegreyonewhite/pytimeparse2"
+    },
+    {
+      "accepted": false,
+      "distribution": "jdatetime",
+      "index": 47,
+      "reason": "unsupported_license",
+      "repo": "slashmili/python-jalali",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "persiantools",
+      "index": 48,
+      "reason": "unverified_owner",
+      "repo": "majidmm/PersianTools",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "hijri-converter",
+      "index": 49,
+      "reason": "unverified_owner",
+      "repo": "dralshehri/hijri-converter",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "pyluach",
+      "index": 50,
+      "new": {
+        "archiveSha256": "e491e44507f21b92a082d47f8a94d8c4f803aacc54683cba89b9ecac6eaaaf71",
+        "commit": "c1ffe4265f25ab7f5d850f4720111470f27e7ce5",
+        "license": "MIT",
+        "licensePath": "license.txt",
+        "licenseSha256": "a6900a379815872f27df1aac58d8c249ddd085259f6bab6768e162cc82d346b1",
+        "published": "2025-09-09T20:24:37.831936Z",
+        "repo": "simlist/pyluach",
+        "tag": "v2.3.0",
+        "version": "2.3.0"
+      },
+      "old": {
+        "archiveSha256": "68d18c7af362a657d785f27a6094544af0f5ab26be36cc8101dcbba21a8e665d",
+        "commit": "ceae91f389b6b534970ddff8d7bf18461389161d",
+        "license": "MIT",
+        "licensePath": "license.txt",
+        "licenseSha256": "a6900a379815872f27df1aac58d8c249ddd085259f6bab6768e162cc82d346b1",
+        "published": "2021-06-09T19:03:01.900964Z",
+        "repo": "simlist/pyluach",
+        "tag": "v1.3.0",
+        "version": "1.3.0"
+      },
+      "repo": "simlist/pyluach"
+    },
+    {
+      "accepted": false,
+      "distribution": "korean-lunar-calendar",
+      "index": 51,
+      "reason": "no_exact_tag",
+      "repo": "usingsky/korean_lunar_calendar_py",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "skyfield",
+      "index": 52,
+      "reason": "unverified_owner",
+      "repo": "skyfielders/python-skyfield",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "sunpy",
+      "index": 53,
+      "new": {
+        "archiveSha256": "7cbd547e89c8b9cdbe81e801ef8651273873ce893f66168063cc148a27eb5053",
+        "commit": "ba75be8fc85620561b684eb374efd10d57b3f1ea",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE.rst",
+        "licenseSha256": "c4b0d9db611751579f4b9985c8e6958673ceadbf01b7945a987388aa78fee699",
+        "published": "2025-12-08T15:18:37.182812Z",
+        "repo": "sunpy/sunpy",
+        "tag": "v7.1.0",
+        "version": "7.1.0"
+      },
+      "old": {
+        "archiveSha256": "99790391c444a77e7496cd3b1d7a52063b250da6df80669ada172db35b9a0eed",
+        "commit": "93f98da955bf2a047561e18a4d82084a11e22165",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE.rst",
+        "licenseSha256": "60de3ad6d461347a93bdd94215c50578a82d5e8a620a6b6fd713aaf9287bce9d",
+        "published": "2021-12-02T17:07:16.901261Z",
+        "repo": "sunpy/sunpy",
+        "tag": "v3.1.2",
+        "version": "3.1.2"
+      },
+      "repo": "sunpy/sunpy"
+    },
+    {
+      "accepted": true,
+      "distribution": "astral",
+      "index": 54,
+      "new": {
+        "archiveSha256": "dca91740dc422285d0b8079bd72d5fdc68f363c6a51b52d5ba35f12257088e39",
+        "commit": "0be1187d09aadfdadc1b7331b918082213764b5d",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2022-11-05T18:12:01.164505Z",
+        "repo": "sffjunkie/astral",
+        "tag": "3.2",
+        "version": "3.2"
+      },
+      "old": {
+        "archiveSha256": "5341e84a5328edd18e923feb97e18a7874d5e224aad4c2376f6f8f54d3cd5524",
+        "commit": "3282d7b437349bc035c8a7dff5c27ec9997a2cdf",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+        "published": "2020-05-20T14:23:14.866515Z",
+        "repo": "sffjunkie/astral",
+        "tag": "2.2",
+        "version": "2.2"
+      },
+      "repo": "sffjunkie/astral"
+    },
+    {
+      "accepted": false,
+      "distribution": "python-bidi",
+      "index": 55,
+      "reason": "unsupported_license",
+      "repo": "MeirKriheli/python-bidi",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "arabic-reshaper",
+      "index": 56,
+      "new": {
+        "archiveSha256": "07b435972c7f1670ad2fd15e2214b5467f66b46f2af01092499dfed04690f92c",
+        "commit": "2990ceb11276a278849abc97f245aa3eb09173cc",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "cfc4b57d2d57747943c952a212b5885ffc6f23dfa048433288a545330b25b174",
+        "published": "2023-01-10T14:39:58.690899Z",
+        "repo": "mpcabd/python-arabic-reshaper",
+        "tag": "v3.0.0",
+        "version": "3.0.0"
+      },
+      "old": {
+        "archiveSha256": "a5ae5f34a5091ae6d74ed3256397ac81fc70ab3a2ebed1db7a935c13fb9305ce",
+        "commit": "87b054e853ef6fa4037dbc52b94a35d5ac768a74",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "cfc4b57d2d57747943c952a212b5885ffc6f23dfa048433288a545330b25b174",
+        "published": "2020-11-04T18:34:14.350781Z",
+        "repo": "mpcabd/python-arabic-reshaper",
+        "tag": "v2.1.1",
+        "version": "2.1.1"
+      },
+      "repo": "mpcabd/python-arabic-reshaper"
+    },
+    {
+      "accepted": true,
+      "distribution": "editdistance",
+      "index": 57,
+      "new": {
+        "archiveSha256": "ead738571bdf1d6bd8ddb0b8f453dfd4f504b99d94cc4d5bb468808b2e8ab71b",
+        "commit": "9e05bc645062f68a5c329ea64a1c31cd142bd185",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "2416232c405fc8c35dd5e43d5944a479d41a38a9254b604b6a8477d7f2913a61",
+        "published": "2024-02-10T07:43:15.903420Z",
+        "repo": "roy-ht/editdistance",
+        "tag": "v0.8.1",
+        "version": "0.8.1"
+      },
+      "old": {
+        "archiveSha256": "6bda982ca66e5bb638fdac0026495023efdf7b04d1c0001652bc67205f545e06",
+        "commit": "02467106adb1f1cb4ae6304ca4fc8aa41cf188b4",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "2416232c405fc8c35dd5e43d5944a479d41a38a9254b604b6a8477d7f2913a61",
+        "published": "2021-10-09T06:06:02.195213Z",
+        "repo": "roy-ht/editdistance",
+        "tag": "v0.6.0",
+        "version": "0.6.0"
+      },
+      "repo": "roy-ht/editdistance"
+    },
+    {
+      "accepted": true,
+      "distribution": "charset-normalizer",
+      "index": 58,
+      "new": {
+        "archiveSha256": "caf988cd9efbde14ea8f0e1ddc5d148c7137ddf252490403880204d91738d539",
+        "commit": "b30ffdcc2f11043c0d34e60fe66d3815cd49b32b",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "6d0d41bfe170ac6c7dc248c9a63e254d0fb45a60d50a8257d0af92c6e249b887",
+        "published": "2025-10-14T04:40:11.385036Z",
+        "repo": "jawah/charset_normalizer",
+        "tag": "3.4.4",
+        "version": "3.4.4"
+      },
+      "old": {
+        "archiveSha256": "ebf0b05217cdd954632f33e333b300abdcc85b994e46c78a330b1ca4db5b0522",
+        "commit": "3874edb98b82ef084f5c8cf78a03519b730c836c",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "eb31a0c5a4fb09b8a4e32055d25c1e5f9c358a2752fef3cd720213d1ccfee241",
+        "published": "2021-12-03T19:28:18.480911Z",
+        "repo": "jawah/charset_normalizer",
+        "tag": "2.0.9",
+        "version": "2.0.9"
+      },
+      "repo": "jawah/charset_normalizer"
+    },
+    {
+      "accepted": false,
+      "distribution": "cleanco",
+      "index": 59,
+      "reason": "unverified_owner",
+      "repo": "psalminen/cleanco",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "iteration-utilities",
+      "index": 60,
+      "new": {
+        "archiveSha256": "f1aaf7c2169a1be98ec76341600db2679f6dae3816eda7d5a370f653d8b0da36",
+        "commit": "085e3c6b4d4a8fee5e2de63de35df3fa4524ef94",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "a65740ad0b048056d3ba6609b44c866c1249f8a06ad6e29fa1f0cb03182f7c9e",
+        "published": "2024-10-08T01:40:27.772062Z",
+        "repo": "MSeifert04/iteration_utilities",
+        "tag": "v0.13.0",
+        "version": "0.13.0"
+      },
+      "old": {
+        "archiveSha256": "77de9a247a7d4b34d1b9e78038d437f505163d9c5f85d4af6d763bd1065a9fb7",
+        "commit": "42bb7092d9b4f46f81120ebe39ebc1b011e15ead",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "a65740ad0b048056d3ba6609b44c866c1249f8a06ad6e29fa1f0cb03182f7c9e",
+        "published": "2020-11-18T23:22:50.110131Z",
+        "repo": "MSeifert04/iteration_utilities",
+        "tag": "v0.11.0",
+        "version": "0.11.0"
+      },
+      "repo": "MSeifert04/iteration_utilities"
+    },
+    {
+      "accepted": false,
+      "distribution": "PyFunctional",
+      "index": 61,
+      "reason": "no_exact_tag",
+      "repo": "EntilZha/PyFunctional",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "dotmap",
+      "index": 62,
+      "new": {
+        "archiveSha256": "dfc5113d5d53cf0039a871044ec859e4540b59d9a816c9f06748800821e58468",
+        "commit": "c7a778a95a01a7a0fd2f816a07c62de2478260c6",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "a41d9a91f7e917cfeb37d58cd6ad2afe341429b5aba0c0d20840e70d83cb456f",
+        "published": "2022-04-06T16:26:47.103467Z",
+        "repo": "drgrib/dotmap",
+        "tag": "1.3.30",
+        "version": "1.3.30"
+      },
+      "old": {
+        "archiveSha256": "a13efb4bdd27f72119cc4526a8caabfcad2c8b0f0a1c89c45bcd8feaca8c7324",
+        "commit": "39059d12c559b905ae0971cc6747f2f8bd4fa11c",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "a41d9a91f7e917cfeb37d58cd6ad2afe341429b5aba0c0d20840e70d83cb456f",
+        "published": "2021-12-10T14:29:19.474761Z",
+        "repo": "drgrib/dotmap",
+        "tag": "1.3.26",
+        "version": "1.3.26"
+      },
+      "repo": "drgrib/dotmap"
+    },
+    {
+      "accepted": true,
+      "distribution": "python-benedict",
+      "index": 63,
+      "new": {
+        "archiveSha256": "eed3adc5f9c2f5a2a6a40cc75a277b76387fa15a96ecdcda3d304ffaa1e4dc85",
+        "commit": "30ae96b29247c8aabf1130598e1876c3e43fd228",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "5a77d45ffc75469bf4ab822ec539288f61a1d3a26b7d25fe60714f8ef3035051",
+        "published": "2025-09-30T22:57:40.637714Z",
+        "repo": "fabiocaccamo/python-benedict",
+        "tag": "0.35.0",
+        "version": "0.35.0"
+      },
+      "old": {
+        "archiveSha256": "699f14e7be1f6a070f218553778aff1fd771af614849107cdc335a9617c89a07",
+        "commit": "ca1811f7bb1ddfbdc24135cec726c487205aebfd",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "a3b88168d63430ebc199d7d5bc65221d1fc04e9fe0bbc86d03fe862bb7b9bc7b",
+        "published": "2021-10-04T10:24:29.110113Z",
+        "repo": "fabiocaccamo/python-benedict",
+        "tag": "0.24.3",
+        "version": "0.24.3"
+      },
+      "repo": "fabiocaccamo/python-benedict"
+    },
+    {
+      "accepted": false,
+      "distribution": "jsonmerge",
+      "index": 64,
+      "reason": "unverified_owner",
+      "repo": "avian2/jsonmerge",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "flatdict",
+      "index": 65,
+      "reason": "no_forward_release",
+      "repo": "gmr/flatdict",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "dotty-dict",
+      "index": 66,
+      "reason": "unverified_owner",
+      "repo": "pawelzny/dotty_dict",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "dictdiffer",
+      "index": 67,
+      "reason": "no_forward_release",
+      "repo": "inveniosoftware/dictdiffer",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "rustworkx",
+      "index": 68,
+      "reason": "unsupported_license",
+      "repo": "Qiskit/rustworkx",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "networkit",
+      "index": 69,
+      "new": {
+        "archiveSha256": "648bcac2ca0985a7008b1c210d2b6cd0fa6ab3f9690559371dd02f97332f6db4",
+        "commit": "e326d93121f699902266c64ff2bbd1b16c6e61e6",
+        "license": "MIT",
+        "licensePath": "License.txt",
+        "licenseSha256": "e48ef94dfed41c3fd5c74e4a0a2d39def5541803e899a378a0fd9c7b9f6e9f4b",
+        "published": "2025-11-05T13:19:22.029827Z",
+        "repo": "networkit/networkit",
+        "tag": "11.2",
+        "version": "11.2"
+      },
+      "old": {
+        "archiveSha256": "bcf504fd5174ab56adb9b8f9878ea7250ac9f3d8c714ab2e9a8a91fe5c99db17",
+        "commit": "3a4c5fd32eb2be8d5b34eaee17f8fe4e6e141894",
+        "license": "MIT",
+        "licensePath": "License.txt",
+        "licenseSha256": "e445c2fd935c9f1a61e2e85bf0306af0389874855e11bd9bff91ed2c207834f2",
+        "published": "2021-12-14T13:48:44.503651Z",
+        "repo": "networkit/networkit",
+        "tag": "9.1.1",
+        "version": "9.1.1"
+      },
+      "repo": "networkit/networkit"
+    },
+    {
+      "accepted": false,
+      "distribution": "pygraphviz",
+      "index": 70,
+      "reason": "no_exact_tag",
+      "repo": "pygraphviz/pygraphviz",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "pyvis",
+      "index": 71,
+      "reason": "no_exact_tag",
+      "repo": "WestHealth/pyvis",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "cdlib",
+      "index": 72,
+      "new": {
+        "archiveSha256": "50fd4b886598678a188af9d58e4854e849fb83c7d6da6f757c712577255ae193",
+        "commit": "5e118d951a128cc3ee83a105585460e239076118",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "ad26816650a12ec3ed5e77e2b6f27bc5c7cf8743cead0fb1ec1f545bea34cde5",
+        "published": "2024-05-21T10:00:12.746886Z",
+        "repo": "GiulioRossetti/cdlib",
+        "tag": "v0.4.0",
+        "version": "0.4.0"
+      },
+      "old": {
+        "archiveSha256": "5cd4cf9e74c6dff3986eb5f882bd5fe82e09297aba0a485369da72c8aa8d8999",
+        "commit": "a27f2218dcba2b65e0e18e572fa8b38a4226c0cb",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "ad26816650a12ec3ed5e77e2b6f27bc5c7cf8743cead0fb1ec1f545bea34cde5",
+        "published": "2021-10-15T09:29:42.794676Z",
+        "repo": "GiulioRossetti/cdlib",
+        "tag": "v0.2.5",
+        "version": "0.2.5"
+      },
+      "repo": "GiulioRossetti/cdlib"
+    },
+    {
+      "accepted": true,
+      "distribution": "python-graphblas",
+      "index": 73,
+      "new": {
+        "archiveSha256": "fb8617b28d5b3cd8c8a2a76728f558fd642a30b9db08bbacb7feb4a8a7058763",
+        "commit": "2a4891f9b1701afe3019f4d9cfcca3f9c7e505b8",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "b5cdd6dcd662bfa1d5ffee1ed7a4d0a0cfb39bb7e88695f6b76f37b63282fe18",
+        "published": "2025-02-17T23:08:58.338730Z",
+        "repo": "python-graphblas/python-graphblas",
+        "tag": "2025.2.0",
+        "version": "2025.2.0"
+      },
+      "old": {
+        "archiveSha256": "c797d833ff76af3a8ea8832a1e3f1c469c8ad9aad201d1c6f37ae637bd99766a",
+        "commit": "75a9a712360a423a65fe05735b53bc67f5622384",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "19f4e43f25a1f6e001d627bf9919a614ad2020d7877b7c18b1f6a00caaf954fe",
+        "published": "2022-12-28T16:21:05.784939Z",
+        "repo": "python-graphblas/python-graphblas",
+        "tag": "2022.12.0",
+        "version": "2022.12.0"
+      },
+      "repo": "python-graphblas/python-graphblas"
+    },
+    {
+      "accepted": false,
+      "distribution": "grandalf",
+      "index": 74,
+      "reason": "unsupported_license",
+      "repo": "bdcht/grandalf",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "torchmetrics",
+      "index": 75,
+      "new": {
+        "archiveSha256": "e7552c4514a6a81ecc59779a8eb5b48587f29e3b76b40dafbf8ff737b6352797",
+        "commit": "85999b608fe74bfd1a6720dd61bb62accba1e8bb",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "fa31f433f5b4bc1fb730fb9c678f90182d93bf76b6d98ba4d00f40454ac8b832",
+        "published": "2025-09-03T14:00:51.921358Z",
+        "repo": "Lightning-AI/torchmetrics",
+        "tag": "v1.8.2",
+        "version": "1.8.2"
+      },
+      "old": {
+        "archiveSha256": "38671de6d8a9a9c37fdb7b9cc5491dacc9bbc83dedfa4cf66b1c5f99c5062016",
+        "commit": "9b38fe9348d4e39cf16923aa68e040e8c3979c40",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "9b854957856a1c309fa3cacbbaf91c750d1bcaac81f74066110ca71d74dd9ec9",
+        "published": "2021-12-15T16:46:14.587271Z",
+        "repo": "Lightning-AI/torchmetrics",
+        "tag": "v0.6.2",
+        "version": "0.6.2"
+      },
+      "repo": "Lightning-AI/torchmetrics"
+    },
+    {
+      "accepted": true,
+      "distribution": "pytorch-ignite",
+      "index": 76,
+      "new": {
+        "archiveSha256": "301a85be89c96ec75f6ea1f67381535bafe103321aa11c3219732e7236857501",
+        "commit": "b27bce6f75e13cf764ec0a86298af43ba89181db",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "4b026f6919b2d6a97e93dfe72f85a7111e3f3834cc17d7d6a0ff475e4a22720c",
+        "published": "2025-10-16T00:41:55.738160Z",
+        "repo": "pytorch/ignite",
+        "tag": "v0.5.3",
+        "version": "0.5.3"
+      },
+      "old": {
+        "archiveSha256": "72f68269e320ae96a4952e2bf1dc0c62322cb647acd1db51e86c6178a5289452",
+        "commit": "8a1de70e2152936ffcb051f3bd618138130626ec",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "4b026f6919b2d6a97e93dfe72f85a7111e3f3834cc17d7d6a0ff475e4a22720c",
+        "published": "2021-10-13T09:11:27.492884Z",
+        "repo": "pytorch/ignite",
+        "tag": "v0.4.7",
+        "version": "0.4.7"
+      },
+      "repo": "pytorch/ignite"
+    },
+    {
+      "accepted": false,
+      "distribution": "fastcore",
+      "index": 77,
+      "reason": "unverified_owner",
+      "repo": "fastai/fastcore",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "keras",
+      "index": 78,
+      "new": {
+        "archiveSha256": "0e650147dd55eca98c8a36b9931ac7a90f21df0f9fc7d26dd421b57fb54a8b3e",
+        "commit": "986ff971d98e216a89fba38d48a337ed09d6dc44",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+        "published": "2025-12-17T23:49:24.460936Z",
+        "repo": "keras-team/keras",
+        "tag": "v3.13.0",
+        "version": "3.13.0"
+      },
+      "old": {
+        "archiveSha256": "6fc2e5005a684467fe91e857014532077b88df315727dca54d1ab694414ef729",
+        "commit": "2c48a3b38b6b6139be2da501982fd2f61d7d48fe",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "ebc07b279109d4bd5e58fe06f54e8f8aee8ba1024b77b222bc04214ae6f56348",
+        "published": "2021-11-03T16:16:34.318263Z",
+        "repo": "keras-team/keras",
+        "tag": "v2.7.0",
+        "version": "2.7.0"
+      },
+      "repo": "keras-team/keras"
+    },
+    {
+      "accepted": true,
+      "distribution": "sacrebleu",
+      "index": 79,
+      "new": {
+        "archiveSha256": "563cf19333ec60bf5e6abfffdbabc1aa41c8abb2f9f7e3ad197041eeb5c29bb7",
+        "commit": "d4d9a26dd833fe23696e09ca2a70b2fc433f3d4b",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2025-01-03T20:15:14.626327Z",
+        "repo": "mjpost/sacrebleu",
+        "tag": "v2.5.1",
+        "version": "2.5.1"
+      },
+      "old": {
+        "archiveSha256": "ecc4c9d5658a374d62319ad459c1775ad1ede4f1e5b16ae338d64a7fb919abd3",
+        "commit": "078c440168c6adc89ba75fe6d63f0d922d42bcfe",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2021-08-09T18:16:24.553247Z",
+        "repo": "mjpost/sacrebleu",
+        "tag": "v2.0.0",
+        "version": "2.0.0"
+      },
+      "repo": "mjpost/sacrebleu"
+    },
+    {
+      "accepted": false,
+      "distribution": "jiwer",
+      "index": 80,
+      "reason": "unverified_owner",
+      "repo": "jitsi/jiwer",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "torch-geometric",
+      "index": 81,
+      "new": {
+        "archiveSha256": "1c78085f2d0a074a9fe0a562fe93edfd64090b03eda2fbb975eddee34208ca35",
+        "commit": "76ff9c2ce18c8cebf52122b57e2aeadce9793d10",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "89cfb6edc309735916a0c1189dccf761add4af6062ddb34b5a26f60d3efadfea",
+        "published": "2025-10-15T20:48:01.949496Z",
+        "repo": "pyg-team/pytorch_geometric",
+        "tag": "2.7.0",
+        "version": "2.7.0"
+      },
+      "old": {
+        "archiveSha256": "d73dfb4edf9707d4786f890444277f80aaf43e91139b62b52991b7b8ecad65f1",
+        "commit": "d47d9cde477e1ab25821178968538eddeabc351a",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "40a12f3a43b9f04a2355fcecef90cacb3f91c5c9897793ba0dd9c29404053249",
+        "published": "2021-12-22T06:52:13.623232Z",
+        "repo": "pyg-team/pytorch_geometric",
+        "tag": "2.0.3",
+        "version": "2.0.3"
+      },
+      "repo": "pyg-team/pytorch_geometric"
+    },
+    {
+      "accepted": true,
+      "distribution": "xgboost",
+      "index": 82,
+      "new": {
+        "archiveSha256": "2d10f3ea882a05b3bd7688388b990910d974a766c7cca55c8ff3d9b3ad912b45",
+        "commit": "dcb2f4e32a061f1d07c7cfa225cd8b3a7d14be52",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "b96f9cead5f4ea4c0a217bd9d879427443a353598fb72694f2d8c4428b53a6af",
+        "published": "2025-11-20T18:06:21.217283Z",
+        "repo": "dmlc/xgboost",
+        "tag": "v3.1.2",
+        "version": "3.1.2"
+      },
+      "old": {
+        "archiveSha256": "224c63caef198d022c33a0df3b9a19f3eef1a7f1867dfefa3f692638eaf72bf5",
+        "commit": "eb69c6110ae991ffcf05b60940e25ff8eb134a28",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "b96f9cead5f4ea4c0a217bd9d879427443a353598fb72694f2d8c4428b53a6af",
+        "published": "2021-11-24T19:51:13.643925Z",
+        "repo": "dmlc/xgboost",
+        "tag": "v1.5.1",
+        "version": "1.5.1"
+      },
+      "repo": "dmlc/xgboost"
+    },
+    {
+      "accepted": false,
+      "distribution": "pingouin",
+      "index": 83,
+      "reason": "unsupported_license",
+      "repo": "raphaelvallat/pingouin",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "scikit-posthocs",
+      "index": 84,
+      "new": {
+        "archiveSha256": "eefa55e9bb8c84fcb83d778f4d7e62fc0ce1e0c314f8d1010e1fa0ba8b6872a4",
+        "commit": "98665e2ed53ba1cac2fd77eb3d171695161819a9",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e2d3478522f682c8118c4af5c57f21a1f16ffa78abbf29cae3933c888a58a0b4",
+        "published": "2025-03-29T10:07:06.282663Z",
+        "repo": "Maximtrp/scikit-posthocs",
+        "tag": "v0.11.4",
+        "version": "0.11.4"
+      },
+      "old": {
+        "archiveSha256": "381ad29e4e3052e93e535336bbb94af91e8272fa8a586a1ab21f6806909df14a",
+        "commit": "6c2bd5c17710cf9d4a2d55ba0c36b41132f20e79",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f6221463a73f98f7f6d8379d725e338e9eabf6f76aa67d584d3e9dacd47ae971",
+        "published": "2021-03-15T16:05:51.829040Z",
+        "repo": "Maximtrp/scikit-posthocs",
+        "tag": "v0.6.7",
+        "version": "0.6.7"
+      },
+      "repo": "Maximtrp/scikit-posthocs"
+    },
+    {
+      "accepted": true,
+      "distribution": "scikit-surprise",
+      "index": 85,
+      "new": {
+        "archiveSha256": "66430061c44b6ddb249a080aa200622e1a5dadb9875e25f98509f650d6bcee53",
+        "commit": "2381fb11d0c4bf917cc4b9126f205d0013649966",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.md",
+        "licenseSha256": "caf27279876c71470f7e427cd0b2cc91d8ce840e6d4ac8e6e6a615808c3c493a",
+        "published": "2024-05-19T14:25:59.527271Z",
+        "repo": "NicolasHug/Surprise",
+        "tag": "v1.1.4",
+        "version": "1.1.4"
+      },
+      "old": {
+        "archiveSha256": "5a431002b78e99162eb122ef6c93e242ecadbb81e9649ae91ed5d3b05251adcd",
+        "commit": "fa7455880192383f01475162b4cbd310d91d29ca",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.md",
+        "licenseSha256": "caf27279876c71470f7e427cd0b2cc91d8ce840e6d4ac8e6e6a615808c3c493a",
+        "published": "2020-07-19T14:50:48.406777Z",
+        "repo": "NicolasHug/Surprise",
+        "tag": "v1.1.1",
+        "version": "1.1.1"
+      },
+      "repo": "NicolasHug/Surprise"
+    },
+    {
+      "accepted": true,
+      "distribution": "tslearn",
+      "index": 86,
+      "new": {
+        "archiveSha256": "22765d2c9634d22e1730c6b66b926981bfff7fa905206f0625060a6880425aea",
+        "commit": "76039be3a3e36b58decec2cb20482102c289d2dd",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c9c8a8ea6c789f502ad9a264e60448d31486f95f09512493cf1ced34a7f71871",
+        "published": "2025-11-13T08:18:08.647915Z",
+        "repo": "tslearn-team/tslearn",
+        "tag": "v0.7.0",
+        "version": "0.7.0"
+      },
+      "old": {
+        "archiveSha256": "d577d5ad7011be361376a69041f3bb49bc56634390a622ad6f3dbd619d10a231",
+        "commit": "42a56cce63d8263982d616fc2bef9009ccbedab4",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c9c8a8ea6c789f502ad9a264e60448d31486f95f09512493cf1ced34a7f71871",
+        "published": "2021-08-16T07:29:50.530530Z",
+        "repo": "tslearn-team/tslearn",
+        "tag": "v0.5.2",
+        "version": "0.5.2"
+      },
+      "repo": "tslearn-team/tslearn"
+    },
+    {
+      "accepted": true,
+      "distribution": "tsfresh",
+      "index": 87,
+      "new": {
+        "archiveSha256": "6aafc46ddd731a57fb8621d56eb71c07db1f5c17c9d7d66be66b618d5d9a6426",
+        "commit": "41e54c6c3046476105f78a99826fa593fb361e6c",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "1804283622c8e51a4427aaa772d5ca522f89932fd610b294055435922af1c748",
+        "published": "2025-08-30T18:56:57.193461Z",
+        "repo": "blue-yonder/tsfresh",
+        "tag": "v0.21.1",
+        "version": "0.21.1"
+      },
+      "old": {
+        "archiveSha256": "99e9261003d73db1cce336fe2f014364f5aa552bab5c7b8496d5612eea72c517",
+        "commit": "611e04fb6f7b24f745b4421bbfb7e986b1ec0ba1",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "1804283622c8e51a4427aaa772d5ca522f89932fd610b294055435922af1c748",
+        "published": "2021-12-21T03:37:03.237141Z",
+        "repo": "blue-yonder/tsfresh",
+        "tag": "v0.19.0",
+        "version": "0.19.0"
+      },
+      "repo": "blue-yonder/tsfresh"
+    },
+    {
+      "accepted": true,
+      "distribution": "pyts",
+      "index": 88,
+      "new": {
+        "archiveSha256": "d77266dd267d604aae510af26f0e7eda563dc67a33506ce045ef1ba3d67ce744",
+        "commit": "3d649d6c78790e24c039cd20e0cc88008522c42b",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "ac0768d66df500d8ced56589e12af32f80c8caf7f9a06b5fcc3dc36e87a050ea",
+        "published": "2023-06-18T12:35:23.496239Z",
+        "repo": "johannfaouzi/pyts",
+        "tag": "v0.13.0",
+        "version": "0.13.0"
+      },
+      "old": {
+        "archiveSha256": "20452623d2ae159fde027e4b941c5a51bb4d34b33c15de9bf18f84289b06fac6",
+        "commit": "9c89a04de2ffff8a884db1a1b9d6a03b778d3c1c",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "ac0768d66df500d8ced56589e12af32f80c8caf7f9a06b5fcc3dc36e87a050ea",
+        "published": "2021-10-31T13:51:09.826539Z",
+        "repo": "johannfaouzi/pyts",
+        "tag": "v0.12.0",
+        "version": "0.12.0"
+      },
+      "repo": "johannfaouzi/pyts"
+    },
+    {
+      "accepted": false,
+      "distribution": "salesforce-merlion",
+      "index": 89,
+      "reason": "oversize",
+      "repo": "salesforce/Merlion",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "skforecast",
+      "index": 90,
+      "reason": "oversize",
+      "repo": "skforecast/skforecast",
+      "stage": "new"
+    },
+    {
+      "accepted": false,
+      "distribution": "scikit-optimize",
+      "index": 91,
+      "reason": "unverified_owner",
+      "repo": "scikit-optimize/scikit-optimize",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "scikit-fuzzy",
+      "index": 92,
+      "new": {
+        "archiveSha256": "5402e945a1f3044d9cf791c051d65d6a59b6828e7ee41be33eeb51c7666dfb19",
+        "commit": "35370fc0ae7eab0f7ff57700644cf864adc64cdb",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "66a6773017fc9494a59bc6281d275a93411abf0767304c609ce46b1b8920637b",
+        "published": "2024-08-22T22:20:43.447715Z",
+        "repo": "scikit-fuzzy/scikit-fuzzy",
+        "tag": "v0.5.0",
+        "version": "0.5.0"
+      },
+      "old": {
+        "archiveSha256": "6fda2312f99121c4b65f9988dbf550915cb0087c8723f503b0c53af4d50bd3f0",
+        "commit": "6c14cc3f8827c969f5df3c628dc9d2b264dbf062",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "66a6773017fc9494a59bc6281d275a93411abf0767304c609ce46b1b8920637b",
+        "published": "2019-11-14T01:51:16.675667Z",
+        "repo": "scikit-fuzzy/scikit-fuzzy",
+        "tag": "v0.4.2",
+        "version": "0.4.2"
+      },
+      "repo": "scikit-fuzzy/scikit-fuzzy"
+    },
+    {
+      "accepted": false,
+      "distribution": "scikit-opt",
+      "index": 93,
+      "reason": "no_exact_tag",
+      "repo": "guofei9987/scikit-opt",
+      "stage": "new"
+    },
+    {
+      "accepted": false,
+      "distribution": "pymoo",
+      "index": 94,
+      "reason": "unverified_owner",
+      "repo": "anyoptimization/pymoo",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "platypus-opt",
+      "index": 95,
+      "reason": "unsupported_license",
+      "repo": "Project-Platypus/Platypus",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "POT",
+      "index": 96,
+      "new": {
+        "archiveSha256": "c05872fcb1e071f3163ff354fc8620a16233c97a7a81d9bbe87d6a529b1dc4a7",
+        "commit": "9bb38e512f0522d3cb3997b9fdc2dbc6df9b7f7c",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "adbe7510d5e9bbf386306815a558387d6278203fd2688675fe4e0d9faebfb679",
+        "published": "2025-09-19T14:42:27.663524Z",
+        "repo": "PythonOT/POT",
+        "tag": "0.9.6",
+        "version": "0.9.6"
+      },
+      "old": {
+        "archiveSha256": "b50964a220fb5b3ecfefb4c219fda82024e9e7f3736bdca4bc532a979294557e",
+        "commit": "5ed61689a41350fac40ce995515e6cbcb7203f48",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e9ce45de470ec8989fe192bc732fad4bc96ff90b4b81c601a0f85cb617428ae5",
+        "published": "2021-12-31T12:40:05.753175Z",
+        "repo": "PythonOT/POT",
+        "tag": "0.8.1",
+        "version": "0.8.1"
+      },
+      "repo": "PythonOT/POT"
+    },
+    {
+      "accepted": true,
+      "distribution": "GPy",
+      "index": 97,
+      "new": {
+        "archiveSha256": "19eb2b172532d58463a8cf359ec985984b1acafac085081926d292f247a6f050",
+        "commit": "aa49220fd1616e57bf6684b9a4cc98ace8f1aa8d",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "595111fc52943ee7854c7a196108c7afed26b296613d036abe902aa621f14df0",
+        "published": "2024-07-23T06:30:03.248976Z",
+        "repo": "SheffieldML/GPy",
+        "tag": "v1.13.2",
+        "version": "1.13.2"
+      },
+      "old": {
+        "archiveSha256": "4945d8a08954247a5bb07a3f1625927dcb4505a0cd4aa05e5c0cb5fe4ae4625e",
+        "commit": "1bbdc2092ca72b6ed95831d125badbec4565e59c",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "595111fc52943ee7854c7a196108c7afed26b296613d036abe902aa621f14df0",
+        "published": "2021-05-12T03:18:46.052968Z",
+        "repo": "SheffieldML/GPy",
+        "tag": "v1.10.0",
+        "version": "1.10.0"
+      },
+      "repo": "SheffieldML/GPy"
+    },
+    {
+      "accepted": true,
+      "distribution": "gpytorch",
+      "index": 98,
+      "new": {
+        "archiveSha256": "edf274cc9d9eccaafee5b91a52d128b25557bb5e45c057b5eaed01975667682f",
+        "commit": "60be9533fb571482a4ea270921cb635d71da56f8",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "56de43b0c207a90111c081397829a0ff00c941b79395e250fe56108267dc2cf3",
+        "published": "2025-11-28T17:42:41.487434Z",
+        "repo": "cornellius-gp/gpytorch",
+        "tag": "v1.14.3",
+        "version": "1.14.3"
+      },
+      "old": {
+        "archiveSha256": "662f2d4aa100b65dc36fcee24f7a6553a521282c70647bb1b8121ad73067c795",
+        "commit": "70eb9f9561bc3ce1f5c00c36e1d865c6b78fca44",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "56de43b0c207a90111c081397829a0ff00c941b79395e250fe56108267dc2cf3",
+        "published": "2021-12-04T15:50:17.385552Z",
+        "repo": "cornellius-gp/gpytorch",
+        "tag": "v1.6.0",
+        "version": "1.6.0"
+      },
+      "repo": "cornellius-gp/gpytorch"
+    },
+    {
+      "accepted": true,
+      "distribution": "gpflow",
+      "index": 99,
+      "new": {
+        "archiveSha256": "dad77226340cf9d6bfae075661cd5b41dfaff19b79d66dcdf3e5a51d1103a842",
+        "commit": "1488df026c203774306308da432f85945237dce4",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "published": "2025-05-29T13:55:06.956965Z",
+        "repo": "GPflow/GPflow",
+        "tag": "v2.10.0",
+        "version": "2.10.0"
+      },
+      "old": {
+        "archiveSha256": "ae6c3fa122e8c7884a6fc0b212f72383015982f65f040a6dcffb190271798895",
+        "commit": "3f4604ba68504a8765333ef4724cf658f7bc6b5a",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+        "published": "2021-10-26T09:45:06.404179Z",
+        "repo": "GPflow/GPflow",
+        "tag": "v2.3.0",
+        "version": "2.3.0"
+      },
+      "repo": "GPflow/GPflow"
+    },
+    {
+      "accepted": true,
+      "distribution": "pyro-ppl",
+      "index": 100,
+      "new": {
+        "archiveSha256": "597576b8e3aee90faa4fe64931ff851559d60394813193c39fbb6d5ff27d5d83",
+        "commit": "64e71eee1c14dc926d5cbc5e762b6337bb4750a6",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.md",
+        "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "published": "2024-06-02T00:37:37.486782Z",
+        "repo": "pyro-ppl/pyro",
+        "tag": "1.9.1",
+        "version": "1.9.1"
+      },
+      "old": {
+        "archiveSha256": "364ec4fb6601df49905b20a334c920e142f8aa55319751c5c2397a7bb6d4acde",
+        "commit": "7f1637de338889719f6f64e2b0b54bee95106227",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.md",
+        "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "published": "2021-12-14T16:19:58.385568Z",
+        "repo": "pyro-ppl/pyro",
+        "tag": "1.8.0",
+        "version": "1.8.0"
+      },
+      "repo": "pyro-ppl/pyro"
+    },
+    {
+      "accepted": false,
+      "distribution": "pymc",
+      "index": 101,
+      "reason": "no_exact_tag",
+      "repo": "pymc-devs/pymc",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "arviz",
+      "index": 102,
+      "new": {
+        "archiveSha256": "4fe41f96a967bc8996f3c6168c887b81b6cdd1beea73adc6e12bc362785bdd93",
+        "commit": "1c4dba3fc695b254af301f9ffba00a220ccfa1ca",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "published": "2025-12-15T14:34:50.961394Z",
+        "repo": "arviz-devs/arviz",
+        "tag": "v0.23.0",
+        "version": "0.23.0"
+      },
+      "old": {
+        "archiveSha256": "11407e81974faa775e25a448638a5568fd322dd078a5b224bee99f820c24e445",
+        "commit": "92f9e5bcda03468c228735fe16a52c2f7e616762",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        "published": "2021-10-03T11:17:21.170258Z",
+        "repo": "arviz-devs/arviz",
+        "tag": "v0.11.4",
+        "version": "0.11.4"
+      },
+      "repo": "arviz-devs/arviz"
+    },
+    {
+      "accepted": false,
+      "distribution": "umap-learn",
+      "index": 103,
+      "reason": "oversize",
+      "repo": "lmcinnes/umap",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "yellowbrick",
+      "index": 104,
+      "reason": "oversize",
+      "repo": "DistrictDataLabs/yellowbrick",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "scikit-plot",
+      "index": 105,
+      "reason": "unverified_owner",
+      "repo": "scikit-plot/scikit-plot",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "shap",
+      "index": 106,
+      "reason": "oversize",
+      "repo": "shap/shap",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "diffrax",
+      "index": 107,
+      "new": {
+        "archiveSha256": "16dabcf9215e6bd5a0eb93d646cb0f403823aa5bd29192e64ca8750535796ee4",
+        "commit": "743bbb0965316df63f649914a0eee69e566119fc",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2025-03-14T03:52:20.943861Z",
+        "repo": "patrick-kidger/diffrax",
+        "tag": "v0.7.0",
+        "version": "0.7.0"
+      },
+      "old": {
+        "archiveSha256": "10a510b84fd47849a7163921b78734a0c8cecdbdd77ad78760b28e5629aa45e7",
+        "commit": "ea1bdc9a590093898ca5f75342c6f1bcbced1039",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2022-11-15T18:39:54.578813Z",
+        "repo": "patrick-kidger/diffrax",
+        "tag": "v0.2.2",
+        "version": "0.2.2"
+      },
+      "repo": "patrick-kidger/diffrax"
+    },
+    {
+      "accepted": false,
+      "distribution": "scikit-rf",
+      "index": 108,
+      "reason": "oversize",
+      "repo": "scikit-rf/scikit-rf",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "PyWavelets",
+      "index": 109,
+      "new": {
+        "archiveSha256": "bb47bbcd43a199cb7c68164437d4bb5305c7eb4adf98047a5baa470d92859475",
+        "commit": "c7bca207779afd9684d0b1bc1bb6d7c83ff11d3f",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "0c12e8ae3b54dd61072c5b97f97cab62755b893afb91e8e58bf9b9bbe2a2ec88",
+        "published": "2025-08-04T16:18:51.683975Z",
+        "repo": "PyWavelets/pywt",
+        "tag": "v1.9.0",
+        "version": "1.9.0"
+      },
+      "old": {
+        "archiveSha256": "633fa6b1d074cf94a697496bd070b5b45ea08a38f31017c7ee920eb96b56a087",
+        "commit": "da62cc9829ad68a4c08b3e9adb327cfeb47d045d",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "63fd203c1eab43cc6b6d8435ce3934fe875926f646143178af58adf7f3c9ae97",
+        "published": "2021-11-09T00:28:01.913752Z",
+        "repo": "PyWavelets/pywt",
+        "tag": "v1.2.0",
+        "version": "1.2.0"
+      },
+      "repo": "PyWavelets/pywt"
+    },
+    {
+      "accepted": true,
+      "distribution": "river",
+      "index": 110,
+      "new": {
+        "archiveSha256": "a04b9b331cefb911a962541213f0be1a7361a21a4760c784149998e2ee83d9fe",
+        "commit": "a16d0f1a5867e6b4512d43169772bcfbf9ead3e7",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e87f2c8f1ba611702af10cba745e6ceb773d32310135ed55aa2722c55dd0d077",
+        "published": "2025-11-13T19:24:25.492159Z",
+        "repo": "online-ml/river",
+        "tag": "0.23.0",
+        "version": "0.23.0"
+      },
+      "old": {
+        "archiveSha256": "203399529d92e7bd6e24f017e89d2223dc2386361362aa57842056c5a5f32655",
+        "commit": "9c981c8963c4eb883eec98350b4acf86e93e0571",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e87f2c8f1ba611702af10cba745e6ceb773d32310135ed55aa2722c55dd0d077",
+        "published": "2021-11-30T18:46:07.504888Z",
+        "repo": "online-ml/river",
+        "tag": "0.9.0",
+        "version": "0.9.0"
+      },
+      "repo": "online-ml/river"
+    },
+    {
+      "accepted": true,
+      "distribution": "fairlearn",
+      "index": 111,
+      "new": {
+        "archiveSha256": "7f8887a90709eda1841b16c0cf7a2c0d40ff75d06aa2462763619b19ee6fdbc7",
+        "commit": "dc15a9f46ba681ac80522c00823f624c77d00fdf",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "d5256e70bf84093c7de391e7a5771f37cfb91cb720c308ea983dce6101dc10ab",
+        "published": "2025-10-19T19:47:51.308513Z",
+        "repo": "fairlearn/fairlearn",
+        "tag": "v0.13.0",
+        "version": "0.13.0"
+      },
+      "old": {
+        "archiveSha256": "5ca45ea64ed92e5a73e289f68ca1033dd6d142bd13bcdc909aa2e2ba20e98476",
+        "commit": "5f4919440d858d282f49b305702eb26df3476228",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "d5256e70bf84093c7de391e7a5771f37cfb91cb720c308ea983dce6101dc10ab",
+        "published": "2021-07-07T05:54:23.269985Z",
+        "repo": "fairlearn/fairlearn",
+        "tag": "v0.7.0",
+        "version": "0.7.0"
+      },
+      "repo": "fairlearn/fairlearn"
+    },
+    {
+      "accepted": true,
+      "distribution": "pycm",
+      "index": 112,
+      "new": {
+        "archiveSha256": "456512849a9fd6145d0e5444f4f9bc8ad331883ab39ff486ddf24f105011c3d1",
+        "commit": "4cb5672fe28b5afb274b8f15bd9c31bffca91100",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "6140a67eae016a7ce89c64b6f80d2d94fe42fd3bef29d9b02c16cf1d03f35a2b",
+        "published": "2025-10-15T16:16:42.767180Z",
+        "repo": "sepandhaghighi/pycm",
+        "tag": "v4.5",
+        "version": "4.5"
+      },
+      "old": {
+        "archiveSha256": "331334899809ab65c4216e8954f6a8e85caa127dcebdf45821a7ab3dd1195b47",
+        "commit": "50fe8f55e073d438fadd0e27cc02090cd8361501",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "6140a67eae016a7ce89c64b6f80d2d94fe42fd3bef29d9b02c16cf1d03f35a2b",
+        "published": "2021-10-27T06:04:00.262063Z",
+        "repo": "sepandhaghighi/pycm",
+        "tag": "v3.3",
+        "version": "3.3"
+      },
+      "repo": "sepandhaghighi/pycm"
+    },
+    {
+      "accepted": false,
+      "distribution": "catalyst",
+      "index": 113,
+      "reason": "no_exact_tag",
+      "repo": "catalyst-team/catalyst",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "allennlp",
+      "index": 114,
+      "new": {
+        "archiveSha256": "a8577b788a16cc1e01163c286879d9376bc5b50fd71eb45e42d8a2831ce1b3a1",
+        "commit": "0dc554f975a0130a79a9b43a2cad7a52ed579d7f",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3",
+        "published": "2022-10-18T23:52:13.959855Z",
+        "repo": "allenai/allennlp",
+        "tag": "v2.10.1",
+        "version": "2.10.1"
+      },
+      "old": {
+        "archiveSha256": "469f3f3682d28dd3cbaa5b2639b4f03b5cb829f5ef699e4a89bdf91e16306d35",
+        "commit": "4f9030f5a0081dee6e2ccdde7af5930752f58c17",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "62fb8a3a9621dc2388174caaabe9c2317b694bb9a1d46c98bcf5655b68f51be3",
+        "published": "2021-11-01T21:44:06.283619Z",
+        "repo": "allenai/allennlp",
+        "tag": "v2.8.0",
+        "version": "2.8.0"
+      },
+      "repo": "allenai/allennlp"
+    },
+    {
+      "accepted": true,
+      "distribution": "bert-score",
+      "index": 115,
+      "new": {
+        "archiveSha256": "327e80fcf0add7d02a7bc82181694305ef4ff120ab7c7a9d69e54dea9179a196",
+        "commit": "dbcf6db37e8bd6ff68446f06b0ba5d0763b62d20",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "a0444a63d2a9eea7f3ad6a912700cad4c4e5e50e9bac371aa584a8e2e770f766",
+        "published": "2023-02-20T21:07:27.226945Z",
+        "repo": "Tiiiger/bert_score",
+        "tag": "v0.3.13",
+        "version": "0.3.13"
+      },
+      "old": {
+        "archiveSha256": "7bc5837eab3bba43a83e960e6ba76ec8a53ba2df14dc681d0282d779ea463372",
+        "commit": "94fe4240aed59f59a5ca68d857a7e4c2559c478b",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "a0444a63d2a9eea7f3ad6a912700cad4c4e5e50e9bac371aa584a8e2e770f766",
+        "published": "2021-12-10T22:46:20.958650Z",
+        "repo": "Tiiiger/bert_score",
+        "tag": "v0.3.11",
+        "version": "0.3.11"
+      },
+      "repo": "Tiiiger/bert_score"
+    },
+    {
+      "accepted": true,
+      "distribution": "flair",
+      "index": 116,
+      "new": {
+        "archiveSha256": "91543ae69285279ee0c7b0567ffb14e3330c61756badecf48a8bd18dfd1dba79",
+        "commit": "5325bee1afb272a2106dccfeb40ec471861a4a65",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "6dfff442c5ddcd94ce2e116d4a9094eef1d42d70b86a57b5a42053dfdffb0864",
+        "published": "2025-02-05T14:45:41.788106Z",
+        "repo": "flairNLP/flair",
+        "tag": "v0.15.1",
+        "version": "0.15.1"
+      },
+      "old": {
+        "archiveSha256": "c5b6cf5473ae004214df2b078f43fe17ac4664a0e942b1c00ab6216187a35a9c",
+        "commit": "45700cb61869b25c9c08c06a26298b805c0c66dc",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "fc8b74e354f5f7cc1dae626da4da578c77555050b0a340ffaaad5d58f89cb65b",
+        "published": "2021-11-18T08:22:02.080505Z",
+        "repo": "flairNLP/flair",
+        "tag": "v0.10",
+        "version": "0.10"
+      },
+      "repo": "flairNLP/flair"
+    },
+    {
+      "accepted": true,
+      "distribution": "stanza",
+      "index": 117,
+      "new": {
+        "archiveSha256": "f1a2e6891038162b022a9f7d810e8e47ff184ca934336eba5fa8dd097b56a510",
+        "commit": "156f86bff61fe673c3930af5fcf7a44d66b28dac",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "9e65adb49698e6f81223d81bae0ee00ac4ddf3cb8d429b85ef85e38b95ea8a50",
+        "published": "2025-10-05T06:43:59.247054Z",
+        "repo": "stanfordnlp/stanza",
+        "tag": "v1.11.0",
+        "version": "1.11.0"
+      },
+      "old": {
+        "archiveSha256": "6bd26a160e92d9f15d213619efdecd0acb009c08357ea1248319dbb21d215013",
+        "commit": "f91ca215e175d4f7b202259fe789374db7829395",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "9e65adb49698e6f81223d81bae0ee00ac4ddf3cb8d429b85ef85e38b95ea8a50",
+        "published": "2021-10-05T06:37:56.541878Z",
+        "repo": "stanfordnlp/stanza",
+        "tag": "v1.3.0",
+        "version": "1.3.0"
+      },
+      "repo": "stanfordnlp/stanza"
+    },
+    {
+      "accepted": false,
+      "distribution": "plotly-resampler",
+      "index": 118,
+      "reason": "no_exact_tag",
+      "repo": "predict-idlab/plotly-resampler",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "mplcursors",
+      "index": 119,
+      "reason": "unsupported_license",
+      "repo": "anntzer/mplcursors",
+      "stage": "new"
+    },
+    {
+      "accepted": false,
+      "distribution": "mpld3",
+      "index": 120,
+      "reason": "unverified_owner",
+      "repo": "mpld3/mpld3",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "matplotlib-scalebar",
+      "index": 121,
+      "new": {
+        "archiveSha256": "debe9260c3d14b534e97d65c2da1b9c5d9719f28debca5341d97d0b2a6702e5c",
+        "commit": "aff5f2c3d15a7a6f8c43bc053c2ef7f1a59619b4",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "1b9f23f2a9f2cfb92ee09bd588c38c9417e037b29c6d263ca5a696feaca3f5e8",
+        "published": "2025-01-17T22:10:57.319431Z",
+        "repo": "ppinard/matplotlib-scalebar",
+        "tag": "0.9.0",
+        "version": "0.9.0"
+      },
+      "old": {
+        "archiveSha256": "37bf2a87904f4a2b69b7e2f8c9a9cd0076880a1dae7a165867472e56d6f8bf1e",
+        "commit": "7384aa5100fc6b4247e6f13d74daae3457a3f7ad",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "1b9f23f2a9f2cfb92ee09bd588c38c9417e037b29c6d263ca5a696feaca3f5e8",
+        "published": "2021-11-27T16:04:06.769086Z",
+        "repo": "ppinard/matplotlib-scalebar",
+        "tag": "0.8.0",
+        "version": "0.8.0"
+      },
+      "repo": "ppinard/matplotlib-scalebar"
+    },
+    {
+      "accepted": true,
+      "distribution": "pytablewriter",
+      "index": 122,
+      "new": {
+        "archiveSha256": "cc78c46dbe0030c087af3ed770502c9d6e242b2dc7e2f1df8b81d012ca7b1735",
+        "commit": "91273b9d5ec95b371896fc43f9752ce16e07c622",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "130a35b917df1951aefbf366120491d5124045a87ded123f20ded21521f4e3a2",
+        "published": "2025-01-01T15:36:55.630888Z",
+        "repo": "thombashi/pytablewriter",
+        "tag": "v1.2.1",
+        "version": "1.2.1"
+      },
+      "old": {
+        "archiveSha256": "0d7ab39e5273e8847b0358dba79c4b53edb197a23a08251b5273bce53a5538f2",
+        "commit": "e4f1306ec3e2e39d4399dc8646442759402a277f",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "a93d75bcb0774e2990106380cadad6dcb2de193c55d435ffc56ba345a08b1dc2",
+        "published": "2021-10-17T06:04:36.672888Z",
+        "repo": "thombashi/pytablewriter",
+        "tag": "v0.64.1",
+        "version": "0.64.1"
+      },
+      "repo": "thombashi/pytablewriter"
+    },
+    {
+      "accepted": true,
+      "distribution": "beautifultable",
+      "index": 123,
+      "new": {
+        "archiveSha256": "5a6c3c4491c5a5b418a3cdeddaa9e03acdbdef3389622f213160a836c7a40c7a",
+        "commit": "eec3e632099f55c8951d8486b24e0806e4c78ac3",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "f8744ed604b51448cc7349fc92b1155895cd35301db8ecca13a970f05bbebbc9",
+        "published": "2022-05-06T17:20:58.125542Z",
+        "repo": "pri22296/beautifultable",
+        "tag": "v1.1.0",
+        "version": "1.1.0"
+      },
+      "old": {
+        "archiveSha256": "02f11b4919e75e775bf10c86b95d3190f534a24db1ef002a9139b6bc86107035",
+        "commit": "feb09003cbb926a272f25156fb2e4e4246a454a8",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "3cb2ef3590512e0feec0050481ded0da54a93c22047bd28e2a5a4a1f251dd49f",
+        "published": "2021-01-19T16:25:14.918120Z",
+        "repo": "pri22296/beautifultable",
+        "tag": "v1.0.1",
+        "version": "1.0.1"
+      },
+      "repo": "pri22296/beautifultable"
+    },
+    {
+      "accepted": true,
+      "distribution": "marko",
+      "index": 124,
+      "new": {
+        "archiveSha256": "d3895d14be679f971d3cc6e0ec876d16d2cedf9a3ea45db6bf1e74236cc5bb38",
+        "commit": "4c462519d3dabca9586721e4ba03310edda0d1e9",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "1da058ed0440fea5df1765b19a1418800439b18fd6f1c13c7d429cb81e9c6d47",
+        "published": "2025-10-13T03:13:40.452387Z",
+        "repo": "frostming/marko",
+        "tag": "v2.2.1",
+        "version": "2.2.1"
+      },
+      "old": {
+        "archiveSha256": "c5e9f3dbe7a1b9948b2c2976f8c7e9f36532ca8b316242b10250d1c8f4bb8b83",
+        "commit": "43209e81174acf6a4419dda881f4a4dd0559b7ce",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "1da058ed0440fea5df1765b19a1418800439b18fd6f1c13c7d429cb81e9c6d47",
+        "published": "2021-07-23T07:15:36.537921Z",
+        "repo": "frostming/marko",
+        "tag": "v1.1.0",
+        "version": "1.1.0"
+      },
+      "repo": "frostming/marko"
+    },
+    {
+      "accepted": false,
+      "distribution": "commonmark",
+      "index": 125,
+      "reason": "unverified_owner",
+      "repo": "readthedocs/commonmark.py",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "markdown-include",
+      "index": 126,
+      "reason": "unsupported_license",
+      "repo": "cmacmackin/markdown-include",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "pyvips",
+      "index": 127,
+      "new": {
+        "archiveSha256": "eaa8a5a2c4c5171683045f8db2e00e6530a8ef0d68849a7a39205c91579b9176",
+        "commit": "f1ec4cefc4f8fd658f1890c15c1cfc774f6278fc",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "2237848c0c93932b1ef57fd0785ec659606acb845022240b02188134ab58866c",
+        "published": "2025-12-09T18:38:06.355776Z",
+        "repo": "libvips/pyvips",
+        "tag": "v3.1.1",
+        "version": "3.1.1"
+      },
+      "old": {
+        "archiveSha256": "976020eb63606bf1afd9fb409dc2d909bb41ca77464dfe3e10535e0d4a6d6010",
+        "commit": "5f791fac824a1dee17c432c1d38985e0e527bce0",
+        "license": "MIT",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "2237848c0c93932b1ef57fd0785ec659606acb845022240b02188134ab58866c",
+        "published": "2021-11-20T11:46:55.961537Z",
+        "repo": "libvips/pyvips",
+        "tag": "v2.1.16",
+        "version": "2.1.16"
+      },
+      "repo": "libvips/pyvips"
+    },
+    {
+      "accepted": true,
+      "distribution": "napari",
+      "index": 128,
+      "new": {
+        "archiveSha256": "575017d4ff687df0559db7ae7ad3f8cbca7c7bae97afab98a67f991dc2cfcfa1",
+        "commit": "59ea1849d144e53cc9d42826139f545937b3eb91",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f1d02529b3aa4cc61ef4bfa02ff904c795ebd5277401b696403524a623a9def2",
+        "published": "2025-10-16T09:25:55.679837Z",
+        "repo": "napari/napari",
+        "tag": "v0.6.6",
+        "version": "0.6.6"
+      },
+      "old": {
+        "archiveSha256": "5897a7cd3377449d6021c867265ecc24a147ac4659bdd1db6830a3748ea51d38",
+        "commit": "9af23fb0ddd8b9804edc84d534095a00b697c41c",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f1d02529b3aa4cc61ef4bfa02ff904c795ebd5277401b696403524a623a9def2",
+        "published": "2021-10-21T17:18:28.347627Z",
+        "repo": "napari/napari",
+        "tag": "v0.4.12",
+        "version": "0.4.12"
+      },
+      "repo": "napari/napari"
+    },
+    {
+      "accepted": true,
+      "distribution": "kivy",
+      "index": 129,
+      "new": {
+        "archiveSha256": "70f8dcd542bb4c79bc8bf984a7e62cee7d7e40d83a65fd023447abc3021b0b61",
+        "commit": "20d74dcd30f143abbd1aa94c76bafc5bd934d5bd",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f8b1bd65acc9555b0d207c86b334ae6edd40155dda68fdb8d8d6d2aff324e70d",
+        "published": "2024-12-26T16:13:26.270489Z",
+        "repo": "kivy/kivy",
+        "tag": "2.3.1",
+        "version": "2.3.1"
+      },
+      "old": {
+        "archiveSha256": "bd7acc28473313259dc09e157fe740a747999e1b37f9f325f7241c2c055accfb",
+        "commit": "dedcb6bcabe3d8d6758dcee607e8c33b174d782b",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "563f38c776867366d087b4eca5de3222db717255ff7c3f996b89116298a0c541",
+        "published": "2020-12-09T21:36:30.839685Z",
+        "repo": "kivy/kivy",
+        "tag": "2.0.0",
+        "version": "2.0.0"
+      },
+      "repo": "kivy/kivy"
+    },
+    {
+      "accepted": false,
+      "distribution": "flet",
+      "index": 130,
+      "reason": "oversize",
+      "repo": "flet-dev/flet",
+      "stage": "new"
+    },
+    {
+      "accepted": true,
+      "distribution": "toga",
+      "index": 131,
+      "new": {
+        "archiveSha256": "8677a4410e92181d8859b376982164008b559295dec7378bc5bd8fb463e6e94e",
+        "commit": "c17c0a35d522726ea9434cb6326f6af5fb90cb63",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "27c23bf84a77a0efecc0227d4b1255e555e9c819dfac4c77d0f6fcaa5a453580",
+        "published": "2025-12-03T06:50:07.774815Z",
+        "repo": "beeware/toga",
+        "tag": "v0.5.3",
+        "version": "0.5.3"
+      },
+      "old": {
+        "archiveSha256": "e7603dd68009b854e206fad9912e2e2162dd26ca6849cdaf03a6d16bfeec43e3",
+        "commit": "2c17bc39170e38a7e42e0d06eb6937a1db1617b9",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f70b024c30f8474d05864b0e6d223e69565a4890e35554cf185b379fa0d8d951",
+        "published": "2017-08-14T18:29:09.714200Z",
+        "repo": "beeware/toga",
+        "tag": "v0.2.15",
+        "version": "0.2.15"
+      },
+      "repo": "beeware/toga"
+    },
+    {
+      "accepted": true,
+      "distribution": "pyecharts",
+      "index": 132,
+      "new": {
+        "archiveSha256": "7f8d341906e35de93b0e3c8d5abb3d9a90b9b5b0dc327b5c50b609e9f9ce6e1f",
+        "commit": "64ba867342da59c86a51d705a666e4575b8dc31a",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "968c2c1fca46516f46af882530c605057c73ef336e8d7c324f8d52e5a05f3ea2",
+        "published": "2025-10-10T07:43:29.498564Z",
+        "repo": "pyecharts/pyecharts",
+        "tag": "v2.0.9",
+        "version": "2.0.9"
+      },
+      "old": {
+        "archiveSha256": "bb31047f52509f5b23785f3f838d7d9d0e44a38c7e5561e9a7f05a2b792178e6",
+        "commit": "727339e6c21fab6197983acbd2ea04783bd647a3",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "968c2c1fca46516f46af882530c605057c73ef336e8d7c324f8d52e5a05f3ea2",
+        "published": "2021-11-16T06:27:35.048020Z",
+        "repo": "pyecharts/pyecharts",
+        "tag": "v1.9.1",
+        "version": "1.9.1"
+      },
+      "repo": "pyecharts/pyecharts"
+    },
+    {
+      "accepted": false,
+      "distribution": "qpsolvers",
+      "index": 133,
+      "reason": "unsupported_license",
+      "repo": "qpsolvers/qpsolvers",
+      "stage": "old"
+    },
+    {
+      "accepted": false,
+      "distribution": "pykalman",
+      "index": 134,
+      "reason": "no_exact_tag",
+      "repo": "pykalman/pykalman",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "ruptures",
+      "index": 135,
+      "new": {
+        "archiveSha256": "eaf0faa393da86aeae47cb23a7a7d504ac9b68af8710b0ae33c4b1de8820bf54",
+        "commit": "a3f8c437edf7d54c1a8f90aaa72638363a011765",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f29c48be39fff974e2d631b2317c194409531cc86e16e05f3968ead0456bc920",
+        "published": "2025-09-10T09:47:30.729506Z",
+        "repo": "deepcharles/ruptures",
+        "tag": "v1.1.10",
+        "version": "1.1.10"
+      },
+      "old": {
+        "archiveSha256": "4373d11177554cbdbd1d33793566649f1cfba4369d0029d17fa5325077259165",
+        "commit": "2e59d0143c697ebe2e6e4e2de7fff6bd3bcf6b5e",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "6828cd79962d0c287bc7f3fc755aabe370f8c54640b9ebae83fd44cac995e652",
+        "published": "2021-10-05T07:30:17.208514Z",
+        "repo": "deepcharles/ruptures",
+        "tag": "v1.1.5",
+        "version": "1.1.5"
+      },
+      "repo": "deepcharles/ruptures"
+    },
+    {
+      "accepted": true,
+      "distribution": "hmmlearn",
+      "index": 136,
+      "new": {
+        "archiveSha256": "4e0f04b04afa80f192657e74c1047602d1f51c3c3c710340d7580f599ff07064",
+        "commit": "67c5a95009afe95317923c9fbe75f47962037f48",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "3e1189a748644e7e65cf59dbd17cd623044467d89a7484d4841e03b9ca5e3c27",
+        "published": "2024-10-31T09:03:22.594222Z",
+        "repo": "hmmlearn/hmmlearn",
+        "tag": "0.3.3",
+        "version": "0.3.3"
+      },
+      "old": {
+        "archiveSha256": "256c540b3ec7374e15a91769e600ffe5a9d14657aba637e4e94a7c9793280007",
+        "commit": "08937511570fe1f2f01dcb89934698a3dcde26bb",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "3e1189a748644e7e65cf59dbd17cd623044467d89a7484d4841e03b9ca5e3c27",
+        "published": "2021-07-18T14:01:41.181902Z",
+        "repo": "hmmlearn/hmmlearn",
+        "tag": "0.2.6",
+        "version": "0.2.6"
+      },
+      "repo": "hmmlearn/hmmlearn"
+    },
+    {
+      "accepted": true,
+      "distribution": "dtaidistance",
+      "index": 137,
+      "new": {
+        "archiveSha256": "e6e14384fe36fba47a11ee5f337b94eb8363f62d806d45d08f920b811b2ffa7e",
+        "commit": "29aff2db2da475d511f6d79b76f793abb428e8a3",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "589e669f431284c9f3c670d3e394764fa36502a2bf40b532944023d4fba63971",
+        "published": "2025-02-17T16:30:53.046639Z",
+        "repo": "wannesm/dtaidistance",
+        "tag": "v2.3.13",
+        "version": "2.3.13"
+      },
+      "old": {
+        "archiveSha256": "f16383acc15c0c9b3a0d297728701f02621b840ccd1b232e71ad6a7989d9c4dd",
+        "commit": "b401001470f872811bd50d720c6ea4c44317790c",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "589e669f431284c9f3c670d3e394764fa36502a2bf40b532944023d4fba63971",
+        "published": "2021-12-22T07:41:29.733448Z",
+        "repo": "wannesm/dtaidistance",
+        "tag": "v2.3.4",
+        "version": "2.3.4"
+      },
+      "repo": "wannesm/dtaidistance"
+    },
+    {
+      "accepted": false,
+      "distribution": "aesara",
+      "index": 138,
+      "reason": "no_exact_tag",
+      "repo": "aesara-devs/aesara",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "cupy",
+      "index": 139,
+      "new": {
+        "archiveSha256": "7a1bb9d5b9228c866035450a7b74a849f99f303a1b3afb3f487cc23facb9f45c",
+        "commit": "25e552d5d679dcdc6f7cc3d81310a9b265463137",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "231c4efc36295f733f4d278eb254f592cf9d1955a7503971fc47af4136c7442b",
+        "published": "2025-08-18T08:33:04.503174Z",
+        "repo": "cupy/cupy",
+        "tag": "v13.6.0",
+        "version": "13.6.0"
+      },
+      "old": {
+        "archiveSha256": "2ebd52b4427186368e7c2880ba867a7042f30c90d3c8cfd209b95dd9f42528ba",
+        "commit": "fddaf5e901930512d97bd9ecfd4e0e5dfe0fc56b",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "231c4efc36295f733f4d278eb254f592cf9d1955a7503971fc47af4136c7442b",
+        "published": "2021-12-09T03:55:11.362119Z",
+        "repo": "cupy/cupy",
+        "tag": "v10.0.0",
+        "version": "10.0.0"
+      },
+      "repo": "cupy/cupy"
+    },
+    {
+      "accepted": true,
+      "distribution": "awkward",
+      "index": 140,
+      "new": {
+        "archiveSha256": "16df8adf6eea50643e92c530e0c269bbc0fa07884a3575a52d11aad544a52c9b",
+        "commit": "c4a2e57b47f6738670ffc0e4781a3990e7c3ff03",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f05e4e003fcfa5901be0d398805a8653aa1e95210433e00e89a4c5528491b4e6",
+        "published": "2025-12-15T15:38:52.557650Z",
+        "repo": "scikit-hep/awkward",
+        "tag": "v2.8.11",
+        "version": "2.8.11"
+      },
+      "old": {
+        "archiveSha256": "8cdee81978f63860d883eba3f1c011aa5da2a1e528efa41f6d0cb2883fa1f453",
+        "commit": "952981a6f9851a55b41efec1ea64dbcd55698e6d",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f05e4e003fcfa5901be0d398805a8653aa1e95210433e00e89a4c5528491b4e6",
+        "published": "2021-12-02T22:59:51.281808Z",
+        "repo": "scikit-hep/awkward",
+        "tag": "1.7.0",
+        "version": "1.7.0"
+      },
+      "repo": "scikit-hep/awkward"
+    },
+    {
+      "accepted": true,
+      "distribution": "symengine",
+      "index": 141,
+      "new": {
+        "archiveSha256": "24f592639dfd76261a5f94133b6f380e7eeb387649ce53805c27a1349d71de63",
+        "commit": "4052cf67b98af3fad6c7ab0395a2ab7777dc2bf0",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "a8bc8ef31222848b34e867fdf2509101ba9b3cebd071feef9aa9bda306ff548f",
+        "published": "2025-04-21T04:00:42.174168Z",
+        "repo": "symengine/symengine.py",
+        "tag": "v0.14.1",
+        "version": "0.14.1"
+      },
+      "old": {
+        "archiveSha256": "604e62f3b3d89ec199f3121d03a3f0dff3099455e7f07b8f876eeabf17511478",
+        "commit": "d0db511a89b68a9baa46d6821a2c3c689a8c4e15",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "a8bc8ef31222848b34e867fdf2509101ba9b3cebd071feef9aa9bda306ff548f",
+        "published": "2021-09-09T03:53:19.965920Z",
+        "repo": "symengine/symengine.py",
+        "tag": "v0.8.1",
+        "version": "0.8.1"
+      },
+      "repo": "symengine/symengine.py"
+    },
+    {
+      "accepted": true,
+      "distribution": "xesmf",
+      "index": 142,
+      "new": {
+        "archiveSha256": "87381f96bf440de8f92a43280e230ff339d2585a021f707d56e5b8fc379bcd26",
+        "commit": "0ca1ab1a36611ff8be1769ed31d92f6277550bb8",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "0d79196dd7a68550535692f9a8e239de88fc57f53b3668b55f9b016bddc119ef",
+        "published": "2025-11-27T23:40:10.856369Z",
+        "repo": "pangeo-data/xESMF",
+        "tag": "v0.9.2",
+        "version": "0.9.2"
+      },
+      "old": {
+        "archiveSha256": "f01884dd221b47b510717216b01dd4bab128d03edb1cf7eddb5b00fc57150e26",
+        "commit": "2d2e365065711337286404e36fcb23c0def9eba8",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "0d79196dd7a68550535692f9a8e239de88fc57f53b3668b55f9b016bddc119ef",
+        "published": "2020-03-13T18:56:00.486626Z",
+        "repo": "pangeo-data/xESMF",
+        "tag": "v0.3.0",
+        "version": "0.3.0"
+      },
+      "repo": "pangeo-data/xESMF"
+    },
+    {
+      "accepted": true,
+      "distribution": "xgcm",
+      "index": 143,
+      "new": {
+        "archiveSha256": "6c626fd3352dcecdf99b58b2c6b762aa57204f220c8484df4519f47570e85fdc",
+        "commit": "b8c1195e3ac760f7345adc061c0305e0ccd8b0aa",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "ba28d334f65e86a36844dea94db5a233b2cc3bbb43c3166d92fb60734ed14120",
+        "published": "2025-08-21T00:52:43.937048Z",
+        "repo": "xgcm/xgcm",
+        "tag": "v0.9.0",
+        "version": "0.9.0"
+      },
+      "old": {
+        "archiveSha256": "e8cf21a69ef3b842f73053602d3803921454723881a6a5db29b053ca4e0d9332",
+        "commit": "5d2b065fa31653118e4860b3515325d17114fc55",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "ba28d334f65e86a36844dea94db5a233b2cc3bbb43c3166d92fb60734ed14120",
+        "published": "2021-12-03T16:47:56.467003Z",
+        "repo": "xgcm/xgcm",
+        "tag": "v0.6.0",
+        "version": "0.6.0"
+      },
+      "repo": "xgcm/xgcm"
+    },
+    {
+      "accepted": false,
+      "distribution": "xarray-spatial",
+      "index": 144,
+      "reason": "unverified_owner",
+      "repo": "makepath/xarray-spatial",
+      "stage": "metadata"
+    },
+    {
+      "accepted": true,
+      "distribution": "regionmask",
+      "index": 145,
+      "new": {
+        "archiveSha256": "8e5df11ec4dfbb2acc629cd5617e4498d683f46308c63d59917e582b9d96f529",
+        "commit": "89176f7c0595b281cedc98d06d46a47f948c6dc1",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "7e2924aac116ae734069f5a7562af5a874715a23b2cb584da784bd7f8be28000",
+        "published": "2024-12-03T17:24:46.237204Z",
+        "repo": "regionmask/regionmask",
+        "tag": "v0.13.0",
+        "version": "0.13.0"
+      },
+      "old": {
+        "archiveSha256": "3fbffd3f253984bdc652979e116b13f2707d7cb3515feae0dbb3787638290667",
+        "commit": "c47cc00197c5c2f507540a88b10314d22ff7c5b9",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "f1aaa330399544befbe4a8e0f69a313c0c4328974c2982e96b39ce1d63e677ec",
+        "published": "2021-09-08T19:49:20.878906Z",
+        "repo": "regionmask/regionmask",
+        "tag": "v0.8.0",
+        "version": "0.8.0"
+      },
+      "repo": "regionmask/regionmask"
+    },
+    {
+      "accepted": true,
+      "distribution": "salem",
+      "index": 146,
+      "new": {
+        "archiveSha256": "084f5d27b0c10239aa3c38f76199662438c94b5262ef23f46eac1484442a91f4",
+        "commit": "db78e906f882d2e2f8da44744d34d5466eaa293b",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.rst",
+        "licenseSha256": "7de64bfaaa18dc55574982c2a4555d23cb3c8c0df0899f23ce9a74b521d856c7",
+        "published": "2024-07-12T02:43:13.405543Z",
+        "repo": "fmaussion/salem",
+        "tag": "v0.3.11",
+        "version": "0.3.11"
+      },
+      "old": {
+        "archiveSha256": "b436ef2a898126bea37d9b2faaf9ea8f3a37d96edb98742c8a25bfe4771f424f",
+        "commit": "14fa41468fa9c3f4d1d306becdec27d5a94ffe0a",
+        "license": "BSD-3-Clause",
+        "licensePath": "LICENSE.rst",
+        "licenseSha256": "d6e7c08f2c52b42d85feb241182574dddae76bfefed970b861bd2fc86bd618b8",
+        "published": "2021-11-08T13:55:23.344754Z",
+        "repo": "fmaussion/salem",
+        "tag": "v0.3.7",
+        "version": "0.3.7"
+      },
+      "repo": "fmaussion/salem"
+    },
+    {
+      "accepted": true,
+      "distribution": "odc-geo",
+      "index": 147,
+      "new": {
+        "archiveSha256": "220a6716a9902418a0504609c18f9a78ecf4c5f6e59d9aad90ffc48f6848913f",
+        "commit": "0363192b3a5b854196cfd28a588c134a708675fd",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2025-12-09T22:20:30.264939Z",
+        "repo": "opendatacube/odc-geo",
+        "tag": "v0.5.0",
+        "version": "0.5.0"
+      },
+      "old": {
+        "archiveSha256": "c5d2775e4fd0be339bcc6b4a0e0a79b4a3b5954f27d50708711c02a4bfa30ee5",
+        "commit": "bf10d1da7b498c49d95abf01b3ad53fa8635c160",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2022-12-27T23:57:07.721513Z",
+        "repo": "opendatacube/odc-geo",
+        "tag": "v0.3.3",
+        "version": "0.3.3"
+      },
+      "repo": "opendatacube/odc-geo"
+    },
+    {
+      "accepted": true,
+      "distribution": "xclim",
+      "index": 148,
+      "new": {
+        "archiveSha256": "a115473ba0889675dc84ae8a7604df8eff130ea0b5a4555bebc0d7ed50c5d800",
+        "commit": "52481c958ff7a6e080b8931678a1c19d797bab1e",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "7ea15821dbd265d2997837c57f78e067e5552a73abc58e4877d8b4c1805b4df2",
+        "published": "2025-10-31T20:30:10.787642Z",
+        "repo": "Ouranosinc/xclim",
+        "tag": "v0.59.1",
+        "version": "0.59.1"
+      },
+      "old": {
+        "archiveSha256": "af902a746df7511c59005643d9aa3a4f1159c2be53378bec13b85dc20b519df8",
+        "commit": "47e2d852e0d17c083d35cbbbbbf71b141a156739",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2021-12-17T23:38:44.298795Z",
+        "repo": "Ouranosinc/xclim",
+        "tag": "v0.32.1",
+        "version": "0.32.1"
+      },
+      "repo": "Ouranosinc/xclim"
+    },
+    {
+      "accepted": false,
+      "distribution": "pysheds",
+      "index": 149,
+      "reason": "unverified_owner",
+      "repo": "mdbartos/pysheds",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "pvlib",
+      "index": 150,
+      "reason": "oversize",
+      "repo": "pvlib/pvlib-python",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "windpowerlib",
+      "index": 151,
+      "new": {
+        "archiveSha256": "af1fc29846ee468ef4da9f7875e0f2be3f8015aab446a69063edcb974d4e3d88",
+        "commit": "255be722e0300326389b80f84d62e3992dcabfe0",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "140f742e061d4c8e4c8a2bb45516d1d38a0e595a7d7ab6bad02d89dd9dd93f6a",
+        "published": "2024-02-20T20:55:40.006672Z",
+        "repo": "wind-python/windpowerlib",
+        "tag": "v0.2.2",
+        "version": "0.2.2"
+      },
+      "old": {
+        "archiveSha256": "820d794e7402ef54d7d881d72a25a2abae206a2fccb67cb4352999304eeff9bb",
+        "commit": "70f09b404a3bd623ee880e78290ba6ab3e74a42d",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "140f742e061d4c8e4c8a2bb45516d1d38a0e595a7d7ab6bad02d89dd9dd93f6a",
+        "published": "2021-03-09T16:27:21.357993Z",
+        "repo": "wind-python/windpowerlib",
+        "tag": "v0.2.1",
+        "version": "0.2.1"
+      },
+      "repo": "wind-python/windpowerlib"
+    },
+    {
+      "accepted": true,
+      "distribution": "polib",
+      "index": 152,
+      "new": {
+        "archiveSha256": "a1718bc0d03cf7cb67cb2ff96fce2f9f810b4b547f684b9db433839447f2d203",
+        "commit": "f7854ac57527485f665ff6b58f4374d5516b25dc",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "ec198e4296135923ac95b98cae58b14eb25d41d7a1e412241393802af6bf65fa",
+        "published": "2023-02-23T17:53:56.873450Z",
+        "repo": "izimobil/polib",
+        "tag": "1.2.0",
+        "version": "1.2.0"
+      },
+      "old": {
+        "archiveSha256": "1a217ff357c4406baef9381db5ad26d01b6593411082b099c5e14eafb83f4a7e",
+        "commit": "43959f5d4569cff6b14ad7639adabdc55fae104c",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "ec198e4296135923ac95b98cae58b14eb25d41d7a1e412241393802af6bf65fa",
+        "published": "2021-03-26T22:22:55.040730Z",
+        "repo": "izimobil/polib",
+        "tag": "1.1.1",
+        "version": "1.1.1"
+      },
+      "repo": "izimobil/polib"
+    },
+    {
+      "accepted": true,
+      "distribution": "pylatex",
+      "index": 153,
+      "new": {
+        "archiveSha256": "4bf4ba51191a3b6c0ea2c038e77ec27b7fed2e28f32196ba2b69a2fcd3b006e6",
+        "commit": "73765878cdfc33999d33633b10791fd7872d3203",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "8ef1eb556008296b68c6827a5c31a179472b4a6ddbfce4a0dc4aa130a111af1b",
+        "published": "2023-10-19T16:22:54.096883Z",
+        "repo": "JelteF/PyLaTeX",
+        "tag": "v1.4.2",
+        "version": "1.4.2"
+      },
+      "old": {
+        "archiveSha256": "83d8b542ab40e704325ba638c8ee051cdd5525221667d14dc0e07878065de941",
+        "commit": "1d3cfe6e057d36604b9dc77ae5f44f38d4148ded",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "8ef1eb556008296b68c6827a5c31a179472b4a6ddbfce4a0dc4aa130a111af1b",
+        "published": "2020-10-18T09:06:23.534152Z",
+        "repo": "JelteF/PyLaTeX",
+        "tag": "v1.4.1",
+        "version": "1.4.1"
+      },
+      "repo": "JelteF/PyLaTeX"
+    },
+    {
+      "accepted": false,
+      "distribution": "imutils",
+      "index": 154,
+      "reason": "unverified_owner",
+      "repo": "PyImageSearch/imutils",
+      "stage": "metadata"
+    },
+    {
+      "accepted": false,
+      "distribution": "pycparser",
+      "index": 155,
+      "reason": "no_exact_tag",
+      "repo": "eliben/pycparser",
+      "stage": "old"
+    },
+    {
+      "accepted": true,
+      "distribution": "timecode",
+      "index": 156,
+      "new": {
+        "archiveSha256": "65f2ff8c37a970d82353a76fb05a39694f73d5e13f6488816530f969caa346d0",
+        "commit": "b3445d6a5868898368bd398577c5de28e279bc46",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "6987d5a0af4c072aa1101146af02ff9cd246930013e0184eb6bb67eeafe03ca4",
+        "published": "2025-12-29T19:17:33.681163Z",
+        "repo": "eoyilmaz/timecode",
+        "tag": "1.5.0",
+        "version": "1.5.0"
+      },
+      "old": {
+        "archiveSha256": "af2a6226f77f7ce86d2b3d47bb880e1bc9bca0099f3554c5ca2efa71b487841f",
+        "commit": "bde846369039adb72d028e9e5234c6e655fdcde8",
+        "license": "MIT",
+        "licensePath": "LICENSE",
+        "licenseSha256": "6987d5a0af4c072aa1101146af02ff9cd246930013e0184eb6bb67eeafe03ca4",
+        "published": "2021-02-03T03:33:10.620513Z",
+        "repo": "eoyilmaz/timecode",
+        "tag": "1.3.1",
+        "version": "1.3.1"
+      },
+      "repo": "eoyilmaz/timecode"
+    },
+    {
+      "accepted": true,
+      "distribution": "django-tables2",
+      "index": 157,
+      "new": {
+        "archiveSha256": "747b04dc52f57d8c65bbfd6864f25766e08498deea4a4678406e33e392b8b4b2",
+        "commit": "9bb1a06b46099ebec732bb0152209746fffe25ee",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e791e706ed0a44b1853060ac1f31252abd0cab4ea0c7e487e5030a02784d7d60",
+        "published": "2025-11-21T10:17:42.363808Z",
+        "repo": "jieter/django-tables2",
+        "tag": "v2.8.0",
+        "version": "2.8.0"
+      },
+      "old": {
+        "archiveSha256": "f613e25624b186a269524fc61487d4e4017d737eff298097ae021dbc06cb4301",
+        "commit": "3a5b127d68aaedbdaa3d11c788a4e4ca042b89df",
+        "license": "BSD-2-Clause",
+        "licensePath": "LICENSE",
+        "licenseSha256": "e791e706ed0a44b1853060ac1f31252abd0cab4ea0c7e487e5030a02784d7d60",
+        "published": "2021-10-05T19:28:08.441345Z",
+        "repo": "jieter/django-tables2",
+        "tag": "v2.4.1",
+        "version": "2.4.1"
+      },
+      "repo": "jieter/django-tables2"
+    },
+    {
+      "accepted": true,
+      "distribution": "xskillscore",
+      "index": 158,
+      "new": {
+        "archiveSha256": "a766b7cf4ed360c175cfbff05cb14f7e2aaf1d860e7e9b7fe33235fd8b5eb016",
+        "commit": "79214ba037629b39cee19a6b6032180ec1a8b8f0",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2025-07-14T17:40:59.507802Z",
+        "repo": "xarray-contrib/xskillscore",
+        "tag": "v0.0.27",
+        "version": "0.0.27"
+      },
+      "old": {
+        "archiveSha256": "361a842d4ac127638ed2e462e762f8f5ceca52f7ef5e67b20f3ff8b1c9332c2a",
+        "commit": "64f17fdd1816b64b9e13c3f2febb9800a7e6ed0c",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE.txt",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2021-10-09T00:22:56.968036Z",
+        "repo": "xarray-contrib/xskillscore",
+        "tag": "v0.0.24",
+        "version": "0.0.24"
+      },
+      "repo": "xarray-contrib/xskillscore"
+    },
+    {
+      "accepted": true,
+      "distribution": "piq",
+      "index": 159,
+      "new": {
+        "archiveSha256": "814580a901215975a2b3b44dd91a5171b24bf7caebe97e2b5c94df04c62988b0",
+        "commit": "9948a52fc09ac5f7fb3618ce64b7086f5c3109da",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2023-07-04T21:28:03.532401Z",
+        "repo": "photosynthesis-team/piq",
+        "tag": "v0.8.0",
+        "version": "0.8.0"
+      },
+      "old": {
+        "archiveSha256": "88556916f95cf8c382b7e4f81ff6ee64fe103c0dc79cc8d708e5a34a014dedf3",
+        "commit": "66c6a5ad2b9be273e76c611fba8bd431baccf560",
+        "license": "Apache-2.0",
+        "licensePath": "LICENSE",
+        "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "published": "2021-10-10T21:35:09.239716Z",
+        "repo": "photosynthesis-team/piq",
+        "tag": "v0.6.0",
+        "version": "0.6.0"
+      },
+      "repo": "photosynthesis-team/piq"
+    },
+    {
+      "accepted": false,
+      "distribution": "pytorch-metric-learning",
+      "index": 160,
+      "reason": "oversize",
+      "repo": "KevinMusgrave/pytorch-metric-learning",
+      "stage": "old"
+    }
+  ]
+}

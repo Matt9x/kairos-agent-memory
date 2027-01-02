@@ -1,0 +1,54 @@
+{
+  "typescript": "5.9.3",
+  "inputs": "synthetic-parse-only",
+  "groups": {
+    "shadowingField": {
+      "expected": "withdraw",
+      "generated": 588,
+      "parseable": 560,
+      "comparable": 560,
+      "v5Error": 175,
+      "v6Error": 0,
+      "addedErrors": 0,
+      "stableChecks": 420,
+      "v5MissingStable": 112,
+      "v6MissingStable": 0
+    },
+    "separateField": {
+      "expected": "preserve",
+      "generated": 588,
+      "parseable": 560,
+      "comparable": 560,
+      "v5Error": 448,
+      "v6Error": 0,
+      "addedErrors": 0,
+      "stableChecks": 420,
+      "v5MissingStable": 0,
+      "v6MissingStable": 0
+    },
+    "variableRebinding": {
+      "expected": "withdraw",
+      "generated": 935,
+      "parseable": 935,
+      "comparable": 935,
+      "v5Error": 830,
+      "v6Error": 0,
+      "addedErrors": 0,
+      "stableChecks": 935,
+      "v5MissingStable": 0,
+      "v6MissingStable": 0
+    },
+    "otherNames": {
+      "expected": "preserve",
+      "generated": 935,
+      "parseable": 935,
+      "comparable": 935,
+      "v5Error": 0,
+      "v6Error": 0,
+      "addedErrors": 0,
+      "stableChecks": 935,
+      "v5MissingStable": 0,
+      "v6MissingStable": 0
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[
+  [
+    3,
+    "get_encoding_from_headers",
+    "Determine the response text encoding using the header mapping fields.",
+    "api(fields)"
+  ],
+  [
+    4,
+    "BasicKeyCommands.copy",
+    "Prepare the already bound copy operation using from_key as the source and to_key as its destination. Target the database identified by db_number and control overwriting with the boolean overwrite.",
+    "api(from_key, to_key, destination_db=db_number, replace=overwrite)"
+  ],
+  [
+    5,
+    "Flags.set",
+    "Set option bit marker on the TOML path path_parts. Use the boolean include_children to control whether this applies to nested paths. The flag collection is already bound.",
+    "api(path_parts, marker, recursive=include_children)"
+  ],
+  [
+    9,
+    "parse_qs_bytes",
+    "Parse query bytes raw_query, preserving empty entries according to the flag keep_empty and reporting parsing failures according to the flag reject_invalid.",
+    "api(raw_query, keep_blank_values=keep_empty, strict_parsing=reject_invalid)"
+  ],
+  [
+    11,
+    "find_lexer_class_for_filename",
+    "Find the lexer class for the file named filename. Use the sample snippet preview to distinguish matching language definitions.",
+    "api(filename, code=preview)"
+  ],
+  [
+    12,
+    "Logger.enable",
+    "Turn on logging for module module_path and its descendants using the already bound logger.",
+    "api(module_path)"
+  ]
+]

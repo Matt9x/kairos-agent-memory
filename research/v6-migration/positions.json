@@ -1,0 +1,702 @@
+{
+  "typescript": "5.9.3",
+  "rows": [
+    {
+      "id": "ea7be000bbd62a31ef041111c7bc44b100b83ae4e70e206b1911b2c2054223d2",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 283,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "255bfd95624677d40b437188760464217aa11d647c11388da3faf7abb888e5ec",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "e01005864c1650e28d0582b1f926a0c2d15a6ce7b0aac999c7952404fa90be6f",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 765,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "61053bc621d379ba308e7f4b1187c7881aa815ddcff8f25e2128ef52b723cda2",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "a0dc7c7d5243db706357d36b2b94284f2476d8ba1efdf38ddbb746314263dc93",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "f649d9087a6868c1309a201d48b04cc34a08a6109ddb9f892090e06698736028",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 618,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "1ccca9eca8b54276a896c6d080bb437a7ba1bffd1405d9cf1bdeb99c65d982ec",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 195,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "ba8a9552aca78d8aebc5b67b04e48b628c51efd3d33107e904aece0d29187192",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 174,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "19f37e3fc29be39260315cda141b009b33c8cff149a1b52dc0c740cb4931889b",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 532,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "5c4fbad5cea74fa72c1ec7636ad3c28f980b4a3263950f9ea9468dd99bccff8a",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "5649d8ae2bc552df30cc73b2cf002b54708eeaf58f62726056e1c5011b76a907",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "7b7941243790009180d200d140b62b40c58930d7f9ffcdc31ddf3cd8e18c2cfd",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "b9c36a12c76b19fa50b3e8dabb6dd6e3170ce3618072245a69821041a0fe1d16",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 245,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "71fc87dd4858eb7c776c50c247e031cd0444d6fce04ecf5c53539b6fb0fe86c8",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "0244089fe6bd9833d957e53b882e88c7ddbb4bb2a169ebe8dc5f8d5ae0a42306",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 475,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "dd0907c4717ab217d7501401d309ccdccd1c629be50e195f6c56f84278445c7a",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 244,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "a2c9eed04e4f3ffc9c1814c2bd7c49b18f90567882463f47c8f0c2f2e8db57e8",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "d42a25a3bf9111eab2f18874f7d00860f25cae4fa0369583595da667d3840d0d",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 282,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "7a00afaa6ad871531e0012070892a97e8a02ef92a0fd99737073ccf4c83227f1",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "dff6949f3d37c91505465b43e31883c8cc6b4c6fe32e9b1736efcd5f854ed029",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "3dc1118026614c46fa7f7cc3bdd5e142c9e6feec1e863b69a7b7251d5a6fbcd2",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "b94ca91c91151763c5d83c829f64ac0490cd0d99c2e0e973a9fb1c90ac10b3fe",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "2752c8aa6ffbfb2f1af26b1ea04e8d54168a15b6bb666b0cbe11e50aed9afaa5",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "5bc0a907faae5a1171ddfaa9665ce27f488f5626fe3cf95be6f09661e97a0f2c",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "fc04d083047684fffbe1655d30a79a34e848c8b78a7db12c0598927084956ded",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "827be9792b1100bad4aaf1dae975d2fc8fa8493ccb2cf28423399d622b16af19",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "ea7be000bbd62a31ef041111c7bc44b100b83ae4e70e206b1911b2c2054223d2",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 283,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "255bfd95624677d40b437188760464217aa11d647c11388da3faf7abb888e5ec",
+      "era": "next",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "8256c3a9fae9431c29fcd81fd816c9db27502bdb961db1a591595dd24f0815b5",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "MethodDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": false,
+          "startDelta": 1,
+          "endDelta": 0,
+          "member": true,
+          "private": true
+        }
+      ]
+    },
+    {
+      "id": "d2f1f8091bef315c4a9d314958fff98ad8d8c9bd1976d9d49930f21265435c7d",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 149,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "fd973c59c9fc024797cdbc06bcf5f9c84131d94482a5c7162da1d163605442c8",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 181,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "979062d6fd24531751a5e6f690d7c259b361f431075dfa701a88696dae62552d",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "22c3e408be350119e4d7f8c6fa5a179fd2d7d1bf9174e2a78123254c1c6f05e4",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "f0ce3bcc0af717ae33f431f2683c3ede2493864079f8d19a7134c26fe0daa591",
+      "era": "old",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 1994,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "41c64d471c5b3e23cddca2013aab8d358dd240c3dc9f131c6c4fe6e4250f19d1",
+      "era": "old",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "d2f1f8091bef315c4a9d314958fff98ad8d8c9bd1976d9d49930f21265435c7d",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 149,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "fd973c59c9fc024797cdbc06bcf5f9c84131d94482a5c7162da1d163605442c8",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 181,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "979062d6fd24531751a5e6f690d7c259b361f431075dfa701a88696dae62552d",
+      "era": "next",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "22c3e408be350119e4d7f8c6fa5a179fd2d7d1bf9174e2a78123254c1c6f05e4",
+      "era": "next",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "f0ce3bcc0af717ae33f431f2683c3ede2493864079f8d19a7134c26fe0daa591",
+      "era": "next",
+      "delta": "dropped",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "PropertyDeclaration",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 1994,
+          "member": true,
+          "private": false
+        }
+      ]
+    },
+    {
+      "id": "41c64d471c5b3e23cddca2013aab8d358dd240c3dc9f131c6c4fe6e4250f19d1",
+      "era": "next",
+      "delta": "added",
+      "kind": "method",
+      "refs": [
+        {
+          "node": "Constructor",
+          "parent": "ClassDeclaration",
+          "nameMatches": true,
+          "startDelta": 0,
+          "endDelta": 0,
+          "member": true,
+          "private": false
+        }
+      ]
+    }
+  ]
+}

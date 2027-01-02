@@ -1,0 +1,116 @@
+{
+  "k3a4e1719a9": {
+    "parent": 4,
+    "intro": "Apply all of the following requirements.",
+    "clauses": {
+      "fill_absent": "Let fill_absent decide whether to infer missing fields.",
+      "invoice_type": "Build the schema for invoice_type.",
+      "json_base": "Recognize nested models that inherit from json_base."
+    },
+    "aligned": [
+      "invoice_type",
+      "json_base",
+      "fill_absent"
+    ],
+    "shifted": [
+      "json_base",
+      "fill_absent",
+      "invoice_type"
+    ]
+  },
+  "ke070adeada": {
+    "parent": 5,
+    "intro": "Apply all of the following requirements.",
+    "clauses": {
+      "reader_class": "Register reader_class as the deserializer.",
+      "reader_registry": "Store the deserialization association in reader_registry.",
+      "sample_record": "Use the class of sample_record as the registration target."
+    },
+    "aligned": [
+      "reader_registry",
+      "sample_record",
+      "reader_class"
+    ],
+    "shifted": [
+      "sample_record",
+      "reader_class",
+      "reader_registry"
+    ]
+  },
+  "k8ba638ddfb": {
+    "parent": 13,
+    "intro": "Apply all of the following requirements.",
+    "clauses": {
+      "nested_record": "Traverse the entries of nested_record.",
+      "running_totals": "Use running_totals as the accumulator.",
+      "visit_entry": "Use visit_entry as the callback that may modify the structure during traversal."
+    },
+    "aligned": [
+      "nested_record",
+      "visit_entry",
+      "running_totals"
+    ],
+    "shifted": [
+      "visit_entry",
+      "running_totals",
+      "nested_record"
+    ]
+  },
+  "k7ddac43e73": {
+    "parent": 25,
+    "intro": "Apply all of the following requirements.",
+    "clauses": {
+      "lower_bound": "Keep only timestamps at or after lower_bound.",
+      "session_times": "Select timestamps from session_times.",
+      "upper_bound": "Keep only timestamps strictly before upper_bound."
+    },
+    "aligned": [
+      "session_times",
+      "lower_bound",
+      "upper_bound"
+    ],
+    "shifted": [
+      "lower_bound",
+      "upper_bound",
+      "session_times"
+    ]
+  },
+  "kc838ff0720": {
+    "parent": 49,
+    "intro": "Apply all of the following requirements.",
+    "clauses": {
+      "formatted_estimate": "Annotate the estimate in formatted_estimate.",
+      "show_marks": "Let show_marks determine whether to append significance symbols.",
+      "significance_prob": "Base the significance symbols on the probability in significance_prob."
+    },
+    "aligned": [
+      "formatted_estimate",
+      "significance_prob",
+      "show_marks"
+    ],
+    "shifted": [
+      "significance_prob",
+      "show_marks",
+      "formatted_estimate"
+    ]
+  },
+  "ka70f8a67a5": {
+    "parent": 101,
+    "intro": "Apply all of the following requirements.",
+    "clauses": {
+      "advance_lookup": "Pass advance_lookup unchanged to prevent consuming a lookup segment, as the flag is already false.",
+      "pinned_member": "Match the literal member identifier held in pinned_member.",
+      "relation_label": "Initialize a navigation step for the relation identified by relation_label."
+    },
+    "aligned": [
+      "relation_label",
+      "advance_lookup",
+      "pinned_member"
+    ],
+    "shifted": [
+      "advance_lookup",
+      "pinned_member",
+      "relation_label"
+    ]
+  }
+}

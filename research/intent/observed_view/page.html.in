@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%CSP%%'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>Kairos · 换向试验 · 实际结局与计量缺口</title>
+<style>
+:root{--ink:#183530;--faint:#506b64;--green:#006c54;--deep:#0f3d35;--line:#ceded6;--mint:#e7f5ef;--bg:#f6f7f3;--rust:#a83d1c;--amber:#ffda94;--cream:#fff2d9;
+ font:16px/1.6 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;scroll-padding-top:14px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{width:min(1180px,100% - 68px);margin:0 auto;overflow-wrap:anywhere}
+h1,h2,h3,p,pre{margin:0}
+h1,h2,h3{line-height:1.4;font-weight:660;text-wrap:balance}
+h1{font-size:clamp(1.7rem,3vw,2.32rem);margin:10px 0}
+h2{font-size:1.32rem}h2 span{font:600 .91rem Consolas,monospace;vertical-align:2px;color:var(--green);margin-right:12px}
+h3{font-size:1rem}
+small,.note,details,header,footer,nav{font-size:.85rem;color:var(--faint)}
+small{display:block}
+header,footer,nav,.row,.tabs,.pager,.brand{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:21px 0}.row{margin-bottom:11px}
+.brand b{letter-spacing:.12em;font-size:1.08rem;color:var(--ink)}
+.logo{width:6px;height:22px;background:var(--green);position:relative;margin-right:9px}
+.logo:before,.logo:after{content:"";position:absolute;left:10px;width:7px;height:10px;transform:skew(-28deg);background:var(--green)}
+.logo:after{top:12px;transform:skew(28deg)}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{padding:0;border:0;background:none}
+button:disabled{cursor:default;opacity:.48}
+a,button,summary{color:var(--green);font-weight:620;text-decoration:none;cursor:pointer}
+a:hover,button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #4e81c5;outline-offset:3px}
+.grid,.hero,.filters{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.grid.single{grid-template-columns:1fr}
+#sample{font-weight:650;font-size:.9rem;text-align:center;background:var(--amber);padding:8px;border-radius:10px;margin-bottom:12px}
+.hero{grid-template-columns:1.1fr 1fr;background:var(--deep);color:white;border-radius:16px;align-items:center;padding:27px 31px;gap:38px}
+.hero small{color:#c0e5d7;font-size:.84rem}.hero strong{color:var(--amber)}
+.hero p{font-size:.92rem;color:#e4f3ee;text-wrap:pretty}
+.verdict{border:1px solid #f2ce8a;color:var(--amber);display:inline-block;font-size:.8rem;letter-spacing:.04em;padding:2px 11px;border-radius:13px}
+#outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+#outcomes b{font-size:1.85rem;line-height:1.28;display:block}#outcomes>span:nth-child(2) b{color:var(--amber)}
+#bar{display:flex;height:8px;border-radius:5px;background:#bcd0c9;overflow:hidden;margin:11px 0}
+#bar i:first-child{background:#62d5af}#bar i:last-child{background:#f6ac68}
+.highlight{padding:14px 16px;background:white;border:1px solid var(--line);border-radius:12px}
+.highlight h3{margin-bottom:9px}.track{height:9px;border-radius:3px;background:#edf1ef;overflow:hidden}
+.track i{display:block;height:100%;background:var(--green);border-radius:3px}
+.track i.control{background:#6183a5}
+.hrow{display:grid;grid-template-columns:5.5em 1fr 3.8em;align-items:center;gap:9px;font-size:.91rem;padding:3px 0}
+.hrow b{text-align:right}.highlight small{margin-top:6px}
+#incidents{padding:17px 20px;background:var(--cream);border:1px solid #f0d8af;border-radius:14px;margin:14px 0 6px}
+#incidents h2{color:#723f0a;font-size:1.06rem}#incidents .note{color:#6b4924}
+#incidents .row{margin-bottom:5px}
+#jumps{margin-top:12px;gap:12px}
+.jump{display:block;text-align:left;padding:10px 13px;font-weight:500;border:1px solid #e9d4ae;border-radius:8px;background:#fffcf6}
+.jump b{font-size:.96rem}.jump small{font-size:.81rem;margin-top:2px}
+details{padding:12px 0;border-bottom:1px solid var(--line)}
+details p,.note{margin-top:8px}
+section{margin-top:26px}
+.filters{grid-template-columns:repeat(4,1fr);gap:13px}
+label{display:grid;gap:4px;font-size:.84rem;font-weight:570;color:var(--faint)}
+select{font-size:.93rem;font-weight:490;width:100%;border:1px solid #b5cbc1;border-radius:7px;padding:0 8px;background:white;color:var(--ink);height:41px;text-overflow:ellipsis}
+select:hover{border-color:var(--green)}
+.tabs{gap:3px;background:#e2eae6;border-radius:9px;padding:4px;font-size:.85rem}
+.tabs button{padding:6px 13px;border-radius:6px}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #173a3217}
+#scope{margin:13px 0 9px;text-wrap:balance}
+.panel{background:white;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.panel .title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 10px;padding:12px 15px;background:var(--mint)}
+.swap .title{background:var(--cream)}.swap h3{color:#6d430e}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:right;font-size:.91rem}
+th,td{padding:10px 8px;border-top:1px solid #e0e9e4}
+th:first-child{width:24%;padding-left:14px;text-align:left}
+td:last-child,th:last-child{padding-right:13px}
+thead th{font-weight:550;font-size:.79rem;color:var(--faint);background:#fafbf8}
+th button{font-weight:600;font-size:.89rem;text-align:left}
+tr.chosen{background:#e5f5ef;box-shadow:inset 3px 0 var(--green)}
+.warn{color:var(--rust)}.good{color:var(--green)}
+th small{font-size:.7rem}.unknown{font-size:.77rem;color:#85512a;font-weight:600}
+#metricHelp{font-size:.83rem}
+#review .filters{grid-template-columns:1fr 1.65fr auto;align-items:end}
+.pager{font-size:.88rem;min-height:41px}
+#identity{margin:14px 0 10px}
+.entry{padding:15px}
+.state{font-size:.95rem}
+.entry small{margin-top:6px}
+pre,code{font-family:"Cascadia Mono",Consolas,monospace}
+pre,.omitted{padding:11px 13px;border-radius:8px;background:#f0f5f1;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;font-size:.86rem}
+.omitted{font-family:inherit;color:var(--faint)}.blocked{background:#fff1da}
+.gap{font-weight:620;color:var(--rust)}
+#empty{background:white;border:1px dashed #99b3a8;border-radius:8px;padding:14px}
+#hashes{font:12px/1.7 Consolas,monospace;margin-top:11px}
+#hashes div{display:grid;grid-template-columns:175px 1fr;gap:8px}
+#hashes span{color:var(--ink)}
+@media(min-width:851px) and (min-height:650px){
+ :root{scroll-padding-top:96px}
+ #filters{position:sticky;top:-1px;z-index:1;padding:8px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+}
+@media(min-width:921px){
+ th small{display:inline-block;margin-left:6px}
+}
+@media(max-width:1080px){
+ body{width:calc(100% - 40px)}.hero{gap:20px;padding:23px}
+ th,td{padding:9px 5px}th:first-child{padding-left:10px}td:last-child,th:last-child{padding-right:9px}
+ th button,table{font-size:.83rem}thead th{font-size:.77rem}
+}
+@media(max-width:920px){
+ .hero{grid-template-columns:1fr;gap:16px}
+ .grid{grid-template-columns:1fr;gap:11px}
+ .filters{grid-template-columns:1fr 1fr}
+ #review .filters{grid-template-columns:1fr 1.6fr}.pager{grid-column:1/-1;min-height:0}
+ #jumps{gap:7px}.jump{padding:8px 10px}#incidents .row{gap:3px}
+ table,th button{font-size:.91rem}
+}
+@media(max-width:600px){
+ body{width:calc(100% - 26px)}header,nav,.brand{gap:10px}
+ .hero{padding:18px;gap:12px}.hero p,.hero small{font-size:.82rem}
+ #incidents{padding:13px}.jump b{font-size:.87rem}
+ .row{gap:9px}h2{font-size:1.16rem}
+ .tabs{width:100%;gap:0;display:grid;grid-template-columns:repeat(4,1fr)}.tabs button{padding:7px 2px}
+ .filters{gap:9px}.panel .title{padding:10px 11px}h3{font-size:.92rem}
+ #review .filters{grid-template-columns:1fr}
+ #hashes div{grid-template-columns:1fr;gap:1px;margin-bottom:8px}
+ #outcomes b{font-size:1.5rem}.entry{padding:12px}.entry small{font-size:.8rem}
+ table,th button{font-size:.81rem}thead th{font-size:.72rem}
+ th,td{padding:10px 3px}td:last-child,th:last-child{padding-right:6px}
+ .usage td{font-size:clamp(.64rem,2.9vw,.82rem)}.usage th:first-child{width:23%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><i class="logo" aria-hidden="true"></i><b>KAIROS</b><span>换向试验 · Kairos 0.2.4</span></div>
+ <nav aria-label="本页导航"><a href="#incidents">计量缺口</a><a href="#arms">六组观察</a><a href="#review">逐条复核</a><a href="#sources">文件来源</a></nav>
+</header>
+<noscript>本地交互表需要 JavaScript。正式主统计已中止，缺失用量未知。</noscript>
+<div id="sample" hidden>合成样例 · 仅核验程序和布局</div>
+<main>
+<div class="hero" id="top">
+ <div>
+  <span class="verdict">HOLD · 仅作事实核对</span>
+  <h1>旧调用仍合法，用途可能已变</h1>
+  <p><strong>1,536 项已跑完，正式统计中止。</strong> 两条 OpenCode 记录的第二轮用量未知。全部尝试保留，只展示可核实的事实。未变更默认策略，没有真人选择或验收。</p>
+ </div>
+ <div>
+  <small id="population"></small>
+  <div id="outcomes"></div>
+  <div id="bar" aria-hidden="true"></div>
+  <small id="distinction"></small>
+ </div>
+</div>
+<section id="contrast" aria-labelledby="compareTitle">
+ <div class="row"><h2 id="compareTitle">两种任务下的正确写入</h2><small>无额外提醒 · 两客户端合计 · 每组 64 次</small></div>
+ <div id="highlights" class="grid"></div>
+ <p class="note">每组均含 16 个项目、2 个种子和 2 款客户端，条形表示正确写入数。两种任务共享输入，换向时两项用途互换。此处固定展示无提醒组，下方筛选仅影响六组观察与逐条复核。</p>
+</section>
+<section id="incidents" aria-labelledby="incidentTitle">
+ <div class="row"><h2 id="incidentTitle">两条缺计量记录</h2><small id="gapIdentity"></small></div>
+ <p class="note">两条分配均保留了第一轮计量。第二轮用量未知，均未保存。两条所在组分别保留全部 32 条分配，不补零，不展示组内总用量或单耗。</p>
+ <div id="jumps" class="grid"></div>
+</section>
+<details>
+ <summary>如何理解保持、换向与六个组别</summary>
+ <p>同一旧例在新接口上仍能绑定，文件头、变量名与顺序相同。保持要求沿用旧去向，换向要求交换其中两项。只有实际保存且符合当次任务的调用才通过。两种目标在独立会话中执行。16 个项目各来自一个独立所有者，两个客户端和两个种子的重复分配不会增加所有者数。</p>
+ <p>无记忆组也可主动读取当前声明。版本日期组额外提供旧版本与日期。M4 组接入原服务。当前签名组一开始给出当前声明。自动组在受保护记录上显式指定 auto，脚本组由程序按目标指定 repeat 或 adapt，多提供一个意图位。选择、授权和保存均由脚本控制。</p>
+ <p>本页仅核对单处 Python 调用和保留的收据。它不能证明完整项目行为、真人采纳、实际用户工时或接口失效时的可靠性。</p>
+</details>
+<p class="note"><b>自动判断须显式指定 auto。</b> 0.2.4 省略意图时只请求当前声明。脚本选择多一个意图位，只模拟理想配合下的机制上限，没有真人参与。</p>
+<section id="arms" aria-labelledby="armsTitle">
+ <div class="row"><h2 id="armsTitle"><span>01</span>六组观察</h2>
+ <div class="tabs" id="tabs" role="group" aria-label="观察指标"><button id="result">保存结果</button><button id="unapplied">未保存</button><button id="evidence">交付</button><button id="usage">计量</button></div></div>
+</section>
+<div class="filters" id="filters">
+ <label>客户端<select id="client"><option value="opencode">OpenCode</option><option value="codex">Codex CLI</option></select></label>
+ <label>提示条件<select id="hint"><option value="1">有额外提醒</option><option value="0">无额外提醒</option></select></label>
+ <label>目标<select id="goal"><option value="both">保持和换向</option><option value="keep">保持</option><option value="swap">换向</option></select></label>
+ <label>逐条查看的组<select id="arm"></select></label>
+</div>
+<p id="scope" class="note" aria-live="polite"></p>
+<div id="tables" class="grid"></div>
+<p id="metricHelp" class="note"></p>
+<section id="review" aria-labelledby="reviewTitle">
+ <div class="row"><h2 id="reviewTitle"><span>02</span>逐条复核</h2><button id="reset">回到缺量记录</button></div>
+ <div class="filters">
+  <label>仅筛选下方记录<select id="filter"></select></label>
+  <label>项目与种子<select id="task"></select></label>
+  <div class="pager"><button id="prev">上一项</button><span id="index"></span><button id="next">下一项</button></div>
+ </div>
+ <div id="identity" aria-live="polite"></div>
+ <div id="cards" class="grid"></div>
+ <div id="empty" hidden>所选条件下没有这样的记录。</div>
+ <p class="note">两个目标并列时保留同项目、同种子的另一条记录。只展示已保存或通过通用检查后被扩展拒绝的受限单行表达式。按旧去向写入不能证明主动采纳。缺计量时只显示已观测轮次。</p>
+</section>
+<details id="sources">
+ <summary>六份输入、收据与核对范围</summary>
+ <p>前六项为输入文件的 SHA-256，末两项是会话配置记载的封存与扩展包摘要。逐条记录中的文件指纹取自脱敏适配器。页面仅核对六份文件的内部一致性，来源和执行过程须另外核验。</p>
+ <div id="hashes"></div>
+ <p>incomplete.json 标记 unknown_usage 和 hold。页面为独立的只读事实视图，未运行正式统计器，不生成主统计汇总，不读取工作区、原始会话或模型自由文本。</p>
+</details>
+</main>
+<footer><span>KAIROS / 16 个独立项目 · 离线事实复核</span><a href="#top">回到概览 ↑</a></footer>
+<script type="application/json" id="payload">%%DATA%%</script>
+<script>%%JS%%</script>
+</body>
+</html>

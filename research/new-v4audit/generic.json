@@ -1,0 +1,50 @@
+[
+  {
+    "id": "no-default",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "v4": [
+      "U",
+      "pick",
+      "nearby"
+    ]
+  },
+  {
+    "id": "default",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "v4": [
+      "nearby"
+    ]
+  },
+  {
+    "id": "reverse",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "v4": [
+      "nearby"
+    ]
+  },
+  {
+    "id": "constrained",
+    "v3": [
+      "U",
+      "pick",
+      "nearby"
+    ],
+    "v4": [
+      "U",
+      "pick",
+      "nearby"
+    ]
+  }
+]

@@ -1,0 +1,950 @@
+{
+  "arms": [
+    "file",
+    "symbol",
+    "builtin",
+    "compiler",
+    "reference",
+    "directed"
+  ],
+  "changedOwners": [],
+  "changedUnitIds": [],
+  "commit": "5b905eb9baba67490e1890f080deed2c50ea70cc",
+  "decisionsHash": "e8a4a048063ae2da623d3b5fd6cac1b03529e1c646e205fbb72c46653ebc68f1",
+  "directions": {
+    "all": {
+      "changed": 0,
+      "currentPicked": 1091,
+      "dropped": 0,
+      "edges": 1123,
+      "gained": 0,
+      "oldPicked": 1091
+    },
+    "main": {
+      "changed": 0,
+      "currentPicked": 729,
+      "dropped": 0,
+      "edges": 744,
+      "gained": 0,
+      "oldPicked": 729
+    }
+  },
+  "exclusions": {
+    "new": {
+      "next-different-kind": 35
+    },
+    "old": {
+      "next-different-kind": 35
+    }
+  },
+  "groups": {
+    "all": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          1269,
+          604,
+          604,
+          795,
+          722,
+          722
+        ],
+        "flipped": 840,
+        "owners": 67,
+        "paired": 2384,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 1544
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          1269,
+          604,
+          604,
+          795,
+          722,
+          722
+        ],
+        "flipped": 840,
+        "owners": 67,
+        "paired": 2384,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 1544
+      },
+      "unknown": 93
+    },
+    "behavior": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "flipped": 0,
+        "owners": 0,
+        "paired": 0,
+        "stale": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 0
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "flipped": 0,
+        "owners": 0,
+        "paired": 0,
+        "stale": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 0
+      },
+      "unknown": 1
+    },
+    "behaviorWithDeletion": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "flipped": 5,
+        "owners": 3,
+        "paired": 5,
+        "stale": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 0
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "flipped": 5,
+        "owners": 3,
+        "paired": 5,
+        "stale": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 0
+      },
+      "unknown": 1
+    },
+    "byEdge": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          535,
+          247,
+          247,
+          335,
+          299,
+          299
+        ],
+        "flipped": 80,
+        "owners": 55,
+        "paired": 744,
+        "stale": [
+          0,
+          10,
+          10,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 664
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          535,
+          247,
+          247,
+          335,
+          299,
+          299
+        ],
+        "flipped": 80,
+        "owners": 55,
+        "paired": 744,
+        "stale": [
+          0,
+          10,
+          10,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 664
+      },
+      "unknown": 0
+    },
+    "includingDeletion": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          1034,
+          519,
+          519,
+          708,
+          637,
+          637
+        ],
+        "flipped": 720,
+        "owners": 67,
+        "paired": 1989,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 1269
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          1034,
+          519,
+          519,
+          708,
+          637,
+          637
+        ],
+        "flipped": 720,
+        "owners": 67,
+        "paired": 1989,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 1269
+      },
+      "unknown": 76
+    },
+    "main": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          1034,
+          519,
+          519,
+          708,
+          637,
+          637
+        ],
+        "flipped": 105,
+        "owners": 55,
+        "paired": 1374,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 1269
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          1034,
+          519,
+          519,
+          708,
+          637,
+          637
+        ],
+        "flipped": 105,
+        "owners": 55,
+        "paired": 1374,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 1269
+      },
+      "unknown": 0
+    },
+    "neighbor": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          235,
+          85,
+          85,
+          87,
+          85,
+          85
+        ],
+        "flipped": 115,
+        "owners": 57,
+        "paired": 390,
+        "stale": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 275
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          235,
+          85,
+          85,
+          87,
+          85,
+          85
+        ],
+        "flipped": 115,
+        "owners": 57,
+        "paired": 390,
+        "stale": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 275
+      },
+      "unknown": 16
+    },
+    "unchangedCaller": {
+      "addedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "addedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "anchorChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armEntered": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "armLeft": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "current": {
+        "extra": [
+          476,
+          0,
+          0,
+          174,
+          108,
+          108
+        ],
+        "flipped": 11,
+        "owners": 43,
+        "paired": 722,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 711
+      },
+      "entered": 0,
+      "fixedExtra": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixedStale": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "invalidChanged": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "left": 0,
+      "old": {
+        "extra": [
+          476,
+          0,
+          0,
+          174,
+          108,
+          108
+        ],
+        "flipped": 11,
+        "owners": 43,
+        "paired": 722,
+        "stale": [
+          0,
+          11,
+          11,
+          0,
+          0,
+          0
+        ],
+        "stillTrue": 711
+      },
+      "unknown": 0
+    }
+  },
+  "ownerHash": "dec13f082ab59db2eff5085168590aecc28fc3eeb7f3eb40b257277eff965f2f",
+  "owners": 68,
+  "records": 2484,
+  "schema": "kairos/seen-sample-regression/1"
+}

@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { basename, dirname, resolve } from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { explainMemoryEligibilityBatch } from '../core/memoryCore.js';
 import type { MemorySnapshotLike, TraceSink } from '../core/types.js';
@@ -35,6 +36,8 @@ export interface GitWorkspaceSyncOptions {
   store: SqliteMemoryStore;
   scopeId: string;
   ignore?: readonly string[];
+  /** Local runtime files, such as trace output, that cannot be used as evidence. */
+  runtimeFiles?: readonly string[];
   onTrace?: TraceSink;
   /** Automatic discovery granularity for changed files. Defaults to 'file'. */
   provenanceGranularity?: ProvenanceGranularity | 'l1' | 'l2' | 'l3';
@@ -142,6 +145,8 @@ export class GitWorkspaceSyncer {
   readonly store: SqliteMemoryStore;
   readonly scopeId: string;
   readonly ignore: readonly string[];
+  private readonly runtimePaths = new Set<string>();
+  private readonly pendingRuntimeLinks = new Set<string>();
   readonly onTrace?: TraceSink;
   readonly provenanceGranularity: ProvenanceGranularity;
   readonly extractor: SymbolExtractorPort;
@@ -166,6 +171,28 @@ export class GitWorkspaceSyncer {
     this.store = options.store;
     this.scopeId = options.scopeId;
     this.ignore = options.ignore ?? [];
+    const db = this.store.path;
+    const paths = [...(options.runtimeFiles ?? [])];
+    if (db !== ':memory:') paths.push(db, db + '-wal', db + '-shm', db + '-journal');
+    for (const path of paths) {
+      const absolute = resolve(path);
+      this.runtimePaths.add(this.pathKey(absolute));
+      // Trace files and SQLite sidecars may not exist when the syncer starts.
+      // Resolve the containing directory too, so an alias of the worktree
+      // cannot turn a later-created runtime file into a tracked source.
+      try {
+        const parent = realpathSync.native(dirname(absolute));
+        this.runtimePaths.add(this.pathKey(resolve(parent, basename(absolute))));
+      } catch { /* Keep the configured path if its directory is unavailable. */ }
+      try { this.runtimePaths.add(this.pathKey(realpathSync.native(absolute))); }
+      catch {
+        // A final symlink can exist before the first append creates its
+        // destination. Retry only those links, not absent SQLite sidecars.
+        try {
+          if (lstatSync(absolute, { throwIfNoEntry: false })?.isSymbolicLink()) this.pendingRuntimeLinks.add(absolute);
+        } catch { /* The configured name is already excluded. */ }
+      }
+    }
     this.onTrace = options.onTrace;
     this.provenanceGranularity = normalizeGranularity(options.provenanceGranularity);
     this.extractor = options.extractor ?? builtinSymbolExtractor;
@@ -181,6 +208,31 @@ export class GitWorkspaceSyncer {
     this.onTrace({ type: String(event.type ?? 'sync'), scopeId: this.scopeId, ...event });
   }
 
+  private pathKey(path: string): string {
+    return process.platform === 'win32' ? path.toLowerCase() : path;
+  }
+
+  private runtimeFile(relpath: string): boolean {
+    if (!this.runtimePaths.size) return false;
+    const path = resolve(this.repoRoot, relpath);
+    for (const link of this.pendingRuntimeLinks) {
+      try {
+        this.runtimePaths.add(this.pathKey(realpathSync.native(link)));
+        this.pendingRuntimeLinks.delete(link);
+      } catch { /* Recheck after the first write. */ }
+    }
+    if (this.runtimePaths.has(this.pathKey(path))) return true;
+    try {
+      return this.runtimePaths.has(this.pathKey(realpathSync.native(path)));
+    } catch {
+      return false;
+    }
+  }
+
+  excludes(relpath: string): boolean {
+    return isIgnoredPath(relpath, this.ignore) || this.runtimeFile(relpath);
+  }
+
   private gitState(): {
     head: string;
     shortHead: string;
@@ -192,8 +244,9 @@ export class GitWorkspaceSyncer {
     let head = 'UNBORN';
     let shortHead = 'unborn';
     try {
-      head = runGit(this.repoRoot, ['rev-parse', 'HEAD']).trim() || 'UNBORN';
-      shortHead = runGit(this.repoRoot, ['rev-parse', '--short', 'HEAD']).trim() || 'unborn';
+      const revisions = runGit(this.repoRoot, ['rev-parse', 'HEAD', '--short', 'HEAD']).trim().split(/\r?\n/);
+      head = revisions[0] || 'UNBORN';
+      shortHead = revisions[1] || 'unborn';
     } catch {
       head = 'UNBORN';
       shortHead = 'unborn';
@@ -301,7 +354,7 @@ export class GitWorkspaceSyncer {
   }
 
   private discoverForFile(relpath: string): string[] {
-    if (isIgnoredPath(relpath, this.ignore)) return [];
+    if (this.excludes(relpath)) return [];
     let fullPath: string;
     try {
       fullPath = resolveRepoPath(this.repoRoot, relpath);
@@ -333,48 +386,69 @@ export class GitWorkspaceSyncer {
     return this.trackSource(sourceId, options);
   }
 
-  /** Resolve and store/update one explicit source URI; returns null when it does not currently exist. */
+  /**
+   * Re-resolve every source from disk. Unchanged digests keep their original
+   * version, so a batch only needs Git metadata when a digest is new.
+   */
+  private observeBatch(ids: readonly string[], existing: Map<string, ExistingSource>, trackHead: boolean) {
+    let git: ReturnType<GitWorkspaceSyncer['gitState']> | undefined;
+    return ids.map(id => {
+      const parsed = parseSourceId(id);
+      if (this.excludes(parsed.relpath)) return null;
+      const resolved = this.resolveParsed(parsed);
+      if (!resolved) return null;
+      const prior = existing.get(parsed.raw);
+      let sourceVersion: string;
+      if (prior?.sourceDigest === resolved.digest) {
+        sourceVersion = prior.sourceVersion;
+      } else {
+        git ??= this.gitState();
+        if (trackHead && this.lastHead === null && git.head !== 'UNBORN') this.lastHead = git.head;
+        sourceVersion = this.versionFor(parsed.relpath, git.dirtyPaths, git.shortHead);
+      }
+      return { ...resolved, sourceDigest: resolved.digest, sourceVersion };
+    });
+  }
+
+  /** Observe the same version as tracking without modifying the stored projection. */
+  observeSources(ids: readonly string[]): Array<SyncedSource | null> {
+    return this.observeBatch(ids, this.existingSources(), false);
+  }
+
+  /** Resolve and store/update one explicit source URI; returns null when missing. */
   trackSource(sourceId: string, options: { now?: string | Date } = {}): SyncedSource | null {
+    return this.trackSources([sourceId], options)[0]!;
+  }
+
+  /** One Git observation and at most one atomic source write per proposal. */
+  trackSources(ids: readonly string[], options: { now?: string | Date } = {}): Array<SyncedSource | null> {
     this.store.ensureScope(this.scopeId);
-    const parsed = parseSourceId(sourceId);
-    if (isIgnoredPath(parsed.relpath, this.ignore)) return null;
-    const resolved = this.resolveParsed(parsed);
-    if (!resolved) return null;
-
-    const nowIso = resolveSyncNow(options.now);
-    const git = this.gitState();
-    if (this.lastHead === null && git.head !== 'UNBORN') this.lastHead = git.head;
-    const existing = this.existingSources().get(parsed.raw);
-    let sourceVersion: string;
-    if (existing && existing.sourceDigest === resolved.digest && existing.invalidatedAt === null) {
-      sourceVersion = existing.sourceVersion;
-    } else if (existing && existing.sourceDigest === resolved.digest && existing.invalidatedAt !== null) {
-      sourceVersion = existing.sourceVersion;
-    } else {
-      sourceVersion = this.versionFor(parsed.relpath, git.dirtyPaths, git.shortHead);
+    const existing = this.existingSources();
+    const observed = this.observeBatch(ids, existing, true);
+    const changed = new Map<string, SyncedSource>();
+    for (const source of observed) {
+      if (!source) continue;
+      const prior = existing.get(source.sourceId);
+      if (prior?.sourceDigest !== source.digest || prior.invalidatedAt !== null) {
+        changed.set(source.sourceId, source);
+      }
     }
-
-    if (!existing || existing.sourceDigest !== resolved.digest || existing.invalidatedAt !== null) {
-      this.store.applySourceSync(
-        this.scopeId,
-        [{
-          id: parsed.raw,
-          content: resolved.content,
-          sourceVersion,
-          sourceDigest: resolved.digest,
-          invalidatedAt: null,
-        }],
-        [],
-        nowIso,
-      );
-      this.emit({
-        type: 'source-tracked',
-        sourceId: parsed.raw,
-        relpath: parsed.relpath,
-        digestChanged: !existing || existing.sourceDigest !== resolved.digest,
-      });
+    if (changed.size) {
+      this.store.applySourceSync(this.scopeId, Array.from(changed.values(), source => ({
+        id: source.sourceId,
+        content: source.content,
+        sourceVersion: source.sourceVersion,
+        sourceDigest: source.digest,
+        invalidatedAt: null,
+      })), [], resolveSyncNow(options.now));
+      for (const source of changed.values()) {
+        this.emit({
+          type: 'source-tracked', sourceId: source.sourceId, relpath: source.relpath,
+          digestChanged: existing.get(source.sourceId)?.sourceDigest !== source.digest,
+        });
+      }
     }
-    return { ...resolved, sourceVersion, sourceDigest: resolved.digest };
+    return observed;
   }
 
   sync(options: SyncOptions = {}): SyncSummary {
@@ -408,7 +482,6 @@ export class GitWorkspaceSyncer {
       }
     }
     for (const relpath of discoveryPaths) {
-      if (isIgnoredPath(relpath, this.ignore)) continue;
       for (const sourceId of this.discoverForFile(relpath)) {
         tracked.add(sourceId);
       }
@@ -431,7 +504,13 @@ export class GitWorkspaceSyncer {
         trace({ type: 'source-skipped', sourceId, reason: 'invalid-uri' });
         continue;
       }
-      if (isIgnoredPath(parsed.relpath, this.ignore)) {
+      if (this.excludes(parsed.relpath)) {
+        const old = existingMap.get(parsed.raw);
+        if (old && old.invalidatedAt === null && this.runtimeFile(parsed.relpath)) {
+          invalidations.push(parsed.raw);
+          removedSources++;
+          changedSourceIds.add(parsed.raw);
+        }
         skippedSources += 1;
         trace({ type: 'source-skipped', sourceId: parsed.raw, relpath: parsed.relpath, reason: 'ignored-path' });
         continue;
@@ -466,7 +545,6 @@ export class GitWorkspaceSyncer {
           sourceId: parsed.raw,
           relpath: parsed.relpath,
           digestChanged: !existing || existing.sourceDigest !== resolved.digest,
-          sourceVersion,
         });
       } else if (existing && existing.invalidatedAt === null) {
         invalidations.push(parsed.raw);

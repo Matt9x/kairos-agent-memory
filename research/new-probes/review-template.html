@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@CSP@@'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Kairos · 旧版盲审</title>
+<style>
+:root{--ink:#172d2c;--muted:#5a6b69;--paper:#f4f5f1;--line:#d3dcd6;--accent:#145f53;--pale:#e2f0eb;--danger:#9b3419;--warm:#f6eadb;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=text],input[type=search]{border:1px solid var(--line);border-radius:7px;background:#fff;min-height:40px;padding:6px 13px}
+button{cursor:pointer;font-weight:600;white-space:nowrap}
+button:hover:not(:disabled),select:hover{border-color:var(--accent);background:#edf5f1}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #e7a744;outline-offset:3px}
+button:disabled{opacity:.52;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button.primary:hover:not(:disabled){background:#0c4940}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+h1,h2,h3,p,fieldset{margin:0}
+h1{font-weight:650;letter-spacing:-.03em;font-size:clamp(25px,3vw,32px);line-height:1.4}
+h2{font-size:18px;line-height:1.6;font-weight:650}
+small,.sub{color:var(--muted);font-size:13px;line-height:1.65}
+code,.mono{font-family:var(--mono);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:#fff}
+.shell{max-width:1530px;width:calc(100% - clamp(28px,7vw,112px));margin:auto}
+.bar,.actions,.row,.titleline,.readhead,.navigator,.pos,.toolbar,.choices,.foot,.switch,.navtools{display:flex;align-items:center;gap:10px}
+.bar,.titleline,.navigator,.readhead,.foot{justify-content:space-between}
+.bar{min-height:70px;gap:14px;padding-block:12px}
+.identity{display:flex;align-items:center;gap:12px}
+.mark{background:var(--accent);border-radius:8px;width:36px;height:36px;display:grid;place-items:center}
+.identity strong{font-size:21px;letter-spacing:-.8px}
+.identity span:last-child{font:13px var(--mono);border-left:1px solid var(--line);padding-left:13px;color:var(--muted)}
+.titleline{margin:24px 0 18px;flex-wrap:wrap}
+.titleline p{margin-top:4px}
+.switch{padding:4px;gap:2px;background:#e3e9e4;border:1px solid var(--line);border-radius:10px}
+.switch button{background:transparent;border:1px solid transparent;color:#4b625d;min-height:37px;font-size:14px}
+.switch button[aria-pressed=true]{background:#fff;color:var(--accent);box-shadow:0 1px 3px #14322b17}
+.status{display:flex;align-items:center;gap:12px;min-height:40px;color:var(--accent);font-size:14px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.status[data-kind=error]{color:var(--danger);font-weight:600}
+.navigator{display:grid;grid-template-columns:auto minmax(100px,1fr) auto;gap:16px;padding:14px 16px;background:white;border:1px solid var(--line);border-radius:11px}
+.progress{display:grid;gap:4px;min-width:125px}
+.progress b{font-size:14px}
+progress{appearance:none;width:100%;height:6px;overflow:hidden;border-radius:6px;border:none;background:#e3ebe7}
+progress::-webkit-progress-bar{background:#e3ebe7}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+select{width:100%;min-width:0;text-overflow:ellipsis;font-family:var(--mono);font-size:14px}
+.navtools button{font-size:14px;min-height:38px}
+.grid{display:grid;align-items:start;grid-template-columns:minmax(0,1.75fr) minmax(355px,1fr);gap:18px}
+.sheet{background:white;border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+.readhead{padding:18px 20px 12px;align-items:flex-start}
+.readhead h2{font-family:var(--mono);overflow-wrap:anywhere;font-size:19px}
+.readhead>div{min-width:0}
+.readhead .path{font:14px/1.7 var(--mono);color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.pos{flex-wrap:wrap;padding:0 20px 14px}
+.pos span{display:inline-block;border-radius:5px;background:#eff3ef;padding:3px 9px;font:13px/1.65 var(--mono)}
+.pos span:nth-child(2){background:var(--warm);color:#77461b}
+.pos .verified{background:var(--pale);color:var(--accent)}
+.pos .verify{margin-left:auto;color:var(--muted)}
+.pos .verify.verified{color:var(--accent)}
+.source{background:#162b2e;color:#eef7f0;position:relative}
+.empty{min-height:clamp(240px,36vh,410px);display:grid;place-content:center;text-align:center;justify-items:center;padding:26px 20px;gap:13px}
+.empty p{font-size:14px;color:#bed2cd;max-width:42ch}
+.empty b{font-size:20px;font-weight:600}
+.empty svg{color:#83c0ad}
+.empty button{color:#113c35;background:#dcf3e7;border-color:#dcf3e7}
+.empty button:hover:not(:disabled){background:#fff}
+.hash{padding:14px 20px 17px}
+.hash code{display:block;font-size:13px;line-height:1.55;user-select:all;white-space:normal;word-break:break-all}
+.hash summary{font-size:13px;color:var(--muted);cursor:pointer;margin-top:7px}
+.hash details p{font-size:13px;overflow-wrap:anywhere}
+.toolbar{background:#203b3c;padding:9px 12px;gap:7px;flex-wrap:wrap}
+.toolbar :is(button,input){background:#254544;border:1px solid #5d807a;color:#fff;min-height:34px;padding:4px 10px;font-size:13px}
+.toolbar input{min-width:90px;width:110px;flex:1}
+.toolbar input::placeholder{color:#c8d9d2}
+.toolbar button:hover:not(:disabled),.ln:hover:not(:disabled){color:#172d2c}
+#code{overflow:auto;max-height:clamp(320px,47vh,650px);padding:14px 0;tab-size:2;font:14px/1.75 var(--mono);white-space:pre}
+.line{display:flex;align-items:start;width:max-content;min-width:100%}
+.line span:last-child{padding:0 16px;user-select:text;unicode-bidi:isolate}
+.line.target{background:#274444}
+.line.call{background:#534534}
+.line mark{background:#f7d298;color:#242c28;border-radius:2px}
+.line.focused{outline:1px solid #e7a744;outline-offset:-1px}
+.ln,#code .ln{position:sticky;left:0;display:inline-flex;align-items:center;justify-content:end;flex:none;width:58px;font:13px/24.5px var(--mono);padding:0 9px;margin:0;min-height:24px;border:0;border-right:1px solid #365255;border-radius:0;background:#162b2e;color:#9bb6af;user-select:none}
+#code button.ln{color:#97e7cc;text-decoration:underline}
+#code button.ln[aria-pressed=true]{background:#b6ecd8;color:#0e4437}
+#code button.ln:hover{background:#f6eadb;color:#573716}
+.right{padding:20px 22px}
+.kicker{display:flex;justify-content:space-between;align-items:center;gap:4px;color:var(--accent);font-size:13px;font-weight:700;margin-bottom:5px}
+.kicker code{color:var(--muted);font-weight:400}
+.right p.sub{margin:7px 0 12px}
+.fact{padding:12px 14px;border-left:3px solid #66a28d;background:#f0f6f2;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
+.fact strong{font-weight:650;color:#143d35}
+.fact ol{margin:4px 0 0;padding-left:22px}
+fieldset{padding:0;border:none;min-width:0}
+legend{padding:0;font-size:14px;font-weight:650;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.choices label{cursor:pointer;padding:8px 2px;background:#fff;color:#304b44;font-size:14px;text-align:center;border-radius:7px;border:1px solid var(--line);position:relative;white-space:nowrap}
+.choices input{position:absolute;opacity:0;width:1px;height:1px}
+.choices label:has(:focus-visible){outline:3px solid #e7a744;outline-offset:2px}
+.choices label:has(:checked){background:var(--pale);color:#124b42;border-color:#429381;font-weight:650}
+fieldset:disabled .choices label{color:#6c7d79;background:#f6f7f5;cursor:default}
+#premises,#anchorGroup{margin-top:14px}
+#anchorGroup input{width:100%;margin:6px 0 2px;font-family:var(--mono)}
+#save{width:100%;margin-top:18px}
+#clear{padding:0;background:none;border:0;font-size:13px;min-height:26px;text-decoration:underline;color:var(--muted)}
+#validation{margin-top:8px;min-height:22px;font-size:13px;color:var(--muted)}
+#validation[data-kind=error]{color:var(--danger)}
+.foot{padding:16px 0 24px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot code{font-size:12px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.shell{width:calc(100% - 40px)}.empty{min-height:220px}.navigator{grid-template-columns:minmax(110px,1fr) auto}.navigator select{grid-column:1/-1;grid-row:2}.right{padding:19px}.identity span:last-child{display:none}}
+@media(max-width:560px){body{font-size:14px}.shell{width:calc(100% - 24px)}.bar{gap:7px;min-height:58px}.identity{gap:6px}.identity strong{font-size:18px}.mark{width:30px;height:30px}.mark svg{width:21px}.actions{gap:6px}.actions button,.navtools button{font-size:13px;padding:5px 8px;min-height:39px}.titleline{margin:17px 0 12px;gap:12px}.titleline h1{font-size:25px}.switch{width:100%}.switch button{flex:1}.navigator{display:flex;flex-direction:column;align-items:stretch;gap:11px;padding:12px}.progress{display:flex;align-items:center;gap:10px}.progress b{white-space:nowrap}.navtools{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:7px}.status{padding:7px 4px;line-height:1.45;font-size:13px}.readhead{padding:15px 13px 10px}.readhead h2{font-size:17px}.readhead button{font-size:13px;padding:5px 8px}.pos,.hash{padding-left:13px;padding-right:13px}.pos{gap:5px}.pos span{font-size:12px}.pos .verify{margin-left:0}.empty b{font-size:17px}.right{padding:16px}.hash code{font-size:12px}.grid{gap:12px}#code{font-size:13px}.foot{padding-top:10px}.toolbar button{min-height:38px}.choices label{padding:10px 0}}
+</style>
+</head>
+<body>
+<header><div class="shell bar">
+  <div class="identity"><span aria-hidden="true" class="mark"><svg viewBox="0 0 30 30" width="25" height="25" fill="none" stroke="#e8f6eb" stroke-linecap="round" stroke-width="3"><path d="M7 5v20M23 5L10 16l12 9"/><circle cx="23" cy="15" r="1.8" fill="#e8f6eb" stroke="none"/></svg></span><strong>Kairos</strong><span>M6 / JS · TS</span></div>
+  <div class="actions"><button id="import">导入答卷</button><button id="export" class="primary">导出 JSON</button></div>
+</div></header>
+<main class="shell">
+  <div class="titleline">
+    <div><h1>旧版盲审</h1><p class="sub">只看旧版，独立判断直接调用和参数声明。请勿执行源码或查阅新版。</p></div>
+    <div class="switch" role="group" aria-label="审阅范围"><button id="starter" aria-pressed="true">每仓一题</button><button id="full" aria-pressed="false">全部题目</button></div>
+  </div>
+  <nav class="navigator" aria-label="题目导航">
+    <div class="progress"><b id="progress"></b><progress id="meter" aria-label="当前答卷进度"></progress></div>
+    <select id="question" aria-label="定位题目"></select>
+    <div class="navtools"><button id="previous">上一题</button><button id="next">下一题</button><button id="todo">下个未审</button></div>
+  </nav>
+  <p class="status" role="status" id="status">本页不联网。答卷只暂存在当前页面，离开前请导出。</p>
+  <div class="grid">
+    <article class="sheet" aria-label="旧版源码">
+      <div class="readhead"><div><h2 id="package"></h2><p class="path" id="path"></p></div><button id="choose">载入旧文件</button></div>
+      <div class="pos"><span id="target"></span><span id="call"></span><span class="verify" id="verified">待核对</span></div>
+      <div class="source">
+        <div class="empty" id="empty">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 7h15l9 9v20H9zM24 7v10h9M18 22l-4 4 4 4M24 22l4 4-4 4"/></svg>
+          <b>选择本机的旧版源码</b><p>可一次选择多份文件。页面只显示与下方 SHA-256 匹配的文本。</p>
+          <button id="load">选择文件</button>
+        </div>
+        <div id="reader" hidden>
+          <div class="toolbar"><button id="jumpDecl">看声明</button><button id="jumpCall">看调用</button><input id="query" type="search" placeholder="查找文本" aria-label="查找源码文本"><button id="find">查找下一处</button></div>
+          <div id="code" tabindex="0" aria-label="已核验的旧源码"></div>
+        </div>
+      </div>
+      <div class="hash"><small>旧文件 SHA-256</small><code id="sha"></code>
+        <details><summary>文件与许可位置</summary><p id="local"></p><p id="license"></p><p>独立材料目录中，按上方哈希值加 .txt 查找源码。行和列均从 1 开始，列按 UTF-16 计数。</p></details>
+      </div>
+    </article>
+    <section class="sheet right" aria-label="人工判断">
+      <div class="kicker"><span id="reviewState">待审</span><code id="unitId"></code></div>
+      <h2>这个调用符合旧版声明吗？</h2>
+      <p class="sub">核对标出的调用是否直接使用函数名，并找到同文件中该名称唯一的顶层函数声明。忽略嵌套函数、类和可选调用。只比较下列参数形状。</p>
+      <div class="fact"><strong id="shape"></strong><ol id="slots"></ol></div>
+      <hr>
+      <fieldset id="verdict" disabled><legend>旧断言是否成立</legend><div class="choices">
+        <label><input type="radio" name="old" value="true">成立</label><label><input type="radio" name="old" value="false">不成立</label><label><input type="radio" name="old" value="unknown">无法确定</label>
+      </div></fieldset>
+      <fieldset id="premises" hidden><legend>你需要保留哪些来源？</legend><div class="choices">
+        <label><input type="radio" name="choice" value="anchors">函数声明</label><label><input type="radio" name="choice" value="file">整个文件</label><label><input type="radio" name="choice" value="abstain">暂不选择</label>
+      </div></fieldset>
+      <div id="anchorGroup" hidden>
+        <label for="anchors">声明起点</label><input id="anchors" type="text" autocomplete="off" placeholder="例如 12:1, 38:1">
+        <p class="sub">点击源码中带下划线的行号，或逐一填入行号与列号。请独立选择足以核验断言的最少来源。</p>
+      </div>
+      <button class="primary" id="save" disabled>记录并继续</button>
+      <div id="validation" role="status">请先载入与本题匹配的旧文件。</div>
+      <button id="clear" hidden>清除此题记录</button>
+    </section>
+  </div>
+  <div class="foot"><div id="exportScope"></div><div>导入只校验格式和题目归属，无法认证审阅人。</div></div>
+  <input type="file" id="files" multiple hidden aria-label="旧版源码文件">
+  <input type="file" id="answers" accept=".json,application/json" hidden aria-label="答卷 JSON 文件">
+  <noscript>离线盲审需要本地 JavaScript 支持。</noscript>
+</main>
+<script type="application/json" id="old-index">@@OLD@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# A test can be stopped between profile creation and in-process cleanup.
+/displacement-*/
+/pair-*/

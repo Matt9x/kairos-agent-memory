@@ -1,0 +1,159 @@
+diff --git a/tests/git-workspace-sync.test.ts b/tests/git-workspace-sync.test.ts
+index 8804ec5..be68809 100644
+--- a/tests/git-workspace-sync.test.ts
++++ b/tests/git-workspace-sync.test.ts
+@@ -3,2 +3,3 @@ import test from 'node:test';
+-import { execFileSync } from 'node:child_process';
+-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
++import childProcess, { execFileSync } from 'node:child_process';
++import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmdirSync, statSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
++import { syncBuiltinESMExports } from 'node:module';
+@@ -8,0 +10 @@ import { createWorkspaceMemory } from '../src/code-provenance/workspaceMemory.js
++import { WorkspaceMemoryService } from '../src/workspace/memoryService.js';
+@@ -49 +51 @@ function removeTree(dir: string): void {
+-function initRepo(files: Record<string, string>): string {
++function initRepo(files: Record<string, string>, initialCommit = true): string {
+@@ -56 +58 @@ function initRepo(files: Record<string, string>): string {
+-  commitAll(repo, 'initial commit');
++  if (initialCommit) commitAll(repo, 'initial commit');
+@@ -59,0 +62,140 @@ function initRepo(files: Record<string, string>): string {
++// Observe actual Git processes during a single synchronous operation. Only the
++// truncated-status test substitutes output, which real Git won't emit on demand.
++function recordGit<T>(run: () => T, statusOutput?: string): { calls: string[][]; result: T } {
++  const calls: string[][] = [];
++  const original = childProcess.execFileSync;
++  childProcess.execFileSync = new Proxy(original, {
++    apply(target, self, args) {
++      if (args[0] === 'git') {
++        calls.push(args[1]);
++        if (args[1][0] === 'status' && statusOutput !== undefined) return statusOutput;
++      }
++      return Reflect.apply(target, self, args);
++    },
++  });
++  syncBuiltinESMExports();
++  try {
++    return { calls, result: run() };
++  } finally {
++    childProcess.execFileSync = original;
++    syncBuiltinESMExports();
++  }
++}
++
++test('only a successful empty status with a resolved HEAD avoids a working-tree diff', () => {
++  const repo = initRepo({}, false);
++  const workspace = createWorkspaceMemory({ repoRoot: repo });
++  const sync = (statusOutput?: string) => recordGit(() => workspace.sync(), statusOutput);
++  const commands = (calls: string[][]) => calls.map(args => args[0]);
++  const fallback = ['rev-parse', 'status', 'diff'];
++  try {
++    const unborn = sync();
++    assert.equal(unborn.result.head, 'unborn');
++    assert.deepEqual(commands(unborn.calls), fallback);
++    writeFiles(repo, { 'policy.ts': 'export const quota = 3;\n' });
++    const head = commitAll(repo, 'initial');
++    for (let i = 0; i < 2; i++) {
++      const clean = sync();
++      assert.equal(clean.result.head, head);
++      assert.equal(clean.result.workspaceDirty, false);
++      assert.deepEqual(commands(clean.calls), ['rev-parse', 'status']);
++    }
++    assert.deepEqual(commands(sync(' M').calls), fallback, 'nonempty unparseable status is not clean');
++    const before = git(repo, ['rev-parse', 'HEAD']);
++    writeFiles(repo, { 'added.ts': 'export const extra = 7;\n' });
++    commitAll(repo, 'new source');
++    const after = git(repo, ['rev-parse', 'HEAD']);
++    const moved = sync();
++    assert.equal(moved.result.updatedSources, 1);
++    assert.deepEqual(moved.calls.filter(args => args[0] === 'diff').map(args => args.slice(-2)), [[before, after]]);
++    assert.ok(workspace.store.readMemoryScope(workspace).sources.some(s => s.id === 'file:added.ts'));
++    assert.equal(workspace.sync({ scanAll: true }).updatedSources, 1, 'full scans still discover untouched paths');
++  } finally {
++    workspace.store.close();
++    removeTree(repo);
++  }
++});
++
++test('a failed status still discovers unbound changes, and dirty renames and repeated edits stay visible', () => {
++  const repo = initRepo({ 'policy.ts': 'export const quota = 3;\n' });
++  const workspace = createWorkspaceMemory({ repoRoot: repo });
++  const row = (id: string) => workspace.store.readMemoryScope(workspace).sources.find(s => s.id === id);
++  try {
++    writeFiles(repo, { 'policy.ts': 'export const quota = 4;\n' });
++    git(repo, ['config', 'status.showUntrackedFiles', 'invalid']);
++    assert.throws(() => git(repo, ['status', '--porcelain', '-z']));
++    const failed = recordGit(() => workspace.sync());
++    assert.ok(failed.calls.some(args => args[0] === 'diff' && args.at(-1) === 'HEAD'));
++    assert.equal(failed.result.updatedSources, 1);
++    assert.match(row('file:policy.ts')!.source_version, /^dirty:/);
++    git(repo, ['config', '--unset', 'status.showUntrackedFiles']);
++    writeFiles(repo, { 'policy.ts': 'export const quota = 3;\n' });
++    git(repo, ['config', 'status.renames', 'true']);
++    git(repo, ['mv', 'policy.ts', 'new.ts']);
++    assert.match(git(repo, ['status', '--porcelain', '-z']), /^R  new\.ts\0policy\.ts\0/);
++    const staged = recordGit(() => workspace.sync());
++    assert.equal(staged.result.workspaceDirty, true);
++    assert.ok(staged.calls.some(args => args[0] === 'diff' && args.at(-1) === 'HEAD'));
++    assert.ok(row('file:policy.ts')!.invalidated_at);
++    assert.match(row('file:new.ts')!.source_version, /^dirty:/);
++    const fixed = new Date('2020-01-01T00:00:00Z');
++    const digests = new Set();
++    for (const value of [5, 6]) {
++      writeFiles(repo, { 'new.ts': 'export const quota = ' + value + ';\n' });
++      utimesSync(join(repo, 'new.ts'), fixed, fixed);
++      assert.equal(workspace.sync().updatedSources, 1);
++      const source = row('file:new.ts')!;
++      assert.equal(source.source_version, 'dirty:' + failed.result.head + ':' + fixed.getTime());
++      digests.add(source.source_digest);
++    }
++    assert.equal(digests.size, 2);
++  } finally {
++    workspace.store.close();
++    removeTree(repo);
++  }
++});
++
++test('a clean Git observation never bypasses explicit, referenced or tracked evidence reads', async () => {
++  const code = (n: number) => 'export function quota() { return ' + n + '; }\nexport function stable() { return 8; }\n';
++  const repo = initRepo({ '.gitignore': 'ignored*.ts\n.kairos/\n', 'policy.ts': code(3) });
++  const service = new WorkspaceMemoryService({ repoRoot: repo });
++  try {
++    const file = join(repo, 'policy.ts');
++    const fixed = new Date('2020-01-01T00:00:00Z');
++    utimesSync(file, fixed, fixed);
++    git(repo, ['update-index', '--assume-unchanged', 'policy.ts']);
++    writeFiles(repo, { 'ignored.ts': code(4), 'ignored-other.ts': code(5), '.kairos/internal.ts': code(6) });
++    const quota = 'symbol:policy.ts#quota';
++    const stable = 'symbol:policy.ts#stable';
++    const ids = { whole: 'file:policy.ts', quota, stable, ignored: 'file:ignored.ts' };
++    for (const [claimId, id] of Object.entries(ids)) {
++      await service.remember({ statement: 'fixture ' + claimId, claimId, sources: [id] });
++    }
++    const original = service.store.readMemoryScope(service);
++    assert.equal(original.sources.length, 4);
++    // This URI is now discoverable only through the claim's historical refs.
++    service.store.db.prepare('DELETE FROM sources WHERE scope_id = ? AND id = ?').run(service.scopeId, quota);
++    const before = statSync(file);
++    writeFiles(repo, { 'policy.ts': code(7), 'ignored.ts': code(9) });
++    utimesSync(file, fixed, fixed);
++    assert.equal(statSync(file).size, before.size);
++    assert.equal(statSync(file).mtimeMs, before.mtimeMs);
++    assert.equal(git(repo, ['status', '--porcelain', '-z']), '');
++    assert.equal(service.syncer.observeSources(['file:.kairos/internal.ts'])[0], null);
++    assert.equal((await service.recall({ query: 'fixture', autoSync: false })).observation.basis, 'stored_projection');
++    const recall = await service.recall({ query: 'fixture' });
++    assert.equal(recall.syncSummary!.workspaceDirty, false);
++    assert.deepEqual(recall.syncSummary!.driftedClaimIds, ['ignored', 'quota', 'whole']);
++    assert.deepEqual(recall.hits.map(hit => hit.claimId), ['stable']);
++    const current = service.store.readMemoryScope(service);
++    assert.deepEqual(current.claims, original.claims);
++    assert.equal(current.sources.length, 4, 'ignored and unbound sources stay undiscovered');
++    assert.deepEqual(current.sources.find(s => s.id === stable), original.sources.find(s => s.id === stable));
++    assert.equal(service.sync({ sources: ['file:ignored-other.ts', 'file:.kairos/internal.ts'] }).updatedSources, 1);
++    assert.ok(service.store.readMemoryScope(service).sources.some(s => s.id === 'file:ignored-other.ts'));
++  } finally {
++    service.close();
++    removeTree(repo);
++  }
++});
++

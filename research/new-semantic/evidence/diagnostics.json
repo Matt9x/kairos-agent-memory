@@ -1,0 +1,229 @@
+{
+  "schema": "kairos/m6-helper-facts-diagnostics/1",
+  "preRegistered": false,
+  "summarySha256": "0b76b71475706d38cbf7dbde879005b7c81cec82647405378d3087bfaf40f999",
+  "cases": [
+    {
+      "id": "ff97271965012d1d552b5352",
+      "slot": 54,
+      "package": "clean-css",
+      "kind": "neighbor-extra",
+      "oldCallerLine": 23,
+      "newCallerLine": 24,
+      "oldSubjectLine": 23,
+      "newSubjectLine": 24,
+      "type": "call",
+      "oldCount": 1,
+      "newCount": 1,
+      "callerTextEqual": false,
+      "compilerAdded": 1
+    },
+    {
+      "id": "7f65357e29b67106d20a8687",
+      "slot": 54,
+      "package": "clean-css",
+      "kind": "stale",
+      "oldCallerLine": 361,
+      "newCallerLine": 367,
+      "oldSubjectLine": 411,
+      "newSubjectLine": 420,
+      "type": "member",
+      "oldCount": 1,
+      "newCount": 2,
+      "callerTextEqual": true,
+      "compilerAdded": 2
+    },
+    {
+      "id": "5075b31bc87f3afa924d4dd4",
+      "slot": 54,
+      "package": "clean-css",
+      "kind": "stale",
+      "oldCallerLine": 361,
+      "newCallerLine": 367,
+      "oldSubjectLine": 377,
+      "newSubjectLine": 386,
+      "type": "member",
+      "oldCount": 1,
+      "newCount": 2,
+      "callerTextEqual": true,
+      "compilerAdded": 2
+    },
+    {
+      "id": "19abb9556b5f36a5da1ead34",
+      "slot": 54,
+      "package": "clean-css",
+      "kind": "neighbor-extra",
+      "oldCallerLine": 93,
+      "newCallerLine": 92,
+      "oldSubjectLine": 93,
+      "newSubjectLine": 92,
+      "type": "call",
+      "oldCount": 2,
+      "newCount": 2,
+      "callerTextEqual": false,
+      "compilerAdded": 2
+    },
+    {
+      "id": "0bb80216361024b32c5fd98d",
+      "slot": 83,
+      "package": "bootstrap",
+      "kind": "stale",
+      "oldCallerLine": 210,
+      "newCallerLine": 187,
+      "oldSubjectLine": 129,
+      "newSubjectLine": 124,
+      "type": "member",
+      "oldCount": 1,
+      "newCount": 0,
+      "callerTextEqual": true,
+      "compilerAdded": 1
+    },
+    {
+      "id": "2a718000c6c28ea20969b6d1",
+      "slot": 83,
+      "package": "bootstrap",
+      "kind": "stale",
+      "oldCallerLine": 210,
+      "newCallerLine": 187,
+      "oldSubjectLine": 129,
+      "newSubjectLine": 124,
+      "type": "return",
+      "oldCount": 1,
+      "newCount": 0,
+      "callerTextEqual": true,
+      "compilerAdded": 1
+    },
+    {
+      "id": "4e2a811d1a6e7034e1e4656c",
+      "slot": 85,
+      "package": "ember-source",
+      "kind": "stale",
+      "oldCallerLine": 125,
+      "newCallerLine": 159,
+      "oldSubjectLine": 154,
+      "newSubjectLine": 209,
+      "type": "call",
+      "oldCount": 1,
+      "newCount": 0,
+      "callerTextEqual": true,
+      "compilerAdded": 1
+    },
+    {
+      "id": "abe7771e586eb143bbc03de5",
+      "slot": 116,
+      "package": "undici",
+      "kind": "stale",
+      "oldCallerLine": 79,
+      "newCallerLine": 253,
+      "oldSubjectLine": 29,
+      "newSubjectLine": 175,
+      "type": "call",
+      "oldCount": 1,
+      "newCount": 0,
+      "callerTextEqual": true,
+      "compilerAdded": 1
+    },
+    {
+      "id": "96c16ee8bf4d1140bea612a1",
+      "slot": 116,
+      "package": "undici",
+      "kind": "stale",
+      "oldCallerLine": 45,
+      "newCallerLine": 140,
+      "oldSubjectLine": 27,
+      "newSubjectLine": 71,
+      "type": "member",
+      "oldCount": 2,
+      "newCount": 0,
+      "callerTextEqual": true,
+      "compilerAdded": 2
+    },
+    {
+      "id": "ed7fc44a346ab93fb08d9e81",
+      "slot": 119,
+      "package": "fastify",
+      "kind": "stale",
+      "oldCallerLine": 38,
+      "newCallerLine": 58,
+      "oldSubjectLine": 46,
+      "newSubjectLine": 66,
+      "type": "member",
+      "oldCount": 1,
+      "newCount": 2,
+      "callerTextEqual": true,
+      "compilerAdded": 2
+    },
+    {
+      "id": "57d1145990d13b90195bcbd9",
+      "slot": 191,
+      "package": "mongoose",
+      "kind": "stale",
+      "oldCallerLine": 19,
+      "newCallerLine": 20,
+      "oldSubjectLine": 32,
+      "newSubjectLine": 33,
+      "type": "member",
+      "oldCount": 2,
+      "newCount": 1,
+      "callerTextEqual": true,
+      "compilerAdded": 4
+    },
+    {
+      "id": "60887f9d4dd2112fe7cfbc14",
+      "slot": 193,
+      "package": "mysql2",
+      "kind": "stale",
+      "oldCallerLine": 28,
+      "newCallerLine": 42,
+      "oldSubjectLine": 9,
+      "newSubjectLine": 9,
+      "type": "member",
+      "oldCount": 1,
+      "newCount": 3,
+      "callerTextEqual": true,
+      "compilerAdded": 1
+    },
+    {
+      "id": "0f5ca20ac1adec4cf5c2bf23",
+      "slot": 221,
+      "package": "roughjs",
+      "kind": "stale",
+      "oldCallerLine": 420,
+      "newCallerLine": 439,
+      "oldSubjectLine": 327,
+      "newSubjectLine": 346,
+      "type": "call",
+      "oldCount": 1,
+      "newCount": 0,
+      "callerTextEqual": true,
+      "compilerAdded": 2
+    }
+  ],
+  "builtinReasons": {
+    "unsupported-expression": 733,
+    "ambiguous-binding": 10,
+    "suggested": 1
+  },
+  "directedDiff": 0,
+  "compilerOnlyBlocks": 71,
+  "directedOnlyBlocks": 0,
+  "estimates": {
+    "compiler": {
+      "leaveOneOwnerOut": [
+        0.28170478170478175,
+        0.3261977573904179
+      ]
+    },
+    "directed": {
+      "leaveOneOwnerOut": [
+        0.34719334719334716,
+        0.39857288481141695
+      ]
+    }
+  },
+  "sharedFailureScenario": {
+    "omitted": 82,
+    "minAdditionalSharedFailures": 26,
+    "adverseRelativeReduction": 0.11827956989247312
+  }
+}

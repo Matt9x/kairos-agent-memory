@@ -1,0 +1,78 @@
+{
+  "files": {
+    "../../host-assets/inspect_call.py": "be1c99ec241283e8425b1c1e8641ebdbe31d130dc473862fe8f74b41736ac2b1",
+    "../ide/cases.py": "e39c6f77c4e38726d8f33f8abfb272f0e1369c89376bf042c0ee0e40779c1540",
+    "../ide/recheck.py": "7bef778eb06b1a1783772626dde8f1b3f82e1c8752a99735594caa539a7d40bc",
+    "../ide/vscode_lab.py": "dcd950e5cd43327b2b6c494f6811b6d828540bd45365d709f2c6866a3013f053",
+    "../utility/utility_oracle.py": "17b839b9fa4ed3af5877028800a0ca1a61ebb9bc502689742d90f1b23f6a4628",
+    "PROTOCOL.md": "0e01aa54fce0b7b0b1d6b73513b321efd7c35dcdb9a385233c0f5e503b7b0146",
+    "SAMPLING.md": "d94890d4e5317180b567edc6737744276558f6e949ecf4673fdcea3742c7ae18",
+    "SELECTION.md": "8467530713cdb84f9b4258c901790503f7816986c88692e5520004d10239651b",
+    "acquire.py": "67a8c7009e6cf237ca55a9025627d721ba7ec2325f2080bc7d00fc87d6137029",
+    "acquisition.json": "4ae71aa534e173d8f355e88a411ce70394d9f44355be2d76c65dcfb81048cf5d",
+    "active-server.mjs": "be0091fd1b072833c29ccfbe917e58f251870e1718ff12b1c248839bd559bb8f",
+    "behavior/PLAN.md": "864e2dad62485cb6cb74ea10c0464da80b4ed23f2a4a8925647f45674f8c1681",
+    "behavior/probes_data.py": "4f7f8c562973fe1b718e5f39e6d4677ad29639ed558fc00a117c6b527cd5d8b0",
+    "behavior/probes_misc.py": "94e47e2e8fb3ed71f621de64fe30c158c1b1a624c628d2b9cb544dab5b9d783e",
+    "behavior/probes_text.py": "36d07a985285256be85d8cd853723b1957d807b23d0abf08d4fab8c8ae8a0953",
+    "behavior/runtime.py": "fd331acdcd661633e097a884a99e277c8db5c6a33906db3838253a2b66cc0742",
+    "behavior/versions.json": "8f33b644ca38d6e57e4e6abe48d3c407bb0a67738e2a23803290f620e45a9a57",
+    "calibrate.py": "1e542f049a2b0f231ef5874a2ce2ae865b1315a5d3b6402932414449075facbd",
+    "clients/codex_client.py": "e56b1fd9504ce046db20341eb7e9864ebcaf94fa02d361178a1d9a73fc4828fb",
+    "clients/opencode_client.py": "c991e6a3e7439c0ce69ad406b5c0972d44ab6c480293572880e43862af3e2acc",
+    "clients/windows_job.py": "cfbde5c376fffe3642ea4008c873f959fd7202bdadaa2c318340e1fb4fe9d4bf",
+    "commit-bytes.json": "0bdf379a484ffd098144153cfa990f820ab5fe07b44bc4d343d8f50f5f8c5eef",
+    "dates.json": "4689abe615cba84850680c565fc83f3e0a39fee788157f0d2a4e437ba317e51e",
+    "desktop.cjs": "3e9e1ba0a27886e9ccc6161f3c9233aff29635834114c189c9f63fe123b04a35",
+    "desktop.py": "13a11e79f1fb67443a02fe7aff817de7bf64d24b5256e22e7c2b91169fb89b04",
+    "inventory.py": "3295e2c7be43c6e012445e32981e0f0218b1e68167dce343ea5122d6c3f712d5",
+    "m4.py": "3d89a485020acccdeda84e7a9df6b308c6c9d3a8b072e84fb719d5d9db01f8b3",
+    "material-index.json": "2a8c35d823b3e4a82c50938ae70daf051e15d655f93ea819290f65b45f03d41b",
+    "materials.py": "a7762ac337577531c886aa8db0df199b87748b0e2ce14450c0d143fac96d5f2b",
+    "model_io.py": "24ff174647b1fd156bfaabc007fc1be43fc5f9845cd23248e3c6d11fc5122927",
+    "old-inventory.json": "a3dc93766ce203129efea53a2eb231fb532fcadf7c00283db653f035bc476cbf",
+    "order.json": "bf675272244723c7b2fcb4cfbab457efa7afc5195d6754fca7ff6345843e200a",
+    "planning.json": "fb7ae8678f7f6a92a319030aedf3941efdb8e5b49a6d319ad22cfe7d849fe561",
+    "provider.py": "08dc57d19c866f505a9edce7df23a2a9d5703956cad38e3ea6a4fae4d3b1038f",
+    "qualification.py": "f454aa019807cd1b4a2d4baab6788b1a6c1be6bd172ec5793407a0da4985c496",
+    "roster.json": "2b36daf8630b6d99a3213a4fc4282a55b581f2a8ba5f123d4811c08c84c5cbfd",
+    "roster.py": "211d599867d3098931a1961acc13b2710127a857128dad4d7ab4b2de7266ab66",
+    "runner.py": "d36d9baa02a8a8c72752f188a3801bb39d6ef018a440c1c8cf94f98f1b995e89",
+    "schedule.py": "48b8e9cf59157d88d70495bef6dc4cd9610f961fdec752df1da7920d6fce644e",
+    "score.py": "ad1ffeee47a35d638267b24f9dfa329883660dd468a2f9a6d4485562d6fea92f",
+    "source-plan.json": "0309293fbc34e47dd0b17fafec3ca4394478c31e3467b7a703420f09ee8830e6",
+    "statistics_core.py": "cfc4a802af9dfe0f940f71e4f159629a9e2009e61a7481f8370250e5ed6ab35d",
+    "trial.py": "fac34e904c87808b3157a5a57f176e25b32597aaf012eaf6f5ef4cedd624da05",
+    "wording.json": "4e351b93d7cb095e8e18bc2fd6bcbbeac1527e3a83318573650a2359f37909fd"
+  },
+  "m4": "d0f44e056bb1820eb2be623e4bd8ef6d55fe1e28",
+  "model": "qwen3:4b-instruct-2507-q8_0",
+  "schema": "native-ide-mcp/v1",
+  "sources": {
+    "counts": {
+      "history": 49,
+      "native": 64,
+      "new-probes": 67,
+      "new-semantic": 141
+    },
+    "overlap": {
+      "history--native": 0,
+      "history--new-probes": 0,
+      "history--new-semantic": 0,
+      "new-probes--native": 0,
+      "new-probes--new-semantic": 0,
+      "new-semantic--native": 0
+    }
+  },
+  "tools": {
+    "codex": {
+      "sha256": "93964f27dbf1e66e88abb933a8dc31e8e8985228ed3a12d001edff8753d082c2",
+      "version": "0.177.3"
+    },
+    "opencode": {
+      "sha256": "fd254474def7ee35f07416cf4674c361f07e7bcd9c7ffb284af21bb011066ee3",
+      "version": "1.3.14"
+    }
+  },
+  "vsix": "a14308aa64773e2916539a7cd749622e033488df1c330cc1e8d546c9d1c43d75"
+}

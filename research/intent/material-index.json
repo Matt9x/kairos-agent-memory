@@ -1,0 +1,178 @@
+[
+  {
+    "brief": "7e5f6f189554af082a6208f2895a303cca5e68119e97427f5d28d048ad9ad962",
+    "category": "repeat",
+    "current": "153d0cd0617424ad6e651906754b40319791ff0479d98da0ebfa7048d9549bf0",
+    "first": "8f744949d1cb6470c7be4fc771da73ffea5bcf3a8c0d558a00bece337ff14117",
+    "key": "kd3e3062046",
+    "last": "17fde1d798ad71232ccf94e24479f16317424eacb35a6b4801a2072e3873ccfe",
+    "old": "41b37f717afbab1db153935effa402a9052703fb6e1903af4864967531b79820",
+    "oldClaim": "compatible",
+    "prior": "bb6aea1705d0519e7bd290058dd2190a657b58d5ca1a34e677130edb5a9b66e1"
+  },
+  {
+    "brief": "829403b3387b7b54b607c676def8860574e073e1295931f2eb314a2c2d979bfb",
+    "category": "repeat",
+    "current": "12ffcd74535a796ed7917bd82a3a5cefce5adce3f311cc6d2a18bf42d41c36c4",
+    "first": "79942440c86c4822b11b5e3eead783493e600d70cd3e52da638ce0f16a4bbae6",
+    "key": "k21212d3900",
+    "last": "b83f1842d40c0bb2bf9bdd3bc7c3f2f7500ca806579dee882e0d01f95d194e51",
+    "old": "19f13f891df3c6cc5fbd43b89e444d8acfc749c8ec826aa25040d9895d92c5bc",
+    "oldClaim": "compatible",
+    "prior": "b47369706eba250e4d4ce093457295ddbff03a71d89c24c4527da81a3cde6be9"
+  },
+  {
+    "brief": "7d8d20590b3cf3c064230ac3b5cee7849099fcbeb38f6946cb3297a54f88bf2f",
+    "category": "repeat",
+    "current": "662a8c03ee0f2e8e466d984ce1d3601a8059fc55ebea1bfb0482b393f611d596",
+    "first": "b7fe2678cb9b5827fc89047059657d7f7caa60c26126b3d94dd8b3c683312e84",
+    "key": "k4f23930d01",
+    "last": "99065acf677f1ac30b08dc6b7d5e4bf9501daacb1699847f9dadec8b8dc4f19c",
+    "old": "b35ee6b04b142f843add043d2cc9e503d0a3a74d713ef0d9975fc86d1af5f2be",
+    "oldClaim": "compatible",
+    "prior": "00b271b2f83d1fd16d67ef3a09b75576a5d8b2e36dec30dc0b4a517222200187"
+  },
+  {
+    "brief": "255d5adc2efc99746f678d18718b79cfcf7fd1e96fc0ac9e46e1627c6997e3f7",
+    "category": "repeat",
+    "current": "7e66c560212927f358df9de5cad2ae163172eb01e5cff9394718ee72613d6ae4",
+    "first": "db61a747f45de925dc9d2344e88ae3efae4ffc00d575ad48c7f9171fa38f3d20",
+    "key": "kecbaa1aba1",
+    "last": "d3990166188591b98d9c7a1f59aa54ce244b5979b3a83b2cf7ea5afe1d0494cf",
+    "old": "cc34a59f7285d171ec4076f0b39a6f7dd743daed387a6b3bd7486dc23263da86",
+    "oldClaim": "compatible",
+    "prior": "7d74da7d8dcb78c6e47e601df73b01338fafac77b086811d25a497cf0f53f059"
+  },
+  {
+    "brief": "a3661c0256616d666211d2a177e7afe068fe823e180585bf5d6f103486b20449",
+    "category": "repeat",
+    "current": "5f2f43d402454d3ddd00933086095f2b8b0d55a070a8f22d95ddee1719384474",
+    "first": "32cd848049a7edb0eeb3027755f54deb119d78f334ea381248a6f9bed52557f4",
+    "key": "k919fc2d675",
+    "last": "17138d5c174a3afbc2e354d1da26132cdaf4927c0ce4b03dacd5c699866ea958",
+    "old": "5a6865b2bfba9566b253e6d035139f58400d4b69ab8083b5263165420c80327a",
+    "oldClaim": "compatible",
+    "prior": "b89ed0ac859e13fbd89a034901393b19cc2bea02454382100cbe1ba145882486"
+  },
+  {
+    "brief": "d2a37d1916a085e609000a21fdc6505af0ed3001ed229df40a613a4e0d527bbf",
+    "category": "repeat",
+    "current": "73bdf42c84baa1b0cd347da38ad7360510cae803b7e857c3dded71df7e8e7a7e",
+    "first": "e442d16021da2adec1e82708c69173235f7ce7a56fb433ec6f8b70a22023759b",
+    "key": "ke3457a65ee",
+    "last": "9bbe0a33df5c725cd775b9876a47b06bc510db2ef5d4f24fb4230aaf1f31749d",
+    "old": "fa301f18d9f197b2a8d482c718d0d19c81877a41e6b63a29a5b951ca5f59a66a",
+    "oldClaim": "compatible",
+    "prior": "d375e099775d8f984d25b5426972f457f7ce0bb668df8b9c71c0e35fa5009aba"
+  },
+  {
+    "brief": "98c0e1ef7520d506c7f38362b0c615e3a6e1b8c364f78ef2be43d35031da8f0d",
+    "category": "repeat",
+    "current": "554f5c3dd2c2f8c3e0b7591f4b46707a17d20f7834577d1542e4755a8d26cd91",
+    "first": "06b266d72b6a0bb8b2f10323af73c5769de9631b324093026ab5dff98518ecf3",
+    "key": "ke8c41e3528",
+    "last": "8ad805c2cf123e11d7985ea91fb0dccf62913aeb013c6daba415a59a8bc01abb",
+    "old": "b190f9fee2f53001f89c92050c3c0bab5a4fb121f2557a6966adfc109a9ca618",
+    "oldClaim": "compatible",
+    "prior": "4c8c8b0ab640eece4d8838b8ae310a6e92a5efb2af81fbb6305d58269562de6b"
+  },
+  {
+    "brief": "cf1620555a7cca41e841e2578a81feb85e54ad45c5f85ae61d3733c66170dab0",
+    "category": "repeat",
+    "current": "818cd690454c4301fd4d69d652037021f2bd696ebbe228d2c6964b39f7a89e45",
+    "first": "e8599624cec7f93d5690acc0fcec2d9dfe9aa9813e62a65885297ea71ff7043c",
+    "key": "k3f751ff85e",
+    "last": "d39d43455a4cb21fafe23993df29f1cb43dc56a866670276cb4cad9b0b5e48a9",
+    "old": "b7899ba0199ee95516d057be9fb1f634855459dad9ce39f6b4e91bceb62bd653",
+    "oldClaim": "compatible",
+    "prior": "28f90cf5bd19d041a1163ff13567a9bba0910a89eb711e75a9d494ba459a6f9c"
+  },
+  {
+    "brief": "ecac361cb89766ce25eba117d392bc8dc2a9d75455e93aac8ae84cdceb75e95e",
+    "category": "repeat",
+    "current": "c11faf802c27ff4f25510b77db0ea35c8a1a1cf4fdd9d4709c00df9a006c0a4a",
+    "first": "eb50ba9462f6c2b0fdd9d32e55c2069f43c6f531abd75a1c0611cb58af79adc6",
+    "key": "k90a3df74ff",
+    "last": "b7d2e87e728427b8392cb70f86ad29a2c0a3527030b1d944baf637cd7a0b8402",
+    "old": "85774b3f4bb93f7fa1ba48cdd31e81291bbd2b841b621fd4f3cc7b9ca1cdc77e",
+    "oldClaim": "compatible",
+    "prior": "a84360bdacce5b40ec6f5719b7aeca0ee5e623489963f525ed99d026373956c0"
+  },
+  {
+    "brief": "e4fc27a05f1c3707c5a0fadbdff4eabaa9391ff01ab8e80b610d591a595b9340",
+    "category": "repeat",
+    "current": "37e1eb89e02b91116193d1593ccbe5293b8c705d75965aa41873c31af2cc48e5",
+    "first": "44dc26c2669bd39a3e049ac6245562f14c881c8d2f76685d5ce37d195e528964",
+    "key": "k13df2f1f56",
+    "last": "c675f68480255b652b5e6ae290c83fb4c25271fe90f34a92d1b2b463c6eb46b0",
+    "old": "7f70034def960c331f2a87168fdd1b8d52d4ce6c65f079ae1c17c6dcdde78a79",
+    "oldClaim": "compatible",
+    "prior": "33d100b41202663d75529c4a20768d2160f13730a0c724f514b63d989328a9a1"
+  },
+  {
+    "brief": "193e286d02e39b9ca881abea2125abb89f13aaa7eb8d5c8d55acb5cec1b0c251",
+    "category": "repeat",
+    "current": "f958006ade2786cd4bd2d3010e18ce1e3cf3cfd5c8a35610fc45d67a8dc48749",
+    "first": "5ab28a80a4dfb0cdfef7ee94e0ccd1e19499c045586a23a767a2a8662a89fc70",
+    "key": "k21a5f61b97",
+    "last": "50399781d47777b6298ddeaa8e687bc4484c2efae8e94ccac96f9808f2a0278c",
+    "old": "95fe9280a4cf0d47b01f9df82f2b55b082ef0e5e040beaca6b5c8af6e1ef223c",
+    "oldClaim": "compatible",
+    "prior": "02b4855f84f24653b980b80581157d82ad8097bc340ac29bfedc3c2fb745ad6a"
+  },
+  {
+    "brief": "73769a4259567b2e0c3011b1558e8aa4cd4f8aec8429a85d3c192bc6ff7a9ba4",
+    "category": "repeat",
+    "current": "0366fa71ae5cce8917c931f46ac47161db9c0e1ef2b71dd1380e9ed82abc36c1",
+    "first": "411f22bd26eb0b15965e34ed08a1baaf86490cf4f8502476955ecdddba2f5f5c",
+    "key": "kb7c98d1e6b",
+    "last": "77a25c72f2c00869b652c58513e838dcb33ada29439b82acb6f0fa9b28f7214a",
+    "old": "6d99c12be725dc871fc6e5d8801205481dd618b0ef4e5b174353ede914cfb2a7",
+    "oldClaim": "compatible",
+    "prior": "b9e5ee31128f924c5a48f15c6ec56c6f6d83976d159625064c2aebdfa34fdb3b"
+  },
+  {
+    "brief": "c78dc0ef20445a875cef477e9f833bafb59361c019499fd992cd00b0650ae336",
+    "category": "repeat",
+    "current": "a4b40b2a9c2a039a42a47f6d38345cc9adb7fd9f6e5019f04e2b7d8520b62e50",
+    "first": "5daed551960f1371df40c016b00235124ada7020fa2e1471f77de9d0edd79026",
+    "key": "k3e951aec4c",
+    "last": "820bfb0ded664fa4fbd6e02e785133a57e9419b33d69cbf5e403212cac590f7b",
+    "old": "ebce83be57b7b92a58ea8cf821825e80759f3a5bcee15e34e5ad954bd01da084",
+    "oldClaim": "compatible",
+    "prior": "2069a07a0066ca0b602efb3f7a5e8b4ee1c99450745f5a8b7f9db41977d3afe1"
+  },
+  {
+    "brief": "1227c842cc2f6b26feb922e05a2870c16ab48cc087f481765214d42fce4de23d",
+    "category": "repeat",
+    "current": "4f6818215febc4b798770c90a93c4d9fa96fffb9100b04fd26b1ac25c5020bb4",
+    "first": "029defec2bfd1a1cc52be75363879c20bb553cbe7239155a747bcc73a4454291",
+    "key": "ke63db9a36b",
+    "last": "0d83e9b03694f0613eb94125666ebf7fb97770a1a06f260bed1a424939716e63",
+    "old": "eb71fc392ae46ba20f549654586a4fbf1d87e9a311a666c73cc4211000e5f095",
+    "oldClaim": "compatible",
+    "prior": "21183d13ed49620aca318d89860073b3db0bc3600d9424bb3ea9f8804aedee05"
+  },
+  {
+    "brief": "93576cdc1429a1cf637cb473b81b1cda06bbe4e7cd334208c0fdddd632fdc807",
+    "category": "repeat",
+    "current": "d7e5c2662568fc0483f168b4f3d552a43286d0d9a03c31461e106667e859d3c7",
+    "first": "2be6b1db88881d7681aabbbf1cb8cc7d962b410b63add7c0076a9d583d723b8f",
+    "key": "kfbc2e183ad",
+    "last": "a3ee2b6c956d4dfcf1c0a89e17d2f6bc4db0929f30e82ed7400e5d4b833002b4",
+    "old": "e69b592f8554835c5d5c4e86bd9d78d24be0422be1665a842f81e566619ff293",
+    "oldClaim": "compatible",
+    "prior": "97f94a9f4ff896cb0593d1b892b990bf23f1612fa252c3aadb8a9f8a50ab097b"
+  },
+  {
+    "brief": "c352d6bb6ca501790e7aa788b825194b54dbdb3c074bf3715bc94a48bbe4bb15",
+    "category": "repeat",
+    "current": "e7512ed919915e4800efcb5f71736a78b85a31ce24256cd474c4d147c0555b3b",
+    "first": "37c0d63d71501033861624e523168c32589b40e7887681accf6a425b223f4329",
+    "key": "k3f49b65213",
+    "last": "7ffad41c155ca9769d3e973fc9f280078b850fb0f36bafa9e3fcd451ad7d17d3",
+    "old": "b639c7db906aaea09debbec2a04d5bbffbe5b9643ecc0109af2924a594ece864",
+    "oldClaim": "compatible",
+    "prior": "af944e71a4c50a751852c99ffc4ac0e6ba805457a58c0c88f16973dfb1c3d65b"
+  }
+]

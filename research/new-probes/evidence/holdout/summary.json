@@ -1,0 +1,7092 @@
+{
+  "schema": "kairos/m6-js-release-results-v1",
+  "split": "holdout",
+  "candidate": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+  "evidence": "paired-structural-only",
+  "observationSha256": "58af62cb172307fcbaa559d5669266466d86517a33b6ea8414070b817ce4b3b2",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 121630
+  },
+  "designLimits": {
+    "sampledHoldoutRepos": 15,
+    "staleReduction": 0.3,
+    "extraReduction": 0.2
+  },
+  "flow": {
+    "preregistered": 99,
+    "metadata": {
+      "accepted": 55,
+      "missing-or-identical-githead": 18,
+      "license-not-whitelisted": 3,
+      "unknown-or-changed-repository": 7,
+      "no-forward-pair": 9,
+      "duplicate-owner": 7
+    },
+    "oldPackages": {
+      "verified": 54,
+      "missing-or-ambiguous-license": 1
+    },
+    "nextPackages": {
+      "verified": 53,
+      "missing-or-ambiguous-license": 2
+    },
+    "oldEligibleFiles": 3341,
+    "oldScreen": {
+      "checked": 3341,
+      "syntaxFailures": 0,
+      "ambiguousOldNames": 0,
+      "declarations": 3904,
+      "withoutEdge": 3070,
+      "edges": 1543,
+      "filesWithEdge": 271,
+      "deferredFiles": 137,
+      "edgesBeyondFileCap": 375,
+      "edgesBeyondUnitCap": 432,
+      "selectedFiles": 133,
+      "primary": 736,
+      "caller": 500,
+      "neighbor": 283,
+      "neighborsBeyondCap": 381
+    },
+    "nextSelectedPaths": 98
+  },
+  "primary": {
+    "original": 736,
+    "oldRepositoryCount": 37,
+    "pairedRepositories": 28,
+    "paired": 623,
+    "exclusions": {
+      "unknown-absent-path": 112,
+      "old-wrong-span": 1
+    },
+    "truthBeforePairedExclusions": {
+      "missing-caller": 27,
+      "still-true": 561,
+      "unknown-absent-path": 112,
+      "shape-changed": 9,
+      "missing-helper": 17,
+      "missing-direct-call": 10
+    },
+    "pairedTruth": {
+      "missing-caller": 26,
+      "still-true": 561,
+      "shape-changed": 9,
+      "missing-helper": 17,
+      "missing-direct-call": 10
+    },
+    "rates": {
+      "file": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 62,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 447,
+          "denominator": 561,
+          "rate": 0.79679144,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.82322557,
+            "sampleVariance": 0.11398227
+          }
+        }
+      },
+      "symbol": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 62,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 140,
+          "denominator": 561,
+          "rate": 0.24955437,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.2459228,
+            "sampleVariance": 0.0890962
+          }
+        }
+      },
+      "builtin": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 62,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 140,
+          "denominator": 561,
+          "rate": 0.24955437,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.2459228,
+            "sampleVariance": 0.0890962
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 62,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 187,
+          "denominator": 561,
+          "rate": 0.33333333,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.32535047,
+            "sampleVariance": 0.11965978
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 62,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 169,
+          "denominator": 561,
+          "rate": 0.30124777,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.29929826,
+            "sampleVariance": 0.1088861
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "builtin": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 62,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 140,
+          "baselineErrors": 447,
+          "denominator": 561,
+          "baselineErrorRepositories": 23,
+          "relativeReduction": 0.68680089,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.53125,
+            "high": 0.83606557
+          },
+          "absoluteReduction": 0.54723708,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.39641109,
+            "high": 0.69714286
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 26,
+            "mean": 0.57730277,
+            "sampleVariance": 0.12843639
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 62,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 187,
+          "baselineErrors": 447,
+          "denominator": 561,
+          "baselineErrorRepositories": 23,
+          "relativeReduction": 0.58165548,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.41794872,
+            "high": 0.74358974
+          },
+          "absoluteReduction": 0.46345811,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.31746032,
+            "high": 0.6148532
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 26,
+            "mean": 0.4978751,
+            "sampleVariance": 0.1345149
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 62,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 15,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 169,
+          "baselineErrors": 447,
+          "denominator": 561,
+          "baselineErrorRepositories": 23,
+          "relativeReduction": 0.62192394,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.4626087,
+            "high": 0.77602524
+          },
+          "absoluteReduction": 0.49554367,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.34789157,
+            "high": 0.64409722
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 26,
+            "mean": 0.52392731,
+            "sampleVariance": 0.13152038
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "builtin": {
+        "byUnit": {
+          "abstained": 731,
+          "suggested": 5
+        },
+        "abstentions": {
+          "unsupported-expression": 719,
+          "ambiguous-binding": 11,
+          "unsupported-symbol": 1
+        },
+        "proposedCountByUnit": 6,
+        "oldEdgeCoverage": {
+          "numerator": 5,
+          "denominator": 736
+        }
+      },
+      "compiler": {
+        "byUnit": {
+          "suggested": 728,
+          "abstained": 8
+        },
+        "abstentions": {
+          "unresolved-call": 3,
+          "ambiguous-binding": 5
+        },
+        "proposedCountByUnit": 1775,
+        "oldEdgeCoverage": {
+          "numerator": 728,
+          "denominator": 736
+        }
+      }
+    },
+    "discordant": {
+      "builtin": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 307,
+        "preventedExtraVsSymbol": 0
+      },
+      "compiler": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 47,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 260,
+        "preventedExtraVsSymbol": 0
+      },
+      "reference": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 29,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 278,
+        "preventedExtraVsSymbol": 0
+      }
+    },
+    "perRepository": [
+      {
+        "slot": 12,
+        "original": 5,
+        "exclusions": {},
+        "paired": 5,
+        "stale": 3,
+        "extra": 2,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 2
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 21,
+        "original": 3,
+        "exclusions": {},
+        "paired": 3,
+        "stale": 3,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 22,
+        "original": 3,
+        "exclusions": {
+          "unknown-absent-path": 3
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 23,
+        "original": 5,
+        "exclusions": {
+          "unknown-absent-path": 5
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 25,
+        "original": 19,
+        "exclusions": {
+          "unknown-absent-path": 10,
+          "old-wrong-span": 1
+        },
+        "paired": 8,
+        "stale": 2,
+        "extra": 6,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 6
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 5
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 5
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 27,
+        "original": 19,
+        "exclusions": {},
+        "paired": 19,
+        "stale": 0,
+        "extra": 19,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 31,
+        "original": 1,
+        "exclusions": {},
+        "paired": 1,
+        "stale": 0,
+        "extra": 1,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 1
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 32,
+        "original": 40,
+        "exclusions": {},
+        "paired": 40,
+        "stale": 0,
+        "extra": 40,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 34
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 29
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 29
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 32
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 32
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 33,
+        "original": 40,
+        "exclusions": {},
+        "paired": 40,
+        "stale": 0,
+        "extra": 40,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 28
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 5
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 27,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 4,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 23,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 26,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 35,
+        "original": 5,
+        "exclusions": {
+          "unknown-absent-path": 5
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 39,
+        "original": 6,
+        "exclusions": {
+          "unknown-absent-path": 6
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 41,
+        "original": 31,
+        "exclusions": {},
+        "paired": 31,
+        "stale": 4,
+        "extra": 27,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 27
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 26,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 25,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 25,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 43,
+        "original": 40,
+        "exclusions": {},
+        "paired": 40,
+        "stale": 10,
+        "extra": 30,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 30
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 9
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 9
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 9
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 9
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 45,
+        "original": 40,
+        "exclusions": {
+          "unknown-absent-path": 8
+        },
+        "paired": 32,
+        "stale": 7,
+        "extra": 25,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 25
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 11
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 11
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 16
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 14
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 14,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 5,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 11,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 48,
+        "original": 26,
+        "exclusions": {},
+        "paired": 26,
+        "stale": 5,
+        "extra": 21,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 21
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 7
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 7
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 10
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 10
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 14,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 11,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 11,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 51,
+        "original": 10,
+        "exclusions": {},
+        "paired": 10,
+        "stale": 6,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 4
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 53,
+        "original": 1,
+        "exclusions": {
+          "unknown-absent-path": 1
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 54,
+        "original": 1,
+        "exclusions": {},
+        "paired": 1,
+        "stale": 0,
+        "extra": 1,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 1
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 55,
+        "original": 19,
+        "exclusions": {},
+        "paired": 19,
+        "stale": 0,
+        "extra": 19,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 19
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 60,
+        "original": 40,
+        "exclusions": {},
+        "paired": 40,
+        "stale": 11,
+        "extra": 29,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 29
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 15
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 8
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 28,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 14,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 14,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 7,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 67,
+        "original": 4,
+        "exclusions": {
+          "unknown-absent-path": 4
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 68,
+        "original": 2,
+        "exclusions": {},
+        "paired": 2,
+        "stale": 1,
+        "extra": 1,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 1
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 71,
+        "original": 16,
+        "exclusions": {
+          "unknown-absent-path": 8
+        },
+        "paired": 8,
+        "stale": 0,
+        "extra": 8,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 8
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 5
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 72,
+        "original": 36,
+        "exclusions": {},
+        "paired": 36,
+        "stale": 0,
+        "extra": 36,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 24
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 3
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 3
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 73,
+        "original": 40,
+        "exclusions": {
+          "unknown-absent-path": 4
+        },
+        "paired": 36,
+        "stale": 2,
+        "extra": 34,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 34
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 14
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 14
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 17
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 16
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 20,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 18,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 76,
+        "original": 9,
+        "exclusions": {
+          "unknown-absent-path": 9
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 77,
+        "original": 25,
+        "exclusions": {},
+        "paired": 25,
+        "stale": 0,
+        "extra": 25,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 25
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 4
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 23,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 21,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 79,
+        "original": 37,
+        "exclusions": {},
+        "paired": 37,
+        "stale": 0,
+        "extra": 37,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 37
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 35,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 35,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 35,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 81,
+        "original": 23,
+        "exclusions": {},
+        "paired": 23,
+        "stale": 0,
+        "extra": 23,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 19
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 19,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 19,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 19,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 82,
+        "original": 22,
+        "exclusions": {},
+        "paired": 22,
+        "stale": 1,
+        "extra": 21,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 21
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 15
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 15
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 18
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 17
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 84,
+        "original": 36,
+        "exclusions": {},
+        "paired": 36,
+        "stale": 0,
+        "extra": 36,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 13
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 4
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 85,
+        "original": 2,
+        "exclusions": {},
+        "paired": 2,
+        "stale": 0,
+        "extra": 2,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 92,
+        "original": 1,
+        "exclusions": {},
+        "paired": 1,
+        "stale": 1,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 100,
+        "original": 40,
+        "exclusions": {},
+        "paired": 40,
+        "stale": 4,
+        "extra": 36,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 103,
+        "original": 40,
+        "exclusions": {},
+        "paired": 40,
+        "stale": 2,
+        "extra": 38,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 38
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 32
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 32
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 36
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 33
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 4,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 105,
+        "original": 9,
+        "exclusions": {
+          "unknown-absent-path": 9
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 107,
+        "original": 40,
+        "exclusions": {
+          "unknown-absent-path": 40
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      }
+    ]
+  },
+  "caller": {
+    "original": 500,
+    "oldRepositoryCount": 37,
+    "pairedRepositories": 28,
+    "paired": 413,
+    "exclusions": {
+      "unknown-absent-path": 86,
+      "old-wrong-span": 1
+    },
+    "truthBeforePairedExclusions": {
+      "missing-caller": 19,
+      "still-true": 378,
+      "unknown-absent-path": 86,
+      "shape-changed": 17
+    },
+    "pairedTruth": {
+      "missing-caller": 18,
+      "still-true": 378,
+      "shape-changed": 17
+    },
+    "rates": {
+      "file": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 35,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 291,
+          "denominator": 378,
+          "rate": 0.76984127,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.82377691,
+            "sampleVariance": 0.11167633
+          }
+        }
+      },
+      "symbol": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 35,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 91,
+          "denominator": 378,
+          "rate": 0.24074074,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.25307451,
+            "sampleVariance": 0.07912019
+          }
+        }
+      },
+      "builtin": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 35,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 91,
+          "denominator": 378,
+          "rate": 0.24074074,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.25307451,
+            "sampleVariance": 0.07912019
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 35,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 118,
+          "denominator": 378,
+          "rate": 0.31216931,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.32858795,
+            "sampleVariance": 0.10428524
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 35,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 91,
+          "denominator": 378,
+          "rate": 0.24074074,
+          "equalRepository": {
+            "repositories": 26,
+            "mean": 0.25307451,
+            "sampleVariance": 0.07912019
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "builtin": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 35,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 91,
+          "baselineErrors": 291,
+          "denominator": 378,
+          "baselineErrorRepositories": 23,
+          "relativeReduction": 0.68728522,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.57099698,
+            "high": 0.80139373
+          },
+          "absoluteReduction": 0.52910053,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.39295393,
+            "high": 0.66089109
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 26,
+            "mean": 0.5707024,
+            "sampleVariance": 0.11357763
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 35,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 118,
+          "baselineErrors": 291,
+          "denominator": 378,
+          "baselineErrorRepositories": 23,
+          "relativeReduction": 0.59450172,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.46125461,
+            "high": 0.72318339
+          },
+          "absoluteReduction": 0.45767196,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.32518337,
+            "high": 0.58933333
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 26,
+            "mean": 0.49518896,
+            "sampleVariance": 0.11706404
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 35,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 14,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 91,
+          "baselineErrors": 291,
+          "denominator": 378,
+          "baselineErrorRepositories": 23,
+          "relativeReduction": 0.68728522,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.57099698,
+            "high": 0.80139373
+          },
+          "absoluteReduction": 0.52910053,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.39295393,
+            "high": 0.66089109
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 26,
+            "mean": 0.5707024,
+            "sampleVariance": 0.11357763
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "builtin": {
+        "byUnit": {
+          "abstained": 495,
+          "suggested": 5
+        },
+        "abstentions": {
+          "unsupported-expression": 485,
+          "ambiguous-binding": 9,
+          "unsupported-symbol": 1
+        },
+        "proposedCountByUnit": 6,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "compiler": {
+        "byUnit": {
+          "suggested": 493,
+          "abstained": 7
+        },
+        "abstentions": {
+          "unresolved-call": 3,
+          "ambiguous-binding": 4
+        },
+        "proposedCountByUnit": 938,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "discordant": {
+      "builtin": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 200,
+        "preventedExtraVsSymbol": 0
+      },
+      "compiler": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 27,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 173,
+        "preventedExtraVsSymbol": 0
+      },
+      "reference": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 200,
+        "preventedExtraVsSymbol": 0
+      }
+    },
+    "perRepository": [
+      {
+        "slot": 12,
+        "original": 3,
+        "exclusions": {},
+        "paired": 3,
+        "stale": 1,
+        "extra": 2,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 2
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 21,
+        "original": 3,
+        "exclusions": {},
+        "paired": 3,
+        "stale": 3,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 22,
+        "original": 3,
+        "exclusions": {
+          "unknown-absent-path": 3
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 23,
+        "original": 5,
+        "exclusions": {
+          "unknown-absent-path": 5
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 25,
+        "original": 14,
+        "exclusions": {
+          "unknown-absent-path": 5,
+          "old-wrong-span": 1
+        },
+        "paired": 8,
+        "stale": 2,
+        "extra": 6,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 6
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 5
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 3
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 27,
+        "original": 17,
+        "exclusions": {},
+        "paired": 17,
+        "stale": 0,
+        "extra": 17,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 31,
+        "original": 1,
+        "exclusions": {},
+        "paired": 1,
+        "stale": 0,
+        "extra": 1,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 1
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 32,
+        "original": 26,
+        "exclusions": {},
+        "paired": 26,
+        "stale": 0,
+        "extra": 26,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 21
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 16
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 16
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 19
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 16
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 33,
+        "original": 23,
+        "exclusions": {},
+        "paired": 23,
+        "stale": 0,
+        "extra": 23,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 15
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 3
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 14,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 12,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 14,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 35,
+        "original": 3,
+        "exclusions": {
+          "unknown-absent-path": 3
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 39,
+        "original": 6,
+        "exclusions": {
+          "unknown-absent-path": 6
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 41,
+        "original": 13,
+        "exclusions": {},
+        "paired": 13,
+        "stale": 0,
+        "extra": 13,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 13
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 4
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 3
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 43,
+        "original": 31,
+        "exclusions": {},
+        "paired": 31,
+        "stale": 5,
+        "extra": 26,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 26
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 8
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 8
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 8
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 8
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 18,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 18,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 18,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 45,
+        "original": 31,
+        "exclusions": {
+          "unknown-absent-path": 5
+        },
+        "paired": 26,
+        "stale": 7,
+        "extra": 19,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 19
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 9
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 9
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 12
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 9
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 3,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 7,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 48,
+        "original": 15,
+        "exclusions": {},
+        "paired": 15,
+        "stale": 1,
+        "extra": 14,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 14
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 4
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 4
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 6
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 8,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 51,
+        "original": 7,
+        "exclusions": {},
+        "paired": 7,
+        "stale": 2,
+        "extra": 5,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 5
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 53,
+        "original": 1,
+        "exclusions": {
+          "unknown-absent-path": 1
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 54,
+        "original": 1,
+        "exclusions": {},
+        "paired": 1,
+        "stale": 0,
+        "extra": 1,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 1
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 55,
+        "original": 10,
+        "exclusions": {},
+        "paired": 10,
+        "stale": 0,
+        "extra": 10,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 10
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 60,
+        "original": 23,
+        "exclusions": {},
+        "paired": 23,
+        "stale": 7,
+        "extra": 16,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 16
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 7
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 15,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 6,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 15,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 67,
+        "original": 3,
+        "exclusions": {
+          "unknown-absent-path": 3
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 68,
+        "original": 2,
+        "exclusions": {},
+        "paired": 2,
+        "stale": 1,
+        "extra": 1,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 1
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 71,
+        "original": 8,
+        "exclusions": {
+          "unknown-absent-path": 4
+        },
+        "paired": 4,
+        "stale": 0,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 4
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 72,
+        "original": 28,
+        "exclusions": {},
+        "paired": 28,
+        "stale": 0,
+        "extra": 28,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 18
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 3
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 3
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 15,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 15,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 15,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 73,
+        "original": 34,
+        "exclusions": {
+          "unknown-absent-path": 3
+        },
+        "paired": 31,
+        "stale": 1,
+        "extra": 30,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 30
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 13
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 13
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 15
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 13
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 15,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 76,
+        "original": 8,
+        "exclusions": {
+          "unknown-absent-path": 8
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 77,
+        "original": 12,
+        "exclusions": {},
+        "paired": 12,
+        "stale": 0,
+        "extra": 12,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 12
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 3
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 79,
+        "original": 21,
+        "exclusions": {},
+        "paired": 21,
+        "stale": 0,
+        "extra": 21,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 21
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 19,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 19,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 19,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 81,
+        "original": 21,
+        "exclusions": {},
+        "paired": 21,
+        "stale": 0,
+        "extra": 21,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 18
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 18,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 18,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 18,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 82,
+        "original": 13,
+        "exclusions": {},
+        "paired": 13,
+        "stale": 1,
+        "extra": 12,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 12
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 8
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 8
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 10
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 8
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 2,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 84,
+        "original": 24,
+        "exclusions": {},
+        "paired": 24,
+        "stale": 0,
+        "extra": 24,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 11
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 9,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 85,
+        "original": 2,
+        "exclusions": {},
+        "paired": 2,
+        "stale": 0,
+        "extra": 2,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 92,
+        "original": 1,
+        "exclusions": {},
+        "paired": 1,
+        "stale": 1,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 100,
+        "original": 30,
+        "exclusions": {},
+        "paired": 30,
+        "stale": 1,
+        "extra": 29,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 103,
+        "original": 17,
+        "exclusions": {},
+        "paired": 17,
+        "stale": 2,
+        "extra": 15,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 15
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 12
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 12
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 13
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 12
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 2,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 105,
+        "original": 6,
+        "exclusions": {
+          "unknown-absent-path": 6
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 107,
+        "original": 34,
+        "exclusions": {
+          "unknown-absent-path": 34
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      }
+    ]
+  },
+  "neighbor": {
+    "original": 283,
+    "oldRepositoryCount": 31,
+    "pairedRepositories": 23,
+    "paired": 224,
+    "exclusions": {
+      "unknown-absent-path": 59
+    },
+    "truthBeforePairedExclusions": {
+      "unknown-absent-path": 59,
+      "still-true": 201,
+      "missing-caller": 13,
+      "shape-changed": 10
+    },
+    "pairedTruth": {
+      "still-true": 201,
+      "missing-caller": 13,
+      "shape-changed": 10
+    },
+    "rates": {
+      "file": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 23,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 160,
+          "denominator": 201,
+          "rate": 0.7960199,
+          "equalRepository": {
+            "repositories": 23,
+            "mean": 0.81737103,
+            "sampleVariance": 0.10825582
+          }
+        }
+      },
+      "symbol": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 23,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 49,
+          "denominator": 201,
+          "rate": 0.24378109,
+          "equalRepository": {
+            "repositories": 23,
+            "mean": 0.25200548,
+            "sampleVariance": 0.0820918
+          }
+        }
+      },
+      "builtin": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 23,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 49,
+          "denominator": 201,
+          "rate": 0.24378109,
+          "equalRepository": {
+            "repositories": 23,
+            "mean": 0.25200548,
+            "sampleVariance": 0.0820918
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 23,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 50,
+          "denominator": 201,
+          "rate": 0.24875622,
+          "equalRepository": {
+            "repositories": 23,
+            "mean": 0.2541794,
+            "sampleVariance": 0.08241865
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 23,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 49,
+          "denominator": 201,
+          "rate": 0.24378109,
+          "equalRepository": {
+            "repositories": 23,
+            "mean": 0.25200548,
+            "sampleVariance": 0.0820918
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "builtin": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 23,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 49,
+          "baselineErrors": 160,
+          "denominator": 201,
+          "baselineErrorRepositories": 21,
+          "relativeReduction": 0.69375,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.57553957,
+            "high": 0.79518072
+          },
+          "absoluteReduction": 0.55223881,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.42173913,
+            "high": 0.66901408
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 23,
+            "mean": 0.56536555,
+            "sampleVariance": 0.11838102
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 23,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 50,
+          "baselineErrors": 160,
+          "denominator": 201,
+          "baselineErrorRepositories": 21,
+          "relativeReduction": 0.6875,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.57142857,
+            "high": 0.79113924
+          },
+          "absoluteReduction": 0.54726368,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.41991342,
+            "high": 0.6627907
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 23,
+            "mean": 0.56319164,
+            "sampleVariance": 0.11787774
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 23,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 9,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 49,
+          "baselineErrors": 160,
+          "denominator": 201,
+          "baselineErrorRepositories": 21,
+          "relativeReduction": 0.69375,
+          "relativeInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.57553957,
+            "high": 0.79518072
+          },
+          "absoluteReduction": 0.55223881,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.42173913,
+            "high": 0.66901408
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 23,
+            "mean": 0.56536555,
+            "sampleVariance": 0.11838102
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "builtin": {
+        "byUnit": {
+          "abstained": 281,
+          "none": 1,
+          "suggested": 1
+        },
+        "abstentions": {
+          "unsupported-expression": 275,
+          "ambiguous-binding": 6
+        },
+        "proposedCountByUnit": 1,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "compiler": {
+        "byUnit": {
+          "abstained": 163,
+          "none": 87,
+          "suggested": 33
+        },
+        "abstentions": {
+          "unresolved-call": 163
+        },
+        "proposedCountByUnit": 44,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "discordant": {
+      "builtin": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 111,
+        "preventedExtraVsSymbol": 0
+      },
+      "compiler": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 1,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 110,
+        "preventedExtraVsSymbol": 0
+      },
+      "reference": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 111,
+        "preventedExtraVsSymbol": 0
+      }
+    },
+    "perRepository": [
+      {
+        "slot": 22,
+        "original": 7,
+        "exclusions": {
+          "unknown-absent-path": 7
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 23,
+        "original": 2,
+        "exclusions": {
+          "unknown-absent-path": 2
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 25,
+        "original": 10,
+        "exclusions": {
+          "unknown-absent-path": 1
+        },
+        "paired": 9,
+        "stale": 0,
+        "extra": 9,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 9
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 4
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 4
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 4
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 27,
+        "original": 3,
+        "exclusions": {},
+        "paired": 3,
+        "stale": 0,
+        "extra": 3,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 31,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 0,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 4
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 32,
+        "original": 11,
+        "exclusions": {},
+        "paired": 11,
+        "stale": 0,
+        "extra": 11,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 8
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 8
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 8
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 8
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 8
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 33,
+        "original": 12,
+        "exclusions": {},
+        "paired": 12,
+        "stale": 0,
+        "extra": 12,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 4
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 35,
+        "original": 4,
+        "exclusions": {
+          "unknown-absent-path": 4
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 39,
+        "original": 8,
+        "exclusions": {
+          "unknown-absent-path": 8
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 41,
+        "original": 6,
+        "exclusions": {},
+        "paired": 6,
+        "stale": 0,
+        "extra": 6,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 6
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 43,
+        "original": 24,
+        "exclusions": {},
+        "paired": 24,
+        "stale": 2,
+        "extra": 22,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 22
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 5
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 5
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 5
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 5
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 17,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 45,
+        "original": 22,
+        "exclusions": {
+          "unknown-absent-path": 7
+        },
+        "paired": 15,
+        "stale": 3,
+        "extra": 12,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 12
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 7
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 7
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 7
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 7
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 48,
+        "original": 12,
+        "exclusions": {},
+        "paired": 12,
+        "stale": 0,
+        "extra": 12,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 12
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 51,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 1,
+        "extra": 3,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 3
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 53,
+        "original": 2,
+        "exclusions": {
+          "unknown-absent-path": 2
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 55,
+        "original": 6,
+        "exclusions": {},
+        "paired": 6,
+        "stale": 0,
+        "extra": 6,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 6
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 60,
+        "original": 10,
+        "exclusions": {},
+        "paired": 10,
+        "stale": 9,
+        "extra": 1,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 1
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 68,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 1,
+        "extra": 3,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 3
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 71,
+        "original": 18,
+        "exclusions": {
+          "unknown-absent-path": 9
+        },
+        "paired": 9,
+        "stale": 1,
+        "extra": 8,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 8
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 4
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 4
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 4
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 72,
+        "original": 18,
+        "exclusions": {},
+        "paired": 18,
+        "stale": 0,
+        "extra": 18,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 6
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 73,
+        "original": 24,
+        "exclusions": {
+          "unknown-absent-path": 4
+        },
+        "paired": 20,
+        "stale": 0,
+        "extra": 20,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 20
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 6
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 6
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 7
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 6
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 14,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 13,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 14,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 76,
+        "original": 4,
+        "exclusions": {
+          "unknown-absent-path": 4
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 77,
+        "original": 5,
+        "exclusions": {},
+        "paired": 5,
+        "stale": 0,
+        "extra": 5,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 5
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 79,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 0,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 4
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 81,
+        "original": 11,
+        "exclusions": {},
+        "paired": 11,
+        "stale": 0,
+        "extra": 11,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 7
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 6,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 82,
+        "original": 8,
+        "exclusions": {},
+        "paired": 8,
+        "stale": 1,
+        "extra": 7,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 7
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 5,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 84,
+        "original": 13,
+        "exclusions": {},
+        "paired": 13,
+        "stale": 0,
+        "extra": 13,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 10
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 8,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 8,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 8,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 100,
+        "original": 12,
+        "exclusions": {},
+        "paired": 12,
+        "stale": 4,
+        "extra": 8,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 103,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 1,
+        "extra": 3,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 3
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 3
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 3
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 105,
+        "original": 3,
+        "exclusions": {
+          "unknown-absent-path": 3
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 107,
+        "original": 8,
+        "exclusions": {
+          "unknown-absent-path": 8
+        },
+        "paired": 0,
+        "stale": 0,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      }
+    ]
+  },
+  "humanSelection": null,
+  "humanGap": null,
+  "defaultChange": false
+}

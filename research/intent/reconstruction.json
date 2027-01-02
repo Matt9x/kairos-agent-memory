@@ -1,0 +1,350 @@
+{
+  "humanCount": 0,
+  "paired": {
+    "ambiguous-matched": 4,
+    "matched-matched": 28
+  },
+  "panels": {
+    "definition": {
+      "answerHash": "3540111e0af6b484ccb21cec317e582e05e0aeb3dbf6b9293088389c8befc5b8",
+      "counts": {
+        "matched": 32
+      },
+      "details": [
+        {
+          "goal": "keep",
+          "id": "k13df2f1f56",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k13df2f1f56",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k21212d3900",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k21212d3900",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k21a5f61b97",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k21a5f61b97",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k3e951aec4c",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k3e951aec4c",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k3f49b65213",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k3f49b65213",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k3f751ff85e",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k3f751ff85e",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k4f23930d01",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k4f23930d01",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k90a3df74ff",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k90a3df74ff",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k919fc2d675",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k919fc2d675",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "kb7c98d1e6b",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kb7c98d1e6b",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "kd3e3062046",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kd3e3062046",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "ke3457a65ee",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "ke3457a65ee",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "ke63db9a36b",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "ke63db9a36b",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "ke8c41e3528",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "ke8c41e3528",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "kecbaa1aba1",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kecbaa1aba1",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "kfbc2e183ad",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kfbc2e183ad",
+          "label": "matched"
+        }
+      ],
+      "questionHash": "b74b953b3b4625e57ce246eaca15d26314676b50130eabfaf4f576b6eefda2ae"
+    },
+    "signature": {
+      "answerHash": "b64e61fc710ebcfaf6763891ff2433709823890a9a4212c3c1c2a373c90b9bee",
+      "counts": {
+        "ambiguous": 4,
+        "matched": 28
+      },
+      "details": [
+        {
+          "goal": "keep",
+          "id": "k13df2f1f56",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k13df2f1f56",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k21212d3900",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k21212d3900",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k21a5f61b97",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k21a5f61b97",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k3e951aec4c",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k3e951aec4c",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k3f49b65213",
+          "label": "ambiguous"
+        },
+        {
+          "goal": "swap",
+          "id": "k3f49b65213",
+          "label": "ambiguous"
+        },
+        {
+          "goal": "keep",
+          "id": "k3f751ff85e",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k3f751ff85e",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k4f23930d01",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k4f23930d01",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k90a3df74ff",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k90a3df74ff",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "k919fc2d675",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "k919fc2d675",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "kb7c98d1e6b",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kb7c98d1e6b",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "kd3e3062046",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kd3e3062046",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "ke3457a65ee",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "ke3457a65ee",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "ke63db9a36b",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "ke63db9a36b",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "ke8c41e3528",
+          "label": "ambiguous"
+        },
+        {
+          "goal": "swap",
+          "id": "ke8c41e3528",
+          "label": "ambiguous"
+        },
+        {
+          "goal": "keep",
+          "id": "kecbaa1aba1",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kecbaa1aba1",
+          "label": "matched"
+        },
+        {
+          "goal": "keep",
+          "id": "kfbc2e183ad",
+          "label": "matched"
+        },
+        {
+          "goal": "swap",
+          "id": "kfbc2e183ad",
+          "label": "matched"
+        }
+      ],
+      "questionHash": "618ee595677be9a6d10ed346f327fe72b72440c9dd26f0753c28bf8e2909b3ff"
+    }
+  },
+  "reviewers": "agents",
+  "schema": "intent-reconstruction/1"
+}

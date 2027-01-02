@@ -1,0 +1,50 @@
+{
+  "extractor": "bf4ddd1282518cceb61f7caaf9a4e624557ceb622847eaf98088563468e71b33",
+  "panels": [
+    {
+      "name": "new-probes",
+      "files": 133,
+      "uniqueDefinitions": 1554,
+      "anchors": 1548,
+      "priorEdges": 1155,
+      "additionalEdges": 0,
+      "lostEdges": 0,
+      "changedSites": 0,
+      "addedPartialFlags": 0,
+      "lostPartialFlags": 0,
+      "changed": []
+    },
+    {
+      "name": "new-semantic",
+      "files": 251,
+      "uniqueDefinitions": 2524,
+      "anchors": 2426,
+      "priorEdges": 1506,
+      "additionalEdges": 0,
+      "lostEdges": 0,
+      "changedSites": 0,
+      "addedPartialFlags": 2,
+      "lostPartialFlags": 0,
+      "changed": [
+        {
+          "slot": 190,
+          "sha": "e84e23dfc82373c0f2e5f3e0f958e7150839be62be0fa32c50bf51842808bb74",
+          "definition": "6fa78f70e72b0e67d1685d5c4b19b2a3927f9509a0a9a1bfcd3663762ee251a2",
+          "gain": 0,
+          "loss": 0,
+          "moved": 0,
+          "flag": 1
+        },
+        {
+          "slot": 190,
+          "sha": "e84e23dfc82373c0f2e5f3e0f958e7150839be62be0fa32c50bf51842808bb74",
+          "definition": "d5f0784498b63b8d76e7c16990d69f2621c8f6bb1117e796f3e4c4df33261783",
+          "gain": 0,
+          "loss": 0,
+          "moved": 0,
+          "flag": 1
+        }
+      ]
+    }
+  ]
+}

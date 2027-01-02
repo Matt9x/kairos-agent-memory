@@ -1,0 +1,994 @@
+{
+  "schema": "kairos-old-only-helper-feasibility/1",
+  "node": "v24.18.0",
+  "typescript": "5.9.3",
+  "pins": {
+    "pure.mjs": "fb5eaac3ebbfeb1a707a3b669ca18f4faa3c80718f3fc4dfa2e38c0fbe7d80e3",
+    "common.mjs": "03cb609ea1be70f1099df10ea9bfd13bcbb7fe23c4bc7432c88e35f1e78bfe65",
+    "facts.mjs": "c28ad1bf7b52721971e90528010c93af01206ba3127bb8c10e6b2da4443726aa",
+    "design.json": "dc6483a11b743e8120427a3500def97bc218cb3719e16905f700ca65a08e3fbe",
+    "PROTOCOL.zh-CN.md": "3a4ea9f6da152020d6e31cab676bbc75851d3d1c13636ea8a51815c675197702",
+    "old.json": "87f4d04dad8b4325b9c9d0a3077fe9c5e4bdc14d6558237a2fcfe4dc613f673c",
+    "plans.json": "d419c5a2290f441a6efcacc87d720969ab2a58de0a25ff3a0eb2c84ec02274fd",
+    "blind.json": "a21edaf032e285544a31dc4fbaa10a7f219590f59cd0a1fe60d40bad65a6384d"
+  },
+  "methods": {
+    "DESIGN.zh-CN.md": "7dbfa28cc00a77d5dd6af7ed75d054335d64869354fa931e0bf56eec03636cb5",
+    "old.mjs": "459c3bd3f6457c0cd5bf4b4287d97606fbc9e875ecce1d3fa65a0b365f1f8d5d",
+    "probe.mjs": "188c822fac4dbc06f48e43f5df9bfc48914c9ced16aa84e600739d08e0202e3a",
+    "pilot.mjs": "b8835e317b10d5d4f75e9bc7af8571844f4e76b2316eb9251b2e3e8df2a92e10"
+  },
+  "gridSizes": [
+    {
+      "arity": 0,
+      "primary": 1,
+      "expanded": 1
+    },
+    {
+      "arity": 1,
+      "primary": 12,
+      "expanded": 12
+    },
+    {
+      "arity": 2,
+      "primary": 12,
+      "expanded": 59
+    },
+    {
+      "arity": 3,
+      "primary": 12,
+      "expanded": 264
+    }
+  ],
+  "selection": {
+    "oldFiles": 5209,
+    "selectedEdges": 1187,
+    "previouslyMaterialized": 1123,
+    "outsideOldBlindTable": 64,
+    "originalBehavior": 7
+  },
+  "denominator": {
+    "edges": 1187,
+    "helpers": 917,
+    "distinctFilePositions": 917,
+    "ownerDedupedDeclarationTexts": 841,
+    "owners": 69,
+    "ownersWithThreeOrMore": 56,
+    "largestOwnerHelperCount": 43
+  },
+  "oldBaseline": {
+    "edges": 7,
+    "helpers": 6,
+    "distinctFilePositions": 6,
+    "ownerDedupedDeclarationTexts": 6,
+    "owners": 5,
+    "ownersWithThreeOrMore": 0,
+    "largestOwnerHelperCount": 2
+  },
+  "signatureEligible": {
+    "edges": 1041,
+    "helpers": 808,
+    "distinctFilePositions": 808,
+    "ownerDedupedDeclarationTexts": 732,
+    "owners": 67,
+    "ownersWithThreeOrMore": 54,
+    "largestOwnerHelperCount": 43
+  },
+  "structurallyClosed": {
+    "edges": 18,
+    "helpers": 12,
+    "distinctFilePositions": 12,
+    "ownerDedupedDeclarationTexts": 12,
+    "owners": 8,
+    "ownersWithThreeOrMore": 1,
+    "largestOwnerHelperCount": 3
+  },
+  "materialized": {
+    "edges": 1123,
+    "helpers": 861,
+    "distinctFilePositions": 861,
+    "ownerDedupedDeclarationTexts": 795,
+    "owners": 68,
+    "ownersWithThreeOrMore": 54,
+    "largestOwnerHelperCount": 38
+  },
+  "callSites": {
+    "matchingArity": {
+      "edges": 1108,
+      "helpers": 872,
+      "distinctFilePositions": 872,
+      "ownerDedupedDeclarationTexts": 800,
+      "owners": 69,
+      "ownersWithThreeOrMore": 56,
+      "largestOwnerHelperCount": 41
+    },
+    "allPrimitiveLiterals": {
+      "edges": 82,
+      "helpers": 53,
+      "distinctFilePositions": 53,
+      "ownerDedupedDeclarationTexts": 42,
+      "owners": 26,
+      "ownersWithThreeOrMore": 5,
+      "largestOwnerHelperCount": 8
+    },
+    "literalAndPositiveArity": {
+      "edges": 19,
+      "helpers": 7,
+      "distinctFilePositions": 7,
+      "ownerDedupedDeclarationTexts": 7,
+      "owners": 7,
+      "ownersWithThreeOrMore": 0,
+      "largestOwnerHelperCount": 1
+    }
+  },
+  "primary": {
+    "accept": {
+      "any": {
+        "edges": 68,
+        "helpers": 49,
+        "distinctFilePositions": 49,
+        "ownerDedupedDeclarationTexts": 49,
+        "owners": 28,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "varies": {
+        "edges": 24,
+        "helpers": 18,
+        "distinctFilePositions": 18,
+        "ownerDedupedDeclarationTexts": 18,
+        "owners": 15,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "closedAny": {
+        "edges": 18,
+        "helpers": 12,
+        "distinctFilePositions": 12,
+        "ownerDedupedDeclarationTexts": 12,
+        "owners": 8,
+        "ownersWithThreeOrMore": 1,
+        "largestOwnerHelperCount": 3
+      },
+      "closedVaries": {
+        "edges": 9,
+        "helpers": 5,
+        "distinctFilePositions": 5,
+        "ownerDedupedDeclarationTexts": 5,
+        "owners": 4,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "withinDomain": {
+        "edges": 10,
+        "helpers": 6,
+        "distinctFilePositions": 6,
+        "ownerDedupedDeclarationTexts": 6,
+        "owners": 5,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "usable": {
+        "edges": 8,
+        "helpers": 4,
+        "distinctFilePositions": 4,
+        "ownerDedupedDeclarationTexts": 4,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "domainSensitive": {
+        "edges": 7,
+        "helpers": 3,
+        "distinctFilePositions": 3,
+        "ownerDedupedDeclarationTexts": 3,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 1
+      },
+      "homogeneous": {
+        "edges": 56,
+        "helpers": 39,
+        "distinctFilePositions": 39,
+        "ownerDedupedDeclarationTexts": 39,
+        "owners": 25,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "typed": {
+        "edges": 1,
+        "helpers": 1,
+        "distinctFilePositions": 1,
+        "ownerDedupedDeclarationTexts": 1,
+        "owners": 1,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 1
+      },
+      "noNull": {
+        "edges": 65,
+        "helpers": 46,
+        "distinctFilePositions": 46,
+        "ownerDedupedDeclarationTexts": 46,
+        "owners": 27,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "allSuccess": {
+        "edges": 13,
+        "helpers": 11,
+        "distinctFilePositions": 11,
+        "ownerDedupedDeclarationTexts": 11,
+        "owners": 8,
+        "ownersWithThreeOrMore": 1,
+        "largestOwnerHelperCount": 3
+      },
+      "unsupportedOnly": {
+        "edges": 50,
+        "helpers": 37,
+        "distinctFilePositions": 37,
+        "ownerDedupedDeclarationTexts": 37,
+        "owners": 23,
+        "ownersWithThreeOrMore": 3,
+        "largestOwnerHelperCount": 4
+      },
+      "onlyNull": {
+        "edges": 3,
+        "helpers": 3,
+        "distinctFilePositions": 3,
+        "ownerDedupedDeclarationTexts": 3,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 1
+      },
+      "onlyMismatch": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "onlyEcho": {
+        "edges": 14,
+        "helpers": 12,
+        "distinctFilePositions": 12,
+        "ownerDedupedDeclarationTexts": 12,
+        "owners": 11,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      }
+    },
+    "overlap": {
+      "alsoOriginal": {
+        "edges": 7,
+        "helpers": 6,
+        "distinctFilePositions": 6,
+        "ownerDedupedDeclarationTexts": 6,
+        "owners": 5,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "newEdges": {
+        "edges": 61,
+        "helpers": 45,
+        "distinctFilePositions": 45,
+        "ownerDedupedDeclarationTexts": 45,
+        "owners": 27,
+        "ownersWithThreeOrMore": 4,
+        "largestOwnerHelperCount": 4
+      },
+      "newTargets": {
+        "edges": 57,
+        "helpers": 43,
+        "distinctFilePositions": 43,
+        "ownerDedupedDeclarationTexts": 43,
+        "owners": 26,
+        "ownersWithThreeOrMore": 4,
+        "largestOwnerHelperCount": 4
+      },
+      "originalOnly": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "union": {
+        "edges": 68,
+        "helpers": 49,
+        "distinctFilePositions": 49,
+        "ownerDedupedDeclarationTexts": 49,
+        "owners": 28,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "notMaterializedInOldTable": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "gainedOverPrimary": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      }
+    },
+    "calls": {
+      "compatibleArity": {
+        "edges": 67,
+        "helpers": 48,
+        "distinctFilePositions": 48,
+        "ownerDedupedDeclarationTexts": 48,
+        "owners": 28,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "witnessedLiteral": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "witnessedLiteralPositiveArity": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "closedWithinDomainArity": {
+        "edges": 8,
+        "helpers": 4,
+        "distinctFilePositions": 4,
+        "ownerDedupedDeclarationTexts": 4,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "closedWithinDomainByDeclaredType": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "homogeneousArity": {
+        "edges": 56,
+        "helpers": 39,
+        "distinctFilePositions": 39,
+        "ownerDedupedDeclarationTexts": 39,
+        "owners": 25,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      }
+    },
+    "input": {
+      "attempted": 9157,
+      "successful": 330,
+      "groups": {
+        "empty": {
+          "attempted": 49,
+          "accepted": 0,
+          "edges": 0,
+          "helpers": 0,
+          "distinctFilePositions": 0,
+          "ownerDedupedDeclarationTexts": 0,
+          "owners": 0,
+          "ownersWithThreeOrMore": 0,
+          "largestOwnerHelperCount": 0,
+          "returnType": {},
+          "explicitMismatch": 0
+        },
+        "number": {
+          "attempted": 3039,
+          "accepted": 135,
+          "edges": 56,
+          "helpers": 39,
+          "distinctFilePositions": 39,
+          "ownerDedupedDeclarationTexts": 39,
+          "owners": 25,
+          "ownersWithThreeOrMore": 5,
+          "largestOwnerHelperCount": 4,
+          "returnType": {
+            "boolean": 120,
+            "null": 2,
+            "number": 10,
+            "string": 3
+          },
+          "explicitMismatch": 1
+        },
+        "string": {
+          "attempted": 1077,
+          "accepted": 57,
+          "edges": 42,
+          "helpers": 27,
+          "distinctFilePositions": 27,
+          "ownerDedupedDeclarationTexts": 27,
+          "owners": 20,
+          "ownersWithThreeOrMore": 1,
+          "largestOwnerHelperCount": 4,
+          "returnType": {
+            "boolean": 45,
+            "null": 1,
+            "string": 11
+          },
+          "explicitMismatch": 0
+        },
+        "boolean": {
+          "attempted": 718,
+          "accepted": 41,
+          "edges": 42,
+          "helpers": 27,
+          "distinctFilePositions": 27,
+          "ownerDedupedDeclarationTexts": 27,
+          "owners": 20,
+          "ownersWithThreeOrMore": 1,
+          "largestOwnerHelperCount": 4,
+          "returnType": {
+            "boolean": 37,
+            "null": 1,
+            "string": 3
+          },
+          "explicitMismatch": 1
+        },
+        "null": {
+          "attempted": 359,
+          "accepted": 24,
+          "edges": 39,
+          "helpers": 24,
+          "distinctFilePositions": 24,
+          "ownerDedupedDeclarationTexts": 24,
+          "owners": 19,
+          "ownersWithThreeOrMore": 0,
+          "largestOwnerHelperCount": 2,
+          "returnType": {
+            "boolean": 13,
+            "null": 7,
+            "string": 4
+          },
+          "explicitMismatch": 1
+        },
+        "mixed": {
+          "attempted": 3915,
+          "accepted": 73,
+          "edges": 20,
+          "helpers": 16,
+          "distinctFilePositions": 16,
+          "ownerDedupedDeclarationTexts": 16,
+          "owners": 12,
+          "ownersWithThreeOrMore": 0,
+          "largestOwnerHelperCount": 2,
+          "returnType": {
+            "boolean": 41,
+            "null": 8,
+            "number": 10,
+            "string": 14
+          },
+          "explicitMismatch": 0
+        }
+      },
+      "acceptedTypes": {
+        "boolean": 256,
+        "null": 19,
+        "number": 20,
+        "string": 35
+      },
+      "acceptedArities": {
+        "1": 33,
+        "2": 14,
+        "3": 2
+      },
+      "typeChecked": 1,
+      "explicitMismatch": 3,
+      "hasNull": 46
+    },
+    "rejection": {
+      "uniqueHelpers": 868,
+      "signature": 109,
+      "afterSignature": 759,
+      "signatureFeatures": {
+        "arityOverThree": 73,
+        "asyncOrGenerator": 8,
+        "defaultOptionalRest": 25,
+        "nonSimpleParameter": 14
+      },
+      "structuralFeaturesAfterSignature": {
+        "aggregate": 234,
+        "callOrConstructor": 664,
+        "complexBinding": 31,
+        "loop": 128,
+        "memberAccess": 648,
+        "missingExpression": 79,
+        "mutableOrAssignment": 343,
+        "nestedFunctionOrClass": 199,
+        "noExplicitReturn": 100,
+        "nonlocalReference": 611,
+        "otherOperator": 123,
+        "otherSyntax": 479,
+        "switch": 15,
+        "throwOrTry": 94
+      },
+      "structuralFeaturesAccepted": {
+        "aggregate": 6,
+        "callOrConstructor": 25,
+        "complexBinding": 1,
+        "loop": 5,
+        "memberAccess": 32,
+        "missingExpression": 3,
+        "mutableOrAssignment": 8,
+        "nestedFunctionOrClass": 2,
+        "nonlocalReference": 22,
+        "otherOperator": 5,
+        "otherSyntax": 14,
+        "switch": 2,
+        "throwOrTry": 2
+      },
+      "firstByDiagnosticPriority": {
+        "aggregate": 16,
+        "callOrConstructor": 664,
+        "complexBinding": 1,
+        "memberAccess": 55,
+        "mutableOrAssignment": 5,
+        "nonlocalReference": 4,
+        "otherOperator": 3,
+        "otherStructure": 7,
+        "otherSyntax": 1,
+        "signature": 109,
+        "switch": 3
+      }
+    }
+  },
+  "extended": {
+    "accept": {
+      "any": {
+        "edges": 68,
+        "helpers": 49,
+        "distinctFilePositions": 49,
+        "ownerDedupedDeclarationTexts": 49,
+        "owners": 28,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "varies": {
+        "edges": 28,
+        "helpers": 21,
+        "distinctFilePositions": 21,
+        "ownerDedupedDeclarationTexts": 21,
+        "owners": 16,
+        "ownersWithThreeOrMore": 1,
+        "largestOwnerHelperCount": 3
+      },
+      "closedAny": {
+        "edges": 18,
+        "helpers": 12,
+        "distinctFilePositions": 12,
+        "ownerDedupedDeclarationTexts": 12,
+        "owners": 8,
+        "ownersWithThreeOrMore": 1,
+        "largestOwnerHelperCount": 3
+      },
+      "closedVaries": {
+        "edges": 9,
+        "helpers": 5,
+        "distinctFilePositions": 5,
+        "ownerDedupedDeclarationTexts": 5,
+        "owners": 4,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "withinDomain": {
+        "edges": 18,
+        "helpers": 13,
+        "distinctFilePositions": 13,
+        "ownerDedupedDeclarationTexts": 13,
+        "owners": 10,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "usable": {
+        "edges": 8,
+        "helpers": 4,
+        "distinctFilePositions": 4,
+        "ownerDedupedDeclarationTexts": 4,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "domainSensitive": {
+        "edges": 7,
+        "helpers": 3,
+        "distinctFilePositions": 3,
+        "ownerDedupedDeclarationTexts": 3,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 1
+      },
+      "homogeneous": {
+        "edges": 65,
+        "helpers": 46,
+        "distinctFilePositions": 46,
+        "ownerDedupedDeclarationTexts": 46,
+        "owners": 27,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "typed": {
+        "edges": 1,
+        "helpers": 1,
+        "distinctFilePositions": 1,
+        "ownerDedupedDeclarationTexts": 1,
+        "owners": 1,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 1
+      },
+      "noNull": {
+        "edges": 65,
+        "helpers": 46,
+        "distinctFilePositions": 46,
+        "ownerDedupedDeclarationTexts": 46,
+        "owners": 27,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "allSuccess": {
+        "edges": 13,
+        "helpers": 11,
+        "distinctFilePositions": 11,
+        "ownerDedupedDeclarationTexts": 11,
+        "owners": 8,
+        "ownersWithThreeOrMore": 1,
+        "largestOwnerHelperCount": 3
+      },
+      "unsupportedOnly": {
+        "edges": 50,
+        "helpers": 37,
+        "distinctFilePositions": 37,
+        "ownerDedupedDeclarationTexts": 37,
+        "owners": 23,
+        "ownersWithThreeOrMore": 3,
+        "largestOwnerHelperCount": 4
+      },
+      "onlyNull": {
+        "edges": 3,
+        "helpers": 3,
+        "distinctFilePositions": 3,
+        "ownerDedupedDeclarationTexts": 3,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 1
+      },
+      "onlyMismatch": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "onlyEcho": {
+        "edges": 14,
+        "helpers": 12,
+        "distinctFilePositions": 12,
+        "ownerDedupedDeclarationTexts": 12,
+        "owners": 11,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      }
+    },
+    "overlap": {
+      "alsoOriginal": {
+        "edges": 7,
+        "helpers": 6,
+        "distinctFilePositions": 6,
+        "ownerDedupedDeclarationTexts": 6,
+        "owners": 5,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "newEdges": {
+        "edges": 61,
+        "helpers": 45,
+        "distinctFilePositions": 45,
+        "ownerDedupedDeclarationTexts": 45,
+        "owners": 27,
+        "ownersWithThreeOrMore": 4,
+        "largestOwnerHelperCount": 4
+      },
+      "newTargets": {
+        "edges": 57,
+        "helpers": 43,
+        "distinctFilePositions": 43,
+        "ownerDedupedDeclarationTexts": 43,
+        "owners": 26,
+        "ownersWithThreeOrMore": 4,
+        "largestOwnerHelperCount": 4
+      },
+      "originalOnly": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "union": {
+        "edges": 68,
+        "helpers": 49,
+        "distinctFilePositions": 49,
+        "ownerDedupedDeclarationTexts": 49,
+        "owners": 28,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "notMaterializedInOldTable": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "gainedOverPrimary": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      }
+    },
+    "calls": {
+      "compatibleArity": {
+        "edges": 67,
+        "helpers": 48,
+        "distinctFilePositions": 48,
+        "ownerDedupedDeclarationTexts": 48,
+        "owners": 28,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      },
+      "witnessedLiteral": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "witnessedLiteralPositiveArity": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "closedWithinDomainArity": {
+        "edges": 8,
+        "helpers": 4,
+        "distinctFilePositions": 4,
+        "ownerDedupedDeclarationTexts": 4,
+        "owners": 3,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 2
+      },
+      "closedWithinDomainByDeclaredType": {
+        "edges": 0,
+        "helpers": 0,
+        "distinctFilePositions": 0,
+        "ownerDedupedDeclarationTexts": 0,
+        "owners": 0,
+        "ownersWithThreeOrMore": 0,
+        "largestOwnerHelperCount": 0
+      },
+      "homogeneousArity": {
+        "edges": 64,
+        "helpers": 45,
+        "distinctFilePositions": 45,
+        "ownerDedupedDeclarationTexts": 45,
+        "owners": 27,
+        "ownersWithThreeOrMore": 5,
+        "largestOwnerHelperCount": 4
+      }
+    },
+    "input": {
+      "attempted": 49482,
+      "successful": 716,
+      "groups": {
+        "empty": {
+          "attempted": 49,
+          "accepted": 0,
+          "edges": 0,
+          "helpers": 0,
+          "distinctFilePositions": 0,
+          "ownerDedupedDeclarationTexts": 0,
+          "owners": 0,
+          "ownersWithThreeOrMore": 0,
+          "largestOwnerHelperCount": 0,
+          "returnType": {},
+          "explicitMismatch": 0
+        },
+        "number": {
+          "attempted": 35454,
+          "accepted": 379,
+          "edges": 63,
+          "helpers": 45,
+          "distinctFilePositions": 45,
+          "ownerDedupedDeclarationTexts": 45,
+          "owners": 27,
+          "ownersWithThreeOrMore": 5,
+          "largestOwnerHelperCount": 4,
+          "returnType": {
+            "boolean": 256,
+            "null": 12,
+            "number": 108,
+            "string": 3
+          },
+          "explicitMismatch": 1
+        },
+        "string": {
+          "attempted": 6567,
+          "accepted": 147,
+          "edges": 61,
+          "helpers": 42,
+          "distinctFilePositions": 42,
+          "ownerDedupedDeclarationTexts": 42,
+          "owners": 26,
+          "ownersWithThreeOrMore": 4,
+          "largestOwnerHelperCount": 4,
+          "returnType": {
+            "boolean": 97,
+            "null": 6,
+            "string": 44
+          },
+          "explicitMismatch": 0
+        },
+        "boolean": {
+          "attempted": 2738,
+          "accepted": 79,
+          "edges": 58,
+          "helpers": 40,
+          "distinctFilePositions": 40,
+          "ownerDedupedDeclarationTexts": 40,
+          "owners": 26,
+          "ownersWithThreeOrMore": 3,
+          "largestOwnerHelperCount": 4,
+          "returnType": {
+            "boolean": 72,
+            "null": 4,
+            "string": 3
+          },
+          "explicitMismatch": 1
+        },
+        "null": {
+          "attempted": 759,
+          "accepted": 38,
+          "edges": 56,
+          "helpers": 38,
+          "distinctFilePositions": 38,
+          "ownerDedupedDeclarationTexts": 38,
+          "owners": 24,
+          "ownersWithThreeOrMore": 2,
+          "largestOwnerHelperCount": 4,
+          "returnType": {
+            "boolean": 18,
+            "null": 15,
+            "string": 5
+          },
+          "explicitMismatch": 1
+        },
+        "mixed": {
+          "attempted": 3915,
+          "accepted": 73,
+          "edges": 20,
+          "helpers": 16,
+          "distinctFilePositions": 16,
+          "ownerDedupedDeclarationTexts": 16,
+          "owners": 12,
+          "ownersWithThreeOrMore": 0,
+          "largestOwnerHelperCount": 2,
+          "returnType": {
+            "boolean": 41,
+            "null": 8,
+            "number": 10,
+            "string": 14
+          },
+          "explicitMismatch": 0
+        }
+      },
+      "acceptedTypes": {
+        "boolean": 484,
+        "null": 45,
+        "number": 118,
+        "string": 69
+      },
+      "acceptedArities": {
+        "1": 33,
+        "2": 14,
+        "3": 2
+      },
+      "typeChecked": 1,
+      "explicitMismatch": 3,
+      "hasNull": 60
+    },
+    "rejection": {
+      "uniqueHelpers": 868,
+      "signature": 109,
+      "afterSignature": 759,
+      "signatureFeatures": {
+        "arityOverThree": 73,
+        "asyncOrGenerator": 8,
+        "defaultOptionalRest": 25,
+        "nonSimpleParameter": 14
+      },
+      "structuralFeaturesAfterSignature": {
+        "aggregate": 234,
+        "callOrConstructor": 664,
+        "complexBinding": 31,
+        "loop": 128,
+        "memberAccess": 648,
+        "missingExpression": 79,
+        "mutableOrAssignment": 343,
+        "nestedFunctionOrClass": 199,
+        "noExplicitReturn": 100,
+        "nonlocalReference": 611,
+        "otherOperator": 123,
+        "otherSyntax": 479,
+        "switch": 15,
+        "throwOrTry": 94
+      },
+      "structuralFeaturesAccepted": {
+        "aggregate": 6,
+        "callOrConstructor": 25,
+        "complexBinding": 1,
+        "loop": 5,
+        "memberAccess": 32,
+        "missingExpression": 3,
+        "mutableOrAssignment": 8,
+        "nestedFunctionOrClass": 2,
+        "nonlocalReference": 22,
+        "otherOperator": 5,
+        "otherSyntax": 14,
+        "switch": 2,
+        "throwOrTry": 2
+      },
+      "firstByDiagnosticPriority": {
+        "aggregate": 16,
+        "callOrConstructor": 664,
+        "complexBinding": 1,
+        "memberAccess": 55,
+        "mutableOrAssignment": 5,
+        "nonlocalReference": 4,
+        "otherOperator": 3,
+        "otherStructure": 7,
+        "otherSyntax": 1,
+        "signature": 109,
+        "switch": 3
+      }
+    }
+  }
+}

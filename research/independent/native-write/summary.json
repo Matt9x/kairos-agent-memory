@@ -1,0 +1,187 @@
+{
+  "kind": "native-mcp-deterministic",
+  "pairs": 48,
+  "coldSessions": 96,
+  "groups": [
+    {
+      "client": "codex",
+      "version": "m4",
+      "pairs": 12,
+      "status": {
+        "hit": 6,
+        "blocked": 4,
+        "miss": 2
+      },
+      "staleAllowed": 2,
+      "syncMs": {
+        "n": 12,
+        "mean": 436.667,
+        "median": 433.188,
+        "p95": 465.184
+      },
+      "seed": {
+        "startupMs": {
+          "n": 12,
+          "mean": 2532.26,
+          "median": 2549.043,
+          "p95": 2773.079
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 3178.328,
+          "median": 3106.948,
+          "p95": 3686.753
+        }
+      },
+      "recall": {
+        "startupMs": {
+          "n": 12,
+          "mean": 2489.257,
+          "median": 2488.221,
+          "p95": 2689.213
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 2984.211,
+          "median": 2978.659,
+          "p95": 3196.395
+        }
+      }
+    },
+    {
+      "client": "codex",
+      "version": "field",
+      "pairs": 12,
+      "status": {
+        "hit": 6,
+        "blocked": 4,
+        "miss": 2
+      },
+      "staleAllowed": 2,
+      "syncMs": {
+        "n": 12,
+        "mean": 362.503,
+        "median": 349.585,
+        "p95": 454.67
+      },
+      "seed": {
+        "startupMs": {
+          "n": 12,
+          "mean": 2468.454,
+          "median": 2506.517,
+          "p95": 2875.532
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 2882.879,
+          "median": 2935.457,
+          "p95": 3268.858
+        }
+      },
+      "recall": {
+        "startupMs": {
+          "n": 12,
+          "mean": 2675.634,
+          "median": 2522.747,
+          "p95": 3566.864
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 3100.734,
+          "median": 2938.328,
+          "p95": 4092.609
+        }
+      }
+    },
+    {
+      "client": "opencode",
+      "version": "m4",
+      "pairs": 12,
+      "status": {
+        "hit": 6,
+        "blocked": 4,
+        "miss": 2
+      },
+      "staleAllowed": 2,
+      "syncMs": {
+        "n": 12,
+        "mean": 432.659,
+        "median": 436.131,
+        "p95": 482.438
+      },
+      "seed": {
+        "startupMs": {
+          "n": 12,
+          "mean": 5415.401,
+          "median": 4571.622,
+          "p95": 12618.216
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 6283.99,
+          "median": 5611.142,
+          "p95": 13306.493
+        }
+      },
+      "recall": {
+        "startupMs": {
+          "n": 12,
+          "mean": 4577.179,
+          "median": 4557.624,
+          "p95": 5206.102
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 5231.396,
+          "median": 5210.554,
+          "p95": 5946.527
+        }
+      }
+    },
+    {
+      "client": "opencode",
+      "version": "field",
+      "pairs": 12,
+      "status": {
+        "hit": 6,
+        "blocked": 4,
+        "miss": 2
+      },
+      "staleAllowed": 2,
+      "syncMs": {
+        "n": 12,
+        "mean": 347.831,
+        "median": 348.49,
+        "p95": 384.893
+      },
+      "seed": {
+        "startupMs": {
+          "n": 12,
+          "mean": 4647.995,
+          "median": 4571.567,
+          "p95": 5036.14
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 5233.67,
+          "median": 5177.072,
+          "p95": 5742.863
+        }
+      },
+      "recall": {
+        "startupMs": {
+          "n": 12,
+          "mean": 4532.417,
+          "median": 4452.085,
+          "p95": 4993.15
+        },
+        "clientMs": {
+          "n": 12,
+          "mean": 5107.121,
+          "median": 5039.373,
+          "p95": 5594.993
+        }
+      }
+    }
+  ]
+}

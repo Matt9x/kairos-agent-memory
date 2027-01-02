@@ -1,0 +1,204 @@
+{
+  "input": "3f07a9701457c1ff7529f7b14b2f6cb7410f59a6",
+  "decision": "reject",
+  "base": {
+    "fresh": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": false,
+        "driftedClaimIds": [],
+        "version": null
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": false,
+        "driftedClaimIds": [],
+        "version": null
+      }
+    },
+    "changed": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 1,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      }
+    },
+    "unboundAfterStatus": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 1,
+        "workspaceDirty": false,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      }
+    },
+    "boundAfterStatus": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 1,
+        "workspaceDirty": false,
+        "driftedClaimIds": [
+          "fact"
+        ],
+        "version": "dirty"
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      }
+    }
+  },
+  "candidate": {
+    "fresh": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": false,
+        "driftedClaimIds": [],
+        "version": null
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": false,
+        "driftedClaimIds": [],
+        "version": null
+      }
+    },
+    "changed": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 1,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      }
+    },
+    "unboundAfterStatus": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": false,
+        "driftedClaimIds": [],
+        "version": null
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 1,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "dirty"
+      }
+    },
+    "boundAfterStatus": {
+      "first": {
+        "calls": [
+          "rev-parse",
+          "status"
+        ],
+        "updatedSources": 1,
+        "workspaceDirty": false,
+        "driftedClaimIds": [
+          "fact"
+        ],
+        "version": "git"
+      },
+      "next": {
+        "calls": [
+          "rev-parse",
+          "status",
+          "diff"
+        ],
+        "updatedSources": 0,
+        "workspaceDirty": true,
+        "driftedClaimIds": [],
+        "version": "git"
+      }
+    }
+  },
+  "gitTestsPassed": {
+    "base": 2,
+    "candidate": 5
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "summarySha256": "1405d330f3ed5eabc8432ad340360c08f0d89510fc7470efaa4078acbe84a236",
+  "witnessesSha256": "e373d6d0c595cfed895d68ddacaa20560adfab1f3a4fb80b6d4a5db91753de88",
+  "output": {
+    "helpers": 49,
+    "edges": 68,
+    "owners": 28,
+    "attemptsOnTheseHelpers": 588,
+    "unsupported": 258,
+    "explicitTypeConflict": 3,
+    "accepted": 327,
+    "returnKinds": {
+      "number": 20,
+      "string": 32,
+      "boolean": 256,
+      "null": 19
+    },
+    "inputKinds": {
+      "number": 134,
+      "string": 57,
+      "boolean": 40,
+      "null": 23,
+      "mixed": 73
+    },
+    "firstInputKinds": {
+      "number": 38,
+      "string": 1,
+      "mixed": 8,
+      "null": 2
+    },
+    "firstIndex": {
+      "0": 40,
+      "3": 4,
+      "6": 2,
+      "11": 3
+    },
+    "firstRequiredFiltering": 1,
+    "fullBodyAndAllInputs": 8,
+    "contrasts": 4
+  }
+}

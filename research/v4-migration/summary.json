@@ -1,0 +1,192 @@
+{
+  "schema": "kairos/js-v4-disk-migration/1",
+  "scope": "authored-synthetic-disk-sqlite",
+  "builds": {
+    "v3": {
+      "commit": "98b56d0e87862b4e9419807c070e80cecd4c0f82",
+      "resolverBlob": "671e026c142047ffa386e1df49fb4207c8c23d14",
+      "closure": "8e3dd6922f6fbd41c92c79500468f1238f23f56f56e9ea2015e258a0fb5ddde9",
+      "modules": 15,
+      "boundary": "kairos-js-callable-v3",
+      "normalization": "kairos-lexical-v2",
+      "resolverSha256": "a60f22d6370608811d901c79374f4552bc255bca4c04734049eb5de0628b4764"
+    },
+    "v4": {
+      "commit": "43b9889ca924fe8dbd70baa8480767ddf69bc03f",
+      "resolverBlob": "317880b3bb7ac59fdaa7278cf04a09653b3fb83d",
+      "closure": "89fdfd8889d0ba963c391b97fd0b3e014886cde6e38632af978cfd48dbede0d8",
+      "modules": 15,
+      "boundary": "kairos-js-callable-v4",
+      "normalization": "kairos-lexical-v2",
+      "resolverSha256": "27ae65e91c8e2b2917e3166c98ab7ca09877f8999ea885e72ae849918fe128a8"
+    }
+  },
+  "differing": [
+    "code-provenance/symbolResolver"
+  ],
+  "caseOrder": [
+    "forward",
+    "reverse",
+    "repeated",
+    "second-declarator",
+    "method-arrow",
+    "method-reference",
+    "stable-field-neighbor",
+    "stable-method-neighbor",
+    "stable-function"
+  ],
+  "behavior": {
+    "initial": {
+      "sha256": "aa0b445a0cc0b7495d5787aa4c8e30ee79e51e81fb172035169bba26699bffe3",
+      "values": [
+        "boolean",
+        "undefined",
+        11,
+        21,
+        31,
+        41,
+        51,
+        52,
+        53
+      ]
+    },
+    "changed": {
+      "sha256": "e9d4668003fcbaaa1c9e7b03447e7f32d34b4bf945029a164993d345866d01ac",
+      "values": [
+        "undefined",
+        "boolean",
+        12,
+        22,
+        32,
+        42,
+        51,
+        52,
+        53
+      ]
+    },
+    "corrected": {
+      "sha256": "94e07f1dcbb757fb957cc05aeff67d04f7c4ef8ff98a7e7aee05e056110594a8",
+      "values": [
+        "undefined",
+        "boolean",
+        12,
+        22,
+        32,
+        42,
+        51,
+        52,
+        53
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "name": "v3-original",
+      "basis": "workspace_sync",
+      "affectedHits": 6,
+      "stableHits": 3,
+      "blocked": 0
+    },
+    {
+      "name": "v3-after-effective-edit",
+      "basis": "workspace_sync",
+      "affectedHits": 6,
+      "stableHits": 3,
+      "blocked": 0
+    },
+    {
+      "name": "v4-before-sync",
+      "basis": "stored_projection",
+      "affectedHits": 6,
+      "stableHits": 3,
+      "blocked": 0
+    },
+    {
+      "name": "v4-after-sync",
+      "basis": "workspace_sync",
+      "affectedHits": 0,
+      "stableHits": 3,
+      "blocked": 6
+    },
+    {
+      "name": "v4-reopen-same-edit",
+      "basis": "workspace_sync",
+      "affectedHits": 0,
+      "stableHits": 3,
+      "blocked": 6
+    },
+    {
+      "name": "v4-unambiguous-before-review",
+      "basis": "workspace_sync",
+      "affectedHits": 0,
+      "stableHits": 3,
+      "blocked": 6
+    },
+    {
+      "name": "v4-explicitly-reviewed",
+      "basis": "workspace_sync",
+      "affectedHits": 6,
+      "stableHits": 3,
+      "blocked": 0
+    },
+    {
+      "name": "v4-reviewed-reopen",
+      "basis": "workspace_sync",
+      "affectedHits": 6,
+      "stableHits": 3,
+      "blocked": 0
+    },
+    {
+      "name": "v3-reader-only-corrected-source",
+      "basis": "workspace_sync",
+      "affectedHits": 6,
+      "stableHits": 3,
+      "blocked": 0
+    },
+    {
+      "name": "v4-source-revert",
+      "basis": "workspace_sync",
+      "affectedHits": 0,
+      "stableHits": 3,
+      "blocked": 6
+    },
+    {
+      "name": "v3-reader-revert",
+      "basis": "workspace_sync",
+      "affectedHits": 0,
+      "stableHits": 3,
+      "blocked": 6
+    },
+    {
+      "name": "v3-matched",
+      "basis": "workspace_sync",
+      "affectedHits": 6,
+      "stableHits": 3,
+      "blocked": 0
+    },
+    {
+      "name": "v4-matched",
+      "basis": "workspace_sync",
+      "affectedHits": 0,
+      "stableHits": 3,
+      "blocked": 6
+    }
+  ],
+  "failures": {
+    "SOURCE_UNAVAILABLE": 6,
+    "REVIEW_CHANGED": 6,
+    "REVIEW_REQUIRED": 6
+  },
+  "protectedRefresh": {
+    "explicitConfirmations": 6,
+    "idempotentRetries": 6,
+    "originalReferencesRetained": true,
+    "unchangedNeighbors": 3
+  },
+  "rollback": {
+    "separateDatabaseCopies": 4,
+    "pristineBackupIntact": true,
+    "reviewedBackupIntact": true,
+    "v4ReviewCostOnUnchangedAmbiguities": 6
+  }
+}

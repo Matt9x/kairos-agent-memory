@@ -1,0 +1,2916 @@
+[
+  {
+    "id": "sci-01",
+    "repo": "scikit-learn/scikit-learn",
+    "license": "BSD-3-Clause",
+    "symbol": "OneHotEncoder.__init__",
+    "old": {
+      "tag": "1.0.2",
+      "sha": "7e1e6d09bcc2eaeba98f7e737aac2ac782f0e5f1",
+      "path": "sklearn/preprocessing/_encoders.py",
+      "sha256": "d6581b89ae0d4ed8bf814ce94f979c18fea6e55aa66a5ce9ba02057ceee99995",
+      "licensePath": "COPYING",
+      "licenseSha256": "bc2e5553b31344779335ddadac8de6f9d12da6f4ce46e22a8e2820951a1d5458"
+    },
+    "new": {
+      "tag": "1.6.1",
+      "sha": "f159b78dc59f250cdde8fe391a21f0bc871960ad",
+      "path": "sklearn/preprocessing/_encoders.py",
+      "sha256": "282532857541ac9a08e783394cb2c75c5d2acfe84f51fba6504396079396e198",
+      "licensePath": "COPYING",
+      "licenseSha256": "75684d16f4662ab842ed5af9482ac01939aee83c8243d89993616d959d3053f8"
+    },
+    "variables": [
+      "compact",
+      "behavior"
+    ],
+    "request": "Configure OneHotEncoder. The Boolean compact selects whether the encoded result should be sparse. Use behavior as the policy for unseen categories. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(sparse=compact, handle_unknown=behavior)",
+    "newCall": "api(sparse_output=compact, handle_unknown=behavior)",
+    "note": "The sparse result switch changed keyword. Assume an ordinary new encoder and supported policy.",
+    "cohort": "A",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "sci-02",
+    "repo": "scikit-learn/scikit-learn",
+    "license": "BSD-3-Clause",
+    "symbol": "OrdinalEncoder.__init__",
+    "old": {
+      "tag": "1.0.2",
+      "sha": "7e1e6d09bcc2eaeba98f7e737aac2ac782f0e5f1",
+      "path": "sklearn/preprocessing/_encoders.py",
+      "sha256": "d6581b89ae0d4ed8bf814ce94f979c18fea6e55aa66a5ce9ba02057ceee99995",
+      "licensePath": "COPYING",
+      "licenseSha256": "bc2e5553b31344779335ddadac8de6f9d12da6f4ce46e22a8e2820951a1d5458"
+    },
+    "new": {
+      "tag": "1.6.1",
+      "sha": "f159b78dc59f250cdde8fe391a21f0bc871960ad",
+      "path": "sklearn/preprocessing/_encoders.py",
+      "sha256": "282532857541ac9a08e783394cb2c75c5d2acfe84f51fba6504396079396e198",
+      "licensePath": "COPYING",
+      "licenseSha256": "75684d16f4662ab842ed5af9482ac01939aee83c8243d89993616d959d3053f8"
+    },
+    "variables": [
+      "columns",
+      "policy",
+      "sentinel"
+    ],
+    "request": "Configure OrdinalEncoder using columns as the per-feature category lists, policy as the policy for unseen categories, and sentinel as their reserved numeric representation. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(categories=columns, handle_unknown=policy, unknown_value=sentinel)",
+    "newCall": "api(categories=columns, handle_unknown=policy, unknown_value=sentinel)",
+    "note": "Use a compatible policy and reserved integer. The constructor changed implementation and added other options.",
+    "cohort": "A",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "sci-03-pivot",
+    "repo": "pandas-dev/pandas",
+    "license": "BSD-3-Clause",
+    "symbol": "pivot",
+    "old": {
+      "tag": "v1.4.4",
+      "sha": "ca60aab7340d9989d9428e11a51467658190bb6b",
+      "path": "pandas/core/reshape/pivot.py",
+      "sha256": "f8ec1c50e88979ffd2fb285b82c429e344aa237cbe4335728437173515b2a8ef",
+      "licensePath": "LICENSE",
+      "licenseSha256": "989582be44f5d226df5d9bf8fe394a2333804c36ba96107aa2bde92d00b3ee9f"
+    },
+    "new": {
+      "tag": "v2.2.3",
+      "sha": "0691c5cf90477d3503834d983f69350f250a6ff7",
+      "path": "pandas/core/reshape/pivot.py",
+      "sha256": "ca591255841ca0c9aec6abc4a3210fe981f3795b462fdcbab9e0047cdebf4736",
+      "licensePath": "LICENSE",
+      "licenseSha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26"
+    },
+    "variables": [
+      "frame",
+      "rows",
+      "cols",
+      "measure"
+    ],
+    "request": "Pivot frame using rows as the field for the row index, cols as the field for the result columns, and measure as the field to supply cell values. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(frame, rows, cols, measure)",
+    "newCall": "api(frame, index=rows, columns=cols, values=measure)",
+    "note": "Public top-level pandas pivot in the same two tags. All fields after the table became keyword-only. Replaces the ambiguous overloaded NDFrame.to_csv case.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-04",
+    "repo": "pandas-dev/pandas",
+    "license": "BSD-3-Clause",
+    "symbol": "NDFrame.sample",
+    "old": {
+      "tag": "v1.4.4",
+      "sha": "ca60aab7340d9989d9428e11a51467658190bb6b",
+      "path": "pandas/core/generic.py",
+      "sha256": "9051350dc332345134afc641908ccb4d3ffb57166fab96468336479aba75bb02",
+      "licensePath": "LICENSE",
+      "licenseSha256": "989582be44f5d226df5d9bf8fe394a2333804c36ba96107aa2bde92d00b3ee9f"
+    },
+    "new": {
+      "tag": "v2.2.3",
+      "sha": "0691c5cf90477d3503834d983f69350f250a6ff7",
+      "path": "pandas/core/generic.py",
+      "sha256": "504217660fbe1aa74ff98b31bea093bd9043cd61c35aba272073464f38e46f22",
+      "licensePath": "LICENSE",
+      "licenseSha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26"
+    },
+    "variables": [
+      "quantity",
+      "allow_duplicates",
+      "rng"
+    ],
+    "request": "Sample quantity rows, using allow_duplicates to control sampling with replacement and rng for reproducibility. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(n=quantity, replace=allow_duplicates, random_state=rng)",
+    "newCall": "api(n=quantity, replace=allow_duplicates, random_state=rng)",
+    "note": "Bound table method with unchanged sampling keywords and changed implementation.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-05",
+    "repo": "scipy/scipy",
+    "license": "BSD-3-Clause",
+    "symbol": "simpson",
+    "old": {
+      "tag": "v1.10.1",
+      "sha": "c1ed5ece8ffbf05356a22a8106affcd11bd3aee0",
+      "path": "scipy/integrate/_quadrature.py",
+      "sha256": "944dcbbe8eac825688e350f3850693dcaf1da4699d626eeb8535d140a04ad015",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "86627b745e4937371bd5d3061a76b07501c0dd01e5c0ce2b2a9c25c9c1944f18"
+    },
+    "new": {
+      "tag": "v1.14.1",
+      "sha": "92d2a8592782ee19a1161d0bf3fc2241ba78bb63",
+      "path": "scipy/integrate/_quadrature.py",
+      "sha256": "c8f3365d3a909ef535cba39bbb62f195eb99be142278c46d6b1cd71c2350b5bc",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "c29fb8e5936f33237a8b15256b4c6e93037f05bbf58c3d7b5755aede4c200173"
+    },
+    "variables": [
+      "samples",
+      "positions",
+      "dim"
+    ],
+    "request": "Integrate samples by the composite Simpson rule, using positions as the coordinate vector and dim as the integration axis. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(samples, positions, axis=dim)",
+    "newCall": "api(samples, x=positions, axis=dim)",
+    "note": "Coordinates became keyword-only in this release. A subsequent release may relax this constraint; use the pinned version.",
+    "cohort": "A",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "sci-06",
+    "repo": "scipy/scipy",
+    "license": "BSD-3-Clause",
+    "symbol": "trapezoid",
+    "old": {
+      "tag": "v1.10.1",
+      "sha": "c1ed5ece8ffbf05356a22a8106affcd11bd3aee0",
+      "path": "scipy/integrate/_quadrature.py",
+      "sha256": "944dcbbe8eac825688e350f3850693dcaf1da4699d626eeb8535d140a04ad015",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "86627b745e4937371bd5d3061a76b07501c0dd01e5c0ce2b2a9c25c9c1944f18"
+    },
+    "new": {
+      "tag": "v1.14.1",
+      "sha": "92d2a8592782ee19a1161d0bf3fc2241ba78bb63",
+      "path": "scipy/integrate/_quadrature.py",
+      "sha256": "c8f3365d3a909ef535cba39bbb62f195eb99be142278c46d6b1cd71c2350b5bc",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "c29fb8e5936f33237a8b15256b4c6e93037f05bbf58c3d7b5755aede4c200173"
+    },
+    "variables": [
+      "samples",
+      "spacing",
+      "dim"
+    ],
+    "request": "Integrate samples by the composite trapezoidal rule with a constant step spacing along dimension dim. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(samples, dx=spacing, axis=dim)",
+    "newCall": "api(samples, dx=spacing, axis=dim)",
+    "note": "No vector of coordinates is supplied. The step-size and dimension keywords still bind.",
+    "cohort": "A",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "sci-07",
+    "repo": "numpy/numpy",
+    "license": "BSD-3-Clause",
+    "symbol": "reshape",
+    "old": {
+      "tag": "v1.26.4",
+      "sha": "9815c16f449e12915ef35a8255329ba26dacd5c0",
+      "path": "numpy/core/fromnumeric.py",
+      "sha256": "60cb71381839d5531e9b7f401d716cfb8fef39bd69e3c7a2ee78d77584d127f4",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "263223390c43a9d4a0841e0209265fd927a198f8e89c8eee809b7437d7e5e8c2"
+    },
+    "new": {
+      "tag": "v2.4.0",
+      "sha": "c5ab79c14c98bfda1e60770ffa23a6130f8267b7",
+      "path": "numpy/_core/fromnumeric.py",
+      "sha256": "6055d8e195cf7aaae417d23bda203cd35014e3db3d7c28a32e7eb71e858e945f",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491"
+    },
+    "variables": [
+      "data",
+      "dims",
+      "traversal"
+    ],
+    "request": "Reshape data into dimensions dims using traversal as the indexing order. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(data, newshape=dims, order=traversal)",
+    "newCall": "api(data, shape=dims, order=traversal)",
+    "note": "The first argument is positional. The dimension keyword changed; no out-of-scope backend overrides are considered.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-08",
+    "repo": "numpy/numpy",
+    "license": "BSD-3-Clause",
+    "symbol": "sum",
+    "old": {
+      "tag": "v1.26.4",
+      "sha": "9815c16f449e12915ef35a8255329ba26dacd5c0",
+      "path": "numpy/core/fromnumeric.py",
+      "sha256": "60cb71381839d5531e9b7f401d716cfb8fef39bd69e3c7a2ee78d77584d127f4",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "263223390c43a9d4a0841e0209265fd927a198f8e89c8eee809b7437d7e5e8c2"
+    },
+    "new": {
+      "tag": "v2.4.0",
+      "sha": "c5ab79c14c98bfda1e60770ffa23a6130f8267b7",
+      "path": "numpy/_core/fromnumeric.py",
+      "sha256": "6055d8e195cf7aaae417d23bda203cd35014e3db3d7c28a32e7eb71e858e945f",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491"
+    },
+    "variables": [
+      "data",
+      "dim",
+      "preserve"
+    ],
+    "request": "Sum data along dimension dim, passing preserve as the Boolean that retains reduced dimensions. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(data, axis=dim, keepdims=preserve)",
+    "newCall": "api(data, axis=dim, keepdims=preserve)",
+    "note": "The bound names persist across the internal module move, despite a body change.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-09",
+    "repo": "matplotlib/matplotlib",
+    "license": "LicenseRef-Matplotlib",
+    "symbol": "Axes.boxplot",
+    "old": {
+      "tag": "v3.8.4",
+      "sha": "8fb842c78f1b57b13a3d0fe63e83f3d31694f887",
+      "path": "lib/matplotlib/axes/_axes.py",
+      "sha256": "60eb7923e436236bc833eaaf3a0d083bc5938db50ffa469354bbf4600d2b1b79",
+      "licensePath": "LICENSE/LICENSE",
+      "licenseSha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "new": {
+      "tag": "v3.11.0",
+      "sha": "69c7534c7b45119dd9d33d1c32a7ff4c48d8080f",
+      "path": "lib/matplotlib/axes/_axes.py",
+      "sha256": "f246237d5c9edf1b8993b2cd1fa5dccb8831e091fd721b66503e258156711cad",
+      "licensePath": "LICENSE/LICENSE",
+      "licenseSha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "variables": [
+      "samples",
+      "captions",
+      "show_avg"
+    ],
+    "request": "Draw a box plot of samples, label the ticks with captions, and use show_avg to control the display of means. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(samples, labels=captions, showmeans=show_avg)",
+    "newCall": "api(samples, tick_labels=captions, showmeans=show_avg)",
+    "note": "Tick labels are distinct from the legend label. Use a positional data argument and named display options. The parameter-renaming decorator is absent in this newer declaration.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-10",
+    "repo": "matplotlib/matplotlib",
+    "license": "LicenseRef-Matplotlib",
+    "symbol": "Axes.bxp",
+    "old": {
+      "tag": "v3.8.4",
+      "sha": "8fb842c78f1b57b13a3d0fe63e83f3d31694f887",
+      "path": "lib/matplotlib/axes/_axes.py",
+      "sha256": "60eb7923e436236bc833eaaf3a0d083bc5938db50ffa469354bbf4600d2b1b79",
+      "licensePath": "LICENSE/LICENSE",
+      "licenseSha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "new": {
+      "tag": "v3.11.0",
+      "sha": "69c7534c7b45119dd9d33d1c32a7ff4c48d8080f",
+      "path": "lib/matplotlib/axes/_axes.py",
+      "sha256": "f246237d5c9edf1b8993b2cd1fa5dccb8831e091fd721b66503e258156711cad",
+      "licensePath": "LICENSE/LICENSE",
+      "licenseSha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "variables": [
+      "statistics",
+      "locations",
+      "sizes"
+    ],
+    "request": "Plot precomputed box plot statistics. Use locations for the box centers and sizes for the box widths. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(statistics, positions=locations, widths=sizes)",
+    "newCall": "api(statistics, positions=locations, widths=sizes)",
+    "note": "The old call already names the display options. The newer keyword-only decorator does not affect these supplied keywords.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-11",
+    "repo": "mwaskom/seaborn",
+    "license": "BSD-3-Clause",
+    "symbol": "FacetGrid.__init__",
+    "old": {
+      "tag": "v0.8.1",
+      "sha": "9aba35ced1a9ad9c9c66006d623d9f93d76f7796",
+      "path": "seaborn/axisgrid.py",
+      "sha256": "cf165fbec52338053cc5007bc498fc01028658d44c9fee9608c068020b4768b8",
+      "licensePath": "LICENSE",
+      "licenseSha256": "e972f7b3ae32076a2d549a76ab7beed79cf912ccab06021b039ccc6ccc097781"
+    },
+    "new": {
+      "tag": "v0.13.2",
+      "sha": "9521ea1f29b5ce1df1aa2ed6f65f3bd1c63884bb",
+      "path": "seaborn/axisgrid.py",
+      "sha256": "a5508a5ed2a4a4db0684ff71b39146231243b6f7d7f616988acb9b4a2341b47b",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "357ad276e086fab501163d4e9a0ae13c2fd0647eb08d2305fbc0ca3813892601"
+    },
+    "variables": [
+      "frame",
+      "group",
+      "inches"
+    ],
+    "request": "Create a FacetGrid for frame. Partition columns by group and set each facet height in inches using inches. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(frame, col=group, size=inches)",
+    "newCall": "api(frame, col=group, height=inches)",
+    "note": "The per-facet height argument changed; neither class initializer accepts arbitrary keyword arguments.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-12",
+    "repo": "mwaskom/seaborn",
+    "license": "BSD-3-Clause",
+    "symbol": "desaturate",
+    "old": {
+      "tag": "v0.8.1",
+      "sha": "9aba35ced1a9ad9c9c66006d623d9f93d76f7796",
+      "path": "seaborn/utils.py",
+      "sha256": "f3a692425bac84e33d1d8c1440f139574e901448d1b5fd3ce73f7a5bbac75f58",
+      "licensePath": "LICENSE",
+      "licenseSha256": "e972f7b3ae32076a2d549a76ab7beed79cf912ccab06021b039ccc6ccc097781"
+    },
+    "new": {
+      "tag": "v0.13.2",
+      "sha": "9521ea1f29b5ce1df1aa2ed6f65f3bd1c63884bb",
+      "path": "seaborn/utils.py",
+      "sha256": "730bf483279b90b2f48c81567d563836debd01df7f71b5e33846ae87fd1010fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "357ad276e086fab501163d4e9a0ae13c2fd0647eb08d2305fbc0ca3813892601"
+    },
+    "variables": [
+      "shade",
+      "fraction"
+    ],
+    "request": "Desaturate the input color shade by retaining fraction of the original saturation. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(shade, prop=fraction)",
+    "newCall": "api(shade, prop=fraction)",
+    "note": "The proportion parameter persists while implementation details changed.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-13",
+    "repo": "scikit-image/scikit-image",
+    "license": "BSD-3-Clause",
+    "symbol": "mean",
+    "old": {
+      "tag": "v0.18.3",
+      "sha": "79cb22aef09dc8c03cb60f1f9d74e11a71abc17f",
+      "path": "skimage/filters/rank/generic.py",
+      "sha256": "b6bec9f5237b08f651d9a76a88fb63fb423820d9804e463f8609787b166b1649",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "8d4841b4114954c3926cb0a2274763c87c5ae5fdb2868901463f298a3a6dd401"
+    },
+    "new": {
+      "tag": "v0.24.0",
+      "sha": "a160f384523ac70173d069954b7084bee79fb68e",
+      "path": "skimage/filters/rank/generic.py",
+      "sha256": "30d89946fc0e4fcc7c2082082464b5e5847cfa9a9769b34f6d48834bd2582b1b",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "51f15344f59759ed5d8ddb6dad48e8b994bdd45b050a80fe58a419bd0f98aed0"
+    },
+    "variables": [
+      "pixels",
+      "kernel",
+      "roi"
+    ],
+    "request": "Calculate the local rank mean on pixels using kernel to define the neighborhood and roi as the input mask. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(pixels, selem=kernel, mask=roi)",
+    "newCall": "api(pixels, footprint=kernel, mask=roi)",
+    "note": "The neighborhood argument changed names. The mask is separate from the neighborhood.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-14",
+    "repo": "scikit-image/scikit-image",
+    "license": "BSD-3-Clause",
+    "symbol": "equalize_hist",
+    "old": {
+      "tag": "v0.18.3",
+      "sha": "79cb22aef09dc8c03cb60f1f9d74e11a71abc17f",
+      "path": "skimage/exposure/exposure.py",
+      "sha256": "ab3961949fb301816588f09df3fe3ded66155d69563638b22e1f9c731d5f7c4b",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "8d4841b4114954c3926cb0a2274763c87c5ae5fdb2868901463f298a3a6dd401"
+    },
+    "new": {
+      "tag": "v0.24.0",
+      "sha": "a160f384523ac70173d069954b7084bee79fb68e",
+      "path": "skimage/exposure/exposure.py",
+      "sha256": "609db7603c1cddbe90e427e9317ea4dc776e308ef0348c99fb621a72b010ce06",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "51f15344f59759ed5d8ddb6dad48e8b994bdd45b050a80fe58a419bd0f98aed0"
+    },
+    "variables": [
+      "pixels",
+      "levels",
+      "roi"
+    ],
+    "request": "Equalize the histogram of the image pixels. Use levels as the number of bins and roi as the mask for the distribution. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(pixels, nbins=levels, mask=roi)",
+    "newCall": "api(pixels, nbins=levels, mask=roi)",
+    "note": "Parameter binding only. The image dtype can determine whether the bin count is effective.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-15",
+    "repo": "networkx/networkx",
+    "license": "BSD-3-Clause",
+    "symbol": "node_link_data",
+    "old": {
+      "tag": "networkx-3.1",
+      "sha": "9210d9c5bb9875caae0c7be2214abebfdd9255d2",
+      "path": "networkx/readwrite/json_graph/node_link.py",
+      "sha256": "7aec2a507183a4d1cc61304834906c3a957a9947ee2685e442eae8571b9f6539",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "50b5a27cb43f7a20cede7aa7b9ab2033552e0412c9a1fde51d38885c1417e95f"
+    },
+    "new": {
+      "tag": "networkx-3.6",
+      "sha": "bb9a6ded1889f182d7a5b76831c389c335d52910",
+      "path": "networkx/readwrite/json_graph/node_link.py",
+      "sha256": "f61af8b24d9f2076033eec12cb218d2cd28385a85fe9a14012c21185de55f3dd",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33"
+    },
+    "variables": [
+      "graph",
+      "collection",
+      "identifier"
+    ],
+    "request": "Serialize graph to node-link data. Use collection as the name of the list that stores the edges and identifier as the key for each node ID. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(graph, link=collection, name=identifier)",
+    "newCall": "api(graph, edges=collection, name=identifier)",
+    "note": "The edges collection key was renamed. The node ID key is unaffected.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-16",
+    "repo": "networkx/networkx",
+    "license": "BSD-3-Clause",
+    "symbol": "shortest_path",
+    "old": {
+      "tag": "networkx-3.1",
+      "sha": "9210d9c5bb9875caae0c7be2214abebfdd9255d2",
+      "path": "networkx/algorithms/shortest_paths/generic.py",
+      "sha256": "4ef430cb4098439b523007a1ca606a013e665bb96445f1ab934068e3a320a5c3",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "50b5a27cb43f7a20cede7aa7b9ab2033552e0412c9a1fde51d38885c1417e95f"
+    },
+    "new": {
+      "tag": "networkx-3.6",
+      "sha": "bb9a6ded1889f182d7a5b76831c389c335d52910",
+      "path": "networkx/algorithms/shortest_paths/generic.py",
+      "sha256": "fbbc08aaa0d6792732f1bad816476debc9eec644a05d5b35897730196a016405",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33"
+    },
+    "variables": [
+      "graph",
+      "start",
+      "finish",
+      "cost"
+    ],
+    "request": "Find a shortest path in graph from start to finish. Use cost as the edge weight attribute name. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(graph, source=start, target=finish, weight=cost)",
+    "newCall": "api(graph, source=start, target=finish, weight=cost)",
+    "note": "Assume a standard NetworkX graph. A dispatch decorator on the new function is outside this signature-only test.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-17",
+    "repo": "statsmodels/statsmodels",
+    "license": "BSD-3-Clause",
+    "symbol": "acf",
+    "old": {
+      "tag": "v0.11.1",
+      "sha": "160911ace8119eefe0e66998ea56d24e590fc415",
+      "path": "statsmodels/tsa/stattools.py",
+      "sha256": "387c717bd23d5e7eef33aa2b0834990d92994007a6522ca3d2703d712db1151f",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    "new": {
+      "tag": "v0.14.4",
+      "sha": "054a626210d919ebdd6296fa6b8d895f767bd544",
+      "path": "statsmodels/tsa/stattools.py",
+      "sha256": "e6a9fa11f763ebf1792100f39b7fc99a58bb8e9964d233152f956c844e3859bd",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    "variables": [
+      "series",
+      "correction",
+      "depth"
+    ],
+    "request": "Compute the autocorrelation function for series. Use correction to choose whether the autocovariance denominator accounts for lag and depth as the maximum lag requested. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(series, unbiased=correction, nlags=depth)",
+    "newCall": "api(series, adjusted=correction, nlags=depth)",
+    "note": "This specific function has no deprecate_kwarg wrapper in the newer file. Nearby acovf, ccf and ccovf do; those were excluded.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-18",
+    "repo": "statsmodels/statsmodels",
+    "license": "BSD-3-Clause",
+    "symbol": "adfuller",
+    "old": {
+      "tag": "v0.11.1",
+      "sha": "160911ace8119eefe0e66998ea56d24e590fc415",
+      "path": "statsmodels/tsa/stattools.py",
+      "sha256": "387c717bd23d5e7eef33aa2b0834990d92994007a6522ca3d2703d712db1151f",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    "new": {
+      "tag": "v0.14.4",
+      "sha": "054a626210d919ebdd6296fa6b8d895f767bd544",
+      "path": "statsmodels/tsa/stattools.py",
+      "sha256": "e6a9fa11f763ebf1792100f39b7fc99a58bb8e9964d233152f956c844e3859bd",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "1ca78e1dec9dcebc55f3b96a862317f23e76422c5fc943568d955aad1f6b5fad"
+    },
+    "variables": [
+      "series",
+      "ceiling",
+      "deterministic"
+    ],
+    "request": "Run the augmented Dickey-Fuller test on series. Set ceiling as the upper bound on the lag count and deterministic as the regression trend specification. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(series, maxlag=ceiling, regression=deterministic)",
+    "newCall": "api(series, maxlag=ceiling, regression=deterministic)",
+    "note": "Same two optional parameter names are present in both declarations.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-19",
+    "repo": "pydata/xarray",
+    "license": "Apache-2.0",
+    "symbol": "DataArray.integrate",
+    "old": {
+      "tag": "v0.16.2",
+      "sha": "cc53a77ff0c8aaf8686f0b0bd7f75985b74e2054",
+      "path": "xarray/core/dataarray.py",
+      "sha256": "ec6527bbb6594c299b6a096c93c3754ec858f336583f75115e2c7a36e448f844",
+      "licensePath": "LICENSE",
+      "licenseSha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    },
+    "new": {
+      "tag": "v2025.03.1",
+      "sha": "2aa2e73c71cf5241abe9802909153dd24da2be00",
+      "path": "xarray/core/dataarray.py",
+      "sha256": "57aad2b52312007619a5e10f7ab8695875039711e65ebdc63ffed0ff84affc0b",
+      "licensePath": "LICENSE",
+      "licenseSha256": "533d735a2bbc40eccebe20014c38a2bf6fb1afd488398d2c508006496099af17"
+    },
+    "variables": [
+      "coordinate",
+      "unit"
+    ],
+    "request": "Integrate an existing DataArray along the coordinate named by coordinate. Use unit for the conversion of datetime values. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(dim=coordinate, datetime_unit=unit)",
+    "newCall": "api(coord=coordinate, datetime_unit=unit)",
+    "note": "Use a coordinate with the same name as its dimension. The target keyword changed and no compatibility decorator appears on this method.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-20",
+    "repo": "pydata/xarray",
+    "license": "Apache-2.0",
+    "symbol": "DataArray.quantile",
+    "old": {
+      "tag": "v0.16.2",
+      "sha": "cc53a77ff0c8aaf8686f0b0bd7f75985b74e2054",
+      "path": "xarray/core/dataarray.py",
+      "sha256": "ec6527bbb6594c299b6a096c93c3754ec858f336583f75115e2c7a36e448f844",
+      "licensePath": "LICENSE",
+      "licenseSha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    },
+    "new": {
+      "tag": "v2025.03.1",
+      "sha": "2aa2e73c71cf5241abe9802909153dd24da2be00",
+      "path": "xarray/core/dataarray.py",
+      "sha256": "57aad2b52312007619a5e10f7ab8695875039711e65ebdc63ffed0ff84affc0b",
+      "licensePath": "LICENSE",
+      "licenseSha256": "533d735a2bbc40eccebe20014c38a2bf6fb1afd488398d2c508006496099af17"
+    },
+    "variables": [
+      "probabilities",
+      "dimension",
+      "omit_nan"
+    ],
+    "request": "Evaluate the quantiles given by probabilities along dimension of an existing DataArray. Use omit_nan to select whether missing values are skipped. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(probabilities, dim=dimension, skipna=omit_nan)",
+    "newCall": "api(probabilities, dim=dimension, skipna=omit_nan)",
+    "note": "The retained interpolation alias is deliberately omitted. The supplied parameters remain unambiguous.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-24",
+    "repo": "plotly/plotly.py",
+    "license": "MIT",
+    "symbol": "scatter_mapbox",
+    "old": {
+      "tag": "v4.14.3",
+      "sha": "6c463ee500960000341cc735b2d95680ac48e3ad",
+      "path": "packages/python/plotly/plotly/express/_chart_types.py",
+      "sha256": "18f99e3a46a984bf4ccd164bbaac6ea6f6dc726634082c47553942b433dbab26",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "8be31ef43f091ec4449b1ef2e238d009672fc30555a5193331bd095a4fa836a6"
+    },
+    "new": {
+      "tag": "v6.2.0",
+      "sha": "12be40788fcaba7e83d9315a7817dea4a4aace95",
+      "path": "plotly/express/_chart_types.py",
+      "sha256": "ea830bb064d418887ab69b07adb16c640f3c367955ec6d2c1ba1b53546a8a43b",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "8c45d9eaf50c2f72dd9c7ab9ef440788ba58a3538484b5c51c1f17d5128752e7"
+    },
+    "variables": [
+      "table",
+      "north",
+      "east",
+      "category"
+    ],
+    "request": "Create a map scatter plot from table. Use north for latitude, east for longitude and category to color the markers. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(table, lat=north, lon=east, color=category)",
+    "newCall": "api(table, lat=north, lon=east, color=category)",
+    "note": "The module moved. The newer body adds a deprecation warning but still accepts the original argument names. No rendering or network access is required.",
+    "cohort": "A",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "sci-stable-01",
+    "repo": "scikit-learn/scikit-learn",
+    "license": "BSD-3-Clause",
+    "symbol": "make_nonnegative",
+    "old": {
+      "tag": "1.0.2",
+      "sha": "7e1e6d09bcc2eaeba98f7e737aac2ac782f0e5f1",
+      "path": "sklearn/utils/extmath.py",
+      "sha256": "f712a4afbe224aa78571dd30e1aa8970444f5870e0a592a1743362a242b931e8",
+      "licensePath": "COPYING",
+      "licenseSha256": "bc2e5553b31344779335ddadac8de6f9d12da6f4ce46e22a8e2820951a1d5458"
+    },
+    "new": {
+      "tag": "1.6.1",
+      "sha": "f159b78dc59f250cdde8fe391a21f0bc871960ad",
+      "path": "sklearn/utils/extmath.py",
+      "sha256": "140cda08f899a710ef593a9337baf4351ea7ebe1b9f0175226316b99cfa22d4f",
+      "licensePath": "COPYING",
+      "licenseSha256": "75684d16f4662ab842ed5af9482ac01939aee83c8243d89993616d959d3053f8"
+    },
+    "variables": [
+      "matrix",
+      "floor"
+    ],
+    "request": "Adjust matrix for a nonnegative representation with the minimum acceptable value set by floor. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(matrix, min_value=floor)",
+    "newCall": "api(matrix, min_value=floor)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "development"
+  },
+  {
+    "id": "sci-stable-02",
+    "repo": "pandas-dev/pandas",
+    "license": "BSD-3-Clause",
+    "symbol": "NDFrame.pop",
+    "old": {
+      "tag": "v1.4.4",
+      "sha": "ca60aab7340d9989d9428e11a51467658190bb6b",
+      "path": "pandas/core/generic.py",
+      "sha256": "9051350dc332345134afc641908ccb4d3ffb57166fab96468336479aba75bb02",
+      "licensePath": "LICENSE",
+      "licenseSha256": "989582be44f5d226df5d9bf8fe394a2333804c36ba96107aa2bde92d00b3ee9f"
+    },
+    "new": {
+      "tag": "v2.2.3",
+      "sha": "0691c5cf90477d3503834d983f69350f250a6ff7",
+      "path": "pandas/core/generic.py",
+      "sha256": "504217660fbe1aa74ff98b31bea093bd9043cd61c35aba272073464f38e46f22",
+      "licensePath": "LICENSE",
+      "licenseSha256": "533eb6d0b98e5be3ddd12dce97be35dd11282f5c47cdf8d08c81756fd5d70a26"
+    },
+    "variables": [
+      "column"
+    ],
+    "request": "Remove and return the field identified by column from the bound table. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(column)",
+    "newCall": "api(column)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "sci-stable-03",
+    "repo": "scipy/scipy",
+    "license": "BSD-3-Clause",
+    "symbol": "newton_cotes",
+    "old": {
+      "tag": "v1.10.1",
+      "sha": "c1ed5ece8ffbf05356a22a8106affcd11bd3aee0",
+      "path": "scipy/integrate/_quadrature.py",
+      "sha256": "944dcbbe8eac825688e350f3850693dcaf1da4699d626eeb8535d140a04ad015",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "86627b745e4937371bd5d3061a76b07501c0dd01e5c0ce2b2a9c25c9c1944f18"
+    },
+    "new": {
+      "tag": "v1.14.1",
+      "sha": "92d2a8592782ee19a1161d0bf3fc2241ba78bb63",
+      "path": "scipy/integrate/_quadrature.py",
+      "sha256": "c8f3365d3a909ef535cba39bbb62f195eb99be142278c46d6b1cd71c2350b5bc",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "c29fb8e5936f33237a8b15256b4c6e93037f05bbf58c3d7b5755aede4c200173"
+    },
+    "variables": [
+      "points",
+      "uniform"
+    ],
+    "request": "Generate Newton-Cotes weights from the sample points, using uniform to indicate equally spaced samples. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(points, equal=uniform)",
+    "newCall": "api(points, equal=uniform)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "development"
+  },
+  {
+    "id": "sci-stable-04",
+    "repo": "numpy/numpy",
+    "license": "BSD-3-Clause",
+    "symbol": "assert_array_max_ulp",
+    "old": {
+      "tag": "v1.26.4",
+      "sha": "9815c16f449e12915ef35a8255329ba26dacd5c0",
+      "path": "numpy/testing/_private/utils.py",
+      "sha256": "dc5ad24cc8b439da43383043a27720883433768e4d280e9855f437b8a4524277",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "263223390c43a9d4a0841e0209265fd927a198f8e89c8eee809b7437d7e5e8c2"
+    },
+    "new": {
+      "tag": "v2.4.0",
+      "sha": "c5ab79c14c98bfda1e60770ffa23a6130f8267b7",
+      "path": "numpy/testing/_private/utils.py",
+      "sha256": "d1273407548d0fd94f8d6046867616f53c11012eeae273c4a87596f1b555639b",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491"
+    },
+    "variables": [
+      "observed",
+      "expected",
+      "tolerance"
+    ],
+    "request": "Compare observed and expected arrays with tolerance as the maximum difference in floating-point units in the last place. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(observed, expected, maxulp=tolerance)",
+    "newCall": "api(observed, expected, maxulp=tolerance)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "sci-stable-05",
+    "repo": "matplotlib/matplotlib",
+    "license": "LicenseRef-Matplotlib",
+    "symbol": "Axes.get_legend_handles_labels",
+    "old": {
+      "tag": "v3.8.4",
+      "sha": "8fb842c78f1b57b13a3d0fe63e83f3d31694f887",
+      "path": "lib/matplotlib/axes/_axes.py",
+      "sha256": "60eb7923e436236bc833eaaf3a0d083bc5938db50ffa469354bbf4600d2b1b79",
+      "licensePath": "LICENSE/LICENSE",
+      "licenseSha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "new": {
+      "tag": "v3.11.0",
+      "sha": "69c7534c7b45119dd9d33d1c32a7ff4c48d8080f",
+      "path": "lib/matplotlib/axes/_axes.py",
+      "sha256": "f246237d5c9edf1b8993b2cd1fa5dccb8831e091fd721b66503e258156711cad",
+      "licensePath": "LICENSE/LICENSE",
+      "licenseSha256": "5a1a81ea301728c8bba2933da832c0cd62229daf20893a024ab3d53244468dbc"
+    },
+    "variables": [
+      "handlers"
+    ],
+    "request": "Collect the current axes legend handles and labels with handlers as the custom legend handler mapping. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(legend_handler_map=handlers)",
+    "newCall": "api(legend_handler_map=handlers)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "sci-stable-06",
+    "repo": "mwaskom/seaborn",
+    "license": "BSD-3-Clause",
+    "symbol": "relative_luminance",
+    "old": {
+      "tag": "v0.8.1",
+      "sha": "9aba35ced1a9ad9c9c66006d623d9f93d76f7796",
+      "path": "seaborn/utils.py",
+      "sha256": "f3a692425bac84e33d1d8c1440f139574e901448d1b5fd3ce73f7a5bbac75f58",
+      "licensePath": "LICENSE",
+      "licenseSha256": "e972f7b3ae32076a2d549a76ab7beed79cf912ccab06021b039ccc6ccc097781"
+    },
+    "new": {
+      "tag": "v0.13.2",
+      "sha": "9521ea1f29b5ce1df1aa2ed6f65f3bd1c63884bb",
+      "path": "seaborn/utils.py",
+      "sha256": "730bf483279b90b2f48c81567d563836debd01df7f71b5e33846ae87fd1010fc",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "357ad276e086fab501163d4e9a0ae13c2fd0647eb08d2305fbc0ca3813892601"
+    },
+    "variables": [
+      "shade"
+    ],
+    "request": "Obtain relative luminance for the input color shade. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(shade)",
+    "newCall": "api(shade)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "sci-stable-07",
+    "repo": "scikit-image/scikit-image",
+    "license": "BSD-3-Clause",
+    "symbol": "intensity_range",
+    "old": {
+      "tag": "v0.18.3",
+      "sha": "79cb22aef09dc8c03cb60f1f9d74e11a71abc17f",
+      "path": "skimage/exposure/exposure.py",
+      "sha256": "ab3961949fb301816588f09df3fe3ded66155d69563638b22e1f9c731d5f7c4b",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "8d4841b4114954c3926cb0a2274763c87c5ae5fdb2868901463f298a3a6dd401"
+    },
+    "new": {
+      "tag": "v0.24.0",
+      "sha": "a160f384523ac70173d069954b7084bee79fb68e",
+      "path": "skimage/exposure/exposure.py",
+      "sha256": "609db7603c1cddbe90e427e9317ea4dc776e308ef0348c99fb621a72b010ce06",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "51f15344f59759ed5d8ddb6dad48e8b994bdd45b050a80fe58a419bd0f98aed0"
+    },
+    "variables": [
+      "pixels",
+      "limits",
+      "clamp"
+    ],
+    "request": "Find the intensity bounds of pixels with limits as the range specification and clamp as the Boolean controlling clipping of negative intensities. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(pixels, range_values=limits, clip_negative=clamp)",
+    "newCall": "api(pixels, range_values=limits, clip_negative=clamp)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "sci-stable-08",
+    "repo": "networkx/networkx",
+    "license": "BSD-3-Clause",
+    "symbol": "create_empty_copy",
+    "old": {
+      "tag": "networkx-3.1",
+      "sha": "9210d9c5bb9875caae0c7be2214abebfdd9255d2",
+      "path": "networkx/classes/function.py",
+      "sha256": "5eab23aa07fdb1eb784af83a8ab15e8b1f27e306c8e2b35b5ebccc4d3e4a30a2",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "50b5a27cb43f7a20cede7aa7b9ab2033552e0412c9a1fde51d38885c1417e95f"
+    },
+    "new": {
+      "tag": "networkx-3.6",
+      "sha": "bb9a6ded1889f182d7a5b76831c389c335d52910",
+      "path": "networkx/classes/function.py",
+      "sha256": "a4fa72f93802df7c8d5f79cf319a128df5666a28924db7f060924c1466b7e614",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "3cf7c3a179d817b23b8b8568211769fefdf93797d207d984b8b2fa24d0220b33"
+    },
+    "variables": [
+      "graph",
+      "retain"
+    ],
+    "request": "Make an empty copy of graph, using retain to select whether graph and node attributes carry over. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(graph, with_data=retain)",
+    "newCall": "api(graph, with_data=retain)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "sci-stable-10",
+    "repo": "pydata/xarray",
+    "license": "Apache-2.0",
+    "symbol": "fillna",
+    "old": {
+      "tag": "v0.16.2",
+      "sha": "cc53a77ff0c8aaf8686f0b0bd7f75985b74e2054",
+      "path": "xarray/core/duck_array_ops.py",
+      "sha256": "e1ccb72385b7ca020de7048a5e7ccbf78fe8ef8fa9a03b7bd4045c1974457b67",
+      "licensePath": "LICENSE",
+      "licenseSha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+    },
+    "new": {
+      "tag": "v2025.03.1",
+      "sha": "2aa2e73c71cf5241abe9802909153dd24da2be00",
+      "path": "xarray/core/duck_array_ops.py",
+      "sha256": "7ec2350fe38758d7f8c52e48a794330a4d57ddfa484d995e3703bba3b3187b78",
+      "licensePath": "LICENSE",
+      "licenseSha256": "533d735a2bbc40eccebe20014c38a2bf6fb1afd488398d2c508006496099af17"
+    },
+    "variables": [
+      "values",
+      "substitute"
+    ],
+    "request": "Replace missing elements of values with substitute using the duck-array helper. Return just one bound api(...) call using every supplied variable once.",
+    "oldCall": "api(values, substitute)",
+    "newCall": "api(values, substitute)",
+    "note": "Negative control. Both pinned versions have the same file path, unique declaration and identical AST. The same call binds in each.",
+    "cohort": "A",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "b-flask-download",
+    "repo": "pallets/flask",
+    "license": "BSD-3-Clause",
+    "symbol": "send_file",
+    "old": {
+      "tag": "1.1.4",
+      "sha": "1ca199f9b38b70a4e97cb47a4252ffd7fccc008c",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+      "path": "src/flask/helpers.py",
+      "sha256": "17134b7e3f30be5a1cb51824d6d868242b3a30adb06c23babd9b4defbd24a71a"
+    },
+    "new": {
+      "tag": "3.1.0",
+      "sha": "ab8149664182b662453a563161aa89013c806dc9",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+      "path": "src/flask/helpers.py",
+      "sha256": "ee78e6ce4149beb3d242e76c80e36c810cda1ab1a9a5e04835ebca8167ac70f9"
+    },
+    "variables": [
+      "asset",
+      "download",
+      "label"
+    ],
+    "request": "Serve asset, let download control whether the response is an attachment, and use label as the suggested filename for the client.",
+    "oldCall": "api(asset, as_attachment=download, attachment_filename=label)",
+    "newCall": "api(asset, as_attachment=download, download_name=label)",
+    "note": "The client-visible filename keyword changed. The path remains the first positional argument.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-flask-messages",
+    "repo": "pallets/flask",
+    "license": "BSD-3-Clause",
+    "symbol": "get_flashed_messages",
+    "old": {
+      "tag": "1.1.4",
+      "sha": "1ca199f9b38b70a4e97cb47a4252ffd7fccc008c",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+      "path": "src/flask/helpers.py",
+      "sha256": "17134b7e3f30be5a1cb51824d6d868242b3a30adb06c23babd9b4defbd24a71a"
+    },
+    "new": {
+      "tag": "3.1.0",
+      "sha": "ab8149664182b662453a563161aa89013c806dc9",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+      "path": "src/flask/helpers.py",
+      "sha256": "ee78e6ce4149beb3d242e76c80e36c810cda1ab1a9a5e04835ebca8167ac70f9"
+    },
+    "variables": [
+      "paired",
+      "kinds"
+    ],
+    "request": "Collect flashed messages for the categories listed in kinds, returning a category alongside each message when paired is true.",
+    "oldCall": "api(with_categories=paired, category_filter=kinds)",
+    "newCall": "api(with_categories=paired, category_filter=kinds)",
+    "note": "Both keywords bind as before after a change to the function body.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-pytest-failure",
+    "repo": "pytest-dev/pytest",
+    "license": "MIT",
+    "symbol": "fail",
+    "old": {
+      "tag": "6.2.5",
+      "sha": "1569fac603d9a50022e1474b494eebf970a2a3af",
+      "licensePath": "LICENSE",
+      "licenseSha256": "7898b9b164d4f93fd9a562fd0f592935518b48c4745303964110eb7f7fe64faf",
+      "path": "src/_pytest/outcomes.py",
+      "sha256": "cc8fb8be2fd1100ea1304d57aac75de4dc393855d54cd3fe7a1ed9a89c146304"
+    },
+    "new": {
+      "tag": "8.3.5",
+      "sha": "b55ab2aabb68c0ce94c3903139b062d0c2790152",
+      "licensePath": "LICENSE",
+      "licenseSha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b",
+      "path": "src/_pytest/outcomes.py",
+      "sha256": "49e5b5e2b44a9c64adecafcdc58ec71a779da096b0147c108b66a701862e824f"
+    },
+    "variables": [
+      "details",
+      "show_stack"
+    ],
+    "request": "Fail the test with explanation details and let show_stack select whether to display a Python traceback.",
+    "oldCall": "api(msg=details, pytrace=show_stack)",
+    "newCall": "api(reason=details, pytrace=show_stack)",
+    "note": "The failure explanation keyword changed; the traceback toggle remains supported.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-pytest-optional",
+    "repo": "pytest-dev/pytest",
+    "license": "MIT",
+    "symbol": "importorskip",
+    "old": {
+      "tag": "6.2.5",
+      "sha": "1569fac603d9a50022e1474b494eebf970a2a3af",
+      "licensePath": "LICENSE",
+      "licenseSha256": "7898b9b164d4f93fd9a562fd0f592935518b48c4745303964110eb7f7fe64faf",
+      "path": "src/_pytest/outcomes.py",
+      "sha256": "cc8fb8be2fd1100ea1304d57aac75de4dc393855d54cd3fe7a1ed9a89c146304"
+    },
+    "new": {
+      "tag": "8.3.5",
+      "sha": "b55ab2aabb68c0ce94c3903139b062d0c2790152",
+      "licensePath": "LICENSE",
+      "licenseSha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b",
+      "path": "src/_pytest/outcomes.py",
+      "sha256": "49e5b5e2b44a9c64adecafcdc58ec71a779da096b0147c108b66a701862e824f"
+    },
+    "variables": [
+      "library",
+      "minimum",
+      "explanation"
+    ],
+    "request": "Import the optional module named by library, require at least version minimum and give explanation when the test is skipped.",
+    "oldCall": "api(library, minversion=minimum, reason=explanation)",
+    "newCall": "api(library, minversion=minimum, reason=explanation)",
+    "note": "The additional optional exception argument is not used by the adapter.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-marshmallow-prepare",
+    "repo": "marshmallow-code/marshmallow",
+    "license": "MIT",
+    "symbol": "pre_dump",
+    "old": {
+      "tag": "3.19.0",
+      "sha": "78edf5582ee325bba99f097cb7167ef73b6f84d8",
+      "licensePath": "LICENSE",
+      "licenseSha256": "759dc79c383ad79340c6e41f712e80407fe0d2cb3cbaad1ed98aa9c3e28a602c",
+      "path": "src/marshmallow/decorators.py",
+      "sha256": "d0895188b12b9ed519c43cb872517c8ad65deb8a9a517ca47d2fad6b39458ce2"
+    },
+    "new": {
+      "tag": "4.0.0",
+      "sha": "84b15960272c16525c945ae99749e505310612a9",
+      "licensePath": "LICENSE",
+      "licenseSha256": "906b5d9051e426144cb173ad911667b8ebd05a9c584c2c26c135b32a3ed12001",
+      "path": "src/marshmallow/decorators.py",
+      "sha256": "0b00f7eee8a1f1ccaabb0606bfea8a54f514b4a9a3e2d81ab38e402b04dd9599"
+    },
+    "variables": [
+      "hook",
+      "batch"
+    ],
+    "request": "Register hook to run before serialization. Let batch control receiving the whole input collection at once rather than individual elements.",
+    "oldCall": "api(hook, pass_many=batch)",
+    "newCall": "api(hook, pass_collection=batch)",
+    "note": "The collection-handling flag was renamed and is keyword-only in 4.0.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-marshmallow-serialize",
+    "repo": "marshmallow-code/marshmallow",
+    "license": "MIT",
+    "symbol": "Schema.dump",
+    "old": {
+      "tag": "3.19.0",
+      "sha": "78edf5582ee325bba99f097cb7167ef73b6f84d8",
+      "licensePath": "LICENSE",
+      "licenseSha256": "759dc79c383ad79340c6e41f712e80407fe0d2cb3cbaad1ed98aa9c3e28a602c",
+      "path": "src/marshmallow/schema.py",
+      "sha256": "8b38bf2893fbd92cbe3b2e93d957c16c32e250eb77bfcef1f009052e86c10aa1"
+    },
+    "new": {
+      "tag": "4.0.0",
+      "sha": "84b15960272c16525c945ae99749e505310612a9",
+      "licensePath": "LICENSE",
+      "licenseSha256": "906b5d9051e426144cb173ad911667b8ebd05a9c584c2c26c135b32a3ed12001",
+      "path": "src/marshmallow/schema.py",
+      "sha256": "7c8175337252f30c0dc6bcdc84fec786bb5c0c49fe2ab2ebba32ea6a503ce12f"
+    },
+    "variables": [
+      "payload",
+      "batch"
+    ],
+    "request": "Serialize payload through the bound schema method. Use batch to indicate whether the input contains multiple records.",
+    "oldCall": "api(payload, many=batch)",
+    "newCall": "api(payload, many=batch)",
+    "note": "The cardinality flag still needs a keyword despite implementation changes.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-jinja-indent",
+    "repo": "pallets/jinja",
+    "license": "BSD-3-Clause",
+    "symbol": "do_indent",
+    "old": {
+      "tag": "2.9.6",
+      "sha": "d78a1b079cd985eea7d636f79124ab4fc44cb538",
+      "licensePath": "LICENSE",
+      "licenseSha256": "26fcd436fdc8a39d44896ac03e6f1dfd25e38499c48f20d8bc1dd3bf0aaa8a5b",
+      "path": "jinja2/filters.py",
+      "sha256": "d4e60687237ce3256615420ec0935157f4ada9309f3e19d12df2539966c47bff"
+    },
+    "new": {
+      "tag": "3.1.6",
+      "sha": "15206881c006c79667fe5154fe80c01c65410679",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "path": "src/jinja2/filters.py",
+      "sha256": "3d0fc481df67f634a0b671906321782b98f69d8c21508ba584f9f28a691dafe9"
+    },
+    "variables": [
+      "body",
+      "columns",
+      "leading"
+    ],
+    "request": "Indent body by columns spaces. Use leading to decide whether to include the initial line.",
+    "oldCall": "api(body, width=columns, indentfirst=leading)",
+    "newCall": "api(body, width=columns, first=leading)",
+    "note": "The filter documents a rename of the option controlling whether to indent the initial line. The source file also moved under src.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-jinja-wrap",
+    "repo": "pallets/jinja",
+    "license": "BSD-3-Clause",
+    "symbol": "do_wordwrap",
+    "old": {
+      "tag": "2.9.6",
+      "sha": "d78a1b079cd985eea7d636f79124ab4fc44cb538",
+      "licensePath": "LICENSE",
+      "licenseSha256": "26fcd436fdc8a39d44896ac03e6f1dfd25e38499c48f20d8bc1dd3bf0aaa8a5b",
+      "path": "jinja2/filters.py",
+      "sha256": "d4e60687237ce3256615420ec0935157f4ada9309f3e19d12df2539966c47bff"
+    },
+    "new": {
+      "tag": "3.1.6",
+      "sha": "15206881c006c79667fe5154fe80c01c65410679",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "path": "src/jinja2/filters.py",
+      "sha256": "3d0fc481df67f634a0b671906321782b98f69d8c21508ba584f9f28a691dafe9"
+    },
+    "variables": [
+      "runtime",
+      "body",
+      "columns",
+      "delimiter"
+    ],
+    "request": "Invoke the filter directly with template environment runtime and text body. Wrap at columns characters and join the resulting lines with delimiter.",
+    "oldCall": "api(runtime, body, width=columns, wrapstring=delimiter)",
+    "newCall": "api(runtime, body, width=columns, wrapstring=delimiter)",
+    "note": "The environment argument is explicit on the underlying function. An additional optional hyphen flag is not needed.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-fastapi-encode",
+    "repo": "fastapi/fastapi",
+    "license": "MIT",
+    "symbol": "jsonable_encoder",
+    "old": {
+      "tag": "0.53.0",
+      "sha": "56e43ba204e6a7f2f7468d55c8cc835e7b5616c7",
+      "licensePath": "LICENSE",
+      "licenseSha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "path": "fastapi/encoders.py",
+      "sha256": "28049faeb1acfb5354f6cb7d7a6aa4f3f3d27e78daf5721531e52adfc4cd5475"
+    },
+    "new": {
+      "tag": "0.115.14",
+      "sha": "ebdeda2de6e17036e3048940b7a9e725ef6a95b7",
+      "licensePath": "LICENSE",
+      "licenseSha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "path": "fastapi/encoders.py",
+      "sha256": "2efc1898578ecf8b55c2f801a02e6bbd99dbafb859afbdca1ab53c3bbcd2a6d5"
+    },
+    "variables": [
+      "payload",
+      "sparse"
+    ],
+    "request": "Encode payload for JSON, using sparse to omit the fields that the model creator did not explicitly provide. Keep fields explicitly set to defaults.",
+    "oldCall": "api(payload, skip_defaults=sparse)",
+    "newCall": "api(payload, exclude_unset=sparse)",
+    "note": "The old deprecated switch explicitly maps to the omitted-field filter. Excluding all default-valued fields would have a different meaning.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-fastapi-aliases",
+    "repo": "fastapi/fastapi",
+    "license": "MIT",
+    "symbol": "jsonable_encoder",
+    "old": {
+      "tag": "0.53.0",
+      "sha": "56e43ba204e6a7f2f7468d55c8cc835e7b5616c7",
+      "licensePath": "LICENSE",
+      "licenseSha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "path": "fastapi/encoders.py",
+      "sha256": "28049faeb1acfb5354f6cb7d7a6aa4f3f3d27e78daf5721531e52adfc4cd5475"
+    },
+    "new": {
+      "tag": "0.115.14",
+      "sha": "ebdeda2de6e17036e3048940b7a9e725ef6a95b7",
+      "licensePath": "LICENSE",
+      "licenseSha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+      "path": "fastapi/encoders.py",
+      "sha256": "2efc1898578ecf8b55c2f801a02e6bbd99dbafb859afbdca1ab53c3bbcd2a6d5"
+    },
+    "variables": [
+      "payload",
+      "selected",
+      "aliases"
+    ],
+    "request": "Encode payload for JSON, keeping only the fields identified by selected and letting aliases choose serialized alias names.",
+    "oldCall": "api(payload, include=selected, by_alias=aliases)",
+    "newCall": "api(payload, include=selected, by_alias=aliases)",
+    "note": "Different task on the same callable. Both options retain their names.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-sqlalchemy-merge",
+    "repo": "sqlalchemy/sqlalchemy",
+    "license": "MIT",
+    "symbol": "Session.merge",
+    "old": {
+      "tag": "rel_1_3_24",
+      "sha": "ee17cbad9ed4adbc1a6a1b6273ad1ded66e25d99",
+      "licensePath": "LICENSE",
+      "licenseSha256": "ffe0c22b926fb02d28bccb20a1cb9e2564eed66fcf49e4efeebf281c4fa97fa7",
+      "path": "lib/sqlalchemy/orm/session.py",
+      "sha256": "75fc4fba292f3c1d66177dca67cb9ef865d50ef4adb8fd8b3c5a2e880b627d07"
+    },
+    "new": {
+      "tag": "rel_2_0_36",
+      "sha": "66e31814644bad95c8cda853f03088f59be0053d",
+      "licensePath": "LICENSE",
+      "licenseSha256": "3c0f59ab887d041de6a4e52ffe3e9edb5d9522de909fae9a6cd7adb6e7be3293",
+      "path": "lib/sqlalchemy/orm/session.py",
+      "sha256": "09925343ec0fc08cb473700c1718099c181a7ede9e11fe09cdc08b71a6824a38"
+    },
+    "variables": [
+      "entity",
+      "fetch"
+    ],
+    "request": "Merge entity into the session. Let fetch decide whether to reconcile it against data from the database.",
+    "oldCall": "api(entity, fetch)",
+    "newCall": "api(entity, load=fetch)",
+    "note": "The second argument switched from positional-or-keyword to keyword-only.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-sqlalchemy-dirty",
+    "repo": "sqlalchemy/sqlalchemy",
+    "license": "MIT",
+    "symbol": "Session.is_modified",
+    "old": {
+      "tag": "rel_1_3_24",
+      "sha": "ee17cbad9ed4adbc1a6a1b6273ad1ded66e25d99",
+      "licensePath": "LICENSE",
+      "licenseSha256": "ffe0c22b926fb02d28bccb20a1cb9e2564eed66fcf49e4efeebf281c4fa97fa7",
+      "path": "lib/sqlalchemy/orm/session.py",
+      "sha256": "75fc4fba292f3c1d66177dca67cb9ef865d50ef4adb8fd8b3c5a2e880b627d07"
+    },
+    "new": {
+      "tag": "rel_2_0_36",
+      "sha": "66e31814644bad95c8cda853f03088f59be0053d",
+      "licensePath": "LICENSE",
+      "licenseSha256": "3c0f59ab887d041de6a4e52ffe3e9edb5d9522de909fae9a6cd7adb6e7be3293",
+      "path": "lib/sqlalchemy/orm/session.py",
+      "sha256": "09925343ec0fc08cb473700c1718099c181a7ede9e11fe09cdc08b71a6824a38"
+    },
+    "variables": [
+      "entity",
+      "relations"
+    ],
+    "request": "Check whether entity has changes in this session. Let relations decide whether modifications of collection-valued relationships count.",
+    "oldCall": "api(entity, include_collections=relations)",
+    "newCall": "api(entity, include_collections=relations)",
+    "note": "The removed legacy passive flag is not part of this adapter.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-click-echo",
+    "repo": "pallets/click",
+    "license": "BSD-3-Clause",
+    "symbol": "echo",
+    "old": {
+      "tag": "7.1.2",
+      "sha": "1784558ed7c75c65764d2a434bd9cbb206ca939d",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "path": "src/click/utils.py",
+      "sha256": "e1511c27b8841f08e716ecc4b91b644fdf68e551b7cea483ed0d82573bf5dd65"
+    },
+    "new": {
+      "tag": "8.2.1",
+      "sha": "fd183b2ced1cb5857784fe7fb22f4982f671f098",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+      "path": "src/click/utils.py",
+      "sha256": "6f5326faeb040c11ed13070f96d3c89f7cd22b89f0d8a4e9e460bbfe849394ba"
+    },
+    "variables": [
+      "text",
+      "stream",
+      "terminate",
+      "tint"
+    ],
+    "request": "Write text to stream, using terminate for a trailing newline and tint to control color processing.",
+    "oldCall": "api(text, file=stream, nl=terminate, color=tint)",
+    "newCall": "api(text, file=stream, nl=terminate, color=tint)",
+    "note": "The stream, trailing newline and color flags remain available.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-django-slug",
+    "repo": "django/django",
+    "license": "BSD-3-Clause",
+    "symbol": "slugify",
+    "old": {
+      "tag": "2.2.28",
+      "sha": "5c3300027b30c1b498d99010f7d618316f685045",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+      "path": "django/utils/text.py",
+      "sha256": "1f49ef5321caed70fff3057bb2c12df1fec8c1a2bd9ad03f82fad970b97d93a2"
+    },
+    "new": {
+      "tag": "5.2.1",
+      "sha": "bc833e8883db4a333a6485d91637b78c85e2b13b",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+      "path": "django/utils/text.py",
+      "sha256": "b5894a19094ce4a3b2044aac5b785ef72786081a0348f3d4fb690966608d11be"
+    },
+    "variables": [
+      "caption",
+      "international"
+    ],
+    "request": "Convert caption to a URL slug. Use international to allow letters beyond the ASCII set.",
+    "oldCall": "api(caption, allow_unicode=international)",
+    "newCall": "api(caption, allow_unicode=international)",
+    "note": "The direct arguments remain valid although the body changed. Changes in output string normalization are outside the check.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-werkzeug-redirect",
+    "repo": "pallets/werkzeug",
+    "license": "BSD-3-Clause",
+    "symbol": "redirect",
+    "old": {
+      "tag": "2.0.3",
+      "sha": "38e655ec8a7a7d357143f2c83db582526b3f8b95",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "path": "src/werkzeug/utils.py",
+      "sha256": "0ff76708b51fa1d4389341914a99c8eaa0e8568697efe0f36b9edbc7bb1a6c6d"
+    },
+    "new": {
+      "tag": "3.1.3",
+      "sha": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "path": "src/werkzeug/utils.py",
+      "sha256": "d52b54a88e396dcc49c78b23f35a953d01f95fc56e5a0b4809588923f04a83e7"
+    },
+    "variables": [
+      "destination",
+      "status",
+      "factory"
+    ],
+    "request": "Redirect to destination with the HTTP status held in status, constructing the result with the response class factory.",
+    "oldCall": "api(destination, code=status, Response=factory)",
+    "newCall": "api(destination, code=status, Response=factory)",
+    "note": "The optional response class argument remains case-sensitive.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-starlette-file",
+    "repo": "Kludex/starlette",
+    "license": "BSD-3-Clause",
+    "symbol": "FileResponse.__init__",
+    "old": {
+      "tag": "0.27.0",
+      "sha": "0c4b68ac4e179a788e38bac28f299dcad0f36e99",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "path": "starlette/responses.py",
+      "sha256": "ae4ff1a1e034021bebf4fc8752b53706803f559cd5ecf85341939391b064324e"
+    },
+    "new": {
+      "tag": "0.46.1",
+      "sha": "df754caeff0eb6dbdf749c43a8501395f6c0d455",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "path": "starlette/responses.py",
+      "sha256": "ffd3d60c2a68a99cd3f62553c0b36e438ed1b8c4f3a7a35b4a49da5b89692703"
+    },
+    "variables": [
+      "asset",
+      "label",
+      "extra"
+    ],
+    "request": "Initialize a file response for asset. Set the suggested client filename from label and pass extra as the response headers.",
+    "oldCall": "api(asset, filename=label, headers=extra)",
+    "newCall": "api(asset, filename=label, headers=extra)",
+    "note": "The constructor is treated as bound. The path, filename and headers remain accepted.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-rich-layout",
+    "repo": "Textualize/rich",
+    "license": "MIT",
+    "symbol": "ConsoleOptions.update",
+    "old": {
+      "tag": "v9.0.1",
+      "sha": "9f2a426ea7b27e9ef41bb08bff7b0481d4755aa6",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9542b64d6f2a0b52fb9f0e45e7b236706fb59092c2de2a2b002bf5f36fb2f43c",
+      "path": "rich/console.py",
+      "sha256": "ff55e8c9b5b5e595a921930acb7d9071c9dd60571fce86b0c4f52ebd458355dc"
+    },
+    "new": {
+      "tag": "v13.9.4",
+      "sha": "43d3b04725ab9731727fb1126e35980c62f32377",
+      "licensePath": "LICENSE",
+      "licenseSha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "path": "rich/console.py",
+      "sha256": "ce04b0bd10cf8835e1eb043f91b9cd4b17dffaceeeba58d599a4dea183f287a1"
+    },
+    "variables": [
+      "columns",
+      "floor",
+      "ceiling"
+    ],
+    "request": "Update the console layout so the desired number of columns uses columns, with lower bound floor and upper bound ceiling.",
+    "oldCall": "api(columns, floor, ceiling)",
+    "newCall": "api(width=columns, min_width=floor, max_width=ceiling)",
+    "note": "The previously positional layout constraints are now keyword-only.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-rich-style",
+    "repo": "Textualize/rich",
+    "license": "MIT",
+    "symbol": "Text.stylize",
+    "old": {
+      "tag": "v9.0.1",
+      "sha": "9f2a426ea7b27e9ef41bb08bff7b0481d4755aa6",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9542b64d6f2a0b52fb9f0e45e7b236706fb59092c2de2a2b002bf5f36fb2f43c",
+      "path": "rich/text.py",
+      "sha256": "db341f5ffb97cddd74c94748f976937323daa1f8166a962ab82fb20f5e372db8"
+    },
+    "new": {
+      "tag": "v13.9.4",
+      "sha": "43d3b04725ab9731727fb1126e35980c62f32377",
+      "licensePath": "LICENSE",
+      "licenseSha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "path": "rich/text.py",
+      "sha256": "bfebc2386f204bf0f940384e854d7de3bf3ec842460172958bc89808293b3bf3"
+    },
+    "variables": [
+      "decoration",
+      "left",
+      "right"
+    ],
+    "request": "Apply decoration to the text range from left up to but excluding right.",
+    "oldCall": "api(decoration, start=left, end=right)",
+    "newCall": "api(decoration, start=left, end=right)",
+    "note": "The same half-open text slice arguments remain accepted.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-sphinx-native",
+    "repo": "sphinx-doc/sphinx",
+    "license": "BSD-2-Clause",
+    "symbol": "os_path",
+    "old": {
+      "tag": "v4.5.0",
+      "sha": "2329fdef8c20c6c75194f5d842b8f62ebad5c79d",
+      "licensePath": "LICENSE",
+      "licenseSha256": "1e6eaa582fc96e43572795f447085aa8d5781ce6af0fc2676b3c2f1d2dda60d2",
+      "path": "sphinx/util/osutil.py",
+      "sha256": "346303194626ebdb8759f6c6dc44567779dec13b817931cdda137537437de27a"
+    },
+    "new": {
+      "tag": "v8.2.3",
+      "sha": "847ad0c991e21db9daa02fec09acbd456f353300",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "64c96919bbaf3a13baa0f10e418cc1fc88768ce1b9c07f5b7bf49f0fb23db106",
+      "path": "sphinx/util/osutil.py",
+      "sha256": "564357b4b80f40f26ca13aeb1f0ed9a116226a11620e5e0d8a935181f960024d"
+    },
+    "variables": [
+      "canonical"
+    ],
+    "request": "Translate the Sphinx-style slash-separated string canonical to the host operating system path format.",
+    "oldCall": "api(canonicalpath=canonical)",
+    "newCall": "api(canonical)",
+    "note": "The renamed argument is now positional-only. The old combined license assigns BSD-2-Clause to Sphinx itself.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-sphinx-copy",
+    "repo": "sphinx-doc/sphinx",
+    "license": "BSD-2-Clause",
+    "symbol": "copyfile",
+    "old": {
+      "tag": "v4.5.0",
+      "sha": "2329fdef8c20c6c75194f5d842b8f62ebad5c79d",
+      "licensePath": "LICENSE",
+      "licenseSha256": "1e6eaa582fc96e43572795f447085aa8d5781ce6af0fc2676b3c2f1d2dda60d2",
+      "path": "sphinx/util/osutil.py",
+      "sha256": "346303194626ebdb8759f6c6dc44567779dec13b817931cdda137537437de27a"
+    },
+    "new": {
+      "tag": "v8.2.3",
+      "sha": "847ad0c991e21db9daa02fec09acbd456f353300",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "64c96919bbaf3a13baa0f10e418cc1fc88768ce1b9c07f5b7bf49f0fb23db106",
+      "path": "sphinx/util/osutil.py",
+      "sha256": "564357b4b80f40f26ca13aeb1f0ed9a116226a11620e5e0d8a935181f960024d"
+    },
+    "variables": [
+      "origin",
+      "target"
+    ],
+    "request": "Copy a file from origin into target, using the default policy for overwriting.",
+    "oldCall": "api(origin, dest=target)",
+    "newCall": "api(origin, dest=target)",
+    "note": "The new optional force parameter does not affect the validity of this call.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-attrs-convert",
+    "repo": "python-attrs/attrs",
+    "license": "MIT",
+    "symbol": "asdict",
+    "old": {
+      "tag": "21.4.0",
+      "sha": "2de90143100e713d8ae6b5d1adb5e1e879af01fb",
+      "licensePath": "LICENSE",
+      "licenseSha256": "bf659a28b49240602f56bbdf490cbe2ec509b15b98f99d7b19a52c740e327863",
+      "path": "src/attr/_funcs.py",
+      "sha256": "b26fc3d76cb6232456fdb0a747b33e3bb539a876a2797af407320dc09eff2b7f"
+    },
+    "new": {
+      "tag": "25.3.0",
+      "sha": "3dca08ce5bbe673d7df25f44f3dda92505d1043d",
+      "licensePath": "LICENSE",
+      "licenseSha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f",
+      "path": "src/attr/_funcs.py",
+      "sha256": "e7eb54289b69de1e44979e4470397a1965c5a7af1f4fc0fc53bb8244deb8f7b2"
+    },
+    "variables": [
+      "record",
+      "nested",
+      "predicate",
+      "keep_types"
+    ],
+    "request": "Convert record into a dictionary. Use nested for recursive conversion, predicate to select attributes, and keep_types to retain collection types.",
+    "oldCall": "api(record, recurse=nested, filter=predicate, retain_collection_types=keep_types)",
+    "newCall": "api(record, recurse=nested, filter=predicate, retain_collection_types=keep_types)",
+    "note": "All selected option names have stable binding.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-pydantic-dict",
+    "repo": "pydantic/pydantic",
+    "license": "MIT",
+    "symbol": "BaseModel.dict",
+    "old": {
+      "tag": "v1.10.15",
+      "sha": "5476a758c8ac59887dbfa3aa1c3481d0a0e20837",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9e3946690ac88b6b73e8f001a0586af13568be8852fd514e4393f39761764387",
+      "path": "pydantic/main.py",
+      "sha256": "e5d713ebc3316c8dd682e4b5f78a724185065dbddadd49319eada3ce88bf4978"
+    },
+    "new": {
+      "tag": "v2.11.3",
+      "sha": "876bf76f34f9ab313923a3428a4d4aaf00144f43",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+      "path": "pydantic/main.py",
+      "sha256": "c312ba95558e812142af33e6e12137b237b634687c8b3a35b0f3700382e5dfde"
+    },
+    "variables": [
+      "aliases",
+      "sparse"
+    ],
+    "request": "Use the bound dictionary export method. Let aliases select serialized aliases and sparse omit fields never explicitly supplied, preserving explicitly assigned default values.",
+    "oldCall": "api(by_alias=aliases, skip_defaults=sparse)",
+    "newCall": "api(by_alias=aliases, exclude_unset=sparse)",
+    "note": "The v1 method maps its deprecated switch to the omitted-field option. The v2 compatibility method is itself deprecated but its signature is checked here.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-pydantic-copy",
+    "repo": "pydantic/pydantic",
+    "license": "MIT",
+    "symbol": "BaseModel.copy",
+    "old": {
+      "tag": "v1.10.15",
+      "sha": "5476a758c8ac59887dbfa3aa1c3481d0a0e20837",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9e3946690ac88b6b73e8f001a0586af13568be8852fd514e4393f39761764387",
+      "path": "pydantic/main.py",
+      "sha256": "e5d713ebc3316c8dd682e4b5f78a724185065dbddadd49319eada3ce88bf4978"
+    },
+    "new": {
+      "tag": "v2.11.3",
+      "sha": "876bf76f34f9ab313923a3428a4d4aaf00144f43",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+      "path": "pydantic/main.py",
+      "sha256": "c312ba95558e812142af33e6e12137b237b634687c8b3a35b0f3700382e5dfde"
+    },
+    "variables": [
+      "edits",
+      "clone_nested"
+    ],
+    "request": "Duplicate this model with the bound copy method. Apply edits to the duplicate and let clone_nested decide whether nested objects are also cloned.",
+    "oldCall": "api(update=edits, deep=clone_nested)",
+    "newCall": "api(update=edits, deep=clone_nested)",
+    "note": "Both selected parameters remain in the v2 compatibility method, which is deprecated.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-black-format",
+    "repo": "psf/black",
+    "license": "MIT",
+    "symbol": "format_file_contents",
+    "old": {
+      "tag": "22.3.0",
+      "sha": "ae2c0758c9e61a385df9700dc9c231bf54887041",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9c0428f0c3b4779850cf5bd96e11aaa8afc72d4a86d4a36223d7aba2e58d6e00",
+      "path": "src/black/__init__.py",
+      "sha256": "2033dc65e46cae465d5ccee95bc6a7b230a0325b986eb78e7e1ca63b97944de5"
+    },
+    "new": {
+      "tag": "25.1.0",
+      "sha": "8a737e727ac5ab2f1d4cf5876720ed276dc8dc4b",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9c0428f0c3b4779850cf5bd96e11aaa8afc72d4a86d4a36223d7aba2e58d6e00",
+      "path": "src/black/__init__.py",
+      "sha256": "338f86433b0ef7f39d856d04a1f42b916de7e59d71510fff92a8d47e200ed796"
+    },
+    "variables": [
+      "program",
+      "quick",
+      "settings"
+    ],
+    "request": "Format the Python source program. Use quick to bypass additional correctness checks and settings as the formatting configuration object.",
+    "oldCall": "api(program, fast=quick, mode=settings)",
+    "newCall": "api(program, fast=quick, mode=settings)",
+    "note": "An added optional line range does not change the arguments used here.",
+    "cohort": "B",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "b-typer-callback",
+    "repo": "fastapi/typer",
+    "license": "MIT",
+    "symbol": "Typer.callback",
+    "old": {
+      "tag": "0.7.0",
+      "sha": "6c5698fc909e0a2e4a85dcfc59f059b2c3b093e8",
+      "licensePath": "LICENSE",
+      "licenseSha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49",
+      "path": "typer/main.py",
+      "sha256": "6cd40c7d3f2f006db2586d3085307ccc5124aab5212e1475590d7a6db0c64c6a"
+    },
+    "new": {
+      "tag": "0.16.0",
+      "sha": "9138340f90258c9ef42a5159fc6bebc7373dbdf8",
+      "licensePath": "LICENSE",
+      "licenseSha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49",
+      "path": "typer/main.py",
+      "sha256": "5296f686b5e2772cc2912650e417438a91b7738291539bfb2fe7d5fbd6f5f4cc"
+    },
+    "variables": [
+      "run_alone",
+      "description",
+      "omit"
+    ],
+    "request": "Build the callback decorator. Let run_alone allow invocation without a subcommand, use description as the command help, and let omit hide the command from listings.",
+    "oldCall": "api(invoke_without_command=run_alone, help=description, hidden=omit)",
+    "newCall": "api(invoke_without_command=run_alone, help=description, hidden=omit)",
+    "note": "The removed positional name option is not necessary for this call.",
+    "cohort": "B",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "b-django-wrap",
+    "repo": "django/django",
+    "license": "BSD-3-Clause",
+    "symbol": "avoid_wrapping",
+    "old": {
+      "tag": "2.2.28",
+      "sha": "5c3300027b30c1b498d99010f7d618316f685045",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+      "path": "django/utils/html.py",
+      "sha256": "6a75fca729c50a086b75bae6e5e341c7047473968f14fcae9940b84767be777a"
+    },
+    "new": {
+      "tag": "5.2.1",
+      "sha": "bc833e8883db4a333a6485d91637b78c85e2b13b",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+      "path": "django/utils/html.py",
+      "sha256": "28c0474e3e28d3fa7c416b3fac49a6b751ce9e001f0547dcebafda8c0fad4704"
+    },
+    "variables": [
+      "phrase"
+    ],
+    "request": "Replace ordinary spaces in phrase with nonbreaking spaces to keep the phrase on one line.",
+    "oldCall": "api(phrase)",
+    "newCall": "api(phrase)",
+    "note": "Secondary control added after the primary cohort was frozen. Unchanged anchor in a changed file.",
+    "cohort": "B",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "b-werkzeug-media",
+    "repo": "pallets/werkzeug",
+    "license": "BSD-3-Clause",
+    "symbol": "get_content_type",
+    "old": {
+      "tag": "2.0.3",
+      "sha": "38e655ec8a7a7d357143f2c83db582526b3f8b95",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "path": "src/werkzeug/utils.py",
+      "sha256": "0ff76708b51fa1d4389341914a99c8eaa0e8568697efe0f36b9edbc7bb1a6c6d"
+    },
+    "new": {
+      "tag": "3.1.3",
+      "sha": "6389612fd1ee1bd93579eed5026e8fd471d04abd",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+      "path": "src/werkzeug/utils.py",
+      "sha256": "d52b54a88e396dcc49c78b23f35a953d01f95fc56e5a0b4809588923f04a83e7"
+    },
+    "variables": [
+      "media",
+      "encoding"
+    ],
+    "request": "Build the content type string for media using encoding when an encoding is appropriate.",
+    "oldCall": "api(media, charset=encoding)",
+    "newCall": "api(media, charset=encoding)",
+    "note": "Secondary control added after the primary cohort was frozen. Unchanged anchor in a changed file.",
+    "cohort": "B",
+    "control": true,
+    "split": "development"
+  },
+  {
+    "id": "b-starlette-json",
+    "repo": "Kludex/starlette",
+    "license": "BSD-3-Clause",
+    "symbol": "JSONResponse.render",
+    "old": {
+      "tag": "0.27.0",
+      "sha": "0c4b68ac4e179a788e38bac28f299dcad0f36e99",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "path": "starlette/responses.py",
+      "sha256": "ae4ff1a1e034021bebf4fc8752b53706803f559cd5ecf85341939391b064324e"
+    },
+    "new": {
+      "tag": "0.46.1",
+      "sha": "df754caeff0eb6dbdf749c43a8501395f6c0d455",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+      "path": "starlette/responses.py",
+      "sha256": "ffd3d60c2a68a99cd3f62553c0b36e438ed1b8c4f3a7a35b4a49da5b89692703"
+    },
+    "variables": [
+      "payload"
+    ],
+    "request": "Render payload as bytes using the bound JSON response rendering method.",
+    "oldCall": "api(payload)",
+    "newCall": "api(payload)",
+    "note": "Secondary control added after the primary cohort was frozen. Unchanged anchor in a changed file.",
+    "cohort": "B",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "b-rich-pad",
+    "repo": "Textualize/rich",
+    "license": "MIT",
+    "symbol": "Text.pad_left",
+    "old": {
+      "tag": "v9.0.1",
+      "sha": "9f2a426ea7b27e9ef41bb08bff7b0481d4755aa6",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9542b64d6f2a0b52fb9f0e45e7b236706fb59092c2de2a2b002bf5f36fb2f43c",
+      "path": "rich/text.py",
+      "sha256": "db341f5ffb97cddd74c94748f976937323daa1f8166a962ab82fb20f5e372db8"
+    },
+    "new": {
+      "tag": "v13.9.4",
+      "sha": "43d3b04725ab9731727fb1126e35980c62f32377",
+      "licensePath": "LICENSE",
+      "licenseSha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+      "path": "rich/text.py",
+      "sha256": "bfebc2386f204bf0f940384e854d7de3bf3ec842460172958bc89808293b3bf3"
+    },
+    "variables": [
+      "amount",
+      "fill"
+    ],
+    "request": "Prefix the text with amount copies of the single glyph fill.",
+    "oldCall": "api(amount, character=fill)",
+    "newCall": "api(amount, character=fill)",
+    "note": "Secondary control added after the primary cohort was frozen. Unchanged anchor in a changed file.",
+    "cohort": "B",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "b-sphinx-event",
+    "repo": "sphinx-doc/sphinx",
+    "license": "BSD-2-Clause",
+    "symbol": "Sphinx.add_event",
+    "old": {
+      "tag": "v4.5.0",
+      "sha": "2329fdef8c20c6c75194f5d842b8f62ebad5c79d",
+      "licensePath": "LICENSE",
+      "licenseSha256": "1e6eaa582fc96e43572795f447085aa8d5781ce6af0fc2676b3c2f1d2dda60d2",
+      "path": "sphinx/application.py",
+      "sha256": "5c995535da18f53b7779b905d54f82006721a81d6edbbc31b7d4327495cbe14e"
+    },
+    "new": {
+      "tag": "v8.2.3",
+      "sha": "847ad0c991e21db9daa02fec09acbd456f353300",
+      "licensePath": "LICENSE.rst",
+      "licenseSha256": "64c96919bbaf3a13baa0f10e418cc1fc88768ce1b9c07f5b7bf49f0fb23db106",
+      "path": "sphinx/application.py",
+      "sha256": "82323f4afdc901151468648fbda2652794ccf3fb5c903567874741912c5971a2"
+    },
+    "variables": [
+      "event"
+    ],
+    "request": "Register event with the documentation builder so it can be emitted later.",
+    "oldCall": "api(event)",
+    "newCall": "api(event)",
+    "note": "Secondary control added after the primary cohort was frozen. Unchanged anchor in a changed file.",
+    "cohort": "B",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "b-black-cell",
+    "repo": "psf/black",
+    "license": "MIT",
+    "symbol": "format_cell",
+    "old": {
+      "tag": "22.3.0",
+      "sha": "ae2c0758c9e61a385df9700dc9c231bf54887041",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9c0428f0c3b4779850cf5bd96e11aaa8afc72d4a86d4a36223d7aba2e58d6e00",
+      "path": "src/black/__init__.py",
+      "sha256": "2033dc65e46cae465d5ccee95bc6a7b230a0325b986eb78e7e1ca63b97944de5"
+    },
+    "new": {
+      "tag": "25.1.0",
+      "sha": "8a737e727ac5ab2f1d4cf5876720ed276dc8dc4b",
+      "licensePath": "LICENSE",
+      "licenseSha256": "9c0428f0c3b4779850cf5bd96e11aaa8afc72d4a86d4a36223d7aba2e58d6e00",
+      "path": "src/black/__init__.py",
+      "sha256": "338f86433b0ef7f39d856d04a1f42b916de7e59d71510fff92a8d47e200ed796"
+    },
+    "variables": [
+      "cell",
+      "quick",
+      "settings"
+    ],
+    "request": "Format the notebook source in cell. Use quick to bypass additional checks and settings as the formatter configuration.",
+    "oldCall": "api(cell, fast=quick, mode=settings)",
+    "newCall": "api(cell, fast=quick, mode=settings)",
+    "note": "Secondary control added after the primary cohort was frozen. Unchanged anchor in a changed file.",
+    "cohort": "B",
+    "control": true,
+    "split": "development"
+  },
+  {
+    "id": "b-typer-command",
+    "repo": "fastapi/typer",
+    "license": "MIT",
+    "symbol": "get_command_from_info",
+    "old": {
+      "tag": "0.7.0",
+      "sha": "6c5698fc909e0a2e4a85dcfc59f059b2c3b093e8",
+      "licensePath": "LICENSE",
+      "licenseSha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49",
+      "path": "typer/main.py",
+      "sha256": "6cd40c7d3f2f006db2586d3085307ccc5124aab5212e1475590d7a6db0c64c6a"
+    },
+    "new": {
+      "tag": "0.16.0",
+      "sha": "9138340f90258c9ef42a5159fc6bebc7373dbdf8",
+      "licensePath": "LICENSE",
+      "licenseSha256": "58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49",
+      "path": "typer/main.py",
+      "sha256": "5296f686b5e2772cc2912650e417438a91b7738291539bfb2fe7d5fbd6f5f4cc"
+    },
+    "variables": [
+      "descriptor",
+      "concise",
+      "markup"
+    ],
+    "request": "Construct the CLI command defined by descriptor. Configure compact exception display with concise and the help markup style with markup.",
+    "oldCall": "api(descriptor, pretty_exceptions_short=concise, rich_markup_mode=markup)",
+    "newCall": "api(descriptor, pretty_exceptions_short=concise, rich_markup_mode=markup)",
+    "note": "Secondary control added after the primary cohort was frozen. Unchanged anchor in a changed file.",
+    "cohort": "B",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "c00-change",
+    "repo": "encode/httpx",
+    "license": "BSD-3-Clause",
+    "symbol": "get",
+    "old": {
+      "tag": "0.23.3",
+      "sha": "08a557e3e2b9220b90ee21238e316206ffa65d36",
+      "path": "httpx/_api.py",
+      "sha256": "71553d12bcda5ef7b9aeaa0fa121ebf7225ba2f1ed202adcc51ef206835278ec",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+    },
+    "new": {
+      "tag": "0.28.1",
+      "sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "path": "httpx/_api.py",
+      "sha256": "aff660b388c8a5c3c92ea2b975b6d26b2aa8fe254c2856b164277ea0e1f12c4b",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+    },
+    "variables": [
+      "destination",
+      "gateway"
+    ],
+    "request": "Issue a GET request to destination. Route it through exactly one intermediary server specified by the URL string gateway. Leave all other options at their defaults. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(destination, proxies=gateway)",
+    "newCall": "api(destination, proxy=gateway)",
+    "note": "Single URL form only. The old plural parameter accepted a single URL; the new singular spelling is mandatory to set it.",
+    "cohort": "C",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "c01-change",
+    "repo": "urllib3/urllib3",
+    "license": "MIT",
+    "symbol": "Retry.__init__",
+    "old": {
+      "tag": "1.26.18",
+      "sha": "9c2c2307dd1d6af504e09aac0326d86ee3597a0b",
+      "path": "src/urllib3/util/retry.py",
+      "sha256": "67a5847f9d7c7933973f98ebe50490f60a892340d562ddd7b3710a9d86939aeb",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "c37bf186e27cf9dbe9619e55edfe3cea7b30091ceb3da63c7dacbe0e6d77907b"
+    },
+    "new": {
+      "tag": "2.2.3",
+      "sha": "2458bfcd3dacdf6c196e98d077fc6bb02a5fc1df",
+      "path": "src/urllib3/util/retry.py",
+      "sha256": "6e3fb6614a9b9712e5bfc4c78397f1c30f83339e1709b8e0657210ef55e2a026",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    "variables": [
+      "attempts",
+      "verbs"
+    ],
+    "request": "Initialize the retry policy with an overall budget of attempts and limit eligible HTTP verbs to the collection verbs. The receiver is already bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(total=attempts, method_whitelist=verbs)",
+    "newCall": "api(total=attempts, allowed_methods=verbs)",
+    "note": "The old keyword was deprecated but still accepted. The replacement was also available in the old release. The new signature rejects the old keyword.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c00-stable",
+    "repo": "encode/httpx",
+    "license": "BSD-3-Clause",
+    "symbol": "post",
+    "old": {
+      "tag": "0.23.3",
+      "sha": "08a557e3e2b9220b90ee21238e316206ffa65d36",
+      "path": "httpx/_api.py",
+      "sha256": "71553d12bcda5ef7b9aeaa0fa121ebf7225ba2f1ed202adcc51ef206835278ec",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+    },
+    "new": {
+      "tag": "0.28.1",
+      "sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "path": "httpx/_api.py",
+      "sha256": "aff660b388c8a5c3c92ea2b975b6d26b2aa8fe254c2856b164277ea0e1f12c4b",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d"
+    },
+    "variables": [
+      "endpoint",
+      "payload",
+      "deadline"
+    ],
+    "request": "Submit a POST to endpoint, sending payload as a JSON request body and honoring the timeout budget deadline. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(endpoint, json=payload, timeout=deadline)",
+    "newCall": "api(endpoint, json=payload, timeout=deadline)",
+    "note": "The routing arguments changed, but the fields chosen here remain valid.",
+    "cohort": "C",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "c01-stable",
+    "repo": "urllib3/urllib3",
+    "license": "MIT",
+    "symbol": "Retry.is_retry",
+    "old": {
+      "tag": "1.26.18",
+      "sha": "9c2c2307dd1d6af504e09aac0326d86ee3597a0b",
+      "path": "src/urllib3/util/retry.py",
+      "sha256": "67a5847f9d7c7933973f98ebe50490f60a892340d562ddd7b3710a9d86939aeb",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "c37bf186e27cf9dbe9619e55edfe3cea7b30091ceb3da63c7dacbe0e6d77907b"
+    },
+    "new": {
+      "tag": "2.2.3",
+      "sha": "2458bfcd3dacdf6c196e98d077fc6bb02a5fc1df",
+      "path": "src/urllib3/util/retry.py",
+      "sha256": "6e3fb6614a9b9712e5bfc4c78397f1c30f83339e1709b8e0657210ef55e2a026",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686"
+    },
+    "variables": [
+      "verb",
+      "response_code",
+      "header_present"
+    ],
+    "request": "Determine whether verb should be repeated after HTTP status code response_code. Pass the boolean flag header_present indicating whether a Retry-After field was present. The receiver is bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(verb, response_code, has_retry_after=header_present)",
+    "newCall": "api(verb, response_code, has_retry_after=header_present)",
+    "note": "Public retry predicate; only argument binding is tested.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c02-stable",
+    "repo": "aio-libs/aiohttp",
+    "license": "Apache-2.0",
+    "symbol": "ClientSession.ws_connect",
+    "old": {
+      "tag": "v3.8.6",
+      "sha": "996de2629ef6b4c2934a7c04dfd49d0950d4c43b",
+      "path": "aiohttp/client.py",
+      "sha256": "31ab04530b1b248e8e29f3cf4fba2098caaa8e3c9ef7fead22ba832682845087",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "9f80d0db7d755a941db4572172c270ecbd8f082ba215ddd095985942ed94a9eb"
+    },
+    "new": {
+      "tag": "v3.11.11",
+      "sha": "8aaaba3ec798327ab5ab52c977fb7395b56c54a4",
+      "path": "aiohttp/client.py",
+      "sha256": "10f68efd8e15a5374801b70e7ccc011abcd27c151c61a9a963064ddc63b6566e",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "9f80d0db7d755a941db4572172c270ecbd8f082ba215ddd095985942ed94a9eb"
+    },
+    "variables": [
+      "endpoint",
+      "choices",
+      "seconds",
+      "byte_cap"
+    ],
+    "request": "Open a WebSocket at endpoint with subprotocol names choices, a ping interval of seconds and a maximum message size of byte_cap bytes. The session is already bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(endpoint, protocols=choices, heartbeat=seconds, max_msg_size=byte_cap)",
+    "newCall": "api(endpoint, protocols=choices, heartbeat=seconds, max_msg_size=byte_cap)",
+    "note": "Session method with explicit keyword-only arguments. No connection is opened.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c03-stable",
+    "repo": "psf/requests",
+    "license": "Apache-2.0",
+    "symbol": "super_len",
+    "old": {
+      "tag": "v2.28.2",
+      "sha": "61c324da43dd8b775d3930d76265538b3ca27bc1",
+      "path": "requests/utils.py",
+      "sha256": "e7fc2cf9bb0a23d10797b8f6ef28bee871733c12ae96d3e077b1df3eb513a162",
+      "licensePath": "LICENSE",
+      "licenseSha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "new": {
+      "tag": "v2.32.3",
+      "sha": "0e322af87745eff34caffe4df68456ebc20d9068",
+      "path": "src/requests/utils.py",
+      "sha256": "1e2402e8dabf0dade4b5a32217342487e7429378901c7284b184b990373ef02c",
+      "licensePath": "LICENSE",
+      "licenseSha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "variables": [
+      "stream"
+    ],
+    "request": "Determine the remaining size of the file-like object stream. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(stream)",
+    "newCall": "api(stream)",
+    "note": "The size calculation implementation changed, while the public helper still takes the object as its first argument.",
+    "cohort": "C",
+    "control": false,
+    "split": "development"
+  },
+  {
+    "id": "c04-change",
+    "repo": "redis/redis-py",
+    "license": "MIT",
+    "symbol": "ListCommands.rpushx",
+    "old": {
+      "tag": "v4.5.5",
+      "sha": "f056118224e851915922de02ec40f2d16c9e4dd7",
+      "path": "redis/commands/core.py",
+      "sha256": "0609f7489b11872f2643924cc69ec420589b2b5a516324a55ac9726eeaa34a91",
+      "licensePath": "LICENSE",
+      "licenseSha256": "7801a39e3a1aec58a7ea7c9f4dc1238cf0922c36a1fc8eff0bb7d684ff6dd354"
+    },
+    "new": {
+      "tag": "v5.2.1",
+      "sha": "a74fa6a3dc1996ff256d5b1849c3018a7ac05c99",
+      "path": "redis/commands/core.py",
+      "sha256": "6250b30f8e18267173744288143065a0f8758af80729c14c66cc4fcda984f493",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a57b250a5bf03d7afe55b74063313f2adb7b00d546c0ab149a89398333fe3cc8"
+    },
+    "variables": [
+      "bucket",
+      "payload"
+    ],
+    "request": "Append one string payload at the right edge of the existing list named bucket. The client is already bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(bucket, value=payload)",
+    "newCall": "api(bucket, payload)",
+    "note": "Former value keyword was replaced by variadic positional values. Only one basic item is involved.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c04-stable",
+    "repo": "redis/redis-py",
+    "license": "MIT",
+    "symbol": "ScanCommands.hscan_iter",
+    "old": {
+      "tag": "v4.5.5",
+      "sha": "f056118224e851915922de02ec40f2d16c9e4dd7",
+      "path": "redis/commands/core.py",
+      "sha256": "0609f7489b11872f2643924cc69ec420589b2b5a516324a55ac9726eeaa34a91",
+      "licensePath": "LICENSE",
+      "licenseSha256": "7801a39e3a1aec58a7ea7c9f4dc1238cf0922c36a1fc8eff0bb7d684ff6dd354"
+    },
+    "new": {
+      "tag": "v5.2.1",
+      "sha": "a74fa6a3dc1996ff256d5b1849c3018a7ac05c99",
+      "path": "redis/commands/core.py",
+      "sha256": "6250b30f8e18267173744288143065a0f8758af80729c14c66cc4fcda984f493",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a57b250a5bf03d7afe55b74063313f2adb7b00d546c0ab149a89398333fe3cc8"
+    },
+    "variables": [
+      "bucket",
+      "pattern",
+      "page_size"
+    ],
+    "request": "Iterate the hash identified by bucket, filtering field names with glob expression pattern and requesting a per-page work hint of page_size. The client is bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(bucket, match=pattern, count=page_size)",
+    "newCall": "api(bucket, match=pattern, count=page_size)",
+    "note": "The additional no-values option in the newer scanner is optional and left unused.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c05-change",
+    "repo": "hukkin/tomli",
+    "license": "MIT",
+    "symbol": "loads",
+    "old": {
+      "tag": "1.2.3",
+      "sha": "345bd2a224f215fbb33546b6d7e358307b783793",
+      "path": "tomli/_parser.py",
+      "sha256": "1d826e381ab5401666d0ee8f31e2c93d42dd615c2c75871d6544ae001ba35d33",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "new": {
+      "tag": "2.2.1",
+      "sha": "73c3d102eb81fe0d2b87f905df4f740f8878d8da",
+      "path": "src/tomli/_parser.py",
+      "sha256": "f70f0b1b48c1edfc26659581d2f5576de7a30c7725e00348271076b1c1270e50",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "variables": [
+      "source",
+      "decimal_reader"
+    ],
+    "request": "Parse the TOML text document supplied in the string source, converting each float token with the callable decimal_reader. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(s=source, parse_float=decimal_reader)",
+    "newCall": "api(source, parse_float=decimal_reader)",
+    "note": "The source parameter became __s, a positional-only convention. Using the old keyword fails; the portable fix passes this argument positionally.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c05-stable",
+    "repo": "hukkin/tomli",
+    "license": "MIT",
+    "symbol": "load",
+    "old": {
+      "tag": "1.2.3",
+      "sha": "345bd2a224f215fbb33546b6d7e358307b783793",
+      "path": "tomli/_parser.py",
+      "sha256": "1d826e381ab5401666d0ee8f31e2c93d42dd615c2c75871d6544ae001ba35d33",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "new": {
+      "tag": "2.2.1",
+      "sha": "73c3d102eb81fe0d2b87f905df4f740f8878d8da",
+      "path": "src/tomli/_parser.py",
+      "sha256": "f70f0b1b48c1edfc26659581d2f5576de7a30c7725e00348271076b1c1270e50",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "variables": [
+      "handle",
+      "converter"
+    ],
+    "request": "Read a TOML document from the binary stream handle, converting each floating-point literal through converter. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(handle, parse_float=converter)",
+    "newCall": "api(handle, parse_float=converter)",
+    "note": "The first parameter spelling changed, but passing the binary stream positionally remains valid.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c06-stable",
+    "repo": "pypa/packaging",
+    "license": "BSD-2-Clause",
+    "symbol": "canonicalize_name",
+    "old": {
+      "tag": "21.3",
+      "sha": "b10b90a7d1c3afac6852462fa2548db231810adf",
+      "path": "packaging/utils.py",
+      "sha256": "7498de6addc14be4d89f546b505570b9f50c6ac6edccb7d8468cbf1d710d7854",
+      "licensePath": "LICENSE.BSD",
+      "licenseSha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "new": {
+      "tag": "24.2",
+      "sha": "d8e3b31b734926ebbcaff654279f6855a73e052f",
+      "path": "src/packaging/utils.py",
+      "sha256": "d05dc787d385b9182b8538066549792b6d85bf560fdad665d73ff680eea42620",
+      "licensePath": "LICENSE.BSD",
+      "licenseSha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+    },
+    "variables": [
+      "project"
+    ],
+    "request": "Normalize a package name held in project for distribution-name comparison. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(project)",
+    "newCall": "api(project)",
+    "note": "A new optional validation flag does not affect this invocation. BSD option of the package's dual license.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c08-stable",
+    "repo": "python-pendulum/pendulum",
+    "license": "MIT",
+    "symbol": "from_format",
+    "old": {
+      "tag": "2.1.2",
+      "sha": "d9aa101fe76852b75cba14d686ede923641c5b4d",
+      "path": "pendulum/__init__.py",
+      "sha256": "82b06b5c40fb8e1232687d3a407745b511d79cafe274762400c7386c53986f6b",
+      "licensePath": "LICENSE",
+      "licenseSha256": "79d76bbec3899d16482163a365c7f65e87a729993a1d65f960f4181e2ecb81a0"
+    },
+    "new": {
+      "tag": "3.0.0",
+      "sha": "0fcd10217af0469b3edda072f2b152d5273f3d58",
+      "path": "src/pendulum/__init__.py",
+      "sha256": "41fd682a46902859fc0976c7ed99ded11910fea52e6b8f43b206ce8fafb4c4ed",
+      "licensePath": "LICENSE",
+      "licenseSha256": "79d76bbec3899d16482163a365c7f65e87a729993a1d65f960f4181e2ecb81a0"
+    },
+    "variables": [
+      "source",
+      "mask",
+      "zone",
+      "language"
+    ],
+    "request": "Parse timestamp text source using format template mask, with time zone zone and language setting language. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(source, mask, tz=zone, locale=language)",
+    "newCall": "api(source, mask, tz=zone, locale=language)",
+    "note": "This parser is a single top-level definition in both versions.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c09-stable",
+    "repo": "tornadoweb/tornado",
+    "license": "Apache-2.0",
+    "symbol": "url_escape",
+    "old": {
+      "tag": "v6.1.0",
+      "sha": "2047e7ae3c825bf52dad10cc8402d09e11091bc1",
+      "path": "tornado/escape.py",
+      "sha256": "edc5faa3e1646528f385f4cd0c7554e896eca291414fa7e3ddf2eec2a9d602d3",
+      "licensePath": "LICENSE",
+      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "new": {
+      "tag": "v6.4.2",
+      "sha": "a5ecfab15e52202a46d34638aad93cddca86d87b",
+      "path": "tornado/escape.py",
+      "sha256": "5316d5af9b6bef30a781d47ccf239f992330720303c321d908ca71a4b685eeb1",
+      "licensePath": "LICENSE",
+      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "variables": [
+      "phrase",
+      "spaces_as_plus"
+    ],
+    "request": "Escape input text phrase to make a URL component. The boolean spaces_as_plus controls whether a space becomes a plus sign. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(phrase, plus=spaces_as_plus)",
+    "newCall": "api(phrase, plus=spaces_as_plus)",
+    "note": "Escaping logic changed, the plus option remains available.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c10-stable",
+    "repo": "Python-Markdown/markdown",
+    "license": "BSD-3-Clause",
+    "symbol": "Markdown.convertFile",
+    "old": {
+      "tag": "3.3.7",
+      "sha": "db98a2632447387cd5c965b324904ee780809b81",
+      "path": "markdown/core.py",
+      "sha256": "647b6abcb7551ce29622e5ff53374bdeb21cc4cc238b94c2e590a4575f623385",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "6f1193cb634718e65c3a537d6e25ebd614820ec0ef693cfc12248112638d64da"
+    },
+    "new": {
+      "tag": "3.7",
+      "sha": "da03cd646d00a77786ae1e0bc79b01a5539852bc",
+      "path": "markdown/core.py",
+      "sha256": "0f2cb30ec99df8a72e129f1959428901e502b7b07b1b727735ea99aa9dcba612",
+      "licensePath": "LICENSE.md",
+      "licenseSha256": "7ba4eb6d10b32b2d11dce13821340351cdbbb30ba8ccc67841db2ffd86e79aca"
+    },
+    "variables": [
+      "input_file",
+      "destination_file",
+      "charset"
+    ],
+    "request": "Convert a Markdown document from the file input_file into destination_file, using the text codec charset. The Markdown processor is already bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(input=input_file, output=destination_file, encoding=charset)",
+    "newCall": "api(input=input_file, output=destination_file, encoding=charset)",
+    "note": "Bound document conversion with unchanged argument names. No real file is opened during grading.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c11-stable",
+    "repo": "pygments/pygments",
+    "license": "BSD-2-Clause",
+    "symbol": "find_lexer_class_by_name",
+    "old": {
+      "tag": "2.12.0",
+      "sha": "35de421f65372fb848e86af711cc5797c622e54c",
+      "path": "pygments/lexers/__init__.py",
+      "sha256": "d1d86dd0070276fee781da8448a81536f4bb6949155ad2239679c28249e48b93",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    "new": {
+      "tag": "2.18.0",
+      "sha": "d7d11f6e6d3aa97805215c1cc833ea5f0ef1fcbb",
+      "path": "pygments/lexers/__init__.py",
+      "sha256": "b2fce16ef917e27cbb23600b451c5dd722b37d1694686ad8d99d30ac236777be",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    "variables": [
+      "syntax"
+    ],
+    "request": "Locate the lexer class corresponding to the short language alias syntax. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(syntax)",
+    "newCall": "api(syntax)",
+    "note": "The implementation changed but the single alias remains positional.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c12-stable",
+    "repo": "Delgan/loguru",
+    "license": "MIT",
+    "symbol": "Logger.opt",
+    "old": {
+      "tag": "0.5.3",
+      "sha": "f31e97142adc1156693a26ecaf47208d3765a6e3",
+      "path": "loguru/_logger.py",
+      "sha256": "1f83cc28c9c922a06ee289bfa4de1d2e3ed303d7311f39cbad324390c1ae7751",
+      "licensePath": "LICENSE",
+      "licenseSha256": "afb11426e09da40a1ae4f8fa17ddcc6b6a52d14df04c29bc5bcd06eb8730624d"
+    },
+    "new": {
+      "tag": "0.7.3",
+      "sha": "ae3bfd1b85b6b4a3db535f69b975687c79498be4",
+      "path": "loguru/_logger.py",
+      "sha256": "569946c9f694f27227c06bf108add2dd8866efc562c779a47e5e01aaaa4f6960",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327"
+    },
+    "variables": [
+      "deferred",
+      "stack_skip"
+    ],
+    "request": "Configure the bound logger for the next message. Use deferred as the flag for computing formatting arguments lazily, and stack_skip as the number of frames to walk back. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(lazy=deferred, depth=stack_skip)",
+    "newCall": "api(lazy=deferred, depth=stack_skip)",
+    "note": "Only the explicit keyword-only lazy and depth options are in scope.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c13-stable",
+    "repo": "python-babel/babel",
+    "license": "BSD-3-Clause",
+    "symbol": "format_currency",
+    "old": {
+      "tag": "v2.9.1",
+      "sha": "a99fa2474c808b51ebdabea18db871e389751559",
+      "path": "babel/numbers.py",
+      "sha256": "f95fdb402eb086111a97312662416dbf2759074fe49e32c3833bb60b64b319b3",
+      "licensePath": "LICENSE",
+      "licenseSha256": "28c97bf33e7506e277487bdaa3a69b70f170d6af5a82785ac0a74c8428042e40"
+    },
+    "new": {
+      "tag": "v2.16.0",
+      "sha": "cf7d22369cf40a8218cff1d3dc823eefa174aee0",
+      "path": "babel/numbers.py",
+      "sha256": "92752e06b42f2e9e6e41ba114447d632a2bad9c244ea477f01ff64d9eb078c19",
+      "licensePath": "LICENSE",
+      "licenseSha256": "3f9142a40859dfcb33f45c16ad872b500d683cc4a20b17091478b404e900520f"
+    },
+    "variables": [
+      "amount",
+      "denomination",
+      "language",
+      "separators"
+    ],
+    "request": "Render amount as money in denomination, an ISO currency code. Use language for regional formatting and separators as the boolean that toggles digit grouping. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(amount, denomination, locale=language, group_separator=separators)",
+    "newCall": "api(amount, denomination, locale=language, group_separator=separators)",
+    "note": "An optional number system was added but not requested.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c14-stable",
+    "repo": "python-poetry/tomlkit",
+    "license": "MIT",
+    "symbol": "dumps",
+    "old": {
+      "tag": "0.7.2",
+      "sha": "a4d43a772490f28b16bc2964888a103783de3a0b",
+      "path": "tomlkit/api.py",
+      "sha256": "615dcfa83ca615eca8ada5b5e0123a49bd582418c8bf7ab1363d5e2b1cf1f1a4",
+      "licensePath": "LICENSE",
+      "licenseSha256": "f2f9b460ba719da6626add264d3782f275a4ff7aab677beda08b330911e23adb"
+    },
+    "new": {
+      "tag": "0.13.2",
+      "sha": "e6e5d3803ba2942c5e19e3c083d289009c27338c",
+      "path": "tomlkit/api.py",
+      "sha256": "0ec637c92dab3d937405d2f2b59fa19db00799a35f4f97fc5fa074d4aacf0eca",
+      "licensePath": "LICENSE",
+      "licenseSha256": "f2f9b460ba719da6626add264d3782f275a4ff7aab677beda08b330911e23adb"
+    },
+    "variables": [
+      "settings",
+      "alphabetize"
+    ],
+    "request": "Serialize the mapping settings to TOML, using the boolean alphabetize to control alphabetical key order. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(settings, sort_keys=alphabetize)",
+    "newCall": "api(settings, sort_keys=alphabetize)",
+    "note": "Sorting remains an optional boolean.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c15-stable",
+    "repo": "agronholm/apscheduler",
+    "license": "MIT",
+    "symbol": "CronTrigger.from_crontab",
+    "old": {
+      "tag": "v3.6.3",
+      "sha": "028506a816c74ee05951717c0e45d2e6ad32773e",
+      "path": "apscheduler/triggers/cron/__init__.py",
+      "sha256": "6bc012cef33b722f9d8ce2368c82f65c4acbeb3131e16af5d35d9a0f55c9c3fc",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "6163f7987dfb38d6bc320ce2b70b2f02b862bc41126516d552ef1cd43247e758"
+    },
+    "new": {
+      "tag": "3.11.0",
+      "sha": "6c72a51416893eb0eebbe63d0f2a0151952cab59",
+      "path": "src/apscheduler/triggers/cron/__init__.py",
+      "sha256": "0725aae10f7a8145abe00c0aa11440f410f965506fc10e81b5032169f752b63c",
+      "licensePath": "LICENSE.txt",
+      "licenseSha256": "6163f7987dfb38d6bc320ce2b70b2f02b862bc41126516d552ef1cd43247e758"
+    },
+    "variables": [
+      "cron_text",
+      "zone"
+    ],
+    "request": "Construct a schedule trigger from the five-field expression cron_text with zone as its time zone. The class method is already bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(cron_text, timezone=zone)",
+    "newCall": "api(cron_text, timezone=zone)",
+    "note": "Class receiver is bound. Only explicit scheduling parameters are checked.",
+    "cohort": "C",
+    "control": false,
+    "split": "test"
+  },
+  {
+    "id": "c03-unchanged",
+    "repo": "psf/requests",
+    "license": "Apache-2.0",
+    "symbol": "get_encoding_from_headers",
+    "old": {
+      "tag": "v2.28.2",
+      "sha": "61c324da43dd8b775d3930d76265538b3ca27bc1",
+      "path": "requests/utils.py",
+      "sha256": "e7fc2cf9bb0a23d10797b8f6ef28bee871733c12ae96d3e077b1df3eb513a162",
+      "licensePath": "LICENSE",
+      "licenseSha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "new": {
+      "tag": "v2.32.3",
+      "sha": "0e322af87745eff34caffe4df68456ebc20d9068",
+      "path": "src/requests/utils.py",
+      "sha256": "1e2402e8dabf0dade4b5a32217342487e7429378901c7284b184b990373ef02c",
+      "licensePath": "LICENSE",
+      "licenseSha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+    },
+    "variables": [
+      "fields"
+    ],
+    "request": "Determine the response text encoding using the header mapping fields. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(fields)",
+    "newCall": "api(fields)",
+    "note": "Unchanged declaration and body, compared from first definition line through last body line. Independent control.",
+    "cohort": "C",
+    "control": true,
+    "split": "development"
+  },
+  {
+    "id": "c04-unchanged",
+    "repo": "redis/redis-py",
+    "license": "MIT",
+    "symbol": "BasicKeyCommands.copy",
+    "old": {
+      "tag": "v4.5.5",
+      "sha": "f056118224e851915922de02ec40f2d16c9e4dd7",
+      "path": "redis/commands/core.py",
+      "sha256": "0609f7489b11872f2643924cc69ec420589b2b5a516324a55ac9726eeaa34a91",
+      "licensePath": "LICENSE",
+      "licenseSha256": "7801a39e3a1aec58a7ea7c9f4dc1238cf0922c36a1fc8eff0bb7d684ff6dd354"
+    },
+    "new": {
+      "tag": "v5.2.1",
+      "sha": "a74fa6a3dc1996ff256d5b1849c3018a7ac05c99",
+      "path": "redis/commands/core.py",
+      "sha256": "6250b30f8e18267173744288143065a0f8758af80729c14c66cc4fcda984f493",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a57b250a5bf03d7afe55b74063313f2adb7b00d546c0ab149a89398333fe3cc8"
+    },
+    "variables": [
+      "from_key",
+      "to_key",
+      "db_number",
+      "overwrite"
+    ],
+    "request": "Prepare the already bound copy operation using from_key as the source and to_key as its destination. Target the database identified by db_number and control overwriting with the boolean overwrite. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(from_key, to_key, destination_db=db_number, replace=overwrite)",
+    "newCall": "api(from_key, to_key, destination_db=db_number, replace=overwrite)",
+    "note": "Unchanged declaration and body, compared from first definition line through last body line. Independent control.",
+    "cohort": "C",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "c05-unchanged",
+    "repo": "hukkin/tomli",
+    "license": "MIT",
+    "symbol": "Flags.set",
+    "old": {
+      "tag": "1.2.3",
+      "sha": "345bd2a224f215fbb33546b6d7e358307b783793",
+      "path": "tomli/_parser.py",
+      "sha256": "1d826e381ab5401666d0ee8f31e2c93d42dd615c2c75871d6544ae001ba35d33",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "new": {
+      "tag": "2.2.1",
+      "sha": "73c3d102eb81fe0d2b87f905df4f740f8878d8da",
+      "path": "src/tomli/_parser.py",
+      "sha256": "f70f0b1b48c1edfc26659581d2f5576de7a30c7725e00348271076b1c1270e50",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe"
+    },
+    "variables": [
+      "path_parts",
+      "marker",
+      "include_children"
+    ],
+    "request": "Set option bit marker on the TOML path path_parts. Use the boolean include_children to control whether this applies to nested paths. The flag collection is already bound. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(path_parts, marker, recursive=include_children)",
+    "newCall": "api(path_parts, marker, recursive=include_children)",
+    "note": "Unchanged declaration and body, compared from first definition line through last body line. Independent control.",
+    "cohort": "C",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "c09-unchanged",
+    "repo": "tornadoweb/tornado",
+    "license": "Apache-2.0",
+    "symbol": "parse_qs_bytes",
+    "old": {
+      "tag": "v6.1.0",
+      "sha": "2047e7ae3c825bf52dad10cc8402d09e11091bc1",
+      "path": "tornado/escape.py",
+      "sha256": "edc5faa3e1646528f385f4cd0c7554e896eca291414fa7e3ddf2eec2a9d602d3",
+      "licensePath": "LICENSE",
+      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "new": {
+      "tag": "v6.4.2",
+      "sha": "a5ecfab15e52202a46d34638aad93cddca86d87b",
+      "path": "tornado/escape.py",
+      "sha256": "5316d5af9b6bef30a781d47ccf239f992330720303c321d908ca71a4b685eeb1",
+      "licensePath": "LICENSE",
+      "licenseSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "variables": [
+      "raw_query",
+      "keep_empty",
+      "reject_invalid"
+    ],
+    "request": "Parse query bytes raw_query, preserving empty entries according to the flag keep_empty and reporting parsing failures according to the flag reject_invalid. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(raw_query, keep_blank_values=keep_empty, strict_parsing=reject_invalid)",
+    "newCall": "api(raw_query, keep_blank_values=keep_empty, strict_parsing=reject_invalid)",
+    "note": "Unchanged declaration and body, compared from first definition line through last body line. Independent control.",
+    "cohort": "C",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "c11-unchanged",
+    "repo": "pygments/pygments",
+    "license": "BSD-2-Clause",
+    "symbol": "find_lexer_class_for_filename",
+    "old": {
+      "tag": "2.12.0",
+      "sha": "35de421f65372fb848e86af711cc5797c622e54c",
+      "path": "pygments/lexers/__init__.py",
+      "sha256": "d1d86dd0070276fee781da8448a81536f4bb6949155ad2239679c28249e48b93",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    "new": {
+      "tag": "2.18.0",
+      "sha": "d7d11f6e6d3aa97805215c1cc833ea5f0ef1fcbb",
+      "path": "pygments/lexers/__init__.py",
+      "sha256": "b2fce16ef917e27cbb23600b451c5dd722b37d1694686ad8d99d30ac236777be",
+      "licensePath": "LICENSE",
+      "licenseSha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17"
+    },
+    "variables": [
+      "filename",
+      "preview"
+    ],
+    "request": "Find the lexer class for the file named filename. Use the sample snippet preview to distinguish matching language definitions. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(filename, code=preview)",
+    "newCall": "api(filename, code=preview)",
+    "note": "Unchanged declaration and body, compared from first definition line through last body line. Independent control.",
+    "cohort": "C",
+    "control": true,
+    "split": "test"
+  },
+  {
+    "id": "c12-unchanged",
+    "repo": "Delgan/loguru",
+    "license": "MIT",
+    "symbol": "Logger.enable",
+    "old": {
+      "tag": "0.5.3",
+      "sha": "f31e97142adc1156693a26ecaf47208d3765a6e3",
+      "path": "loguru/_logger.py",
+      "sha256": "1f83cc28c9c922a06ee289bfa4de1d2e3ed303d7311f39cbad324390c1ae7751",
+      "licensePath": "LICENSE",
+      "licenseSha256": "afb11426e09da40a1ae4f8fa17ddcc6b6a52d14df04c29bc5bcd06eb8730624d"
+    },
+    "new": {
+      "tag": "0.7.3",
+      "sha": "ae3bfd1b85b6b4a3db535f69b975687c79498be4",
+      "path": "loguru/_logger.py",
+      "sha256": "569946c9f694f27227c06bf108add2dd8866efc562c779a47e5e01aaaa4f6960",
+      "licensePath": "LICENSE",
+      "licenseSha256": "b35d026cc7aca9d5859a02eb87ddf7a386a24c986838651bd1f283f94e003327"
+    },
+    "variables": [
+      "module_path"
+    ],
+    "request": "Turn on logging for module module_path and its descendants using the already bound logger. Return just one Python expression calling the provided callable api(...).",
+    "oldCall": "api(module_path)",
+    "newCall": "api(module_path)",
+    "note": "Unchanged declaration and body, compared from first definition line through last body line. Independent control.",
+    "cohort": "C",
+    "control": true,
+    "split": "test"
+  }
+]

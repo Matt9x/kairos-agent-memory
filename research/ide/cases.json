@@ -1,0 +1,298 @@
+{
+  "cases": [
+    {
+      "category": "migration",
+      "id": "k05714b4203",
+      "newLine": 133,
+      "oldLine": 121,
+      "parent": "b-marshmallow-prepare",
+      "repo": "marshmallow-code/marshmallow",
+      "symbol": "pre_dump"
+    },
+    {
+      "category": "transfer",
+      "id": "k0a71b8f91f",
+      "newLine": 292,
+      "oldLine": 286,
+      "parent": "b-starlette-file",
+      "repo": "Kludex/starlette",
+      "symbol": "FileResponse.__init__"
+    },
+    {
+      "category": "transfer",
+      "id": "k1bc081ebc7",
+      "newLine": 1305,
+      "oldLine": 1228,
+      "parent": "c12-stable",
+      "repo": "Delgan/loguru",
+      "symbol": "Logger.opt"
+    },
+    {
+      "category": "body",
+      "id": "k23cb1b0768",
+      "newLine": 5977,
+      "oldLine": 5300,
+      "parent": "sci-04",
+      "repo": "pandas-dev/pandas",
+      "symbol": "NDFrame.sample"
+    },
+    {
+      "category": "native",
+      "id": "k2830a240f3",
+      "repo": "fixture/local",
+      "scenario": "rename-target",
+      "symbol": "quota"
+    },
+    {
+      "category": "migration",
+      "id": "k3b17d54bb9",
+      "newLine": 102,
+      "oldLine": 30,
+      "parent": "b-fastapi-encode",
+      "repo": "fastapi/fastapi",
+      "symbol": "jsonable_encoder"
+    },
+    {
+      "category": "native",
+      "id": "k4372edfa9b",
+      "repo": "fixture/local",
+      "scenario": "other-edit",
+      "symbol": "quota"
+    },
+    {
+      "category": "body",
+      "id": "k4659673897",
+      "newLine": 147,
+      "oldLine": 97,
+      "parent": "sci-12",
+      "repo": "mwaskom/seaborn",
+      "symbol": "desaturate"
+    },
+    {
+      "category": "native",
+      "id": "k4839fed4ba",
+      "repo": "fixture/local",
+      "scenario": "deleted-file",
+      "symbol": "quota"
+    },
+    {
+      "category": "migration",
+      "id": "k553554a14e",
+      "newLine": 3883,
+      "oldLine": 2097,
+      "parent": "b-sqlalchemy-merge",
+      "repo": "sqlalchemy/sqlalchemy",
+      "symbol": "Session.merge"
+    },
+    {
+      "category": "transfer",
+      "id": "k57923b2ba0",
+      "newLine": 95,
+      "oldLine": 99,
+      "parent": "b-sphinx-copy",
+      "repo": "sphinx-doc/sphinx",
+      "symbol": "copyfile"
+    },
+    {
+      "category": "body",
+      "id": "k58e6619ff4",
+      "newLine": 112,
+      "oldLine": 91,
+      "parent": "c09-stable",
+      "repo": "tornadoweb/tornado",
+      "symbol": "url_escape"
+    },
+    {
+      "category": "native",
+      "id": "k5a7f39bca6",
+      "repo": "fixture/local",
+      "scenario": "body",
+      "symbol": "quota"
+    },
+    {
+      "category": "native",
+      "id": "k5f1584d224",
+      "repo": "fixture/local",
+      "scenario": "ambiguous",
+      "symbol": "quota"
+    },
+    {
+      "category": "migration",
+      "id": "k5fdd0e7ccb",
+      "newLine": 702,
+      "oldLine": 605,
+      "parent": "sci-13",
+      "repo": "scikit-image/scikit-image",
+      "symbol": "mean"
+    },
+    {
+      "category": "migration",
+      "id": "k60e41deb4c",
+      "newLine": 202,
+      "oldLine": 243,
+      "parent": "c01-change",
+      "repo": "urllib3/urllib3",
+      "symbol": "Retry.__init__"
+    },
+    {
+      "category": "transfer",
+      "id": "k66204dd48f",
+      "newLine": 3122,
+      "oldLine": 3094,
+      "parent": "c04-stable",
+      "repo": "redis/redis-py",
+      "symbol": "ScanCommands.hscan_iter"
+    },
+    {
+      "category": "body",
+      "id": "k6a4a05a1b4",
+      "newLine": 43,
+      "oldLine": 42,
+      "parent": "sci-16",
+      "repo": "networkx/networkx",
+      "symbol": "shortest_path"
+    },
+    {
+      "category": "native",
+      "id": "k6b83dfb67d",
+      "repo": "fixture/local",
+      "scenario": "rename-keyword",
+      "symbol": "quota"
+    },
+    {
+      "category": "body",
+      "id": "k7c3ad24b6d",
+      "newLine": 11,
+      "oldLine": 12,
+      "parent": "b-attrs-convert",
+      "repo": "python-attrs/attrs",
+      "symbol": "asdict"
+    },
+    {
+      "category": "body",
+      "id": "k88b2ba75f6",
+      "newLine": 453,
+      "oldLine": 390,
+      "parent": "b-django-slug",
+      "repo": "django/django",
+      "symbol": "slugify"
+    },
+    {
+      "category": "native",
+      "id": "k899fb210e9",
+      "repo": "fixture/local",
+      "scenario": "malformed",
+      "symbol": "quota"
+    },
+    {
+      "category": "transfer",
+      "id": "k932deae864",
+      "newLine": 669,
+      "oldLine": 429,
+      "parent": "c13-stable",
+      "repo": "python-babel/babel",
+      "symbol": "format_currency"
+    },
+    {
+      "category": "transfer",
+      "id": "ka7ccd96756",
+      "newLine": 388,
+      "oldLine": 295,
+      "parent": "c10-stable",
+      "repo": "Python-Markdown/markdown",
+      "symbol": "Markdown.convertFile"
+    },
+    {
+      "category": "native",
+      "id": "kb5527d4d47",
+      "repo": "fixture/local",
+      "scenario": "default",
+      "symbol": "quota"
+    },
+    {
+      "category": "native",
+      "id": "kba621f7c13",
+      "repo": "fixture/local",
+      "scenario": "unchanged",
+      "symbol": "quota"
+    },
+    {
+      "category": "migration",
+      "id": "kbb67a19b1f",
+      "newLine": 169,
+      "oldLine": 107,
+      "parent": "b-rich-layout",
+      "repo": "Textualize/rich",
+      "symbol": "ConsoleOptions.update"
+    },
+    {
+      "category": "body",
+      "id": "kc835bd9e51",
+      "newLine": 864,
+      "oldLine": 699,
+      "parent": "c02-stable",
+      "repo": "aio-libs/aiohttp",
+      "symbol": "ClientSession.ws_connect"
+    },
+    {
+      "category": "migration",
+      "id": "kcb90a1a0f4",
+      "newLine": 579,
+      "oldLine": 500,
+      "parent": "sci-17",
+      "repo": "statsmodels/statsmodels",
+      "symbol": "acf"
+    },
+    {
+      "category": "native",
+      "id": "kd30c37ce21",
+      "repo": "fixture/local",
+      "scenario": "positional-only",
+      "symbol": "quota"
+    },
+    {
+      "category": "transfer",
+      "id": "kdf63549e6b",
+      "newLine": 186,
+      "oldLine": 171,
+      "parent": "b-typer-callback",
+      "repo": "fastapi/typer",
+      "symbol": "Typer.callback"
+    },
+    {
+      "category": "body",
+      "id": "ke1b6c5f6d1",
+      "newLine": 83,
+      "oldLine": 82,
+      "parent": "c11-stable",
+      "repo": "pygments/pygments",
+      "symbol": "find_lexer_class_by_name"
+    },
+    {
+      "category": "transfer",
+      "id": "keeab48c2be",
+      "newLine": 49,
+      "oldLine": 37,
+      "parent": "c14-stable",
+      "repo": "python-poetry/tomlkit",
+      "symbol": "dumps"
+    },
+    {
+      "category": "migration",
+      "id": "kf4073efafa",
+      "newLine": 5460,
+      "oldLine": 3445,
+      "parent": "sci-19",
+      "repo": "pydata/xarray",
+      "symbol": "DataArray.integrate"
+    }
+  ],
+  "inputPins": {
+    "binding.py": "aa6269912b0e24cd71e3ccb97505957798b92932914a53afe5632701709977d2",
+    "data/tasks.json": "769a74ae75f30214674cff8dd4c0f5f6ce65fc1109c2dbb9e2c528f11ae00d46",
+    "data/transfer.json": "e09a633951242a38490a893a6289177cea4d55212d8f5fe884e3a20c6e0e0811",
+    "utility_oracle.py": "17b839b9fa4ed3af5877028800a0ca1a61ebb9bc502689742d90f1b23f6a4628"
+  },
+  "planSha256": "fe967df4e8ef0ab5283356beb4fa38739b57befbaee893df93add4277b80a882",
+  "schema": "kairos-ide-cases/1"
+}

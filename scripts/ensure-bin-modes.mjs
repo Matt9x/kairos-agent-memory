@@ -1,6 +1,6 @@
 import { chmodSync } from 'node:fs';
 
-const entries = ['dist/cli/index.js', 'dist/mcp/server.js'];
+const entries = ['dist/cli/index.js', 'dist/mcp/server.js', 'dist/host/bin.js'];
 for (const entry of entries) {
   try {
     chmodSync(entry, 0o755);

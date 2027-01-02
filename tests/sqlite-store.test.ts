@@ -38,9 +38,9 @@ test('disk-backed store persists historical refs, receipts, FTS5 and reconciliat
   assert.equal(pragmaValue(store, 'journal_mode'), 'wal');
   assert.equal(Number(pragmaValue(store, 'foreign_keys')), 1);
   assert.equal(Number(pragmaValue(store, 'busy_timeout')), 5000);
-  assert.equal(store.getSchemaVersion(), 3);
+  assert.equal(store.getSchemaVersion(), 5);
   const migrations = store.db.prepare('SELECT version, name FROM schema_migrations ORDER BY version').all() as Array<{ version: number; name: string }>;
-  assert.deepEqual(migrations.map((row) => row.version), [1, 2, 3]);
+  assert.deepEqual(migrations.map((row) => row.version), [1, 2, 3, 4, 5]);
 
   store.db.prepare('INSERT INTO scopes (id, state) VALUES (?, ?)').run('a', 'active');
   const adapter = createMemoryPersistenceAdapter(store);
@@ -130,7 +130,7 @@ test('disk-backed store persists historical refs, receipts, FTS5 and reconciliat
   assert.equal(pragmaValue(reopened, 'journal_mode'), 'wal');
   assert.equal(Number(pragmaValue(reopened, 'foreign_keys')), 1);
   assert.equal(Number(pragmaValue(reopened, 'busy_timeout')), 5000);
-  assert.equal(reopened.getSchemaVersion(), 3);
+  assert.equal(reopened.getSchemaVersion(), 5);
   const adapter2 = createMemoryPersistenceAdapter(reopened);
 
   const snapshot = await adapter2.readScopedMemory({ scopeId: 'a', now });

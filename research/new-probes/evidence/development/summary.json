@@ -1,0 +1,2096 @@
+{
+  "schema": "kairos/m6-js-release-results-v1",
+  "split": "development",
+  "candidate": "7c42fd3c2212ae55397fdfb1916e30d24aeed652",
+  "evidence": "paired-structural-only",
+  "observationSha256": "92e8df8ca493c384383bdd652776397cf8a1d26c14c1fbe1fc2449719146b56f",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 121630
+  },
+  "designLimits": {
+    "sampledHoldoutRepos": 15,
+    "staleReduction": 0.3,
+    "extraReduction": 0.2
+  },
+  "flow": {
+    "preregistered": 12,
+    "metadata": {
+      "accepted": 12
+    },
+    "oldPackages": {
+      "verified": 11,
+      "missing-or-ambiguous-license": 1
+    },
+    "nextPackages": {
+      "verified": 12
+    },
+    "oldEligibleFiles": 600,
+    "oldScreen": {
+      "checked": 600,
+      "syntaxFailures": 0,
+      "ambiguousOldNames": 4,
+      "declarations": 401,
+      "withoutEdge": 579,
+      "edges": 155,
+      "filesWithEdge": 21,
+      "deferredFiles": 0,
+      "edgesBeyondFileCap": 0,
+      "edgesBeyondUnitCap": 66,
+      "selectedFiles": 20,
+      "primary": 89,
+      "caller": 65,
+      "neighbor": 33,
+      "neighborsBeyondCap": 82
+    },
+    "nextSelectedPaths": 18
+  },
+  "primary": {
+    "original": 89,
+    "oldRepositoryCount": 6,
+    "pairedRepositories": 6,
+    "paired": 71,
+    "exclusions": {
+      "next-different-kind": 9,
+      "unknown-line-too-long": 6,
+      "unknown-absent-path": 3
+    },
+    "truthBeforePairedExclusions": {
+      "still-true": 64,
+      "missing-caller": 9,
+      "missing-helper": 5,
+      "missing-direct-call": 1,
+      "shape-changed": 1,
+      "unknown-line-too-long": 6,
+      "unknown-absent-path": 3
+    },
+    "pairedTruth": {
+      "still-true": 63,
+      "missing-direct-call": 1,
+      "shape-changed": 1,
+      "missing-caller": 5,
+      "missing-helper": 1
+    },
+    "rates": {
+      "file": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 58,
+          "denominator": 63,
+          "rate": 0.92063492,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.795,
+            "sampleVariance": 0.197625
+          }
+        }
+      },
+      "symbol": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 7,
+          "denominator": 63,
+          "rate": 0.11111111,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.28119048,
+            "sampleVariance": 0.08641185
+          }
+        }
+      },
+      "builtin": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 7,
+          "denominator": 63,
+          "rate": 0.11111111,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.28119048,
+            "sampleVariance": 0.08641185
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 8,
+          "denominator": 63,
+          "rate": 0.12698413,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.28619048,
+            "sampleVariance": 0.08333447
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 9,
+          "denominator": 63,
+          "rate": 0.14285714,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.30047619,
+            "sampleVariance": 0.08178685
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "builtin": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 8,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9116,
+            "undefined": 884,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 7,
+          "baselineErrors": 58,
+          "denominator": 63,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.87931034,
+          "relativeInterval": {
+            "defined": 9986,
+            "undefined": 14,
+            "low": 0.375,
+            "high": 0.9625
+          },
+          "absoluteReduction": 0.80952381,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.16666667,
+            "high": 0.92647059
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 5,
+            "mean": 0.51380952,
+            "sampleVariance": 0.14023923
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 8,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9116,
+            "undefined": 884,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 8,
+          "baselineErrors": 58,
+          "denominator": 63,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.86206897,
+          "relativeInterval": {
+            "defined": 9986,
+            "undefined": 14,
+            "low": 0.375,
+            "high": 0.9375
+          },
+          "absoluteReduction": 0.79365079,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.16666667,
+            "high": 0.90361446
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 5,
+            "mean": 0.50880952,
+            "sampleVariance": 0.13491185
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 8,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9116,
+            "undefined": 884,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 9,
+          "baselineErrors": 58,
+          "denominator": 63,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.84482759,
+          "relativeInterval": {
+            "defined": 9986,
+            "undefined": 14,
+            "low": 0.375,
+            "high": 0.9375
+          },
+          "absoluteReduction": 0.77777778,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.16666667,
+            "high": 0.89705882
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 5,
+            "mean": 0.49452381,
+            "sampleVariance": 0.1260428
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "builtin": {
+        "byUnit": {
+          "abstained": 89
+        },
+        "abstentions": {
+          "unsupported-expression": 87,
+          "ambiguous-binding": 2
+        },
+        "proposedCountByUnit": 0,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 89
+        }
+      },
+      "compiler": {
+        "byUnit": {
+          "suggested": 83,
+          "abstained": 6
+        },
+        "abstentions": {
+          "unresolved-call": 1,
+          "ambiguous-binding": 5
+        },
+        "proposedCountByUnit": 161,
+        "oldEdgeCoverage": {
+          "numerator": 79,
+          "denominator": 89
+        }
+      }
+    },
+    "discordant": {
+      "builtin": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 51,
+        "preventedExtraVsSymbol": 0
+      },
+      "compiler": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 1,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 50,
+        "preventedExtraVsSymbol": 0
+      },
+      "reference": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 2,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 49,
+        "preventedExtraVsSymbol": 0
+      }
+    },
+    "perRepository": [
+      {
+        "slot": 1,
+        "original": 40,
+        "exclusions": {},
+        "paired": 40,
+        "stale": 0,
+        "extra": 40,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 39
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 38,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 37,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 37,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 2,
+        "original": 2,
+        "exclusions": {},
+        "paired": 2,
+        "stale": 0,
+        "extra": 2,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 2
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 4,
+        "original": 14,
+        "exclusions": {},
+        "paired": 14,
+        "stale": 0,
+        "extra": 14,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 14
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 3
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 11,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 11,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 10,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 5,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 0,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 8,
+        "original": 17,
+        "exclusions": {
+          "next-different-kind": 9
+        },
+        "paired": 8,
+        "stale": 5,
+        "extra": 3,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 3
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 2
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 2
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 2
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 11,
+        "original": 12,
+        "exclusions": {
+          "unknown-line-too-long": 6,
+          "unknown-absent-path": 3
+        },
+        "paired": 3,
+        "stale": 3,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      }
+    ]
+  },
+  "caller": {
+    "original": 65,
+    "oldRepositoryCount": 6,
+    "pairedRepositories": 6,
+    "paired": 53,
+    "exclusions": {
+      "next-different-kind": 6,
+      "unknown-line-too-long": 4,
+      "unknown-absent-path": 2
+    },
+    "truthBeforePairedExclusions": {
+      "still-true": 52,
+      "missing-caller": 6,
+      "shape-changed": 1,
+      "unknown-line-too-long": 4,
+      "unknown-absent-path": 2
+    },
+    "pairedTruth": {
+      "still-true": 50,
+      "shape-changed": 1,
+      "missing-caller": 2
+    },
+    "rates": {
+      "file": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 45,
+          "denominator": 50,
+          "rate": 0.9,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.79375,
+            "sampleVariance": 0.19707031
+          }
+        }
+      },
+      "symbol": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 6,
+          "denominator": 50,
+          "rate": 0.12,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.28125,
+            "sampleVariance": 0.10839844
+          }
+        }
+      },
+      "builtin": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 6,
+          "denominator": 50,
+          "rate": 0.12,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.28125,
+            "sampleVariance": 0.10839844
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 7,
+          "denominator": 50,
+          "rate": 0.14,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.2875,
+            "sampleVariance": 0.1046875
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 6,
+          "denominator": 50,
+          "rate": 0.12,
+          "equalRepository": {
+            "repositories": 5,
+            "mean": 0.28125,
+            "sampleVariance": 0.10839844
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "builtin": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 3,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9116,
+            "undefined": 884,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 6,
+          "baselineErrors": 45,
+          "denominator": 50,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.86666667,
+          "relativeInterval": {
+            "defined": 9986,
+            "undefined": 14,
+            "low": 0.3,
+            "high": 0.95789474
+          },
+          "absoluteReduction": 0.78,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.15,
+            "high": 0.91666667
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 5,
+            "mean": 0.5125,
+            "sampleVariance": 0.1609375
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 3,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9116,
+            "undefined": 884,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 7,
+          "baselineErrors": 45,
+          "denominator": 50,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.84444444,
+          "relativeInterval": {
+            "defined": 9986,
+            "undefined": 14,
+            "low": 0.3,
+            "high": 0.92857143
+          },
+          "absoluteReduction": 0.76,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.15,
+            "high": 0.89189189
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 5,
+            "mean": 0.50625,
+            "sampleVariance": 0.15449219
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 3,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9116,
+            "undefined": 884,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 6,
+          "baselineErrors": 45,
+          "denominator": 50,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.86666667,
+          "relativeInterval": {
+            "defined": 9986,
+            "undefined": 14,
+            "low": 0.3,
+            "high": 0.95789474
+          },
+          "absoluteReduction": 0.78,
+          "absoluteInterval": {
+            "defined": 10000,
+            "undefined": 0,
+            "low": 0.15,
+            "high": 0.91666667
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 5,
+            "mean": 0.5125,
+            "sampleVariance": 0.1609375
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "builtin": {
+        "byUnit": {
+          "abstained": 65
+        },
+        "abstentions": {
+          "unsupported-expression": 63,
+          "ambiguous-binding": 2
+        },
+        "proposedCountByUnit": 0,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "compiler": {
+        "byUnit": {
+          "suggested": 61,
+          "abstained": 4
+        },
+        "abstentions": {
+          "unresolved-call": 1,
+          "ambiguous-binding": 3
+        },
+        "proposedCountByUnit": 106,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "discordant": {
+      "builtin": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 39,
+        "preventedExtraVsSymbol": 0
+      },
+      "compiler": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 1,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 38,
+        "preventedExtraVsSymbol": 0
+      },
+      "reference": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 39,
+        "preventedExtraVsSymbol": 0
+      }
+    },
+    "perRepository": [
+      {
+        "slot": 1,
+        "original": 32,
+        "exclusions": {},
+        "paired": 32,
+        "stale": 0,
+        "extra": 32,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 31
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 2
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 30,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 1,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 29,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 30,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 2,
+        "original": 2,
+        "exclusions": {},
+        "paired": 2,
+        "stale": 0,
+        "extra": 2,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 2
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 4,
+        "original": 8,
+        "exclusions": {},
+        "paired": 8,
+        "stale": 0,
+        "extra": 8,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 8
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 7,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 7,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 7,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 5,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 0,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 8,
+        "original": 12,
+        "exclusions": {
+          "next-different-kind": 6
+        },
+        "paired": 6,
+        "stale": 2,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 4
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 3
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 3
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 3
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 3
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 1,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 11,
+        "original": 7,
+        "exclusions": {
+          "unknown-line-too-long": 4,
+          "unknown-absent-path": 2
+        },
+        "paired": 1,
+        "stale": 1,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      }
+    ]
+  },
+  "neighbor": {
+    "original": 33,
+    "oldRepositoryCount": 5,
+    "pairedRepositories": 5,
+    "paired": 23,
+    "exclusions": {
+      "next-different-kind": 2,
+      "unknown-line-too-long": 4,
+      "unknown-absent-path": 4
+    },
+    "truthBeforePairedExclusions": {
+      "still-true": 20,
+      "shape-changed": 1,
+      "missing-caller": 4,
+      "unknown-line-too-long": 4,
+      "unknown-absent-path": 4
+    },
+    "pairedTruth": {
+      "still-true": 20,
+      "shape-changed": 1,
+      "missing-caller": 2
+    },
+    "rates": {
+      "file": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 20,
+          "denominator": 20,
+          "rate": 1,
+          "equalRepository": {
+            "repositories": 4,
+            "mean": 1,
+            "sampleVariance": 0
+          }
+        }
+      },
+      "symbol": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 5,
+          "denominator": 20,
+          "rate": 0.25,
+          "equalRepository": {
+            "repositories": 4,
+            "mean": 0.175,
+            "sampleVariance": 0.05583333
+          }
+        }
+      },
+      "builtin": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 5,
+          "denominator": 20,
+          "rate": 0.25,
+          "equalRepository": {
+            "repositories": 4,
+            "mean": 0.175,
+            "sampleVariance": 0.05583333
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 5,
+          "denominator": 20,
+          "rate": 0.25,
+          "equalRepository": {
+            "repositories": 4,
+            "mean": 0.175,
+            "sampleVariance": 0.05583333
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0,
+          "equalRepository": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "numerator": 5,
+          "denominator": 20,
+          "rate": 0.25,
+          "equalRepository": {
+            "repositories": 4,
+            "mean": 0.175,
+            "sampleVariance": 0.05583333
+          }
+        }
+      }
+    },
+    "contrasts": {
+      "builtin": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 3,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9233,
+            "undefined": 767,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 5,
+          "baselineErrors": 20,
+          "denominator": 20,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.75,
+          "relativeInterval": {
+            "defined": 9993,
+            "undefined": 7,
+            "low": 0.55555556,
+            "high": 1
+          },
+          "absoluteReduction": 0.75,
+          "absoluteInterval": {
+            "defined": 9993,
+            "undefined": 7,
+            "low": 0.55555556,
+            "high": 1
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 4,
+            "mean": 0.825,
+            "sampleVariance": 0.05583333
+          }
+        }
+      },
+      "compiler": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 3,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9233,
+            "undefined": 767,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 5,
+          "baselineErrors": 20,
+          "denominator": 20,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.75,
+          "relativeInterval": {
+            "defined": 9993,
+            "undefined": 7,
+            "low": 0.55555556,
+            "high": 1
+          },
+          "absoluteReduction": 0.75,
+          "absoluteInterval": {
+            "defined": 9993,
+            "undefined": 7,
+            "low": 0.55555556,
+            "high": 1
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 4,
+            "mean": 0.825,
+            "sampleVariance": 0.05583333
+          }
+        }
+      },
+      "reference": {
+        "stale": {
+          "comparator": "symbol",
+          "candidateErrors": 0,
+          "baselineErrors": 0,
+          "denominator": 3,
+          "baselineErrorRepositories": 0,
+          "relativeReduction": null,
+          "relativeInterval": {
+            "defined": 0,
+            "undefined": 10000,
+            "low": null,
+            "high": null
+          },
+          "absoluteReduction": 0,
+          "absoluteInterval": {
+            "defined": 9233,
+            "undefined": 767,
+            "low": 0,
+            "high": 0
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 2,
+            "mean": 0,
+            "sampleVariance": 0
+          }
+        },
+        "extra": {
+          "comparator": "file",
+          "candidateErrors": 5,
+          "baselineErrors": 20,
+          "denominator": 20,
+          "baselineErrorRepositories": 4,
+          "relativeReduction": 0.75,
+          "relativeInterval": {
+            "defined": 9993,
+            "undefined": 7,
+            "low": 0.55555556,
+            "high": 1
+          },
+          "absoluteReduction": 0.75,
+          "absoluteInterval": {
+            "defined": 9993,
+            "undefined": 7,
+            "low": 0.55555556,
+            "high": 1
+          },
+          "equalRepositoryAbsoluteReduction": {
+            "repositories": 4,
+            "mean": 0.825,
+            "sampleVariance": 0.05583333
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "builtin": {
+        "byUnit": {
+          "abstained": 33
+        },
+        "abstentions": {
+          "unsupported-expression": 32,
+          "unsupported-symbol": 1
+        },
+        "proposedCountByUnit": 0,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      },
+      "compiler": {
+        "byUnit": {
+          "none": 11,
+          "suggested": 2,
+          "abstained": 20
+        },
+        "abstentions": {
+          "unresolved-call": 20
+        },
+        "proposedCountByUnit": 2,
+        "oldEdgeCoverage": {
+          "numerator": 0,
+          "denominator": 0
+        }
+      }
+    },
+    "discordant": {
+      "builtin": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 15,
+        "preventedExtraVsSymbol": 0
+      },
+      "compiler": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 15,
+        "preventedExtraVsSymbol": 0
+      },
+      "reference": {
+        "newStaleVsSymbol": 0,
+        "preventedStaleVsSymbol": 0,
+        "newExtraVsSymbol": 0,
+        "newExtraVsFile": 0,
+        "preventedExtraVsFile": 15,
+        "preventedExtraVsSymbol": 0
+      }
+    },
+    "perRepository": [
+      {
+        "slot": 1,
+        "original": 5,
+        "exclusions": {},
+        "paired": 5,
+        "stale": 0,
+        "extra": 5,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 5
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 1
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 1
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 1
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 1
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 2,
+        "original": 3,
+        "exclusions": {},
+        "paired": 3,
+        "stale": 0,
+        "extra": 3,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 3
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 3,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 4,
+        "original": 4,
+        "exclusions": {},
+        "paired": 4,
+        "stale": 0,
+        "extra": 4,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 4
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 8,
+        "original": 11,
+        "exclusions": {
+          "next-different-kind": 2
+        },
+        "paired": 9,
+        "stale": 1,
+        "extra": 8,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 8
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 4
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 4
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 4
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 4
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 4,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      },
+      {
+        "slot": 11,
+        "original": 10,
+        "exclusions": {
+          "unknown-line-too-long": 4,
+          "unknown-absent-path": 4
+        },
+        "paired": 2,
+        "stale": 2,
+        "extra": 0,
+        "errors": {
+          "file": {
+            "stale": 0,
+            "extra": 0
+          },
+          "symbol": {
+            "stale": 0,
+            "extra": 0
+          },
+          "builtin": {
+            "stale": 0,
+            "extra": 0
+          },
+          "compiler": {
+            "stale": 0,
+            "extra": 0
+          },
+          "reference": {
+            "stale": 0,
+            "extra": 0
+          }
+        },
+        "discordant": {
+          "builtin": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "compiler": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          },
+          "reference": {
+            "newStaleVsSymbol": 0,
+            "preventedStaleVsSymbol": 0,
+            "newExtraVsSymbol": 0,
+            "newExtraVsFile": 0,
+            "preventedExtraVsFile": 0,
+            "preventedExtraVsSymbol": 0
+          }
+        }
+      }
+    ]
+  },
+  "humanSelection": null,
+  "humanGap": null,
+  "defaultChange": false
+}

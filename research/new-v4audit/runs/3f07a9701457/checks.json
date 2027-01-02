@@ -1,0 +1,45 @@
+{
+  "synthetic": [
+    {
+      "label": "same-var",
+      "v3": "same-name",
+      "candidate": "absent"
+    },
+    {
+      "label": "second-variable",
+      "v3": "same-name",
+      "candidate": "absent"
+    },
+    {
+      "label": "method-field",
+      "v3": "same-name",
+      "candidate": "absent"
+    },
+    {
+      "label": "same-field",
+      "v3": "same-name",
+      "candidate": "absent"
+    },
+    {
+      "label": "variable-continuation",
+      "v3": "truncated",
+      "candidate": "absent"
+    },
+    {
+      "label": "field-continuation",
+      "v3": "truncated",
+      "candidate": "absent"
+    },
+    {
+      "label": "clear-variable",
+      "v3": "exact",
+      "candidate": "exact"
+    },
+    {
+      "label": "clear-field",
+      "v3": "exact",
+      "candidate": "exact"
+    }
+  ],
+  "changes": []
+}

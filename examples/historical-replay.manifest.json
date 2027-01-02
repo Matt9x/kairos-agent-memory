@@ -1,0 +1,192 @@
+[
+  {
+    "repo": "vitejs/vite",
+    "license": "LICENSE",
+    "versions": [
+      {
+        "tag": "v4.5.0",
+        "commit": "055d2b86b0543a7c1a2a4d5bc7298af62bc51fa7",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "9c1b313d7b18166024d52473b2ed645f5b4e64dd",
+            "sha256": "29b68325fe026047d13e187b44c33b2acacf7dc647dec4583702e59f235e13b5"
+          },
+          {
+            "path": "packages/vite/src/node/utils.ts",
+            "blob": "22c2b238262db3efb570cec3fccc44ca886a1e81",
+            "sha256": "7d060f256d5104b2b565a0b249cb6f111d4d349bd1e0ba976123ddf4a9c6d224"
+          },
+          {
+            "path": "packages/vite/src/shared/utils.ts",
+            "excluded": "upstream-404"
+          }
+        ]
+      },
+      {
+        "tag": "v5.4.11",
+        "commit": "c54c860f9d90e4074e5321648f9c5ee9fbda7038",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "b7e97ecb6aa4dd70b3e3a637afa2ae16feb7cd12",
+            "sha256": "692057af3d664cbb79ac38293eb50aa3c4987f8182e2a440136e59e08f1b4a54"
+          },
+          {
+            "path": "packages/vite/src/node/utils.ts",
+            "blob": "393bc391799aad12b47cfd2f2495e95529ec4348",
+            "sha256": "44f47d2a213eeb3f19ed2fdf245732d493132551e481ab37955599d22b0ab443"
+          },
+          {
+            "path": "packages/vite/src/shared/utils.ts",
+            "blob": "3b3507a8280c82a358bf360242dc72a646c40203",
+            "sha256": "6072fef0f1952b56d2194fae0ebc6a2ad17f4a26d8968e860a5b7cf0f45d5e6b"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "microsoft/vscode",
+    "license": "LICENSE.txt",
+    "versions": [
+      {
+        "tag": "1.70.0",
+        "commit": "da76f93349a72022ca4670c1b84860304616aaa2",
+        "inputs": [
+          {
+            "path": "LICENSE.txt",
+            "blob": "0ac28ee234d232ac0691f39cebf95bf6b2a763a5",
+            "sha256": "9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9"
+          },
+          {
+            "path": "src/vs/base/common/strings.ts",
+            "blob": "53796c58d8b580e925d844f09534ac2cb81339a1",
+            "sha256": "c064f4cd85ad29744366cf82d75d46bb32ca296aff78c20c92947d4eaf279f2c"
+          },
+          {
+            "path": "src/vs/base/common/arrays.ts",
+            "blob": "d543fdd8f83a05bd2d853a7ec767615b2f2e9ba6",
+            "sha256": "014ce6248c6b261a66f5a2426c887f8634006c0a9cf953b8c71537a571cc53fb"
+          }
+        ]
+      },
+      {
+        "tag": "1.95.3",
+        "commit": "f1a4fb101478ce6ec82fe9627c43efbf9e98c813",
+        "inputs": [
+          {
+            "path": "LICENSE.txt",
+            "blob": "0ac28ee234d232ac0691f39cebf95bf6b2a763a5",
+            "sha256": "9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9"
+          },
+          {
+            "path": "src/vs/base/common/strings.ts",
+            "blob": "be89ea4929944e215291ab8ff01009d6103f80b6",
+            "sha256": "88f2644577e2bf476f49d323d0afa9d7364bed51485d6bcdfcf7db04dab2ae96"
+          },
+          {
+            "path": "src/vs/base/common/arrays.ts",
+            "blob": "9035ffd9f18229dd019830545de1b919dedbf89d",
+            "sha256": "3d020bc93c949375fcc25df594482f1ca31937325d3df0219b2a5ae21674053c"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "vuejs/core",
+    "license": "LICENSE",
+    "versions": [
+      {
+        "tag": "v3.2.47",
+        "commit": "45984d559fe0c036657d5f2626087ea8eec205a8",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "15f1f7e7a490fec6e4a4016624325debfd9458a9",
+            "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+          },
+          {
+            "path": "packages/compiler-core/src/utils.ts",
+            "blob": "6a6b03a2ead991ca30f21dbc4c94e79b7e6d6fe1",
+            "sha256": "5892792d4423eb86fc10f43142636dbb060ff87a2bdbb78b9bdc370714bf9caf"
+          },
+          {
+            "path": "packages/shared/src/general.ts",
+            "excluded": "upstream-404"
+          }
+        ]
+      },
+      {
+        "tag": "v3.5.13",
+        "commit": "6eb29d345aa73746207f80c89ee8b37ff7b949c9",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "8fd17290c81906dc34d5a12c41609fcb9f810e62",
+            "sha256": "49190d1f742dd61e47fe816df4963e5186a2a62100d9122f9883a60ea32973ac"
+          },
+          {
+            "path": "packages/compiler-core/src/utils.ts",
+            "blob": "b49d70bb2fba1d207e9ef76ab5d35cefcaec91aa",
+            "sha256": "5620ab27c5acb5d08c6e695e9adacade68b966e53cf7f702307aacf6f245a8a2"
+          },
+          {
+            "path": "packages/shared/src/general.ts",
+            "blob": "9c6a23132404d8c6bd54dacc8b073a2b18e837a7",
+            "sha256": "32fcdcb39ea23aacb6a8edbb0ec40005e76b49dc1db1703dc70aacdc7d47d57e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "repo": "preactjs/preact",
+    "license": "LICENSE",
+    "versions": [
+      {
+        "tag": "10.5.15",
+        "commit": "bd52611cade159a643b617794410f40a9d52eda3",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "da5389a93cbaa3ffcde17e2c76df6cb850912477",
+            "sha256": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4"
+          },
+          {
+            "path": "src/component.js",
+            "blob": "c2043afd5a58723c07952f1efc8c05f5a3c2fa3a",
+            "sha256": "c368c632114d7bf276df08c932410f81aebfe26c5525bf2409e58c23f911ecbe"
+          },
+          {
+            "path": "src/diff/index.js",
+            "blob": "de6384313ae9d23a758822b22f9477c63cae15e4",
+            "sha256": "01119dc48be46682c14d9b82205ab25bea4c115ee5795d85c1b41ee435dc188b"
+          }
+        ]
+      },
+      {
+        "tag": "10.25.4",
+        "commit": "055cc5b8c62326fbb0fcaccb9816504e82f121b8",
+        "inputs": [
+          {
+            "path": "LICENSE",
+            "blob": "da5389a93cbaa3ffcde17e2c76df6cb850912477",
+            "sha256": "1fe6958409c8c257a70c587a18b6f7f412b179b456630790d30b2ec9a8e4b7d4"
+          },
+          {
+            "path": "src/component.js",
+            "blob": "9fb5178bc527cfd98e8cb0b007417059242d53f5",
+            "sha256": "738d89c83186848e165bbd3c836f71e19abb195daf18f3cb0f301658d52fa443"
+          },
+          {
+            "path": "src/diff/index.js",
+            "blob": "a05c03cc9584ac2ebe30c7ceb132a5771b781469",
+            "sha256": "ed6277bb4e13bf3c403a9c14c0509432355c2166bf2ba7b3f2d95341f361f5bb"
+          }
+        ]
+      }
+    ]
+  }
+]

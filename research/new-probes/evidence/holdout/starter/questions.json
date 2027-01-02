@@ -1,0 +1,1409 @@
+{
+  "schema": "kairos/m6-js-old-questions-v1",
+  "split": "holdout",
+  "scope": "starter",
+  "seed": "kairos-m6-js-release-1",
+  "population": 736,
+  "ownerCount": 37,
+  "units": [
+    {
+      "slot": 12,
+      "path": "src/internal/_reduce.js",
+      "sha256": "5c6315db57c4d3829f9663f871c563d8144d504d676c493a5428e4d7fda18749",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8f6c3cefed192654bb242169",
+      "declaration": {
+        "line": 54,
+        "column": 1
+      },
+      "call": {
+        "line": 64,
+        "column": 12
+      },
+      "package": "ramda",
+      "oldVersion": "0.28.0",
+      "notice": {
+        "path": "LICENSE.txt",
+        "sha256": "02bae6f2aba9f527f23f7045de4422890c7ffe91a2bcca6e09764af7f1ec9ae8"
+      }
+    },
+    {
+      "slot": 21,
+      "path": "shallow.js",
+      "sha256": "420867c50d5a1d938e27c83551ab5b52f07e559d100f3eb735fd8b044d4bf29b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "66068f680c5a8ed8f9a5539d",
+      "declaration": {
+        "line": 35,
+        "column": 1
+      },
+      "call": {
+        "line": 44,
+        "column": 26
+      },
+      "package": "zustand",
+      "oldVersion": "4.1.5",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c1e6e266563517467b1bf874817d23e426f3149252bd7d42758cd697514b8417"
+      }
+    },
+    {
+      "slot": 22,
+      "path": "lib/index.mjs",
+      "sha256": "5c96c24f8621a2bdc8002dd5c096348297e1a1433fadaebcc8e148caa1bb0746",
+      "kind": "primary",
+      "expected": {
+        "slots": [],
+        "async": false,
+        "generator": false
+      },
+      "id": "7d2cb39721ba207f62f62eaa",
+      "declaration": {
+        "line": 401,
+        "column": 1
+      },
+      "call": {
+        "line": 409,
+        "column": 13
+      },
+      "package": "zod",
+      "oldVersion": "3.20.2",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "0225e7c0a96845a7477cd44d75d3dc9c999f673454efa84b54e218415055eece"
+      }
+    },
+    {
+      "slot": 23,
+      "path": "lib/util/printValue.js",
+      "sha256": "98f31fdf4d14e9b850797d2c910dab8d6d381d90eac5ceee9e4ecf55db508ee8",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "ad8aa0deb59d6afe411d89c1",
+      "declaration": {
+        "line": 19,
+        "column": 1
+      },
+      "call": {
+        "line": 22,
+        "column": 35
+      },
+      "package": "yup",
+      "oldVersion": "0.32.11",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "89ae1a9d73f2eb3948e37c810309ccc04e5c2c81cb83618df6bb6429d73d9fc1"
+      }
+    },
+    {
+      "slot": 25,
+      "path": "src/locales/en/constants.ts",
+      "sha256": "8925f01b4b4a6e804c3c53eefb9c3cc2b5c06cddcb6baae076056ab200b45315",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "80a57388c194dfc7927b30bf",
+      "declaration": {
+        "line": 242,
+        "column": 1
+      },
+      "call": {
+        "line": 247,
+        "column": 9
+      },
+      "package": "chrono-node",
+      "oldVersion": "2.5.0",
+      "notice": {
+        "path": "LICENSE.txt",
+        "sha256": "c91de20bdc82cf4db26ac49e77670ca864a3c1da4179606eefe32436aa114d98"
+      }
+    },
+    {
+      "slot": 27,
+      "path": "src/group.js",
+      "sha256": "63272376bb45ba323e22c56254ed9e068d526ec86d115fc7cd2d23a1c2360f8a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            true,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "7d83594341532c1a230d4505",
+      "declaration": {
+        "line": 23,
+        "column": 1
+      },
+      "call": {
+        "line": 24,
+        "column": 18
+      },
+      "package": "d3-array",
+      "oldVersion": "3.2.1",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+      }
+    },
+    {
+      "slot": 31,
+      "path": "index.js",
+      "sha256": "66136ee262eab430f14245a6af2cc5295299d850d834c2c270dc95d27fd904d9",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "9b613b6a862fe2fbe82e364a",
+      "declaration": {
+        "line": 22,
+        "column": 1
+      },
+      "call": {
+        "line": 60,
+        "column": 16
+      },
+      "package": "color",
+      "oldVersion": "4.2.3",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "4c0844caafd3db9a4b643ea493558873710f4e9c8b257887ba066e5e80557848"
+      }
+    },
+    {
+      "slot": 32,
+      "path": "bundled/culori.mjs",
+      "sha256": "75bd05813a04b9e84c9e19a7a77f7ac38dba60333972843d10f70ebc17eab64f",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5aaf7457f9a2b40d9ec86b0a",
+      "declaration": {
+        "line": 2273,
+        "column": 1
+      },
+      "call": {
+        "line": 2274,
+        "column": 35
+      },
+      "package": "culori",
+      "oldVersion": "2.0.3",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "5e9ac3317f048184d001bd3814aed28d4874bdcac9da1d001465e52e1a0e8077"
+      }
+    },
+    {
+      "slot": 33,
+      "path": "lib/loader.js",
+      "sha256": "dd1053d4a607cc29dd2020ac77afa283002c8fd1d9b0d7042a7fc763c883f794",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "c962f4400b901a135ae71cec",
+      "declaration": {
+        "line": 1365,
+        "column": 1
+      },
+      "call": {
+        "line": 1442,
+        "column": 11
+      },
+      "package": "js-yaml",
+      "oldVersion": "4.1.0",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "a07bc24468b9654ce76a547d47a2db282d07733b715db4c73a98bd63961f9550"
+      }
+    },
+    {
+      "slot": 35,
+      "path": "lib/common/utils.js",
+      "sha256": "db36e46a2bf4749d34cfad0c284d6ee30a5d3f4ee11bfdba28bbf136b801338a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "23c44be2ecbac6632c968837",
+      "declaration": {
+        "line": 82,
+        "column": 1
+      },
+      "call": {
+        "line": 94,
+        "column": 14
+      },
+      "package": "markdown-it",
+      "oldVersion": "13.0.1",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "792c48c5a849a15fdf9e37e8bcf9e6d1dd13b32b46c642a748a0a46a9919d473"
+      }
+    },
+    {
+      "slot": 39,
+      "path": "lib/Tokenizer.js",
+      "sha256": "d8769a3362fd83fd6aaecf6f26f892a6c9bbc2327f21ab0d9f2f17006b53e282",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "d219caf9963d110a40867d3c",
+      "declaration": {
+        "line": 80,
+        "column": 1
+      },
+      "call": {
+        "line": 81,
+        "column": 59
+      },
+      "package": "htmlparser2",
+      "oldVersion": "8.0.1",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "204cfa747341660e4da64cd23e8c876c6b20279d247f48564993d3fc4a2eab47"
+      }
+    },
+    {
+      "slot": 41,
+      "path": "src/Tokenizer.js",
+      "sha256": "fd05d7f3b400687222a1d45a6e30d3febab9543fcba4b4d6a0b3557d7a573bc5",
+      "kind": "primary",
+      "expected": {
+        "slots": [],
+        "async": false,
+        "generator": false
+      },
+      "id": "a640d3e5d56d3b268a68bae8",
+      "declaration": {
+        "line": 225,
+        "column": 1
+      },
+      "call": {
+        "line": 231,
+        "column": 44
+      },
+      "package": "stylis",
+      "oldVersion": "4.1.3",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "88c579c6ee44b41137a21321190d177982e5b17d4fa1b83a4a2e3ea325a8fc9a"
+      }
+    },
+    {
+      "slot": 43,
+      "path": "lib/lexer/generic.js",
+      "sha256": "cc18fdae2456fce6ed728b7cbb8771e766db9e3131ae7e42aee264d56205d4be",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e3ea40087bb933924c7108ab",
+      "declaration": {
+        "line": 231,
+        "column": 1
+      },
+      "call": {
+        "line": 244,
+        "column": 25
+      },
+      "package": "css-tree",
+      "oldVersion": "2.3.1",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "be1fdbf86bfd2c72d8bce3b46fb28b24dd5e147b7d299c810c599509ddc0a66e"
+      }
+    },
+    {
+      "slot": 45,
+      "path": "lib/rules/utils/ast-utils.js",
+      "sha256": "90a316fe6a9ad83fd839d55b49488bc8f943dde901a8e21bca766ac8a745496b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "f887e7c24593ffb8d33dc0c1",
+      "declaration": {
+        "line": 200,
+        "column": 1
+      },
+      "call": {
+        "line": 204,
+        "column": 21
+      },
+      "package": "eslint",
+      "oldVersion": "8.31.0",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "3b6be04f862a077a4b97929dbf247299360824d9365f8603c263769303ace18c"
+      }
+    },
+    {
+      "slot": 48,
+      "path": "lib/compress/common.js",
+      "sha256": "46c9f9e3ce6c4a223e39fdcd7357341d57a16b02e58472dd34589cde83b21939",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8aada70b746254948a94da53",
+      "declaration": {
+        "line": 164,
+        "column": 1
+      },
+      "call": {
+        "line": 166,
+        "column": 16
+      },
+      "package": "terser",
+      "oldVersion": "5.16.1",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c6e0ce7b3c173ac432878e2120d0fd8693050fa1225a7910d5edde5d5a082dcb"
+      }
+    },
+    {
+      "slot": 51,
+      "path": "lib/util.js",
+      "sha256": "25fc9fce92a4faf85c229db765579086d2db611d409a8a216cf7ae8e2c4a523d",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "95d915d7f91ca4e8ae04e539",
+      "declaration": {
+        "line": 197,
+        "column": 1
+      },
+      "call": {
+        "line": 204,
+        "column": 20
+      },
+      "package": "source-map",
+      "oldVersion": "0.7.4",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd"
+      }
+    },
+    {
+      "slot": 53,
+      "path": "index.cjs",
+      "sha256": "473da31d026034993f1a1a7a930513872c500c037306a20f1b98cb03d9d38fd1",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2de40f9b901442e5271da8ed",
+      "declaration": {
+        "line": 11,
+        "column": 1
+      },
+      "call": {
+        "line": 13,
+        "column": 3
+      },
+      "package": "yargs",
+      "oldVersion": "17.6.2",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "2f1a503bfab84b3ba7393627308b3274501e459e3b5185bbb56bbf16cb1602d4"
+      }
+    },
+    {
+      "slot": 54,
+      "path": "index.js",
+      "sha256": "68469c440d7d0e17154d835271f7bb38e317aae7c1c7d6ea9eec38f6aa53b425",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "e1528e923064035d1fa723e2",
+      "declaration": {
+        "line": 352,
+        "column": 1
+      },
+      "call": {
+        "line": 364,
+        "column": 18
+      },
+      "package": "ora",
+      "oldVersion": "6.1.2",
+      "notice": {
+        "path": "license",
+        "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3"
+      }
+    },
+    {
+      "slot": 55,
+      "path": "src/utils.js",
+      "sha256": "fc08b55c9474cd55bedf75ef42bc5fd2e8e0523c078fd40ed32bb2a857c955d0",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "38b61a1496c92251fe74ba2e",
+      "declaration": {
+        "line": 143,
+        "column": 1
+      },
+      "call": {
+        "line": 144,
+        "column": 22
+      },
+      "package": "cli-table3",
+      "oldVersion": "0.6.3",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "beb6b55bc79e0660b9fd8424c2f65c966991e1a866c23356c1427e146c6cddea"
+      }
+    },
+    {
+      "slot": 60,
+      "path": "lib/copy/copy.js",
+      "sha256": "342e046d178b9b3b62966ff8640ed9e8f5c1657a47711dc7cc4894eebee11ed2",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "871745880d59dddcad98868e",
+      "declaration": {
+        "line": 123,
+        "column": 1
+      },
+      "call": {
+        "line": 124,
+        "column": 10
+      },
+      "package": "fs-extra",
+      "oldVersion": "11.1.0",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "1e76029602ae9b21cc4e612db2496d92febed882ba13ba745f8b3309e85f9d39"
+      }
+    },
+    {
+      "slot": 67,
+      "path": "lib/tree.js",
+      "sha256": "11ba65ec46b6dff556b27b2acc1bdff0736010ff8e85898e4de4e33b9d9282bd",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "2dd84d1187a5f7c16e321a7f",
+      "declaration": {
+        "line": 76,
+        "column": 1
+      },
+      "call": {
+        "line": 92,
+        "column": 17
+      },
+      "package": "hast-util-to-html",
+      "oldVersion": "8.0.3",
+      "notice": {
+        "path": "license",
+        "sha256": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d"
+      }
+    },
+    {
+      "slot": 68,
+      "path": "lib/index.js",
+      "sha256": "9c6fe8280099c794c1f021385e69318787dd386c98e724d683cc8dc7b547a72a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "93052b8ffbee64da3fdcf6e0",
+      "declaration": {
+        "line": 576,
+        "column": 1
+      },
+      "call": {
+        "line": 577,
+        "column": 10
+      },
+      "package": "unified",
+      "oldVersion": "10.1.2",
+      "notice": {
+        "path": "license",
+        "sha256": "05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d"
+      }
+    },
+    {
+      "slot": 71,
+      "path": "cmj/PointerEvents.js",
+      "sha256": "a7ca2f76cf8b25e05a357c429ccf70b5123d1430e56d698be9ae2a4afba40bed",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "0014581ea749f22cbee2cfa6",
+      "declaration": {
+        "line": 22,
+        "column": 1
+      },
+      "call": {
+        "line": 29,
+        "column": 42
+      },
+      "package": "konva",
+      "oldVersion": "8.3.14",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "7190132c82df30243dc2ba512c9509ea3b629329b4266e9f2c3b5dbd04029613"
+      }
+    },
+    {
+      "slot": 72,
+      "path": "src/dom/DomUtil.js",
+      "sha256": "87516c7f9f6c017ba3801b745010fdeaca833543ad62d086ad5789dd7c2e7282",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "4b98ed4800a1a75f635e0b7e",
+      "declaration": {
+        "line": 116,
+        "column": 1
+      },
+      "call": {
+        "line": 124,
+        "column": 3
+      },
+      "package": "leaflet",
+      "oldVersion": "1.9.3",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "97c194191510b19c72d25094922821a888d5d9bafb909ea7a38c9bf5b6c40a08"
+      }
+    },
+    {
+      "slot": 73,
+      "path": "format/WFS.js",
+      "sha256": "17d30d6f4b862628d4eeeb34eefd67845d8fbf995c2243818e657673f904870b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "cd54db1874abc85138876289",
+      "declaration": {
+        "line": 1076,
+        "column": 1
+      },
+      "call": {
+        "line": 1083,
+        "column": 3
+      },
+      "package": "ol",
+      "oldVersion": "7.2.2",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "6c4347b83a8c9feef18d57b18e3b6c44cf901b3c344a4a1fbd837e421555ab8e"
+      }
+    },
+    {
+      "slot": 76,
+      "path": "shared/utils.js",
+      "sha256": "7cba7d6c91fd6c6b1e2c0b9fec6bdcb0848ad99297874beeceaacd858a710a2f",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8b118ed5bbe59d80796ebd0d",
+      "declaration": {
+        "line": 97,
+        "column": 1
+      },
+      "call": {
+        "line": 112,
+        "column": 15
+      },
+      "package": "swiper",
+      "oldVersion": "8.4.5",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "99f08e3e3ee0799fe1488fcbcb41dc933b14873e9556693209daf9e1007601d6"
+      }
+    },
+    {
+      "slot": 77,
+      "path": "src/content.ts",
+      "sha256": "859fd3f80f8167fbbc37849183c8188dc4b699a6303e49293fb31dcbe53f8311",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "21311489402946b497d98fe8",
+      "declaration": {
+        "line": 213,
+        "column": 1
+      },
+      "call": {
+        "line": 214,
+        "column": 14
+      },
+      "package": "prosemirror-model",
+      "oldVersion": "1.18.3",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "66bed9227483be4fd099df8827f34ff3ebac6f23922614a7eb3c6d9eef69dc0d"
+      }
+    },
+    {
+      "slot": 79,
+      "path": "decimal.mjs",
+      "sha256": "b8859b5b52f5d4005016f01b1bf3b4b2dcf15b839bb3d2d28ea8f86739f6497a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "15ab0d4571e0c24ef7d303a8",
+      "declaration": {
+        "line": 3753,
+        "column": 1
+      },
+      "call": {
+        "line": 3775,
+        "column": 18
+      },
+      "package": "decimal.js",
+      "oldVersion": "10.4.3",
+      "notice": {
+        "path": "LICENCE.md",
+        "sha256": "30630e75bcda7cbd1c2dee4c959d0c4551756e81796b4ddab8cc7449e03be820"
+      }
+    },
+    {
+      "slot": 81,
+      "path": "matrix.js",
+      "sha256": "1e9f19cd89f104f47c957b738dc1846321627c2e684b973c0ab17f1e97f0729d",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            true
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "6e39e02c11ad59df7fee10a6",
+      "declaration": {
+        "line": 1062,
+        "column": 1
+      },
+      "call": {
+        "line": 1063,
+        "column": 13
+      },
+      "package": "ml-matrix",
+      "oldVersion": "6.10.4",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "ac84c8235d52c5ed36243732bd33b96e37f2f8879a701682023194ad5dad8e67"
+      }
+    },
+    {
+      "slot": 82,
+      "path": "src/xmlparser/node2json.js",
+      "sha256": "1856ca9d90aaca42aec70c8eb3c51f4fb32dba6df68167bbc79c80953717d7f3",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "6ad1e6fba5386f2235539a5b",
+      "declaration": {
+        "line": 20,
+        "column": 1
+      },
+      "call": {
+        "line": 38,
+        "column": 22
+      },
+      "package": "fast-xml-parser",
+      "oldVersion": "4.0.12",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "7883225d5e84a6bbb9b170c3d891b4bf6d6259cee869c86bd86381a927071745"
+      }
+    },
+    {
+      "slot": 84,
+      "path": "lib/jsdom/living/nodes/HTMLFrameElement-impl.js",
+      "sha256": "249f1b87ed241e7b772f1907a7676449d1234f96941e9bb3f235644bc8252ed6",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "523dcc42c7a54352de700033",
+      "declaration": {
+        "line": 106,
+        "column": 1
+      },
+      "call": {
+        "line": 163,
+        "column": 7
+      },
+      "package": "jsdom",
+      "oldVersion": "20.0.3",
+      "notice": {
+        "path": "LICENSE.txt",
+        "sha256": "242d37e7cab25cbafc36cc973ee88f9345fddf066afe4f72b7ac3d9ad4e24cce"
+      }
+    },
+    {
+      "slot": 85,
+      "path": "cjs/interface/event-target.js",
+      "sha256": "636057fe89faa630de71f3633e2e04333a1a0098c91907f25b4eb6c365537318",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "8b0cca6a905254e65c644e6b",
+      "declaration": {
+        "line": 14,
+        "column": 1
+      },
+      "call": {
+        "line": 29,
+        "column": 11
+      },
+      "package": "linkedom",
+      "oldVersion": "0.14.21",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "dc6d4961d8b6ee747231582ae9c53ce1d66bf76bc9f5a28f554c0e97210953bf"
+      }
+    },
+    {
+      "slot": 92,
+      "path": "lib/service-host.js",
+      "sha256": "faeb05444eef1a5f339fd98121c6ae58019f9b98baaa2c479099e94a76f4a40e",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "5c133911c319fe7c5c76acdf",
+      "declaration": {
+        "line": 49,
+        "column": 1
+      },
+      "call": {
+        "line": 53,
+        "column": 6
+      },
+      "package": "prettier-plugin-organize-imports",
+      "oldVersion": "3.2.1",
+      "notice": {
+        "path": "license",
+        "sha256": "f336161d4d9b3bfc743f6228bd73a71cb56f8030174c866e3c06fd57dd523fc0"
+      }
+    },
+    {
+      "slot": 100,
+      "path": "lib/natural/stemmers/porter_stemmer_fr.js",
+      "sha256": "ce14f1a7a9339b5c56ae94dd1575bf549ff35a24212df7d60ba58ba242ea929a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b92597a7ad675e9cf90a3761",
+      "declaration": {
+        "line": 314,
+        "column": 1
+      },
+      "call": {
+        "line": 321,
+        "column": 27
+      },
+      "package": "natural",
+      "oldVersion": "6.0.1",
+      "notice": {
+        "path": "LICENSE.txt",
+        "sha256": "eae490df676975a28de21015a355e4bc65c6d1f91fbfc2f88575bcbc68ab4864"
+      }
+    },
+    {
+      "slot": 103,
+      "path": "src/earcut.js",
+      "sha256": "de601e32e96778444b45bcb9ccf57f423a453df43ebc50bfaf8236bd5284083e",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "dad912909f804243e16e76c8",
+      "declaration": {
+        "line": 168,
+        "column": 1
+      },
+      "call": {
+        "line": 193,
+        "column": 13
+      },
+      "package": "earcut",
+      "oldVersion": "2.2.4",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "cd661c432ea8243974e6fde6fc433ebee3e96525ca8b66321b9d9971674ede60"
+      }
+    },
+    {
+      "slot": 105,
+      "path": "src/core/animation/step.js",
+      "sha256": "9ffd43adc6f5137722a586d0bca5875a6dc98676648587ccc4415e32e2eb198b",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "42988210d30500698a0f3046",
+      "declaration": {
+        "line": 6,
+        "column": 1
+      },
+      "call": {
+        "line": 82,
+        "column": 11
+      },
+      "package": "cytoscape",
+      "oldVersion": "3.23.0",
+      "notice": {
+        "path": "LICENSE",
+        "sha256": "c2fb96596d9d7762c795504208244fbb79d6331277da190a1b10766a67920a6f"
+      }
+    },
+    {
+      "slot": 107,
+      "path": "lib/anime.js",
+      "sha256": "e8dee27b7078a6be03c0ca98ceaa1d97ecf16d54cdf82e317b13d6509c435b0a",
+      "kind": "primary",
+      "expected": {
+        "slots": [
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ],
+          [
+            "ordinary",
+            false,
+            false,
+            false
+          ]
+        ],
+        "async": false,
+        "generator": false
+      },
+      "id": "b49c2c26fbc113f172e06024",
+      "declaration": {
+        "line": 1180,
+        "column": 1
+      },
+      "call": {
+        "line": 1182,
+        "column": 9
+      },
+      "package": "animejs",
+      "oldVersion": "3.2.1",
+      "notice": {
+        "path": "LICENSE.md",
+        "sha256": "f825f5c75974fda9ae806de442770f3d7686cf86245e78fa0c3c39913184af95"
+      }
+    }
+  ]
+}
